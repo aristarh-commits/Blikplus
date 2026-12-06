@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Промышленная автоматизация — ПКБ Блик+</title>
+  <meta name="description" content="Промышленная автоматизация от ПКБ Блик+: связываем датчики, АСУ ТП, MES и ERP в один поток данных.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <link rel="preload" href="assets/img/factory.webp" as="image">
+  <link rel="icon" href="assets/img/logo-mark.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-direction">
+
+<!-- Иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<!-- Шапка -->
+<header class="header header--dark">
+  <div class="header__inner">
+    <a class="logo" href="index.html" aria-label="ПКБ Блик+ — на главную">
+      <img class="logo__mark logo__mark--light" src="assets/img/logo-mark.png" alt="" width="278" height="386">
+      <img class="logo__mark logo__mark--dark" src="assets/img/logo-mark-dark.png" alt="" width="278" height="386">
+      <span class="logo__text"><span class="logo__name">ПКБ Блик+</span><span class="logo__sub">Инженерное ИТ-подразделение</span></span>
+    </a>
+    <nav class="menu" aria-label="Основное меню">
+      <button class="pill" type="button" data-mega aria-expanded="false" aria-controls="mega">Направления <svg class="icon"><use href="#i-chevron"/></svg></button>
+      <a class="pill" href="index.html#formats">Как мы работаем</a>
+      <a class="pill" href="index.html#partner">Партнёрство</a>
+      <a class="pill" href="#" data-proto="Страница «О компании» — после согласования прототипа">О компании</a>
+      <a class="pill" href="#contacts">Контакты</a>
+    </nav>
+    <div class="header__right">
+      <a class="pill pill--accent header__cta" href="#" data-modal-open>Обсудить задачу</a>
+      <div class="capsule">
+        <button type="button" data-nav-open="search" aria-label="Поиск"><svg class="icon"><use href="#i-search"/></svg></button>
+        <button type="button" data-nav-open aria-label="Меню"><svg class="icon"><use href="#i-burger"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Мега-меню «Направления» -->
+<div class="veil" aria-hidden="true"></div>
+<div class="mega" id="mega" aria-hidden="true">
+  <a class="mega__feature" href="index.html#map" data-cascade>
+    <img src="assets/img/competencies.webp" alt="Карта компетенций: устройство, приложения, данные и серверы, связанные одной линией" loading="lazy">
+    <span class="t-h3">Карта компетенций</span>
+    <span class="t-small t-muted">4 группы и 9 ИТ-направлений. Берём задачу целиком: от датчика на линии до отчёта руководителю.</span>
+  </a>
+  <div class="mega__groups">
+    <div data-cascade>
+      <p class="mega__group-title idx">[ 01 ] Устройства и производство</p>
+      <div class="mega__links">
+        <a href="#" data-proto>Электроника и встроенное ПО</a>
+        <a href="direction.html" aria-current="page">Промышленная автоматизация</a>
+        <a href="#" data-proto>Производственные системы (MES)</a>
+      </div>
+    </div>
+    <div data-cascade>
+      <p class="mega__group-title idx">[ 02 ] Бизнес и разработка</p>
+      <div class="mega__links">
+        <a href="#" data-proto>ИТ-консалтинг и стратегия</a>
+        <a href="#" data-proto>Бизнес-приложения (ERP, 1С)</a>
+        <a href="#" data-proto>Заказная разработка ПО</a>
+      </div>
+    </div>
+    <div data-cascade>
+      <p class="mega__group-title idx">[ 03 ] Данные и ИИ</p>
+      <div class="mega__links">
+        <a href="#" data-proto>Обработка данных и сквозная аналитика</a>
+        <a href="#" data-proto>Искусственный интеллект</a>
+      </div>
+    </div>
+    <div data-cascade>
+      <p class="mega__group-title idx">[ 04 ] Инфраструктура и защита</p>
+      <div class="mega__links">
+        <a href="#" data-proto>ИТ-инфраструктура</a>
+        <a href="#" data-proto>Информационная безопасность</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Полноэкранная навигация -->
+<div class="nav" aria-hidden="true" role="dialog" aria-label="Навигация по сайту">
+  <div class="nav__main">
+    <div class="nav__top">
+      <a class="logo" href="index.html" aria-label="ПКБ Блик+ — на главную">
+        <img class="logo__mark" src="assets/img/logo-mark.png" alt="" width="278" height="386">
+        <span class="logo__text"><span class="logo__name">ПКБ Блик+</span></span>
+      </a>
+    </div>
+    <ul class="nav__list">
+      <li class="nav__item nav__item--sub" data-img="assets/img/competencies.webp" data-desc="Четыре группы компетенций и девять ИТ-направлений: устройства, бизнес-приложения, данные и ИИ, инфраструктура.">
+        <button class="nav__link t-h2" type="button" aria-expanded="false">Направления <span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+        <div class="nav__sub"><div>
+          <ul>
+            <li><a href="#" data-proto>Электроника и встроенное ПО</a></li>
+            <li><a href="direction.html" aria-current="page">Промышленная автоматизация</a></li>
+            <li><a href="#" data-proto>Производственные системы (MES)</a></li>
+            <li><a href="#" data-proto>ИТ-консалтинг и стратегия</a></li>
+            <li><a href="#" data-proto>Бизнес-приложения (ERP, 1С)</a></li>
+            <li><a href="#" data-proto>Заказная разработка ПО</a></li>
+            <li><a href="#" data-proto>Обработка данных и сквозная аналитика</a></li>
+            <li><a href="#" data-proto>Искусственный интеллект</a></li>
+            <li><a href="#" data-proto>ИТ-инфраструктура</a></li>
+            <li><a href="#" data-proto>Информационная безопасность</a></li>
+          </ul>
+        </div></div>
+      </li>
+      <li class="nav__item" data-img="assets/img/hero-pcb.webp" data-desc="Отдельная задача или комплексный проект: подключаемся там, где нужен результат.">
+        <a class="nav__link t-h2" href="index.html#formats">Как мы работаем <span class="plus"><svg class="icon"><use href="#i-arrow-r"/></svg></span></a>
+      </li>
+      <li class="nav__item" data-img="assets/img/cables.webp" data-desc="Две команды — одна система: общий интерфейс и совместные испытания на стенде.">
+        <a class="nav__link t-h2" href="index.html#partner">Инженерное партнёрство <span class="plus"><svg class="icon"><use href="#i-arrow-r"/></svg></span></a>
+      </li>
+      <li class="nav__item" data-img="assets/img/wafer.webp" data-desc="ПКБ Блик+ — новое инженерное ИТ-подразделение. Команда, принципы, реквизиты.">
+        <a class="nav__link t-h2" href="#" data-proto="Страница «О компании» — после согласования прототипа">О компании <span class="plus"><svg class="icon"><use href="#i-arrow-r"/></svg></span></a>
+      </li>
+      <li class="nav__item" data-img="assets/img/servers.webp" data-desc="Генеральный директор, телефон и почта. Ответим и подскажем, с чего начать.">
+        <a class="nav__link t-h2" href="#contacts">Контакты <span class="plus"><svg class="icon"><use href="#i-arrow-r"/></svg></span></a>
+      </li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#" data-modal-open>Обсудить задачу</a>
+      <a class="btn btn--surface" href="tel:+79627600176">+7 (962) 760-01-76</a>
+    </div>
+  </div>
+  <div class="nav__side">
+    <div class="nav__side-top">
+      <label class="search">
+        <span class="sr-only">Поиск по сайту</span>
+        <input type="search" placeholder="Поиск по сайту" autocomplete="off">
+        <svg class="icon"><use href="#i-search"/></svg>
+      </label>
+      <button class="nav__close" type="button" data-nav-close aria-label="Закрыть меню"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="nav__results" aria-live="polite"></div>
+    <div class="nav__preview">
+      <img src="assets/img/competencies.webp" alt="" style="transition: opacity .15s">
+      <p class="t-body">Четыре группы компетенций и девять ИТ-направлений: устройства, бизнес-приложения, данные и ИИ, инфраструктура.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Индекс для поиска в прототипе -->
+<nav data-search-index hidden>
+  <a href="#" data-proto>Электроника и встроенное ПО</a>
+  <a href="#" data-proto>Умные устройства: плата, прошивка, обмен данными</a>
+  <a href="direction.html">Промышленная автоматизация (АСУ ТП)</a>
+  <a href="#" data-proto>Производственные системы (MES)</a>
+  <a href="#" data-proto>ИТ-консалтинг и стратегия</a>
+  <a href="#" data-proto>Бизнес-приложения (ERP, 1С)</a>
+  <a href="#" data-proto>Заказная разработка ПО (Web/Mobile)</a>
+  <a href="#" data-proto>Обработка данных и сквозная аналитика</a>
+  <a href="#" data-proto>Искусственный интеллект (модели ИИ)</a>
+  <a href="#" data-proto>ИТ-инфраструктура: сети, серверы, мониторинг</a>
+  <a href="#" data-proto>Информационная безопасность и права доступа</a>
+  <a href="index.html#formats">Как можем подключиться</a>
+  <a href="index.html#partner">Инженерное партнёрство</a>
+  <a href="index.html#contacts">Контакты</a>
+</nav>
+
+<main>
+  <!-- Первый экран направления -->
+  <section class="dhero on-dark" aria-labelledby="page-title">
+    <div class="dhero__media">
+      <img data-hero-img src="assets/img/factory.webp" alt="Сварочный робот на производственной линии" width="960" height="500" fetchpriority="high">
+    </div>
+    <div class="container dhero__inner">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="crumbs__sep" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span>
+        <a href="index.html#map">Направления</a>
+        <span class="crumbs__sep" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span>
+        <span aria-current="page">Промышленная автоматизация</span>
+      </nav>
+      <div class="dhero__head">
+        <div>
+          <h1 class="dhero__title t-hero" id="page-title">Промышленная автоматизация</h1>
+          <p class="dhero__lead t-body">Связываем датчики, АСУ&nbsp;ТП, MES и&nbsp;ERP. Данные о&nbsp;выпуске идут из&nbsp;цеха в&nbsp;офис, план и&nbsp;сменные задания — обратно на&nbsp;линию.</p>
+        </div>
+        <div class="dhero__aside">
+          <p class="dhero__kicker idx">[ 04 ] Устройства и производство</p>
+          <a class="btn btn--primary" href="#" data-modal-open="Промышленная автоматизация">Обсудить проект <svg class="icon"><use href="#i-arrow-r"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Поток данных -->
+      <div class="flow" id="flow">
+        <div class="section-head flow__head">
+          <h2 class="t-h2">Обмен данными между цехом и&nbsp;офисом</h2>
+          <p class="section-head__note">Каждый уровень получает данные в&nbsp;своём формате и&nbsp;отдаёт команды следующему. Мы настраиваем весь путь.</p>
+        </div>
+        <div class="flow__scroll">
+          <div class="flow__table">
+            <span></span>
+            <div class="flow__col-head"><b>Оборудование</b><span class="t-small t-muted">Датчики и приводы</span></div>
+            <div class="flow__col-head"><b>Автоматика</b><span class="t-small t-muted">АСУ ТП</span></div>
+            <div class="flow__col-head"><b>Цех</b><span class="t-small t-muted">MES</span></div>
+            <div class="flow__col-head"><b>Офис</b><span class="t-small t-muted">ERP</span></div>
+
+            <span class="flow__row-label flow__row-label--data">Данные</span>
+            <span class="flow__cell t-body">Показания датчиков</span>
+            <span class="flow__cell t-body">Состояние линии</span>
+            <span class="flow__cell t-body">Выпуск по&nbsp;партиям</span>
+            <span class="flow__cell t-body">Фактический выпуск за&nbsp;период</span>
+            <i class="flow__arrow flow__arrow--data" aria-hidden="true"></i>
+
+            <span class="flow__row-label">Управление</span>
+            <span class="flow__cell t-body">Команды приводам</span>
+            <span class="flow__cell t-body">Режимы работы линии</span>
+            <span class="flow__cell t-body">Сменные задания</span>
+            <span class="flow__cell t-body">План выпуска и&nbsp;сроки</span>
+            <i class="flow__arrow flow__arrow--ctrl" aria-hidden="true"></i>
+          </div>
+        </div>
+        <p class="flow__hint t-caption t-muted">Таблицу можно прокрутить вбок →</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что делаем -->
+  <section class="section" id="services" aria-labelledby="srv-title">
+    <div class="container">
+      <div class="section-head" data-reveal-group>
+        <h2 class="t-h1" id="srv-title" data-reveal>Что делаем</h2>
+        <p class="section-head__note" data-reveal>Можно начать с&nbsp;одной линии и&nbsp;одной задачи. Остальные подключаем по&nbsp;тем&nbsp;же правилам.</p>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Направления работы">
+          <button class="pill tabs__btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Новые системы</button>
+          <button class="pill tabs__btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Модернизация</button>
+          <button class="pill tabs__btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Операторы и диспетчеры</button>
+          <button class="pill tabs__btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Оптимизация процесса</button>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="cards cards--2 bleed">
+            <article class="card">
+              <span class="idx">[ 01 ]</span>
+              <h3 class="card__title t-h2">АСУ ТП под&nbsp;ключ</h3>
+              <p class="card__text t-small t-muted">Обследуем линию, проектируем шкафы и&nbsp;программы контроллеров, проверяем на&nbsp;стенде, запускаем и&nbsp;обучаем персонал.</p>
+            </article>
+            <article class="card u-cut">
+              <span class="idx">[ 02 ]</span>
+              <h3 class="card__title t-h2">Стандарты проектов</h3>
+              <p class="card__text t-small t-muted">Собираем типовые решения: библиотеки блоков, шаблоны экранов, правила именования сигналов. Следующая линия запускается быстрее.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <div class="cards cards--2 bleed">
+            <article class="card">
+              <span class="idx">[ 03 ]</span>
+              <h3 class="card__title t-h2">Миграция АСУ ТП</h3>
+              <p class="card__text t-small t-muted">Переносим логику со&nbsp;старых контроллеров на&nbsp;отечественное оборудование. Каждый сигнал сверяем на&nbsp;стенде, линию переключаем в&nbsp;согласованное окно.</p>
+            </article>
+            <article class="card u-cut">
+              <span class="idx">[ 04 ]</span>
+              <h3 class="card__title t-h2">Защита АСУ ТП</h3>
+              <p class="card__text t-small t-muted">Разделяем сети цеха и&nbsp;офиса, назначаем права по&nbsp;ролям. В&nbsp;журнале видно, кто и&nbsp;когда изменил настройки.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <div class="cards cards--3 bleed">
+            <article class="card">
+              <span class="idx">[ 05 ]</span>
+              <h3 class="card__title t-h2">Единая диспетчерская</h3>
+              <p class="card__text t-small t-muted">Сводим состояние линий на&nbsp;один экран. Мастер смены и&nbsp;руководитель видят одну картину.</p>
+            </article>
+            <article class="card">
+              <span class="idx">[ 06 ]</span>
+              <h3 class="card__title t-h2">Экраны оператора</h3>
+              <p class="card__text t-small t-muted">Оставляем на&nbsp;экране то, что нужно для решения. Отклонения видны сразу, подробности открываются по&nbsp;нажатию.</p>
+            </article>
+            <article class="card u-cut">
+              <span class="idx">[ 07 ]</span>
+              <h3 class="card__title t-h2">Управление сигнализациями</h3>
+              <p class="card__text t-small t-muted">Убираем дубли аварийных сообщений и&nbsp;задаём приоритеты, чтобы оператор видел главное.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+          <div class="cards cards--2 bleed">
+            <article class="card">
+              <span class="idx">[ 08 ]</span>
+              <h3 class="card__title t-h2">Усовершенствованное управление</h3>
+              <p class="card__text t-small t-muted">Модель процесса подстраивает уставки, чтобы линия держала режим с&nbsp;меньшим расходом сырья и&nbsp;энергии.</p>
+            </article>
+            <article class="card u-cut">
+              <span class="idx">[ 09 ]</span>
+              <h3 class="card__title t-h2">Объективный контроль</h3>
+              <p class="card__text t-small t-muted">Камеры и&nbsp;модели ИИ замечают отклонения на&nbsp;линии, сверяют их&nbsp;с&nbsp;данными АСУ&nbsp;ТП и&nbsp;MES и&nbsp;передают инженеру.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как идёт проект -->
+  <section class="section section--paper" id="process" aria-labelledby="proc-title">
+    <div class="container">
+      <div class="section-head" data-reveal-group>
+        <h2 class="t-h1" id="proc-title" data-reveal>Как идёт проект</h2>
+        <p class="section-head__note" data-reveal>На&nbsp;каждом этапе вы видите результат и&nbsp;решаете, идти ли дальше.</p>
+      </div>
+      <ol class="steps" data-reveal-group>
+        <li class="step" data-reveal><span class="step__num">01</span><h3 class="t-h3">Обследование</h3><p class="t-small t-muted">Описываем оборудование, контроллеры, сети и&nbsp;то, как данные сейчас попадают в&nbsp;учёт.</p></li>
+        <li class="step" data-reveal><span class="step__num">02</span><h3 class="t-h3">Проект</h3><p class="t-small t-muted">Согласуем список сигналов, формат обмена с&nbsp;MES и&nbsp;ERP, порядок переключения.</p></li>
+        <li class="step" data-reveal><span class="step__num">03</span><h3 class="t-h3">Стенд</h3><p class="t-small t-muted">Проверяем весь путь данных до&nbsp;выезда на&nbsp;площадку.</p></li>
+        <li class="step" data-reveal><span class="step__num">04</span><h3 class="t-h3">Запуск</h3><p class="t-small t-muted">Переключаем линию в&nbsp;согласованное окно, обучаем операторов и&nbsp;мастеров.</p></li>
+        <li class="step" data-reveal><span class="step__num">05</span><h3 class="t-h3">Сопровождение</h3><p class="t-small t-muted">Следим за&nbsp;работой системы или передаём её вашим инженерам с&nbsp;документацией.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Почему Блик+ -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="container why">
+      <div data-reveal-group>
+        <h2 class="t-h1" id="why-title" data-reveal>Почему Блик+</h2>
+        <div class="stats" data-reveal-group>
+          <div class="stat" data-reveal>
+            <div class="stat__value t-display"><span class="ph" title="Заглушка: нужна реальная цифра">XX</span></div>
+            <p class="stat__label t-small t-muted">проектов автоматизации у&nbsp;инженеров команды</p>
+          </div>
+          <div class="stat" data-reveal>
+            <div class="stat__value t-display"><span class="ph" title="Заглушка: нужна реальная цифра">XX</span></div>
+            <p class="stat__label t-small t-muted">лет средний опыт в&nbsp;промышленных проектах</p>
+          </div>
+        </div>
+      </div>
+      <div class="why__list" data-reveal-group>
+        <div class="why__row" data-reveal><span class="idx">[ 01 ]</span><div><h3 class="t-h3">От датчика до&nbsp;ERP одной командой</h3><p class="t-small t-muted">Электроника, АСУ&nbsp;ТП, MES и&nbsp;бизнес-приложения в&nbsp;одном подразделении. Не&nbsp;нужно согласовывать стыки между тремя подрядчиками.</p></div></div>
+        <div class="why__row" data-reveal><span class="idx">[ 02 ]</span><div><h3 class="t-h3">Отечественное оборудование и&nbsp;ПО</h3><p class="t-small t-muted">Подбираем контроллеры и&nbsp;программные платформы, доступные для поставки и&nbsp;поддержки. <span class="ph" title="Заглушка: уточнить партнёров и производителей">Партнёры — уточнить</span></p></div></div>
+        <div class="why__row" data-reveal><span class="idx">[ 03 ]</span><div><h3 class="t-h3">Проверка на&nbsp;стенде</h3><p class="t-small t-muted">Логику и&nbsp;обмен данными проверяем до&nbsp;запуска, чтобы на&nbsp;площадке не&nbsp;останавливать выпуск надолго.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отрасли -->
+  <section class="section section--paper" id="industries" aria-labelledby="ind-title">
+    <div class="container">
+      <div class="section-head" data-reveal-group>
+        <h2 class="t-h1" id="ind-title" data-reveal>Отрасли</h2>
+        <p class="section-head__note" data-reveal><span class="ph" title="Заглушка: список отраслей нужно подтвердить">Список уточняется</span>. Подход одинаковый: сначала обследуем линию, потом предлагаем решение.</p>
+      </div>
+      <div class="chips" data-reveal-group>
+        <span class="tag" data-reveal>Нефть и газ</span>
+        <span class="tag" data-reveal>Металлургия и горная добыча</span>
+        <span class="tag" data-reveal>Энергетика</span>
+        <span class="tag" data-reveal>Пищевая промышленность и АПК</span>
+        <span class="tag" data-reveal>Дискретное производство</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Смежные направления -->
+  <section class="section" id="related" aria-labelledby="rel-title">
+    <div class="container">
+      <div class="section-head" data-reveal-group>
+        <h2 class="t-h1" id="rel-title" data-reveal>Смежные направления</h2>
+        <p class="section-head__note" data-reveal>Автоматизация чаще всего тянет за&nbsp;собой учёт выпуска, аналитику и&nbsp;инфраструктуру.</p>
+      </div>
+      <div class="related bleed" data-reveal-group>
+        <a class="rel is-hoverable" href="index.html#devices" data-reveal>
+          <span class="idx">[ 01 ]</span>
+          <img class="rel__img" src="assets/img/round-device.webp" alt="" loading="lazy">
+          <span class="rel__foot"><span class="t-h3">Электроника и встроенное ПО</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></span>
+        </a>
+        <a class="rel is-hoverable" href="#" data-proto data-reveal>
+          <span class="idx">[ 05 ]</span>
+          <img class="rel__img" src="assets/img/round-apps.webp" alt="" loading="lazy">
+          <span class="rel__foot"><span class="t-h3">Производственные системы (MES)</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></span>
+        </a>
+        <a class="rel is-hoverable" href="#" data-proto data-reveal>
+          <span class="idx">[ 06 ]</span>
+          <img class="rel__img" src="assets/img/round-data.webp" alt="" loading="lazy">
+          <span class="rel__foot"><span class="t-h3">Сквозная аналитика</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></span>
+        </a>
+        <a class="rel is-hoverable" href="#" data-proto data-reveal>
+          <span class="idx">[ 08 ]</span>
+          <img class="rel__img" src="assets/img/round-servers.webp" alt="" loading="lazy">
+          <span class="rel__foot"><span class="t-h3">ИТ-инфраструктура</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы -->
+  <section class="section section--paper" id="faq" aria-labelledby="faq-title">
+    <div class="container split">
+      <h2 class="t-h1" id="faq-title" data-reveal>Частые вопросы</h2>
+      <div class="faq" data-reveal>
+        <div class="faq__item">
+          <button class="faq__q t-h3" type="button" aria-expanded="false">Можно начать с&nbsp;одной линии?<span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+          <div class="faq__a"><div><p class="t-body">Да. Обследуем линию, согласуем список сигналов и&nbsp;формат обмена с&nbsp;MES или ERP, запускаем пилот. Остальные линии подключаем по&nbsp;тому&nbsp;же стандарту.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q t-h3" type="button" aria-expanded="false">Работаете с&nbsp;оборудованием, которое уже стоит на&nbsp;заводе?<span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+          <div class="faq__a"><div><p class="t-body">Да. Сначала описываем, что есть: контроллеры, сети, протоколы, версии ПО. Затем предлагаем, что оставить, что модернизировать и&nbsp;в&nbsp;каком порядке, чтобы не&nbsp;останавливать выпуск.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q t-h3" type="button" aria-expanded="false">Как проходит переход на&nbsp;отечественное оборудование?<span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+          <div class="faq__a"><div><p class="t-body">По&nbsp;шагам. Переносим логику управления, каждый сигнал сверяем на&nbsp;стенде, переключение проводим в&nbsp;окно, которое согласовали с&nbsp;производством.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q t-h3" type="button" aria-expanded="false">Кто отвечает за&nbsp;систему после запуска?<span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+          <div class="faq__a"><div><p class="t-body">Договариваемся заранее. Можем сопровождать систему сами или передать документацию и&nbsp;обучить ваших инженеров. Мониторинг и&nbsp;резервные копии настраиваем в&nbsp;обоих случаях.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contacts" aria-labelledby="cta-title">
+    <div class="container cta" data-reveal-group>
+      <h2 class="cta__title t-h1" id="cta-title" data-reveal>Расскажите, что хотите изменить</h2>
+      <div class="cta__side" data-reveal>
+        <p class="t-body t-muted">Опишите линию и&nbsp;задачу в&nbsp;двух-трёх предложениях. Ответим, с&nbsp;чего начать обследование.</p>
+        <div><a class="btn btn--primary" href="#" data-modal-open="Промышленная автоматизация">Написать нам <svg class="icon"><use href="#i-arrow-r"/></svg></a></div>
+        <div class="cta__contacts t-small">
+          <a href="tel:+79627600176">+7 (962) 760-01-76</a>
+          <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Боковая панель: содержание и «поделиться» -->
+<aside class="inner-nav" aria-label="Содержание страницы">
+  <div class="toc" id="toc">
+    <p class="t-small t-muted" style="margin-bottom:1.2rem">Содержание</p>
+    <ol>
+      <li><a href="#flow">Обмен данными</a></li>
+      <li><a href="#services">Что делаем</a></li>
+      <li><a href="#process">Как идёт проект</a></li>
+      <li><a href="#why">Почему Блик+</a></li>
+      <li><a href="#industries">Отрасли</a></li>
+      <li><a href="#related">Смежные направления</a></li>
+      <li><a href="#faq">Частые вопросы</a></li>
+      <li><a href="#contacts">Связаться</a></li>
+    </ol>
+  </div>
+  <button class="inner-nav__btn inner-nav__btn--main" type="button" data-toc aria-expanded="false" aria-controls="toc" aria-label="Содержание"><svg class="icon"><use href="#i-list"/></svg><span class="inner-nav__label">Содержание</span></button>
+  <a class="inner-nav__btn" href="#" data-share="Telegram" aria-label="Поделиться в Telegram">TG</a>
+  <a class="inner-nav__btn" href="#" data-share="VK" aria-label="Поделиться во ВКонтакте">VK</a>
+  <button class="inner-nav__btn" type="button" data-copy aria-label="Скопировать ссылку"><svg class="icon"><use href="#i-link"/></svg></button>
+</aside>
+
+<!-- Подвал -->
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand" data-reveal>
+        <a class="logo" href="index.html" aria-label="ПКБ Блик+ — на главную">
+          <img class="logo__mark" src="assets/img/logo-mark-dark.png" alt="" width="278" height="386">
+          <span class="logo__text"><span class="logo__name">ПКБ Блик+</span><span class="logo__sub">Инженерное ИТ-подразделение</span></span>
+        </a>
+        <p class="footer__slogan t-h2">От микросхемы <em>до ИИ‑системы</em></p>
+      </div>
+      <div data-reveal>
+        <p class="footer__title t-small t-muted">Компания</p>
+        <ul class="footer__links t-small">
+          <li><a href="index.html#map">Направления</a></li>
+          <li><a href="index.html#formats">Как мы работаем</a></li>
+          <li><a href="index.html#partner">Инженерное партнёрство</a></li>
+          <li><a href="#" data-proto="Страница «О компании» — после согласования прототипа">О компании</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact" data-reveal>
+        <p class="footer__title t-small t-muted">Контакты</p>
+        <p class="footer__person t-small">Генеральный директор<br>Олег Валерьевич Иванько</p>
+        <a class="footer__big" href="tel:+79627600176">+7 (962) 760-01-76</a>
+        <a class="footer__big" href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__wave" aria-hidden="true"><img src="assets/img/wave-band.webp" alt="" loading="lazy"></div>
+  <div class="container">
+    <div class="footer__bottom">
+      <span>© 2026 ПКБ Блик+</span>
+      <a href="#" data-proto="Политика — после согласования прототипа">Политика обработки персональных данных</a>
+      <span>Прототип для согласования дизайна. Тексты черновые.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Модальная форма -->
+<div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <button class="nav__close modal__close" type="button" data-modal-close aria-label="Закрыть форму"><svg class="icon"><use href="#i-close"/></svg></button>
+  <div class="modal__grid">
+    <div class="modal__aside">
+      <h2 class="t-h1" id="modal-title">Расскажите, что хотите изменить</h2>
+      <p class="t-body t-muted">Ответим в&nbsp;течение <span class="ph" title="Заглушка: уточнить срок ответа">рабочего дня</span> и&nbsp;предложим, с&nbsp;чего начать.</p>
+    </div>
+    <form class="form modal__form" novalidate>
+      <div class="form__fields">
+        <div class="form__row form__row--1">
+          <div class="field field--select">
+            <select id="f-topic" name="topic">
+              <option>Отдельная задача</option>
+              <option>Комплексный проект</option>
+              <option>Инженерное партнёрство</option>
+              <option>Промышленная автоматизация</option>
+              <option>Другое</option>
+            </select>
+            <label for="f-topic">Вид запроса</label>
+            <span class="field__chev"><svg class="icon"><use href="#i-chevron"/></svg></span>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field"><input id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">Имя *</label></div>
+          <div class="field"><input id="f-company" name="company" placeholder=" " autocomplete="organization"><label for="f-company">Компания</label></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="f-phone">Телефон</label></div>
+          <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email"><label for="f-email">E-mail *</label></div>
+        </div>
+        <div class="form__row form__row--1">
+          <div class="field"><textarea id="f-msg" name="message" placeholder=" " maxlength="500"></textarea><label for="f-msg">Что хотите изменить?</label><span class="field__count">0 / 500</span></div>
+        </div>
+        <label class="check">
+          <input type="checkbox" required>
+          <span class="check__box"><svg class="icon"><use href="#i-check"/></svg></span>
+          <span>Соглашаюсь на обработку персональных данных согласно <a href="#" data-proto="Политика — после согласования прототипа">политике</a></span>
+        </label>
+        <button class="btn btn--primary form__submit" type="submit">Отправить <svg class="icon"><use href="#i-arrow-r"/></svg></button>
+      </div>
+      <div class="form__done">
+        <p class="t-h3">Спасибо! Заявка принята.</p>
+        <p class="t-small t-muted" style="margin-top:1.2rem">Это прототип: данные никуда не отправляются. На рабочем сайте форму подключим к почте или CRM.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="proto-badge" aria-hidden="true" data-proto-badge>Прототип · <span class="ph">XX</span> — заглушки фактов</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
