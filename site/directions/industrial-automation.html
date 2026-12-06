@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Промышленная автоматизация — ПКБ Блик+</title>
+<meta name="description" content="Связываем датчики, АСУ ТП, MES и ERP: данные о выпуске идут из цеха в офис, план и сменные задания — обратно на линию.">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0a">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/blik.css">
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/industrial-automation.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c1)">
+<!-- @header -->
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+</svg>
+<header class="hdr">
+  <a class="logo" href="../index.html" aria-label="ПКБ Блик+ — на главную"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>Блик+</span></a>
+  <nav class="pill" aria-label="Основное меню">
+    <button type="button" data-mega-btn data-nav="directions" aria-current="page" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="../approach.html" data-nav="approach">Как работаем</a>
+    <a href="../partnership.html" data-nav="partnership">Партнёрство</a>
+    <a href="../cases.html" data-nav="cases">Проекты</a>
+    <a href="../about.html" data-nav="about">О компании</a>
+    <a href="../contacts.html" data-nav="contacts">Контакты</a>
+  </nav>
+  <div class="hdr__end">
+    <button class="btn btn--sm" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mega" id="mega">
+  <div class="mega__g" style="--beam: var(--c1)">
+    <h3><small>01</small>Устройства и&nbsp;производство</h3>
+    <a href="../directions/electronics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Электроника и встроенное ПО</a>
+    <a href="../directions/industrial-automation.html" aria-current="page"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Промышленная автоматизация</a>
+    <a href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Производственные системы (MES)</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c2)">
+    <h3><small>02</small>Бизнес и&nbsp;разработка</h3>
+    <a href="../directions/consulting.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑консалтинг и стратегия</a>
+    <a href="../directions/business-apps.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Бизнес‑приложения (ERP, 1С)</a>
+    <a href="../directions/custom-development.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заказная разработка ПО</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c3)">
+    <h3><small>03</small>Данные и&nbsp;ИИ</h3>
+    <a href="../directions/analytics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обработка данных и сквозная аналитика</a>
+    <a href="../directions/ai.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Искусственный интеллект</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c4)">
+    <h3><small>04</small>Инфраструктура и&nbsp;защита</h3>
+    <a href="../directions/infrastructure.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑инфраструктура</a>
+    <a href="../directions/security.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Информационная безопасность</a>
+  </div>
+  <div class="mega__cta">
+    <p>Не&nbsp;знаете, какое направление нужно? Опишите задачу&nbsp;— подскажем.</p>
+    <div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Описать задачу</button>
+      <p style="margin-top:2rem"><a class="more" href="../directions.html"><span>Все направления</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Разделы сайта">
+    <ul class="menu__main">
+      <li><a href="../directions.html"><small>01</small>Направления</a></li>
+      <li><a href="../approach.html"><small>02</small>Как работаем</a></li>
+      <li><a href="../partnership.html"><small>03</small>Партнёрство</a></li>
+      <li><a href="../cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="../industries.html"><small>05</small>Отрасли</a></li>
+      <li><a href="../about.html"><small>06</small>О компании</a></li>
+      <li><a href="../careers.html"><small>07</small>Карьера</a></li>
+      <li><a href="../contacts.html"><small>08</small>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="menu__side">
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника и встроенное ПО</a></li>
+        <li><a href="../directions/industrial-automation.html" aria-current="page">Промышленная автоматизация</a></li>
+        <li><a href="../directions/mes.html">Производственные системы (MES)</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг и стратегия</a></li>
+        <li><a href="../directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка ПО</a></li>
+        <li><a href="../directions/analytics.html">Обработка данных и аналитика</a></li>
+        <li><a href="../directions/ai.html">Искусственный интеллект</a></li>
+        <li><a href="../directions/infrastructure.html">ИТ‑инфраструктура</a></li>
+        <li><a href="../directions/security.html">Информационная безопасность</a></li>
+      </ul>
+    </div>
+    <div class="menu__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+    </div>
+    <div><button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button></div>
+  </div>
+</div>
+<!-- /@header -->
+<main id="main">
+
+<!-- ============ Первый экран: мнемосхема ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Промышленная автоматизация</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>01</b><i></i>Устройства и&nbsp;производство</a>
+      <h1 class="h1" data-split>Промышленная <em>автоматизация</em></h1>
+      <p class="lead" data-in>Связываем датчики, АСУ&nbsp;ТП, MES и&nbsp;ERP. Данные о&nbsp;выпуске идут из&nbsp;цеха в&nbsp;офис, план и&nbsp;сменные задания&nbsp;— обратно на&nbsp;линию.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="Промышленная автоматизация: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal>
+      <svg class="mimic" viewBox="0 0 540 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(180 240 106)" stop-opacity=".42"/><stop offset="1" stop-color="rgb(97 178 57)" stop-opacity=".06"/></linearGradient>
+          <clipPath id="tk1"><rect x="40" y="220" width="120" height="200" rx="18"/></clipPath>
+          <clipPath id="tk2"><rect x="380" y="200" width="120" height="220" rx="18"/></clipPath>
+        </defs>
+        <!-- экран -->
+        <rect class="mm-frame draw" pathLength="1" x="6" y="6" width="528" height="528" rx="22"/>
+        <text class="svg-t" x="32" y="40">МНЕМОСХЕМА · ЛИНИЯ 1</text>
+        <g class="mm-status"><circle cx="420" cy="36" r="4"/><text class="svg-t" x="508" y="40" text-anchor="end">В РАБОТЕ</text></g>
+        <path class="mm-div" d="M6 60H534"/>
+        <!-- трубы -->
+        <path class="mm-pipe draw" pathLength="1" d="M440 200V180H100V220"/>
+        <path class="mm-pipe draw" pathLength="1" d="M160 390H224"/>
+        <path class="mm-pipe draw" pathLength="1" d="M276 390H380"/>
+        <path class="mm-flow" d="M440 200V180H100V220"/>
+        <path class="mm-flow" d="M160 390H224"/>
+        <path class="mm-flow" d="M276 390H380"/>
+        <!-- ёмкости -->
+        <g clip-path="url(#tk1)"><rect class="mm-liq" data-tank="1" x="40" y="300" width="120" height="120"/><path class="mm-surf" data-surf="1" d="M40 300H160"/></g>
+        <g clip-path="url(#tk2)"><rect class="mm-liq" data-tank="2" x="380" y="320" width="120" height="100"/><path class="mm-surf" data-surf="2" d="M380 320H500"/></g>
+        <rect class="mm-tank draw" pathLength="1" x="40" y="220" width="120" height="200" rx="18"/>
+        <rect class="mm-tank draw" pathLength="1" x="380" y="200" width="120" height="220" rx="18"/>
+        <text class="svg-t svg-t--b" x="100" y="446" text-anchor="middle">TK‑1</text>
+        <text class="svg-t svg-t--b" x="440" y="446" text-anchor="middle">TK‑2</text>
+        <!-- насос -->
+        <circle class="mm-pump draw" pathLength="1" cx="250" cy="390" r="26"/>
+        <g class="mm-imp"><path d="M250 390l0-17M250 390l14.7 8.5M250 390l-14.7 8.5"/></g>
+        <text class="svg-t svg-t--b" x="250" y="446" text-anchor="middle">P‑01</text>
+        <!-- клапан -->
+        <path class="mm-valve" d="M318 378L330 390L318 402ZM342 378L330 390L342 402Z"/>
+        <path class="mm-pipe" d="M330 390V364"/><rect class="mm-act" x="318" y="352" width="24" height="12" rx="2"/>
+        <!-- контроллер -->
+        <rect class="mm-plc draw" pathLength="1" x="190" y="80" width="160" height="64" rx="12"/>
+        <text class="svg-t svg-t--b" x="270" y="107" text-anchor="middle">ПЛК</text>
+        <g class="mm-leds"><circle cx="246" cy="124" r="3"/><circle cx="262" cy="124" r="3"/><circle cx="278" cy="124" r="3"/><circle cx="294" cy="124" r="3"/></g>
+        <!-- сигналы: данные вверх (зелёные), команды вниз (белые) -->
+        <path class="mm-sig" d="M160 290H176V112H190"/><path class="mm-sig" d="M296 380V144"/><path class="mm-sig" d="M380 270H366V112H350"/>
+        <path class="mm-sig mm-sig--w" d="M250 364V144"/><path class="mm-sig mm-sig--w" d="M330 352V144"/>
+        <path class="pulse mm-p" pathLength="100" d="M160 290H176V112H190" style="--d:.2s"/>
+        <path class="pulse mm-p" pathLength="100" d="M296 380V144" style="--d:1.6s"/>
+        <path class="pulse mm-p" pathLength="100" d="M380 270H366V112H350" style="--d:3s"/>
+        <path class="pulse pulse--w mm-p" pathLength="100" d="M250 364V144" style="--d:.8s"/>
+        <path class="pulse pulse--w mm-p" pathLength="100" d="M330 352V144" style="--d:2.6s"/>
+        <!-- датчики -->
+        <g class="mm-sens"><circle cx="160" cy="290" r="7"/><circle cx="296" cy="390" r="7"/><circle cx="380" cy="270" r="7"/></g>
+        <text class="svg-t" x="186" y="306">LT</text><text class="svg-t" x="296" y="420" text-anchor="middle">FT</text><text class="svg-t" x="394" y="256">TT</text>
+        <!-- показания -->
+        <path class="mm-div" d="M6 470H534"/>
+        <text class="svg-t" x="32" y="506">TK‑1 <tspan class="mm-v" data-val="1">60</tspan> %</text>
+        <text class="svg-t" x="200" y="506">TK‑2 <tspan class="mm-v" data-val="2">45</tspan> %</text>
+        <text class="svg-t" x="508" y="506" text-anchor="end">P‑01 · ПУСК</text>
+      </svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Устройства и&nbsp;производство</div>
+    <div><b>Уровни</b>датчики · АСУ&nbsp;ТП · MES · ERP</div>
+    <div><b>Старт</b>одна линия, одна задача</div>
+    <div><b>Проверка</b>стенд до&nbsp;выезда на&nbsp;площадку</div>
+  </div>
+</section>
+
+<!-- ============ Фирменная сцена: уровни ============ -->
+<section class="sec wrap dscene beam-top" id="levels" data-toc-title="Обмен данными">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обмен данными</p><h2 class="h2" data-split>Из&nbsp;цеха в&nbsp;офис и&nbsp;<em>обратно</em></h2></div>
+    <p class="lead" data-in>Каждый уровень получает данные в&nbsp;своём формате и&nbsp;отдаёт команды следующему. Мы&nbsp;настраиваем весь путь.</p>
+  </div>
+  <div class="levels" data-levels>
+    <div class="levels__scene" data-reveal>
+      <svg viewBox="0 0 680 640" aria-hidden="true">
+<g class="lv" data-i="0" style="--i:0">
+  <path class="lv__side" d="M60 510L270 615L480 510V522L270 627L60 522Z"/>
+  <path class="lv__top" d="M60 510L270 405L480 510L270 615Z"/>
+  <g class="lv__ink" transform="matrix(2.1 -1.05 2.1 1.05 60 510)">
+   <path class="lv__grid" d="M12.5 0V100M0 12.5H100M25 0V100M0 25H100M37.5 0V100M0 37.5H100M50 0V100M0 50H100M62.5 0V100M0 62.5H100M75 0V100M0 75H100M87.5 0V100M0 87.5H100" vector-effect="non-scaling-stroke"/>
+   <rect x="10" y="12" width="22" height="18" rx="2" vector-effect="non-scaling-stroke"/><rect x="39" y="12" width="22" height="18" rx="2" vector-effect="non-scaling-stroke"/><rect x="68" y="12" width="22" height="18" rx="2" vector-effect="non-scaling-stroke"/>
+   <path d="M6 44H94M6 54H94" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M14 49h4M26 49h4M38 49h4M50 49h4M62 49h4M74 49h4M86 49h4" vector-effect="non-scaling-stroke"/>
+   <circle class="ink-s" cx="21" cy="21" r="3.2" vector-effect="non-scaling-stroke"/><circle class="ink-s" cx="50" cy="21" r="3.2" vector-effect="non-scaling-stroke"/><circle class="ink-s" cx="79" cy="21" r="3.2" vector-effect="non-scaling-stroke"/>
+   <circle class="ink-s" cx="30" cy="74" r="3.2" vector-effect="non-scaling-stroke"/><circle class="ink-s" cx="58" cy="74" r="3.2" vector-effect="non-scaling-stroke"/><circle cx="80" cy="80" r="8" vector-effect="non-scaling-stroke"/><path d="M80 72v16M72 80h16" vector-effect="non-scaling-stroke"/>
+   <circle class="lv__scan" cx="50" cy="50" r="12" vector-effect="non-scaling-stroke"/>
+  </g>
+  <path class="lv__lead" d="M488 510H514"/>
+</g>
+<g class="lv" data-i="1" style="--i:1">
+  <path class="lv__side" d="M60 390L270 495L480 390V402L270 507L60 402Z"/>
+  <path class="lv__top" d="M60 390L270 285L480 390L270 495Z"/>
+  <g class="lv__ink" transform="matrix(2.1 -1.05 2.1 1.05 60 390)">
+   <path class="lv__grid" d="M12.5 0V100M0 12.5H100M25 0V100M0 25H100M37.5 0V100M0 37.5H100M50 0V100M0 50H100M62.5 0V100M0 62.5H100M75 0V100M0 75H100M87.5 0V100M0 87.5H100" vector-effect="non-scaling-stroke"/>
+   <rect x="10" y="12" width="15" height="30" rx="2" vector-effect="non-scaling-stroke"/><rect x="30" y="12" width="15" height="30" rx="2" vector-effect="non-scaling-stroke"/>
+   <path class="ink-d" d="M13 18h9M13 23h9M13 28h9M33 18h9M33 23h9M33 28h9" vector-effect="non-scaling-stroke"/>
+   <path d="M8 70H92M17 42V70M37 42V70" vector-effect="non-scaling-stroke"/><rect x="55" y="66" width="6" height="8" vector-effect="non-scaling-stroke"/><rect x="68" y="66" width="6" height="8" vector-effect="non-scaling-stroke"/><rect x="81" y="66" width="6" height="8" vector-effect="non-scaling-stroke"/>
+   <rect x="58" y="12" width="32" height="22" rx="2" vector-effect="non-scaling-stroke"/><path class="ink-s" d="M62 28l6-6 5 4 7-8 6 5" vector-effect="non-scaling-stroke"/>
+   <circle class="lv__scan" cx="50" cy="50" r="12" vector-effect="non-scaling-stroke"/>
+  </g>
+  <path class="lv__lead" d="M488 390H514"/>
+</g>
+<g class="lv" data-i="2" style="--i:2">
+  <path class="lv__side" d="M60 270L270 375L480 270V282L270 387L60 282Z"/>
+  <path class="lv__top" d="M60 270L270 165L480 270L270 375Z"/>
+  <g class="lv__ink" transform="matrix(2.1 -1.05 2.1 1.05 60 270)">
+   <path class="lv__grid" d="M12.5 0V100M0 12.5H100M25 0V100M0 25H100M37.5 0V100M0 37.5H100M50 0V100M0 50H100M62.5 0V100M0 62.5H100M75 0V100M0 75H100M87.5 0V100M0 87.5H100" vector-effect="non-scaling-stroke"/>
+   <path d="M8 86H92" vector-effect="non-scaling-stroke"/>
+   <rect x="12" y="34" width="7" height="52" vector-effect="non-scaling-stroke"/><rect class="ink-f" x="20" y="40" width="7" height="46" vector-effect="non-scaling-stroke"/>
+   <rect x="34" y="42" width="7" height="44" vector-effect="non-scaling-stroke"/><rect class="ink-f" x="42" y="42" width="7" height="44" vector-effect="non-scaling-stroke"/>
+   <rect x="56" y="30" width="7" height="56" vector-effect="non-scaling-stroke"/><rect class="ink-f" x="64" y="38" width="7" height="48" vector-effect="non-scaling-stroke"/>
+   <rect x="78" y="46" width="7" height="40" vector-effect="non-scaling-stroke"/><rect class="ink-f" x="86" y="48" width="7" height="38" vector-effect="non-scaling-stroke"/>
+   <path class="ink-s" d="M15 26L37 34L59 22L81 38" vector-effect="non-scaling-stroke"/>
+   <circle class="lv__scan" cx="50" cy="50" r="12" vector-effect="non-scaling-stroke"/>
+  </g>
+  <path class="lv__lead" d="M488 270H514"/>
+</g>
+<g class="lv" data-i="3" style="--i:3">
+  <path class="lv__side" d="M60 150L270 255L480 150V162L270 267L60 162Z"/>
+  <path class="lv__top" d="M60 150L270 45L480 150L270 255Z"/>
+  <g class="lv__ink" transform="matrix(2.1 -1.05 2.1 1.05 60 150)">
+   <path class="lv__grid" d="M12.5 0V100M0 12.5H100M25 0V100M0 25H100M37.5 0V100M0 37.5H100M50 0V100M0 50H100M62.5 0V100M0 62.5H100M75 0V100M0 75H100M87.5 0V100M0 87.5H100" vector-effect="non-scaling-stroke"/>
+   <rect x="18" y="20" width="34" height="46" rx="2" vector-effect="non-scaling-stroke"/><rect x="12" y="14" width="34" height="46" rx="2" vector-effect="non-scaling-stroke"/>
+   <path class="ink-d" d="M17 24h22M17 30h24M17 36h18M17 42h22" vector-effect="non-scaling-stroke"/>
+   <rect x="60" y="24" width="30" height="56" rx="2" vector-effect="non-scaling-stroke"/><path d="M60 34H90M60 44H90M60 54H90M60 64H90M60 72H90M74 24V80" vector-effect="non-scaling-stroke"/>
+   <path class="ink-s" d="M18 78h28" vector-effect="non-scaling-stroke"/>
+   <circle class="lv__scan" cx="50" cy="50" r="12" vector-effect="non-scaling-stroke"/>
+  </g>
+  <path class="lv__lead" d="M488 150H514"/>
+</g>
+<path class="lv__riser" d="M190 510V80"/><path class="lv__riser lv__riser--w" d="M350 80V510"/>
+<path class="lvp" pathLength="100" d="M190 510V80"/><path class="lvp lvp--w" pathLength="100" d="M350 80V510"/>
+<g class="lv__ports" data-i="0"><ellipse cx="190" cy="510" rx="9" ry="4.5"/><ellipse class="w" cx="350" cy="510" rx="9" ry="4.5"/></g>
+<g class="lv__ports" data-i="1"><ellipse cx="190" cy="390" rx="9" ry="4.5"/><ellipse class="w" cx="350" cy="390" rx="9" ry="4.5"/></g>
+<g class="lv__ports" data-i="2"><ellipse cx="190" cy="270" rx="9" ry="4.5"/><ellipse class="w" cx="350" cy="270" rx="9" ry="4.5"/></g>
+<g class="lv__ports" data-i="3"><ellipse cx="190" cy="150" rx="9" ry="4.5"/><ellipse class="w" cx="350" cy="150" rx="9" ry="4.5"/></g>
+<g class="lv__ends"><path class="spark-p" d="M190 58l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle class="w" cx="350" cy="68" r="4"/>
+<text class="svg-t" x="176" y="72" text-anchor="end">отчёты</text><text class="svg-t" x="364" y="72">план</text></g>
+      </svg>
+      <div class="levels__tabs" role="tablist" aria-label="Уровни системы" aria-orientation="vertical">
+        <button class="levels__tab" role="tab" id="lvt-0" aria-controls="lv-0" aria-selected="true" style="--y:79.7%"><b>01</b><span>Оборудование<small>датчики и&nbsp;приводы</small></span></button>
+        <button class="levels__tab" role="tab" id="lvt-1" aria-controls="lv-1" aria-selected="false" tabindex="-1" style="--y:60.9%"><b>02</b><span>Автоматика<small>АСУ&nbsp;ТП</small></span></button>
+        <button class="levels__tab" role="tab" id="lvt-2" aria-controls="lv-2" aria-selected="false" tabindex="-1" style="--y:42.2%"><b>03</b><span>Цех<small>MES</small></span></button>
+        <button class="levels__tab" role="tab" id="lvt-3" aria-controls="lv-3" aria-selected="false" tabindex="-1" style="--y:23.4%"><b>04</b><span>Офис<small>ERP</small></span></button>
+      </div>
+    </div>
+    <div class="levels__panel glass" data-spot data-in="right">
+      <div class="levels__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div role="tabpanel" id="lv-0" aria-labelledby="lvt-0">
+        <p class="levels__k"><span>01 / 04</span>Оборудование</p>
+        <h3>Датчики и&nbsp;приводы</h3>
+        <dl class="levels__flow"><div><dt>Данные наверх</dt><dd>Показания датчиков</dd></div><div class="w"><dt>Управление</dt><dd>Команды приводам</dd></div></dl>
+        <p>Подбираем датчики и&nbsp;приводы, проектируем шкафы и&nbsp;подключение. Проверяем, что каждый сигнал доходит до&nbsp;контроллера.</p>
+        <a class="more" href="electronics.html"><span>Свои датчики и&nbsp;платы</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div role="tabpanel" id="lv-1" aria-labelledby="lvt-1" hidden>
+        <p class="levels__k"><span>02 / 04</span>Автоматика</p>
+        <h3>АСУ&nbsp;ТП</h3>
+        <dl class="levels__flow"><div><dt>Данные наверх</dt><dd>Состояние линии</dd></div><div class="w"><dt>Управление</dt><dd>Режимы работы линии</dd></div></dl>
+        <p>Пишем программы контроллеров, экраны оператора и&nbsp;сигнализации. Логику проверяем на&nbsp;стенде до&nbsp;выезда на&nbsp;площадку.</p>
+        <a class="more" href="#services"><span>Работы по&nbsp;АСУ&nbsp;ТП</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div role="tabpanel" id="lv-2" aria-labelledby="lvt-2" hidden>
+        <p class="levels__k"><span>03 / 04</span>Цех</p>
+        <h3>MES</h3>
+        <dl class="levels__flow"><div><dt>Данные наверх</dt><dd>Выпуск по&nbsp;партиям</dd></div><div class="w"><dt>Управление</dt><dd>Сменные задания</dd></div></dl>
+        <p>Передаём сменные задания на&nbsp;линию и&nbsp;собираем выпуск по&nbsp;партиям. План и&nbsp;факт смены&nbsp;— на&nbsp;одном экране.</p>
+        <a class="more" href="mes.html"><span>Производственные системы</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div role="tabpanel" id="lv-3" aria-labelledby="lvt-3" hidden>
+        <p class="levels__k"><span>04 / 04</span>Офис</p>
+        <h3>ERP и&nbsp;1С</h3>
+        <dl class="levels__flow"><div><dt>Данные наверх</dt><dd>Фактический выпуск за&nbsp;период</dd></div><div class="w"><dt>Управление</dt><dd>План выпуска и&nbsp;сроки</dd></div></dl>
+        <p>Настраиваем обмен с&nbsp;ERP и&nbsp;1С: факт выпуска попадает в&nbsp;учёт без ручного ввода, план уходит обратно в&nbsp;цех.</p>
+        <a class="more" href="business-apps.html"><span>Бизнес‑приложения</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="levels__nav">
+        <button class="arrow" type="button" data-lv-step="-1" aria-label="Уровень ниже"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="arrow" type="button" data-lv-step="1" aria-label="Уровень выше"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="dscene__legend" data-in><span><i></i>данные идут наверх</span><span><i class="w"></i>управление идёт вниз</span></div>
+</section>
+
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>Можно начать с&nbsp;одной линии</h2>
+          <p data-in>Начинаем с&nbsp;одной задачи. Остальные линии подключаем по&nbsp;тем&nbsp;же правилам.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="new" aria-pressed="false">Новые системы</button>
+            <button class="chip" type="button" data-f="mod" aria-pressed="false">Модернизация</button>
+            <button class="chip" type="button" data-f="ops" aria-pressed="false">Операторы и&nbsp;диспетчеры</button>
+            <button class="chip" type="button" data-f="opt" aria-pressed="false">Оптимизация процесса</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="new"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Новые системы</span></div><h3>АСУ&nbsp;ТП под&nbsp;ключ</h3><p>Обследуем линию, проектируем шкафы и&nbsp;программы контроллеров, проверяем на&nbsp;стенде, запускаем и&nbsp;обучаем персонал.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="new"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Новые системы</span></div><h3>Стандарты проектов</h3><p>Собираем типовые решения: библиотеки блоков, шаблоны экранов, правила именования сигналов. Следующая линия запускается быстрее.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mod"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Модернизация</span></div><h3>Миграция АСУ&nbsp;ТП</h3><p>Переносим логику со&nbsp;старых контроллеров на&nbsp;отечественное оборудование. Каждый сигнал сверяем на&nbsp;стенде.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mod"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Модернизация</span></div><h3>Защита АСУ&nbsp;ТП</h3><p>Разделяем сети цеха и&nbsp;офиса, назначаем права по&nbsp;ролям. В&nbsp;журнале видно, кто и&nbsp;когда изменил настройки.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="ops"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">Операторы</span></div><h3>Единая диспетчерская</h3><p>Сводим состояние линий на&nbsp;один экран. Мастер смены и&nbsp;руководитель видят одну картину.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="ops"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">Операторы</span></div><h3>Экраны оператора</h3><p>Оставляем на&nbsp;экране то, что нужно для решения. Отклонения видны сразу, подробности открываются по&nbsp;нажатию.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="ops"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">Операторы</span></div><h3>Управление сигнализа&shy;циями</h3><p>Убираем дубли аварийных сообщений и&nbsp;задаём приоритеты, чтобы оператор видел главное.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="opt"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Оптимизация</span></div><h3>Усовершенство&shy;ванное управление</h3><p>Модель процесса подстраивает уставки, чтобы линия держала режим с&nbsp;меньшим расходом сырья и&nbsp;энергии.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="opt"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Оптимизация</span></div><h3>Объективный контроль</h3><p>Камеры и&nbsp;модели ИИ замечают отклонения на&nbsp;линии, сверяют их&nbsp;с&nbsp;данными АСУ&nbsp;ТП и&nbsp;MES и&nbsp;передают инженеру.</p></article>
+        </div>
+      </section>
+
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Решение принимаете после каждого этапа</h2>
+          <p data-in>На&nbsp;каждом этапе вы видите результат и&nbsp;решаете, идти&nbsp;ли дальше.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Описываем оборудование, контроллеры, сети и&nbsp;то, как данные сейчас попадают в&nbsp;учёт.</p><span class="res">На&nbsp;выходе<b>карта сигналов</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Согласуем список сигналов, формат обмена с&nbsp;MES и&nbsp;ERP, порядок переключения.</p><span class="res">На&nbsp;выходе<b>проект и&nbsp;план переключения</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Стенд</h3><p>Проверяем весь путь данных до&nbsp;выезда на&nbsp;площадку.</p><span class="res">На&nbsp;выходе<b>протокол испытаний</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Переключаем линию в&nbsp;согласованное окно, обучаем операторов и&nbsp;мастеров.</p><span class="res">На&nbsp;выходе<b>работающая линия</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Следим за&nbsp;работой системы или передаём её вашим инженерам с&nbsp;документацией.</p><span class="res">На&nbsp;выходе<b>документация и&nbsp;поддержка</b></span></li>
+        </ol>
+      </section>
+
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Одна команда от&nbsp;датчика до&nbsp;<em>ERP</em></h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: число проектов автоматизации у инженеров команды">XX</span></b><p>проектов автоматизации у&nbsp;инженеров команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: средний опыт в промышленных проектах, лет">XX</span></b><p>лет средний опыт в&nbsp;промышленных проектах</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>От&nbsp;датчика до&nbsp;ERP одной командой</h3><p>Электроника, АСУ&nbsp;ТП, MES и&nbsp;бизнес‑приложения в&nbsp;одном подразделении. Не&nbsp;нужно согласовывать стыки между подрядчиками.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Отечественное оборудование и&nbsp;ПО</h3><p>Подбираем контроллеры и&nbsp;программные платформы, которые можно купить и&nbsp;поддерживать.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Проверка на&nbsp;стенде</h3><p>Логику и&nbsp;обмен данными проверяем до&nbsp;запуска, чтобы на&nbsp;площадке не&nbsp;останавливать выпуск надолго.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно нужно вместе с&nbsp;автоматизацией</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="electronics.html" data-spot data-in style="--beam: var(--c1)"><span class="drel__g"><i></i>Устройства и&nbsp;производство</span><h3>Электроника и&nbsp;встроенное&nbsp;ПО</h3><p>Свои датчики, контроллеры и&nbsp;прошивка, если готовых не&nbsp;хватает.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="mes.html" data-spot data-in style="--beam: var(--c1)"><span class="drel__g"><i></i>Устройства и&nbsp;производство</span><h3>Производственные системы (MES)</h3><p>Сменные задания и&nbsp;учёт выпуска по&nbsp;партиям.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="analytics.html" data-spot data-in style="--beam: var(--c3)"><span class="drel__g"><i></i>Данные и&nbsp;ИИ</span><h3>Сквозная аналитика</h3><p>Данные линии в&nbsp;отчётах рядом с&nbsp;продажами и&nbsp;финансами.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="infrastructure.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>ИТ‑инфраструктура</h3><p>Сети цеха, серверы, мониторинг и&nbsp;резервные копии.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">Можно начать с&nbsp;одной линии?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. Обследуем линию, согласуем список сигналов и&nbsp;формат обмена с&nbsp;MES или ERP, запускаем пилот. Остальные линии подключаем по&nbsp;тому&nbsp;же стандарту.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Работаете с&nbsp;оборудованием, которое уже стоит на&nbsp;заводе?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. Сначала описываем, что есть: контроллеры, сети, протоколы, версии ПО. Затем предлагаем, что оставить, что модернизировать и&nbsp;в&nbsp;каком порядке.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Как проходит переход на&nbsp;отечественное оборудование?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>По&nbsp;шагам. Переносим логику управления, каждый сигнал сверяем на&nbsp;стенде, переключение проводим в&nbsp;окно, которое согласовали с&nbsp;производством.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Кто отвечает за&nbsp;систему после запуска?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Договариваемся заранее. Можем сопровождать систему сами или передать документацию и&nbsp;обучить ваших инженеров. Мониторинг и&nbsp;резервные копии берёт на&nbsp;себя направление ИТ‑инфраструктуры.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="Промышленная автоматизация: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<section class="ask" id="ask" aria-labelledby="ask-t">
+  <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заявка</p>
+  <h2 id="ask-t" data-sweep>Расскажите, что хотите изменить</h2>
+  <p>Одной-двумя фразами. Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+  <form class="ask__form" data-ask>
+    <input aria-label="Опишите задачу" placeholder="Например: хотим видеть выпуск по сменам в 1С">
+    <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Продолжить</button>
+  </form>
+  <div class="ask__contacts"><a href="tel:+79627600176">+7 (962) 760‑01‑76</a><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></div>
+</section>
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="../index.html"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника</a></li>
+        <li><a href="../directions/industrial-automation.html" aria-current="page">Промавтоматизация</a></li>
+        <li><a href="../directions/mes.html">MES</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="../directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка</a></li>
+        <li><a href="../directions/analytics.html">Аналитика</a></li>
+        <li><a href="../directions/ai.html">ИИ</a></li>
+        <li><a href="../directions/infrastructure.html">Инфраструктура</a></li>
+        <li><a href="../directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="../approach.html">Как работаем</a></li>
+        <li><a href="../partnership.html">Партнёрство</a></li>
+        <li><a href="../cases.html">Проекты</a></li>
+        <li><a href="../industries.html">Отрасли</a></li>
+        <li><a href="../about.html">О компании</a></li>
+        <li><a href="../careers.html">Карьера</a></li>
+        <li><a href="../contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="../privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="../privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/blik.js"></script>
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/industrial-automation.js"></script>
+</body>
+</html>
