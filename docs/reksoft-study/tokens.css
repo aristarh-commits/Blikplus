@@ -1,0 +1,131 @@
+/*
+ * Стартовые дизайн-токены для нашего сайта по мотивам разбора reksoft.com (см. README.md).
+ * Код написан заново; значения, помеченные TODO(brand), заменим на наши из брендбука.
+ *
+ * Система единиц: 1rem = 10px на ширине макета каждого брейкпоинта
+ * (1920 / 1440 / 768 / 360), между брейкпоинтами вёрстка масштабируется пропорционально.
+ */
+
+:root {
+  /* --- Палитра: белый / серый / чёрный + один акцент --- */
+  --c-bg: #fff;
+  --c-surface: #f5f4f4;          /* плашки, поля, нейтральные кнопки */
+  --c-text: #000;
+  --c-text-muted: rgb(0 0 0 / 50%);
+  --c-line: rgb(0 0 0 / 10%);
+  --c-veil: rgb(255 255 255 / 60%);  /* вуаль поверх изображений */
+  --c-glass: rgb(255 255 255 / 10%); /* стеклянные плашки с blur */
+  --c-accent: #cf0522;           /* TODO(brand): наш акцентный цвет */
+  --c-accent-contrast: #fff;
+
+  /* --- Шрифт --- */
+  --font: "BrandSans", system-ui, sans-serif; /* TODO(brand): наш шрифт, начертания 400 и 500 */
+
+  /* --- Движение --- */
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --dur-fast: .25s;
+  --dur-hover: .35s;
+  --dur-reveal: .5s;
+  --reveal-shift: 4rem;
+  --reveal-step: .1s;
+}
+
+/* --- Брейкпоинты и fluid rem --- */
+@media (min-width: 1601px) {
+  :root {
+    --base: calc(100vw / 192);   /* 1920 → 10px */
+    --header-h: 8rem;
+    --gap: 4.4rem;               /* поля контейнера */
+    --cut-h: 6.8rem; --cut-w: 5.5rem;
+    --btn-h: 6.4rem;
+  }
+}
+@media (min-width: 991px) and (max-width: 1600px) {
+  :root {
+    --base: calc(100vw / 144);   /* 1440 → 10px */
+    --header-h: 7.2rem;
+    --gap: 4rem;
+    --cut-h: 5rem; --cut-w: 4.1rem;
+    --btn-h: 5.6rem;
+  }
+}
+@media (min-width: 641px) and (max-width: 990px) {
+  :root {
+    --base: calc(100vw / 76.8);  /* 768 → 10px */
+    --header-h: 7.2rem;
+    --gap: 3.2rem;
+    --cut-h: 5rem; --cut-w: 4.1rem;
+    --btn-h: 5.6rem;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --base: calc(100vw / 36);    /* 360 → 10px */
+    --header-h: 5.6rem;
+    --gap: 2rem;
+    --cut-h: 4.2rem; --cut-w: 3.4rem;
+    --btn-h: 4.8rem;
+  }
+}
+
+html { font-size: var(--base); }
+body { min-width: 360px; margin: 0; font-family: var(--font); font-weight: 400; color: var(--c-text); background: var(--c-bg); }
+
+/* --- Типографическая шкала: [XL 1920, L 1440, M 768, S 360], кегль / интерлиньяж --- */
+:root {
+  --fs-display: 9.6rem; --lh-display: 9.1rem;
+  --fs-h1: 6.4rem; --lh-h1: 6.1rem;
+  --fs-h2: 4rem;   --lh-h2: 4.4rem;
+  --fs-h3: 3.2rem; --lh-h3: 3.8rem;
+  --fs-body: 2.4rem; --lh-body: 2.9rem;
+  --fs-small: 1.8rem; --lh-small: 2.2rem;
+  --fs-caption: 1.4rem;
+}
+@media (max-width: 1600px) {
+  :root {
+    --fs-display: 7.2rem; --lh-display: 6.8rem;
+    --fs-h1: 4.8rem; --lh-h1: 4.6rem;
+    --fs-h2: 3.2rem; --lh-h2: 3.5rem;
+    --fs-h3: 2.4rem; --lh-h3: 2.9rem;
+    --fs-body: 1.8rem; --lh-body: 2.2rem;
+    --fs-small: 1.4rem; --lh-small: 1.7rem;
+    --fs-caption: 1.2rem;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --fs-display: 3.6rem; --lh-display: 3.4rem;
+    --fs-h1: 3.2rem; --lh-h1: 3rem;
+    --fs-h2: 2.4rem; --lh-h2: 2.6rem;
+    --fs-h3: 1.8rem; --lh-h3: 2.2rem;
+    --fs-body: 1.5rem; --lh-body: 1.8rem;
+    --fs-small: 1.2rem; --lh-small: 1.4rem;
+    --fs-caption: 1rem;
+  }
+}
+
+body { font-size: var(--fs-body); line-height: var(--lh-body); }
+h1, .t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 400; text-wrap: balance; margin: 0; }
+h2, .t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 400; text-wrap: balance; margin: 0; }
+h3, .t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 400; margin: 0; }
+.t-small { font-size: var(--fs-small); line-height: var(--lh-small); }
+
+/* --- Фирменные приёмы --- */
+.u-cut-corner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-h)), calc(100% - var(--cut-w)) 100%, 0 100%);
+}
+.u-index { color: var(--c-accent); }               /* [ 01 ] */
+
+/* Появление при скролле: JS добавляет .is-visible через IntersectionObserver */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+  transition: opacity var(--dur-reveal) ease-out, transform var(--dur-reveal) ease-out;
+  transition-delay: calc(var(--order, 0) * var(--reveal-step));
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+.container { width: 100%; padding-inline: var(--gap); box-sizing: border-box; }
