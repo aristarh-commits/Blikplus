@@ -1,0 +1,71 @@
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="{{root}}index.html"><img src="{{root}}assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="{{root}}directions/electronics.html">Электроника</a></li>
+        <li><a href="{{root}}directions/industrial-automation.html">Промавтоматизация</a></li>
+        <li><a href="{{root}}directions/mes.html">MES</a></li>
+        <li><a href="{{root}}directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="{{root}}directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="{{root}}directions/custom-development.html">Заказная разработка</a></li>
+        <li><a href="{{root}}directions/analytics.html">Аналитика</a></li>
+        <li><a href="{{root}}directions/ai.html">ИИ</a></li>
+        <li><a href="{{root}}directions/infrastructure.html">Инфраструктура</a></li>
+        <li><a href="{{root}}directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="{{root}}approach.html">Как работаем</a></li>
+        <li><a href="{{root}}partnership.html">Партнёрство</a></li>
+        <li><a href="{{root}}cases.html">Проекты</a></li>
+        <li><a href="{{root}}industries.html">Отрасли</a></li>
+        <li><a href="{{root}}about.html">О компании</a></li>
+        <li><a href="{{root}}careers.html">Карьера</a></li>
+        <li><a href="{{root}}contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="{{root}}privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="{{root}}privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="{{root}}assets/js/blik.js"></script>
