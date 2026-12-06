@@ -1,0 +1,7 @@
+/* Переключатель концепций: служебный элемент для просмотра, на сайт не переносится */
+.cx { position: fixed; left: 50%; bottom: 2.4rem; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(20 20 20 / 88%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 8px 30px rgb(0 0 0 / 25%); }
+.cx span { color: rgb(255 255 255 / 55%); padding: 0 10px 0 12px; }
+.cx a { color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 999px; transition: background .2s; white-space: nowrap; }
+.cx a:hover { background: rgb(255 255 255 / 12%); }
+.cx a[aria-current] { background: #61b239; color: #111; }
+@media (max-width: 480px) { .cx span { display: none; } .cx a { padding: 8px 10px; } }

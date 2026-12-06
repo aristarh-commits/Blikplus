@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Концепция 3 «Плюс» — ПКБ Блик+</title>
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="assets/fonts-3-plus.css">
+<link rel="stylesheet" href="assets/switcher.css">
+<style>
+/*
+ * Концепция 3 «Плюс». Идея: «+» — это сложение. Сайт собран из модулей-плиток, как конструктор;
+ * на стыках плиток стоят плюсы, плитки «собираются» при прокрутке. Блик+ — плюс к вашей команде:
+ * направления складываются в набор, команды — в уравнение, данные — в матрицу.
+ */
+:root {
+  --bg: #f4f5f1; --white: #fff; --ink: #151816; --ink-2: #4b524d; --ink-3: #8b918c;
+  --graphite: #232825; --green: #61b239; --green-ink: #2f7a1f; --lime: #c9f26b; --mint: #ddebd3; --steel: #e2e5df;
+  --f: "Onest", system-ui, sans-serif; --r: 2.4rem; --gap: 1.2rem; --pad: 4rem; --ease: cubic-bezier(.2, .9, .2, 1);
+}
+html { font-size: calc(100vw / 144); scroll-behavior: smooth; }
+@media (max-width: 1023px) { html { font-size: calc(100vw / 100); } }
+@media (max-width: 599px) { html { font-size: calc(100vw / 39); } :root { --pad: 1.6rem; --r: 2rem; } }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.7rem/1.5 var(--f); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+main { overflow-x: clip; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+.wrap { padding-inline: var(--pad); }
+.ph { background: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(21 24 22 / 8%) 4px 5px); outline: 1px dashed currentColor; outline-offset: 2px; border-radius: .4rem; cursor: help; }
+
+/* Плюс — главный знак концепции */
+.pl { display: inline-block; flex: none; width: 1.2rem; height: 1.2rem; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform .5s var(--ease); }
+
+/* Плитки и плюсы на стыках */
+.tile { position: relative; border-radius: var(--r); padding: 3.2rem; }
+.t-white { background: var(--white); } .t-lime { background: var(--lime); } .t-mint { background: var(--mint); } .t-steel { background: var(--steel); }
+.t-graphite { background: var(--graphite); color: #fff; } .t-green { background: var(--green); color: #fff; }
+.joints > *::before { content: ""; position: absolute; z-index: 3; left: calc(var(--jx, var(--gap)) / -2); top: calc(var(--jy, var(--gap)) / -2); width: 1.4rem; height: 1.4rem; margin: -.7rem 0 0 -.7rem; color: var(--ink-3); pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; }
+
+/* Сборка при прокрутке: плитки съезжаются на свои места */
+[data-in] { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 4rem)) rotate(var(--fr, 0)) scale(.96); transition: opacity .7s ease, transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-in].on { opacity: 1; transform: none; }
+
+/* Шапка */
+.header { position: sticky; top: 1.2rem; z-index: 50; margin: 1.2rem var(--pad) 0; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: .8rem .8rem .8rem 2rem; border-radius: 10rem; background: rgb(255 255 255 / 86%); backdrop-filter: blur(1.2rem); -webkit-backdrop-filter: blur(1.2rem); box-shadow: 0 .2rem 2.4rem rgb(21 24 22 / 6%); }
+.logo { display: flex; align-items: center; gap: 1rem; font-weight: 800; font-size: 2rem; letter-spacing: -.03em; }
+.logo img { height: 3.4rem; }
+.nav { display: flex; gap: .4rem; }
+.nav a { padding: 1rem 1.6rem; border-radius: 10rem; font-weight: 500; font-size: 1.5rem; transition: background .3s; }
+.nav a:hover { background: var(--mint); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; height: 5.2rem; padding: 0 2.6rem; border-radius: 10rem; border: 0; font-weight: 500; font-size: 1.6rem; cursor: pointer; white-space: nowrap; transition: transform .4s var(--ease), background .3s, color .3s; }
+.btn:hover { transform: translateY(-.2rem); } .btn:hover .pl { transform: rotate(90deg); }
+.btn--lime { background: var(--lime); color: var(--ink); } .btn--lime:hover { background: #d8f88f; }
+.btn--ink { background: var(--ink); color: #fff; } .btn--ink:hover { background: var(--green-ink); }
+.btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%); } .btn--ghost:hover { background: rgb(255 255 255 / 8%); }
+
+/* Метка раздела и заголовки */
+.sec { padding-block: 12rem 0; }
+.sec__head { display: grid; grid-template-columns: 4fr 8fr; gap: 2.4rem; align-items: end; margin-bottom: 4.8rem; }
+.tag { display: inline-flex; align-items: center; gap: .8rem; align-self: start; justify-self: start; height: 3.6rem; padding: 0 1.6rem; border-radius: 10rem; background: var(--white); font-weight: 500; font-size: 1.4rem; }
+.tag .pl { color: var(--green); }
+.tag--dark { background: rgb(255 255 255 / 10%); } .tag--dark .pl { color: var(--lime); }
+.tag--ink { background: var(--ink); color: #fff; } .tag--ink .pl { color: var(--lime); }
+.h2 { font-weight: 800; font-size: 5.6rem; line-height: 1; letter-spacing: -.045em; }
+.h2 em { font-style: normal; color: var(--green-ink); }
+.lead { color: var(--ink-2); font-size: 1.8rem; max-width: 56rem; }
+.sec__head .lead { grid-column: 2; }
+
+/* ---------- Hero: бенто ---------- */
+.hero { padding-top: 1.2rem; }
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 30rem 26rem 7.2rem; gap: var(--gap); }
+.hero__main { grid-column: 1 / 8; grid-row: 1 / 3; display: flex; flex-direction: column; padding: 4rem; overflow: hidden; }
+.hero__main h1 { margin-top: auto; font-weight: 800; font-size: 7.6rem; line-height: .95; letter-spacing: -.05em; }
+.hero__main h1 span { color: var(--lime); }
+.hero__main p { margin-top: 2.4rem; color: rgb(255 255 255 / 65%); max-width: 50rem; font-size: 1.8rem; }
+.hero__main .btns { display: flex; gap: 1.2rem; margin-top: 3.2rem; }
+.hero__main .grid-bg { position: absolute; right: -4rem; top: -4rem; width: 36rem; height: 36rem; color: rgb(255 255 255 / 12%); pointer-events: none;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 2.4rem 2.4rem; -webkit-mask: radial-gradient(circle at 70% 30%, #000, transparent 70%); mask: radial-gradient(circle at 70% 30%, #000, transparent 70%); }
+.hero__nine { grid-column: 8 / 11; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.big { font-weight: 800; font-size: 19rem; line-height: .78; letter-spacing: -.07em; }
+.hero__nine p, .hero__four p { font-weight: 500; font-size: 1.8rem; line-height: 1.25; }
+.hero__plus { grid-column: 11 / 13; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+.bigplus { width: 9.6rem; height: 9.6rem; color: #fff; background: linear-gradient(currentColor, currentColor) center / 100% 2rem no-repeat, linear-gradient(currentColor, currentColor) center / 2rem 100% no-repeat; transition: transform .8s var(--ease); }
+.hero__plus:hover .bigplus { transform: rotate(180deg); }
+.hero__plus p { font-weight: 500; font-size: 1.7rem; line-height: 1.25; }
+.hero__four { grid-column: 8 / 10; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; }
+.mid { display: block; font-weight: 800; font-size: 9.6rem; line-height: .85; letter-spacing: -.06em; }
+.hero__team { grid-column: 10 / 13; grid-row: 2; display: grid; grid-template-rows: 1fr 1fr; gap: 2rem; }
+.hero__team { align-content: center; } .hero__team .mid { font-size: 5.6rem; line-height: 1; } .hero__team .ph { display: inline-block; line-height: .9; } .hero__team p { color: var(--ink-2); font-size: 1.5rem; margin-top: .6rem; }
+.ticker { grid-column: 1 / 13; grid-row: 3; padding: 0; display: flex; align-items: center; }
+.ticker__in { overflow: hidden; width: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ticker__track { display: flex; width: max-content; animation: tick 40s linear infinite; }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__track span { display: inline-flex; align-items: center; gap: 2.4rem; padding-right: 2.4rem; font-weight: 500; font-size: 2rem; white-space: nowrap; }
+.ticker__track .pl { color: var(--green); width: 1.6rem; height: 1.6rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Конструктор направлений ---------- */
+.kit { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+.kit__g { display: flex; flex-direction: column; min-height: 34rem; padding: 3.6rem; }
+.kit__g:nth-child(1) { grid-column: span 7; } .kit__g:nth-child(2) { grid-column: span 5; }
+.kit__g:nth-child(3) { grid-column: span 5; } .kit__g:nth-child(4) { grid-column: span 7; }
+.kit__g header { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.kit__g h3 { font-weight: 800; font-size: 3.4rem; line-height: 1.02; letter-spacing: -.04em; max-width: 14ch; }
+.kit__g small { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; border: 1.5px solid currentColor; font-weight: 700; font-size: 1.4rem; flex: none; }
+.kit__g > p { margin-top: 1.6rem; max-width: 48rem; color: var(--ink-2); }
+.kit__g.t-graphite > p { color: rgb(255 255 255 / 62%); }
+.chips { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: auto; padding-top: 3.2rem; }
+.chip { display: inline-flex; align-items: center; gap: 1rem; min-height: 4.8rem; padding: .8rem 2rem .8rem 1.6rem; text-align: left; border-radius: 10rem; border: 0; background: rgb(21 24 22 / 7%); font-weight: 500; font-size: 1.6rem; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); }
+.chip:hover { transform: translateY(-.2rem); background: rgb(21 24 22 / 12%); }
+.chip .pl { transition: transform .4s var(--ease); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+.chip[aria-pressed="true"] .pl { transform: rotate(45deg); }
+.t-graphite .chip { background: rgb(255 255 255 / 9%); color: #fff; } .t-graphite .chip:hover { background: rgb(255 255 255 / 16%); }
+.t-graphite .chip[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+.tray { position: sticky; bottom: 8.4rem; z-index: 20; display: flex; align-items: center; gap: 2.4rem; margin-top: var(--gap); padding: .8rem .8rem .8rem 3.2rem; min-height: 6.8rem; border-radius: 10rem; background: var(--graphite); color: #fff; box-shadow: 0 1.6rem 4rem rgb(21 24 22 / 18%); }
+.tray__label { font-weight: 700; font-size: 1.5rem; color: var(--lime); white-space: nowrap; }
+.tray__items { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-size: 1.6rem; color: rgb(255 255 255 / 55%); }
+.tray__items b { font-weight: 500; color: #fff; animation: pop .4s var(--ease); }
+.tray__items .pl { color: var(--lime); }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+.tray .count { display: grid; place-items: center; min-width: 3.2rem; height: 3.2rem; padding: 0 .8rem; border-radius: 10rem; background: rgb(255 255 255 / 10%); font-weight: 700; font-size: 1.4rem; }
+
+/* ---------- Матрица данных ---------- */
+.board { padding: 4rem; }
+.matrix { display: grid; grid-template-columns: 14rem repeat(4, minmax(0, 1fr)); gap: 1.6rem 3.2rem; --jx: 3.2rem; --jy: 1.6rem; }
+.matrix > * { position: relative; }
+.matrix > .corner::before, .matrix > .m-row::before { display: none; }
+.m-col { padding: 2.4rem; }
+.m-col h3 { font-weight: 800; font-size: 2.6rem; letter-spacing: -.035em; line-height: 1.05; }
+.m-col p { margin-top: .4rem; color: var(--ink-2); font-size: 1.5rem; }
+.m-row { display: flex; flex-direction: column; justify-content: center; gap: .8rem; font-weight: 700; font-size: 1.5rem; }
+.m-row span { font-weight: 400; color: var(--ink-2); font-size: 1.4rem; }
+.m-cell { min-height: 13rem; padding: 2.4rem; display: flex; flex-direction: column; justify-content: space-between; transition: opacity .3s, transform .4s var(--ease); }
+.m-cell small { font-size: 1.3rem; font-weight: 500; opacity: .6; }
+.m-cell b { font-weight: 700; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+.arr { position: absolute; top: 50%; z-index: 4; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: 0 .4rem 1.2rem rgb(21 24 22 / 10%); }
+.arr svg { width: 2rem; height: 2rem; animation: nudge 1.8s var(--ease) infinite; }
+.arr--r { right: -1.6rem; transform: translate(50%, -50%); }
+.arr--l { left: -1.6rem; transform: translate(-50%, -50%); } .arr--l svg { animation-name: nudgeL; }
+@keyframes nudge { 50% { transform: translateX(.4rem); } }
+@keyframes nudgeL { 50% { transform: translateX(-.4rem); } }
+.matrix[data-hl] [data-c] { opacity: .35; }
+.matrix[data-hl="1"] [data-c="1"], .matrix[data-hl="2"] [data-c="2"], .matrix[data-hl="3"] [data-c="3"], .matrix[data-hl="4"] [data-c="4"] { opacity: 1; transform: translateY(-.4rem); }
+
+/* ---------- Шаги 1+ 2+ 3+ ---------- */
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 40rem; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 1.2rem var(--pad) 1.2rem; scroll-padding-inline: var(--pad); }
+.track::-webkit-scrollbar { display: none; }
+.step { scroll-snap-align: start; min-height: 42rem; display: flex; flex-direction: column; padding: 3.6rem; }
+.step__n { font-weight: 800; font-size: 12rem; line-height: .8; letter-spacing: -.07em; display: flex; align-items: flex-start; gap: .8rem; }
+.step__n .pl { width: 4rem; height: 4rem; margin-top: .4rem; color: var(--green); background-size: 100% .9rem, .9rem 100%; }
+.step.t-lime .step__n .pl { color: var(--ink); }
+.step h3 { margin-top: auto; font-weight: 800; font-size: 3.2rem; letter-spacing: -.04em; }
+.step p { margin-top: 1.2rem; color: var(--ink-2); }
+.res { margin-top: 2.4rem; align-self: flex-start; display: inline-flex; gap: .8rem; padding: 1rem 1.6rem; border-radius: 10rem; background: var(--mint); font-size: 1.5rem; }
+.res i { font-style: normal; color: var(--green-ink); font-weight: 700; }
+.step.t-lime .res { background: rgb(255 255 255 / 55%); }
+.track__nav { display: flex; align-items: center; gap: 2rem; margin-top: 2.4rem; }
+.track__nav button { display: grid; place-items: center; width: 5.6rem; height: 5.6rem; border-radius: 50%; border: 0; background: var(--white); cursor: pointer; transition: background .3s; }
+.track__nav button:hover { background: var(--lime); }
+.track__nav svg { width: 2rem; height: 2rem; }
+.track__bar { flex: 1; height: .4rem; border-radius: 1rem; background: var(--steel); overflow: hidden; }
+.track__bar i { display: block; height: 100%; width: calc(var(--p, .3) * 100%); background: var(--ink); border-radius: inherit; transition: width .2s; }
+
+/* ---------- Наклейки проверок ---------- */
+.stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4rem; padding-block: 1.2rem; }
+.sticker { min-height: 38rem; display: flex; flex-direction: column; padding: 3.2rem; rotate: var(--rot, 0deg); box-shadow: 0 .2rem 0 rgb(21 24 22 / 4%), 0 1.2rem 3.2rem rgb(21 24 22 / 6%); transition: rotate .6s var(--ease), translate .6s var(--ease), box-shadow .6s; }
+.sticker:hover { rotate: 0deg; translate: 0 -.8rem; box-shadow: 0 2.4rem 4.8rem rgb(21 24 22 / 12%); }
+.sticker svg.ic { width: 8.8rem; height: 8.8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sticker h3 { margin-top: auto; font-weight: 800; font-size: 2.6rem; line-height: 1.05; letter-spacing: -.035em; }
+.sticker p { margin-top: 1.2rem; color: var(--ink-2); font-size: 1.6rem; }
+.stamp { position: absolute; top: 2.4rem; right: 2.4rem; display: grid; place-items: center; width: 7.6rem; height: 7.6rem; border-radius: 50%; border: 2px solid var(--green-ink); color: var(--green-ink); font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; line-height: 1.1; rotate: -14deg; transition: rotate .6s var(--ease); }
+.sticker:hover .stamp { rotate: 0deg; }
+.stamp b { display: block; font-size: 2.2rem; letter-spacing: 0; }
+
+/* ---------- Уравнение партнёрства ---------- */
+.eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1.25fr; align-items: center; gap: 1.6rem; }
+.eq .tile { min-height: 30rem; display: flex; flex-direction: column; padding: 3.6rem; }
+.eq small { font-weight: 500; font-size: 1.4rem; opacity: .6; }
+.eq h3 { margin-top: auto; font-weight: 800; font-size: 4.4rem; line-height: 1; letter-spacing: -.05em; }
+.eq .tile p { margin-top: 1.2rem; color: var(--ink-2); font-size: 1.6rem; }
+.eq .t-graphite p { color: rgb(255 255 255 / 62%); }
+.op { display: grid; place-items: center; width: 8.8rem; height: 8.8rem; border-radius: 50%; transition: transform .8s var(--ease); }
+.op i { display: block; width: 3.6rem; height: 3.6rem; }
+.op--plus { background: var(--green); color: #fff; } .op--plus i { background: linear-gradient(currentColor, currentColor) center / 100% .7rem no-repeat, linear-gradient(currentColor, currentColor) center / .7rem 100% no-repeat; }
+.op--eq { background: var(--ink); color: var(--lime); } .op--eq i { background: linear-gradient(currentColor, currentColor) 0 30% / 100% .7rem no-repeat, linear-gradient(currentColor, currentColor) 0 70% / 100% .7rem no-repeat; }
+.eq:hover .op--plus { transform: rotate(90deg); }
+[data-in].eq .eq__a { transform: translateX(-6rem); } [data-in].eq .eq__c { transform: translateX(6rem); } [data-in].eq .op { transform: scale(0); }
+.eq .tile, .eq .op { transition: transform 1.1s var(--ease) .15s; }
+[data-in].eq.on .eq__a, [data-in].eq.on .eq__c, [data-in].eq.on .op { transform: none; }
+[data-in].eq.on:hover .op--plus { transform: rotate(90deg); }
+.terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--gap); }
+.terms .tile { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: start; padding: 2.4rem 2.8rem; }
+.terms b { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--mint); font-weight: 700; font-size: 1.5rem; }
+.terms h3 { font-weight: 700; font-size: 1.9rem; letter-spacing: -.02em; } .terms p { color: var(--ink-2); font-size: 1.5rem; margin-top: .4rem; }
+
+/* ---------- Заявка ---------- */
+.ask { display: grid; grid-template-columns: 6fr 6fr; gap: 6.4rem; padding: 6.4rem; }
+.ask h2 { font-weight: 800; font-size: 7.2rem; line-height: .95; letter-spacing: -.055em; margin-top: 3.2rem; }
+.ask__l > p { margin-top: 2.4rem; font-size: 1.9rem; max-width: 48rem; color: rgb(21 24 22 / 72%); }
+.quick { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 4rem; align-items: center; }
+.quick > span { font-size: 1.5rem; color: rgb(21 24 22 / 60%); margin-right: .4rem; }
+.quick .chip { background: rgb(21 24 22 / 8%); height: 4.4rem; font-size: 1.5rem; } .quick .chip:hover { background: var(--ink); color: var(--lime); }
+.ask__contacts { display: flex; gap: 3.2rem; margin-top: 4rem; font-weight: 700; font-size: 2rem; }
+.ask__contacts a { border-bottom: 2px solid rgb(21 24 22 / 20%); } .ask__contacts a:hover { border-color: var(--ink); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-content: start; }
+.field { grid-column: span 1; height: 6.4rem; border-radius: 10rem; border: 0; background: var(--white); padding: 0 2.4rem; outline: none; font-size: 1.7rem; transition: box-shadow .3s; }
+.field--wide { grid-column: 1 / -1; }
+textarea.field { height: 18rem; border-radius: var(--r); padding: 2rem 2.4rem; resize: none; }
+.field:focus { box-shadow: 0 0 0 2px var(--ink); }
+.field::placeholder { color: var(--ink-3); }
+.consent { grid-column: 1 / -1; display: flex; gap: 1.2rem; align-items: center; font-size: 1.4rem; color: rgb(21 24 22 / 70%); margin-top: .8rem; }
+.consent input { width: 2rem; height: 2rem; accent-color: var(--ink); }
+.form .btn { grid-column: 1 / -1; height: 6.4rem; font-size: 1.7rem; margin-top: .8rem; }
+
+/* ---------- Подвал ---------- */
+.footer { margin: 12rem var(--pad) var(--pad); padding: 4.8rem; display: grid; grid-template-columns: 5fr 3fr 2fr 2fr; gap: 4rem; }
+.footer .logo img { height: 4rem; }
+.footer .slogan { margin-top: 2.4rem; font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -.045em; max-width: 14ch; }
+.footer .slogan span { color: var(--lime); }
+.footer h4 { margin: 0 0 1.6rem; font-weight: 500; font-size: 1.4rem; color: rgb(255 255 255 / 45%); }
+.footer li + li { margin-top: .8rem; } .footer a:hover { color: var(--lime); }
+.plusfield { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(36, 1fr); gap: 1.2rem 0; margin-top: 2.4rem; }
+.plusfield i { justify-self: center; width: 1.2rem; height: 1.2rem; color: rgb(255 255 255 / 16%); background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: color 1.2s, transform 1.2s var(--ease); }
+.plusfield i:hover, .plusfield i.lit { color: var(--lime); transform: rotate(90deg) scale(1.5); transition-duration: .15s; }
+.footer__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 2rem; padding-top: 2.4rem; border-top: 1px solid rgb(255 255 255 / 12%); font-size: 1.4rem; color: rgb(255 255 255 / 45%); }
+
+/* ---------- Планшет и телефон (упрощённо) ---------- */
+@media (max-width: 1023px) {
+  .nav { display: none; }
+  .sec__head { grid-template-columns: 1fr; } .sec__head .lead { grid-column: 1; }
+  .bento { grid-template-columns: repeat(6, 1fr); grid-template-rows: auto; }
+  .hero__main { grid-column: 1 / -1; grid-row: auto; min-height: 56rem; }
+  .hero__nine { grid-column: 1 / 4; grid-row: auto; min-height: 28rem; } .hero__plus { grid-column: 4 / 7; grid-row: auto; }
+  .hero__four { grid-column: 1 / 3; grid-row: auto; min-height: 24rem; } .hero__team { grid-column: 3 / 7; grid-row: auto; }
+  .ticker { grid-column: 1 / -1; grid-row: auto; height: 7.2rem; }
+  .kit__g:nth-child(n) { grid-column: 1 / -1; }
+  .board { overflow-x: auto; } .matrix { width: 110rem; }
+  .stickers { grid-template-columns: repeat(2, 1fr); }
+  .eq { grid-template-columns: 1fr; justify-items: center; } .eq .tile { width: 100%; min-height: 22rem; } .op { width: 7.2rem; height: 7.2rem; }
+  .terms, .ask { grid-template-columns: 1fr; } .ask { padding: 4rem; gap: 4rem; }
+  .footer { grid-template-columns: 1fr 1fr; } .plusfield { grid-template-columns: repeat(18, 1fr); }
+}
+@media (max-width: 599px) {
+  .header .btn { display: none; }
+  .hero__main { padding: 2.8rem; } .hero__main h1 { font-size: 4.4rem; } .hero__main .btns { flex-direction: column; }
+  .big { font-size: 12rem; } .mid { font-size: 6.4rem; } .hero__team .mid { font-size: 4.8rem; }
+  .hero__nine, .hero__plus, .hero__four, .hero__team { grid-column: 1 / -1; min-height: 20rem; }
+  .h2 { font-size: 3.6rem; } .kit__g h3 { font-size: 2.8rem; } .kit__g { padding: 2.8rem; }
+  .tray { border-radius: var(--r); flex-wrap: wrap; padding: 1.6rem; gap: 1.2rem; } .tray .btn { width: 100%; }
+  .track { grid-auto-columns: 30rem; } .stickers { grid-template-columns: 1fr; }
+  .ask { padding: 2.8rem; } .ask h2 { font-size: 4.4rem; } .form { grid-template-columns: 1fr; } .field { grid-column: 1 / -1; }
+  .ask__contacts { flex-direction: column; gap: 1.2rem; }
+  .footer { grid-template-columns: 1fr; padding: 2.8rem; } .plusfield { grid-template-columns: repeat(12, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } [data-in], [data-in] * { opacity: 1 !important; transform: none !important; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#"><img src="assets/logo-mark.png" alt="">Блик+</a>
+  <nav class="nav" aria-label="Меню"><a href="#kit">Направления</a><a href="#flow">Цех и офис</a><a href="#steps">Как работаем</a><a href="#eq">Партнёрство</a><a href="#ask">Контакты</a></nav>
+  <a class="btn btn--lime" href="#ask">Обсудить задачу <i class="pl"></i></a>
+</header>
+
+<main>
+  <!-- Бенто: всё главное одним экраном -->
+  <section class="hero wrap" aria-label="ПКБ Блик+">
+    <div class="bento joints" data-stagger>
+      <div class="tile t-graphite hero__main" data-in style="--fx:-4rem;--fy:0">
+        <span class="grid-bg" aria-hidden="true"></span>
+        <span class="tag tag--dark"><i class="pl"></i>Инженерное ИТ‑подразделение</span>
+        <h1>От микросхемы <br><span>до&nbsp;ИИ‑системы</span></h1>
+        <p>Проектируем умные устройства, веб- и&nbsp;мобильные приложения и&nbsp;модели ИИ для предприятий. Доводим ИТ‑проекты до&nbsp;запуска.</p>
+        <div class="btns"><a class="btn btn--lime" href="#ask">Обсудить задачу <i class="pl"></i></a><a class="btn btn--ghost" href="#kit">Собрать набор направлений</a></div>
+      </div>
+      <div class="tile t-lime hero__nine" data-in style="--fy:-4rem"><b class="big">9</b><p>ИТ‑направлений<br>в&nbsp;одной команде</p></div>
+      <div class="tile t-green hero__plus" data-in style="--fx:4rem;--fy:-4rem;--fr:8deg"><span class="bigplus" aria-hidden="true"></span><p>Плюс к&nbsp;вашей ИТ‑команде</p></div>
+      <div class="tile t-white hero__four" data-in><b class="mid">4</b><p>группы компетенций</p></div>
+      <div class="tile t-mint hero__team" data-in style="--fx:4rem">
+        <div><b class="mid"><span class="ph" title="Заглушка: нужна цифра">XX</span></b><p>инженеров и&nbsp;разработчиков</p></div>
+        <div><b class="mid"><span class="ph" title="Заглушка: нужна цифра">XX+</span></b><p>запущенных проектов у&nbsp;инженеров команды</p></div>
+      </div>
+      <div class="tile t-white ticker" data-in style="--fy:3rem" aria-label="Направления">
+        <div class="ticker__in"><div class="ticker__track" data-ticker>
+          <span>Электроника и встроенное ПО <i class="pl"></i></span><span>Промышленная автоматизация <i class="pl"></i></span><span>MES <i class="pl"></i></span><span>ИТ‑консалтинг <i class="pl"></i></span><span>Бизнес‑приложения <i class="pl"></i></span><span>Заказная разработка <i class="pl"></i></span><span>Сквозная аналитика <i class="pl"></i></span><span>Искусственный интеллект <i class="pl"></i></span><span>ИТ‑инфраструктура <i class="pl"></i></span><span>Информационная безопасность <i class="pl"></i></span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Конструктор направлений -->
+  <section class="sec wrap" id="kit" aria-labelledby="kit-t">
+    <div class="sec__head">
+      <span class="tag"><i class="pl"></i>Направления</span>
+      <h2 class="h2" id="kit-t">Подключаем одно направление <em>или&nbsp;собираем&nbsp;несколько</em></h2>
+      <p class="lead">Отметьте, что нужно, — соберём из&nbsp;этого проект. Одна команда отвечает за&nbsp;стыки между направлениями.</p>
+    </div>
+    <div class="kit-wrap">
+    <div class="kit joints" data-stagger>
+      <article class="tile t-white kit__g" data-in>
+        <header><h3>Устройства и&nbsp;производство</h3><small>01</small></header>
+        <p>Проектируем платы и&nbsp;прошивку, связываем оборудование с&nbsp;АСУ&nbsp;ТП, MES и&nbsp;ERP.</p>
+        <div class="chips"><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Электроника и встроенное ПО</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Промышленная автоматизация</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Производственные системы (MES)</button></div>
+      </article>
+      <article class="tile t-graphite kit__g" data-in>
+        <header><h3>Бизнес и&nbsp;разработка</h3><small>02</small></header>
+        <p>Настраиваем обмен между приложениями, а&nbsp;где типовой платформы не&nbsp;хватает, пишем свои модули.</p>
+        <div class="chips"><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>ИТ‑консалтинг</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Бизнес‑приложения (ERP, 1С)</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Заказная разработка</button></div>
+      </article>
+      <article class="tile t-lime kit__g" data-in>
+        <header><h3>Данные и&nbsp;ИИ</h3><small>03</small></header>
+        <p>Связываем данные производства, продаж и&nbsp;финансов. Прогноз сверяем с&nbsp;фактом.</p>
+        <div class="chips"><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Сквозная аналитика</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Искусственный интеллект</button></div>
+      </article>
+      <article class="tile t-mint kit__g" data-in>
+        <header><h3>Инфраструктура и&nbsp;защита</h3><small>04</small></header>
+        <p>Соединяем площадки, следим за&nbsp;доступностью, делаем резервные копии и&nbsp;назначаем права по&nbsp;ролям.</p>
+        <div class="chips"><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>ИТ‑инфраструктура</button><button class="chip" type="button" aria-pressed="false"><i class="pl"></i>Информационная безопасность</button></div>
+      </article>
+    </div>
+    <div class="tray" aria-live="polite">
+      <span class="tray__label">Ваш набор</span>
+      <div class="tray__items" data-tray>Пока пусто — нажмите на&nbsp;направления выше</div>
+      <span class="count" data-count>0</span>
+      <a class="btn btn--lime" href="#ask" data-send>Обсудить набор <i class="pl"></i></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- Матрица данных -->
+  <section class="sec wrap" id="flow" aria-labelledby="flow-t">
+    <div class="sec__head">
+      <span class="tag"><i class="pl"></i>Цех и офис</span>
+      <h2 class="h2" id="flow-t">Данные идут в&nbsp;офис, задания&nbsp;— <em>обратно на&nbsp;линию</em></h2>
+      <p class="lead">Каждый уровень получает данные в&nbsp;своём формате и&nbsp;отдаёт команды следующему. Наведите на&nbsp;столбец, чтобы увидеть, что проходит через уровень.</p>
+    </div>
+    <div class="tile t-steel board">
+      <div class="matrix joints" data-stagger>
+        <div class="corner"></div>
+        <div class="tile t-white m-col" data-c="1" data-in><h3>Оборудование</h3><p>Датчики и&nbsp;приводы</p></div>
+        <div class="tile t-white m-col" data-c="2" data-in><h3>Автоматика</h3><p>АСУ&nbsp;ТП</p></div>
+        <div class="tile t-white m-col" data-c="3" data-in><h3>Цех</h3><p>MES</p></div>
+        <div class="tile t-white m-col" data-c="4" data-in><h3>Офис</h3><p>ERP</p></div>
+        <div class="m-row">Данные →<span>из&nbsp;цеха в&nbsp;офис</span></div>
+        <div class="tile t-lime m-cell" data-c="1" data-in><small>данные</small><b>Показания датчиков</b><span class="arr arr--r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div>
+        <div class="tile t-lime m-cell" data-c="2" data-in><small>данные</small><b>Состояние линии</b><span class="arr arr--r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div>
+        <div class="tile t-lime m-cell" data-c="3" data-in><small>данные</small><b>Выпуск по партиям</b><span class="arr arr--r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div>
+        <div class="tile t-lime m-cell" data-c="4" data-in><small>данные</small><b>Фактический выпуск за&nbsp;период</b></div>
+        <div class="m-row">← Управление<span>из&nbsp;офиса в&nbsp;цех</span></div>
+        <div class="tile t-graphite m-cell" data-c="1" data-in><small>команды</small><b>Команды приводам</b></div>
+        <div class="tile t-graphite m-cell" data-c="2" data-in><small>команды</small><b>Режимы работы линии</b><span class="arr arr--l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span></div>
+        <div class="tile t-graphite m-cell" data-c="3" data-in><small>команды</small><b>Сменные задания</b><span class="arr arr--l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span></div>
+        <div class="tile t-graphite m-cell" data-c="4" data-in><small>команды</small><b>План выпуска и&nbsp;сроки</b><span class="arr arr--l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Шаги -->
+  <section class="sec wrap" id="steps" aria-labelledby="steps-t">
+    <div class="sec__head">
+      <span class="tag"><i class="pl"></i>Как идёт проект</span>
+      <h2 class="h2" id="steps-t">Пять шагов, и&nbsp;после каждого <em>есть результат</em></h2>
+      <p class="lead">Каждый шаг добавляет к&nbsp;проекту что-то, что можно проверить: документ, стенд или работающую систему.</p>
+    </div>
+    <div class="track joints" data-track data-stagger>
+      <article class="tile t-white step" data-in><b class="step__n">1<i class="pl"></i></b><h3>Обследование</h3><p>Описываем оборудование, контроллеры, сети и&nbsp;то, как данные сейчас попадают в&nbsp;учёт.</p><span class="res"><i>Результат</i>карта систем и&nbsp;данных</span></article>
+      <article class="tile t-white step" data-in><b class="step__n">2<i class="pl"></i></b><h3>Проект</h3><p>Согласуем список сигналов, формат обмена с&nbsp;MES и&nbsp;ERP, порядок переключения.</p><span class="res"><i>Результат</i>проект и&nbsp;смета</span></article>
+      <article class="tile t-white step" data-in><b class="step__n">3<i class="pl"></i></b><h3>Стенд</h3><p>Проверяем весь путь данных до&nbsp;выезда на&nbsp;площадку.</p><span class="res"><i>Результат</i>протокол испытаний</span></article>
+      <article class="tile t-white step" data-in><b class="step__n">4<i class="pl"></i></b><h3>Запуск</h3><p>Переключаем линию в&nbsp;согласованное окно, обучаем операторов и&nbsp;мастеров.</p><span class="res"><i>Результат</i>работающая система</span></article>
+      <article class="tile t-lime step" data-in><b class="step__n">5<i class="pl"></i></b><h3>Сопровождение</h3><p>Следим за&nbsp;работой системы или передаём её вашим инженерам с&nbsp;документацией.</p><span class="res"><i>Результат</i>документация и&nbsp;поддержка</span></article>
+    </div>
+    <div class="track__nav">
+      <button type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+      <button type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      <div class="track__bar"><i data-bar></i></div>
+    </div>
+  </section>
+
+  <!-- Наклейки проверок -->
+  <section class="sec wrap" aria-labelledby="chk-t">
+    <div class="sec__head">
+      <span class="tag"><i class="pl"></i>Как проверяем</span>
+      <h2 class="h2" id="chk-t">Проверяем результат, <em>а&nbsp;не&nbsp;только сдаём работу</em></h2>
+    </div>
+    <div class="stickers" data-stagger>
+      <article class="tile t-white sticker" data-in style="--rot:-2deg">
+        <span class="stamp" aria-hidden="true"><span><b>+</b>стенд</span></span>
+        <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><rect x="10" y="18" width="68" height="40" rx="6"/><path d="M22 58v14M66 58v14M14 72h60M24 38h10l6-10 8 20 6-10h10"/></svg>
+        <h3>Испытания на&nbsp;стенде</h3><p>Весь путь данных от&nbsp;устройства до&nbsp;приложения&nbsp;— до&nbsp;выезда на&nbsp;площадку.</p>
+      </article>
+      <article class="tile t-mint sticker" data-in style="--rot:1.5deg">
+        <span class="stamp" aria-hidden="true"><span><b>+</b>запись</span></span>
+        <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><path d="M16 10h38l14 14v54H16z"/><path d="M54 10v14h14M26 40h32M26 52h32M26 64h18"/><circle cx="66" cy="66" r="10"/><path d="M73 73l8 8"/></svg>
+        <h3>Отчёт до&nbsp;первичной записи</h3><p>Из&nbsp;отчёта можно открыть операции, которые изменили итог.</p>
+      </article>
+      <article class="tile t-lime sticker" data-in style="--rot:-1deg">
+        <span class="stamp" aria-hidden="true"><span><b>+</b>факт</span></span>
+        <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><path d="M10 76h70M14 76V12"/><path d="M18 60l16-14 14 8 26-28" stroke-dasharray="4 5"/><path d="M18 64l16-10 14 4 26-24"/></svg>
+        <h3>Прогноз против факта</h3><p>Прогноз модели сверяем с&nbsp;фактом, ответ ИИ&nbsp;— с&nbsp;фрагментом документа.</p>
+      </article>
+      <article class="tile t-white sticker" data-in style="--rot:2.5deg">
+        <span class="stamp" aria-hidden="true"><span><b>+</b>копия</span></span>
+        <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><ellipse cx="44" cy="20" rx="24" ry="8"/><path d="M20 20v40c0 4.4 10.7 8 24 8M68 20v18M20 40c0 4.4 10.7 8 24 8"/><path d="M58 52a14 14 0 1 0 14 14M72 52v8h-8"/></svg>
+        <h3>Проверка восстановления</h3><p>Делаем резервные копии и&nbsp;проверяем, что приложение открывает восстановленные записи.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Уравнение партнёрства -->
+  <section class="sec wrap" id="eq" aria-labelledby="eq-t">
+    <div class="sec__head">
+      <span class="tag"><i class="pl"></i>Инженерное партнёрство</span>
+      <h2 class="h2" id="eq-t">Две команды&nbsp;— <em>одна система</em></h2>
+      <p class="lead">Подключаемся к&nbsp;вашей команде там, где нужны наши направления, и&nbsp;заранее договариваемся о&nbsp;стыках.</p>
+    </div>
+    <div class="eq" data-in>
+      <div class="tile t-white eq__a"><small>Команда А</small><h3>Ваша команда</h3><p>Ваши инженеры, системы и&nbsp;процессы.</p></div>
+      <span class="op op--plus" aria-label="плюс"><i></i></span>
+      <div class="tile t-graphite eq__b"><small>Команда Б</small><h3>Блик+</h3><p>Направления, которых не&nbsp;хватает: от&nbsp;платы до&nbsp;модели ИИ.</p></div>
+      <span class="op op--eq" aria-label="равно"><i></i></span>
+      <div class="tile t-lime eq__c"><small>Результат</small><h3>Одна система</h3><p>Работает целиком, а&nbsp;не&nbsp;по&nbsp;частям.</p></div>
+    </div>
+    <div class="terms joints" data-stagger>
+      <div class="tile t-white" data-in><b>1</b><div><h3>Ответственность за&nbsp;модули</h3><p>Определяем, кто разрабатывает и&nbsp;поддерживает каждый модуль.</p></div></div>
+      <div class="tile t-white" data-in><b>2</b><div><h3>Общий интерфейс</h3><p>Согласуем формат сообщений и&nbsp;действия при ошибке.</p></div></div>
+      <div class="tile t-white" data-in><b>3</b><div><h3>Совместные испытания</h3><p>Проверяем на&nbsp;общем стенде путь от&nbsp;устройства до&nbsp;приложения.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Заявка -->
+  <section class="sec wrap" id="ask" aria-labelledby="ask-t">
+    <div class="tile t-lime ask" data-in>
+      <div class="ask__l">
+        <span class="tag tag--ink"><i class="pl"></i>Заявка</span>
+        <h2 id="ask-t">Расскажите, что хотите изменить</h2>
+        <p>Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+        <div class="quick"><span>Например:</span>
+          <button class="chip" type="button" data-q="Хотим видеть выпуск по сменам в 1С"><i class="pl"></i>выпуск по&nbsp;сменам в&nbsp;1С</button>
+          <button class="chip" type="button" data-q="Нужно связать оборудование цеха с MES"><i class="pl"></i>связать цех с&nbsp;MES</button>
+          <button class="chip" type="button" data-q="Хотим прогноз спроса по данным продаж"><i class="pl"></i>прогноз спроса</button>
+        </div>
+        <div class="ask__contacts"><a href="tel:+79627600176">+7 (962) 760‑01‑76</a><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></div>
+      </div>
+      <form class="form" data-form>
+        <input class="field" aria-label="Имя" placeholder="Имя">
+        <input class="field" aria-label="Компания" placeholder="Компания">
+        <input class="field field--wide" aria-label="Телефон или e-mail" placeholder="Телефон или e‑mail">
+        <textarea class="field field--wide" aria-label="Что хотите изменить" placeholder="Что хотите изменить" data-task></textarea>
+        <label class="consent"><input type="checkbox"> Соглашаюсь на&nbsp;обработку персональных данных</label>
+        <button class="btn btn--ink" type="submit">Отправить заявку <i class="pl"></i></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer tile t-graphite">
+  <div>
+    <a class="logo" href="#"><img src="assets/logo-mark-dark.png" alt="">ПКБ Блик+</a>
+    <p class="slogan">От микросхемы <span>до&nbsp;ИИ‑системы</span></p>
+  </div>
+  <div><h4>Контакты</h4><ul><li>Генеральный директор<br>О.&nbsp;В.&nbsp;Иванько</li><li><a href="tel:+79627600176">+7 (962) 760‑01‑76</a></li><li><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></li></ul></div>
+  <div><h4>Разделы</h4><ul><li><a href="#kit">Направления</a></li><li><a href="#steps">Как работаем</a></li><li><a href="#eq">Партнёрство</a></li></ul></div>
+  <div><h4>Документы</h4><ul><li><a href="#">Политика ПДн</a></li><li><a href="#">Реквизиты</a></li></ul></div>
+  <div class="plusfield" data-plusfield aria-hidden="true"></div>
+  <div class="footer__bottom"><span>© 2026 ПКБ Блик+</span><span>Плюс к&nbsp;вашей ИТ‑команде</span></div>
+</footer>
+
+<nav class="cx" aria-label="Концепции дизайна"><span>Концепции</span><a href="1-chertezh.html">1 Чертёж</a><a href="2-blik.html">2 Блик</a><a href="3-plus.html" aria-current="page">3 Плюс</a></nav>
+
+<script>
+  // стаггер для плиток в сетках
+  document.querySelectorAll('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  // сборка при прокрутке
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-in]').forEach((el) => io.observe(el));
+  // бегущая строка: дублируем содержимое для бесшовной прокрутки
+  const tk = document.querySelector('[data-ticker]'); tk.innerHTML += tk.innerHTML;
+
+  // конструктор: выбранные направления складываются в набор
+  const tray = document.querySelector('[data-tray]'), count = document.querySelector('[data-count]');
+  const picked = () => [...document.querySelectorAll('.kit .chip[aria-pressed="true"]')].map((c) => c.textContent.trim());
+  const renderTray = () => {
+    const p = picked(); count.textContent = p.length;
+    tray.innerHTML = p.length ? p.map((t) => `<b>${t}</b>`).join('<i class="pl"></i>') : 'Пока пусто — нажмите на&nbsp;направления выше';
+  };
+  document.querySelectorAll('.kit .chip').forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); renderTray(); }));
+  const task = document.querySelector('[data-task]');
+  document.querySelector('[data-send]').addEventListener('click', () => { const p = picked(); if (p.length) task.value = 'Нужны направления: ' + p.join(' + ') + '. '; });
+  document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => { task.value = b.dataset.q; task.focus(); }));
+  document.querySelector('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); e.target.querySelector('button').innerHTML = 'Спасибо! Это прототип — данные не отправлены'; });
+
+  // матрица: подсветка столбца
+  const mx = document.querySelector('.matrix');
+  mx.querySelectorAll('[data-c]').forEach((c) => { c.addEventListener('mouseenter', () => (mx.dataset.hl = c.dataset.c)); });
+  mx.addEventListener('mouseleave', () => delete mx.dataset.hl);
+
+  // шаги: кнопки и полоса прогресса
+  const track = document.querySelector('[data-track]'), bar = document.querySelector('[data-bar]');
+  const upd = () => { const max = track.scrollWidth - track.clientWidth; bar.style.setProperty('--p', max > 0 ? (track.scrollLeft + track.clientWidth) / track.scrollWidth : 1); };
+  track.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  document.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: b.dataset.dir * track.firstElementChild.offsetWidth * 1.03, behavior: 'smooth' })));
+
+  // поле плюсов в подвале: зажигаются под курсором и сами по себе
+  const pf = document.querySelector('[data-plusfield]'); pf.innerHTML = '<i></i>'.repeat(72);
+  const ps = pf.children;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { const p = ps[Math.floor(Math.random() * ps.length)]; p.classList.add('lit'); setTimeout(() => p.classList.remove('lit'), 600); }, 260);
+</script>
+</body>
+</html>
