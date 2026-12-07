@@ -238,7 +238,7 @@
   .prism { display: block; margin-top: 4.8rem; }
   .prism__src { position: relative; margin: 0 0 0 15rem; max-width: none; min-height: 6.4rem; }
   .prism__core { width: 15rem; margin: 2.4rem 0 0 6rem; }
-  .prism__cap { left: calc(100% + 1.2rem); right: auto; top: 28%; width: 10.4rem; text-align: left; font-size: 1.2rem; }
+  .prism__cap { left: calc(100% + 1.2rem); right: auto; top: 28%; width: 12rem; text-align: left; font-size: 1.2rem; }
   .prism__outs { margin-top: 5.6rem; padding-left: 7.2rem; gap: 1rem; }
   .pout { padding: 1.6rem 1.6rem 1.6rem 2rem; grid-template-columns: 2.8rem minmax(0, 1fr); border-radius: 1.6rem; }
   .pout__t { font-size: 1.6rem; }

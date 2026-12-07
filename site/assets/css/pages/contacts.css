@@ -63,7 +63,7 @@
 .rt[aria-checked="true"] .rt__d { color: var(--muted); }
 .rt[aria-checked="true"] .port { background: #fff; border-color: #fff; box-shadow: 0 0 1rem #fff, 0 0 2.4rem var(--lime); }
 
-/* приём — знак Блик+ */
+/* приём — знак ПКБ БЛИК+ */
 .route__hub { justify-items: center; text-align: center; gap: 2rem; }
 .route__hub .route__cap { margin-bottom: 0; }
 .hub { position: relative; display: grid; place-items: center; width: 15rem; height: 15rem; border-radius: 50%; border: 1px solid rgb(180 240 106 / 35%);

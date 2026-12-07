@@ -1,5 +1,5 @@
 /*
- * Блик+ — дизайн-система «Блик».
+ * ПКБ БЛИК+ — дизайн-система сайта.
  * Идея: блик — отражение света. Главный материал сайта — свет на тёмном:
  * светящиеся линии-сигналы, искра ✦ (четырёхлучевой блик вместо «+»), подсветка за курсором,
  * стеклянные панели. Зелёная лента логотипа — данные, тёмная — управление.
@@ -391,7 +391,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .ftr__contacts p { margin-top: 1.6rem; font-size: 1.4rem; color: var(--muted); }
 .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 3.2rem; margin-top: 6.4rem; padding-top: 2.4rem; border-top: 1px solid var(--stroke); font-size: 1.3rem; color: var(--dim); }
 .ftr__bottom a:hover { color: var(--text); }
-.ftr__word { position: relative; margin-top: 4rem; font: 500 30rem/.78 var(--display); letter-spacing: -.07em; white-space: nowrap; user-select: none;
+.ftr__word { position: relative; margin-top: 4rem; font: 500 20rem/.78 var(--display); letter-spacing: -.07em; white-space: nowrap; user-select: none;
   background: linear-gradient(100deg, rgb(255 255 255 / 10%) 0 40%, rgb(180 240 106 / 45%) 48%, rgb(255 255 255 / 70%) 50%, rgb(180 240 106 / 45%) 52%, rgb(255 255 255 / 10%) 60% 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position 2.4s var(--ease);
   -webkit-mask: linear-gradient(180deg, #000 30%, transparent 92%); mask: linear-gradient(180deg, #000 30%, transparent 92%); }
 .ftr__word.on, .ftr:hover .ftr__word { background-position: 0 0; }
@@ -411,7 +411,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
   .inner { grid-template-columns: minmax(0, 1fr); } .toc { display: none; }
   .ask h2 { font-size: 5.6rem; }
   .ftr__grid { grid-template-columns: 1fr 1fr; row-gap: 4.8rem; } .ftr__brand { grid-column: 1 / -1; }
-  .ftr__word { font-size: 17rem; }
+  .ftr__word { font-size: 10.6rem; }
 }
 @media (max-width: 640px) {
   .display { font-size: 4.2rem; } .h1 { font-size: 3.3rem; } .h2 { font-size: 3.2rem; } .h3 { font-size: 2.2rem; } .lead { font-size: 1.8rem; }
@@ -427,7 +427,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
   .ask { padding-block: 9.6rem; } .ask h2 { font-size: 3.8rem; } .ask__form { flex-direction: column; border-radius: 2.4rem; } .ask__form input { padding: 1.6rem; }
   .modal { padding: 0; align-items: end; } .modal__box { padding: 4rem 2rem 2.4rem; border-radius: 2.8rem 2.8rem 0 0; max-height: 92vh; } .modal h2 { font-size: 2.8rem; }
   .form { grid-template-columns: 1fr; } .form__foot { flex-direction: column; align-items: stretch; } .form__foot .btn { width: 100%; }
-  .ftr__grid { grid-template-columns: 1fr; } .ftr__word { font-size: 9.6rem; }
+  .ftr__grid { grid-template-columns: 1fr; } .ftr__word { font-size: 5rem; }
   .cursor-light { display: none; }
 }
 @media (hover: none) { .cursor-light { display: none; } }

@@ -98,15 +98,15 @@
     const tabs = [...fm.querySelectorAll('[role=tab]')];
     const svg = fm.querySelector('[data-fmt-svg]'), map = fm.querySelector('[data-fmt-map]');
     const STAGES = ['Обследование', 'Проект', 'Стенд', 'Запуск', 'Сопровождение'];
-    const LANES = [['Блик+', '#b4f06a'], ['Вместе', '#dcf5be'], ['Ваша команда', '#ffffff']];
-    // дорожка на каждом этапе: 0 — ведёт Блик+, 1 — вместе, 2 — ваша команда (пример раскладки)
+    const LANES = [['ПКБ БЛИК+', '#b4f06a'], ['Вместе', '#dcf5be'], ['Ваша команда', '#ffffff']];
+    // дорожка на каждом этапе: 0 — ведёт ПКБ БЛИК+, 1 — вместе, 2 — ваша команда (пример раскладки)
     const PLAN = { task: [1, 0, 0, 0, 2], complex: [0, 0, 0, 1, 0], partner: [1, 1, 1, 2, 1] };
     const narrow = matchMedia('(max-width: 640px)');
     let G, cur = PLAN[(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]).dataset.fmtKey].slice(), anim = 0, line, pulse, dots = [];
 
     const el = (tag, attrs, parent) => { const e = d.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
     const geom = () => (narrow.matches
-      ? { v: true, W: 340, H: 640, pt: (i, j) => [170 + j * 72, 124 + i * 116], stage: (i) => [0, 124 + i * 116], lane: (j) => [170 + j * 72, 36] }
+      ? { v: true, W: 340, H: 640, pt: (i, j) => [154 + j * 80, 124 + i * 116], stage: (i) => [0, 124 + i * 116], lane: (j) => [154 + j * 80, 36] }
       : { v: false, W: 1000, H: 360, pt: (i, j) => [215 + i * 178, 115 + j * 100], stage: (i) => [215 + i * 178, 40], lane: (j) => [0, 115 + j * 100] });
     const pct = ([x, y]) => `left:${(x / G.W * 100).toFixed(3)}%;top:${(y / G.H * 100).toFixed(3)}%`;
     const mix = (v) => { const t = clamp(v / 2, 0, 1); return `rgb(${Math.round(180 + 75 * t)} ${Math.round(240 + 15 * t)} ${Math.round(106 + 149 * t)})`; };

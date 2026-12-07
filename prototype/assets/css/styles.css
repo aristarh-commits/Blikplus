@@ -1,5 +1,5 @@
 /*
- * ПКБ Блик+ — прототип сайта (главная + страница направления).
+ * ПКБ БЛИК+ — прототип сайта (главная + страница направления).
  * Стиль: направление A из PDF-материалов (бежевый / чёрный / глубокий зелёный, зелёный акцент),
  * шрифт Golos Text вместо Ink Free. Сетка и поведение — по разбору reksoft.com (docs/reksoft-study).
  *
@@ -668,7 +668,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .faq__a p { padding: 0 6.4rem 3.2rem 0; max-width: 88rem; color: var(--c-muted); }
 @media (max-width: 640px) { .faq__q { padding: 2rem 0; } .faq__a p { padding-right: 0; } }
 
-/* Почему Блик+ */
+/* Почему ПКБ БЛИК+ */
 .why { display: grid; grid-template-columns: calc(50% - var(--gap)) 1fr; }
 .why__list { display: flex; flex-direction: column; }
 .why__row { display: grid; grid-template-columns: 7.2rem 1fr; gap: 2rem; padding: 2.4rem 0; border-top: 1px solid var(--c-line); }

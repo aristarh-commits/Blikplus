@@ -328,7 +328,7 @@ tr.is-ok .st::before { content: ""; width: .9rem; height: .45rem; margin-top: -.
   .mx__rows .mx__row::before { inset: 0 -2.8rem; }
   .ifc, .faq { grid-template-columns: 1fr; gap: 4rem; }
   .ifc__head, .faq__head { position: static; }
-  /* планшет и телефон: ваши модули сверху, стенд, модули Блик+ снизу; провода вертикальные */
+  /* планшет и телефон: ваши модули сверху, стенд, модули ПКБ БЛИК+ снизу; провода вертикальные */
   .bench { --wl: 4.8rem; grid-template-columns: 1fr; row-gap: var(--wl); max-width: 72rem; margin-inline: auto; }
   .bench__side { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
   .bench__who { grid-column: 1 / -1; }

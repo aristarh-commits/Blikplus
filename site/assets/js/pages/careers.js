@@ -137,7 +137,7 @@
       const c = chips.find((x) => x.getAttribute('aria-pressed') === 'true');
       const v = jf.querySelector('input').value.trim();
       const role = c && c.dataset.role !== 'other' ? c.dataset.label : 'другое';
-      const msg = `Хочу в команду Блик+. Роль: ${role}.${v ? ' ' + v : ''}`;
+      const msg = `Хочу в команду ПКБ БЛИК+. Роль: ${role}.${v ? ' ' + v : ''}`;
       if (B.openModal) B.openModal('contact', { topic: 'other', message: msg });
     });
   }
