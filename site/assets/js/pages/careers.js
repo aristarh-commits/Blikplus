@@ -1,4 +1,4 @@
-/* Карьера: тюнер ролей (луч, связи‑импульсы, панель роли), пропуск с меняющейся ролью, форма отклика */
+/* Карьера: тюнер ролей (луч, связи‑импульсы, панель роли), пропуск с меняющейся ролью, карточки вакансий, форма отклика */
 (() => {
   const B = window.Blik || {};
   const d = document;
@@ -125,20 +125,42 @@
     }, 2600);
   }
 
+  /* ---------- Вакансии: «Задачи и условия» раскрываются в карточке ---------- */
+  // кнопка — aria-expanded/aria-controls; свёрнутые подробности inert (не в фокусе и не для скринридера).
+  // Ссылка careers.html#job-2 сразу открывает нужную вакансию.
+  const setJob = (job, open) => {
+    const btn = job.querySelector('.job__more'), det = btn && d.getElementById(btn.getAttribute('aria-controls'));
+    if (!det) return;
+    job.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    det.inert = !open;
+  };
+  $$('.job').forEach((job) => {
+    const btn = job.querySelector('.job__more');
+    if (!btn) return;
+    setJob(job, btn.getAttribute('aria-expanded') === 'true');
+    btn.addEventListener('click', () => setJob(job, btn.getAttribute('aria-expanded') !== 'true'));
+  });
+  const openFromHash = () => {
+    const job = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (job && job.classList.contains('job')) setJob(job, true);
+  };
+  openFromHash();
+  addEventListener('hashchange', openFromHash);
+
   /* ---------- Отклик: роль + пара слов → общая модальная заявка ---------- */
   const jf = d.querySelector('[data-join]');
   if (jf) {
     const chips = $$('.chip[data-role]', jf);
     const pick = (id) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.role === id)));
     chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.role)));
-    $$('a[data-role]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.role)));
     jf.addEventListener('submit', (e) => {
       e.preventDefault();
       const c = chips.find((x) => x.getAttribute('aria-pressed') === 'true');
       const v = jf.querySelector('input').value.trim();
       const role = c && c.dataset.role !== 'other' ? c.dataset.label : 'другое';
       const msg = `Хочу в команду ПКБ БЛИК+. Роль: ${role}.${v ? ' ' + v : ''}`;
-      if (B.openModal) B.openModal('contact', { topic: 'other', message: msg });
+      if (B.openModal) B.openModal('contact', { topic: 'career', message: msg });
     });
   }
 })();

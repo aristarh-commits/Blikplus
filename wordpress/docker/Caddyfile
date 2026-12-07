@@ -1,0 +1,47 @@
+# Caddy — вход на сайт: HTTPS-сертификат Let's Encrypt (получает и продлевает сам),
+# сжатие, заголовки безопасности, передача запросов в контейнер wp.
+# Значения {$DOMAIN} и {$ACME_EMAIL} приходят из .env через docker-compose.yml.
+# Для DOMAIN=localhost Caddy выпускает локальный (самоподписанный) сертификат.
+
+{
+	email {$ACME_EMAIL:admin@localhost}
+	# В контейнере некуда устанавливать корневой сертификат для localhost.
+	skip_install_trust
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	request_body {
+		max_size 40MB
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+		-X-Powered-By
+		-Via
+	}
+
+	# HSTS — только для настоящего домена: на localhost он «залип» бы в браузере.
+	@public not host localhost *.localhost 127.0.0.1
+	header @public Strict-Transport-Security "max-age=31536000"
+
+	# Заголовки X-Forwarded-For / X-Forwarded-Proto Caddy ставит сам;
+	# присланные посетителем — отбрасывает. Apache берёт из них настоящий IP.
+	reverse_proxy wp:80 {
+		# Держим соединение с Apache меньше его KeepAliveTimeout (5 с),
+		# чтобы не попасть на соединение, которое Apache как раз закрывает.
+		transport http {
+			keepalive 3s
+		}
+	}
+}
+
+# www.домен → домен (нужна DNS-запись и для www).
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

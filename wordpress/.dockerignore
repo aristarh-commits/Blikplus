@@ -1,0 +1,13 @@
+# В образ попадают только Dockerfile, docker/, vendor/ и wp-content/.
+.env
+.env.*
+!.env.example
+backups/
+scripts/
+tools/
+*.md
+**/node_modules/
+**/.DS_Store
+**/*.log
+.git
+.gitignore

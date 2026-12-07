@@ -154,16 +154,18 @@
 .jobs { display: grid; gap: 1.2rem; }
 .job { --jx: 50%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "top top" "name sum" "name acts" "det det"; column-gap: 6.4rem; padding: 3.2rem 4rem 3.6rem; }
 .job[data-group="g1"] { --jx: 16%; } .job[data-group="g2"] { --jx: 50%; } .job[data-group="g3"] { --jx: 84%; }
-.job__tune { position: absolute; inset: 0 0 auto; z-index: -1; height: 26rem; pointer-events: none; opacity: .55; transition: opacity .6s ease;
-  background: radial-gradient(38% 100% at var(--jx) 0, rgb(var(--beam) / 10%), transparent 70%); }
-.job__tune::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; transform: scaleX(0); transform-origin: var(--jx) 0; transition: transform 1.6s var(--ease) .35s;
-  background: linear-gradient(90deg, transparent calc(var(--jx) - 32%), rgb(var(--beam)) var(--jx), transparent calc(var(--jx) + 32%)); }
+.job__tune { position: absolute; inset: 0 0 auto; z-index: -1; height: 26rem; pointer-events: none; }
+/* свечение под линией: ярче при наведении и в раскрытой карточке */
+.job__tune::after { content: ""; position: absolute; inset: 0; opacity: .6; transition: opacity .6s ease; background: radial-gradient(34% 100% at var(--jx) 0, rgb(var(--beam) / 14%), transparent 70%); }
+.job:hover .job__tune::after, .job.is-open .job__tune::after { opacity: 1; }
+/* линия-частота: разгорается от своей точки спектра при появлении карточки */
+.job__tune::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; transform: scaleX(0); transform-origin: var(--jx) 0; transition: transform 1.6s var(--ease) .35s;
+  background: linear-gradient(90deg, transparent calc(var(--jx) - 30%), rgb(var(--beam)) var(--jx), transparent calc(var(--jx) + 30%)); filter: drop-shadow(0 0 .5rem rgb(var(--beam))); }
 .job.on .job__tune::before { transform: none; }
-.job:hover .job__tune, .job.is-open .job__tune { opacity: 1; }
 /* сквозные роли: пунктир «несущей», как на шкале ролей; через весь спектр — весь спектр */
-.job[data-group="g4"] .job__tune::before { left: var(--r); right: var(--r); background: repeating-linear-gradient(90deg, rgb(var(--c4) / 70%) 0 .6rem, transparent .6rem 1.2rem); }
-.job[data-group="all"] .job__tune { background: radial-gradient(70% 100% at 50% 0, rgb(var(--c2) / 9%), transparent 70%); }
-.job[data-group="all"] .job__tune::before { left: var(--r); right: var(--r); background: linear-gradient(90deg, rgb(var(--c1)), rgb(var(--c2)) 50%, rgb(var(--c3))); box-shadow: 0 0 1.2rem rgb(97 178 57 / 45%); }
+.job[data-group="g4"] .job__tune::before { left: var(--r); right: var(--r); height: 1px; filter: none; background: repeating-linear-gradient(90deg, rgb(var(--c4) / 70%) 0 .6rem, transparent .6rem 1.2rem); }
+.job[data-group="all"] .job__tune::after { background: radial-gradient(70% 100% at 50% 0, rgb(var(--c2) / 10%), transparent 70%); }
+.job[data-group="all"] .job__tune::before { left: var(--r); right: var(--r); height: 1px; filter: none; background: linear-gradient(90deg, rgb(var(--c1)), rgb(var(--c2)) 50%, rgb(var(--c3))); box-shadow: 0 0 1.2rem rgb(97 178 57 / 45%); }
 
 .job__top { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 2rem; }
 .job__grp { display: inline-flex; align-items: center; gap: 1rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--beam)); }

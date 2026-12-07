@@ -1,0 +1,104 @@
+# Сайт ПКБ БЛИК+: база (MariaDB), WordPress (наш образ), Caddy (HTTPS).
+# Запуск: cp .env.example .env → заполнить .env → docker compose up -d --build
+# Для разработки: docker compose --profile dev up -d (добавляет Mailpit — перехват писем).
+
+name: pkb-blikplus
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-allowed-packet=64M
+      - --skip-name-resolve
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-blik}
+      MARIADB_USER: ${DB_USER:-blik}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Задайте DB_PASSWORD в .env (например, openssl rand -base64 24)}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Задайте DB_ROOT_PASSWORD в .env (например, openssl rand -base64 24)}
+      MARIADB_AUTO_UPGRADE: "1"
+      TZ: Europe/Moscow
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    logging: *logging
+
+  wp:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в .env (домен сайта, например pkb-blik.ru)}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:?Задайте WP_ADMIN_EMAIL в .env (почта администратора)}
+      DB_HOST: db
+      # Пароль root базы сайту не нужен — не передаём его в PHP.
+      DB_ROOT_PASSWORD: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wp_content:/var/www/blik/wp-content
+    healthcheck:
+      # Проверяет Apache + PHP + базу. User-Agent — чтобы не засорять журнал.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-A", "blik-healthcheck", "-H", "X-Forwarded-Proto: https", "http://localhost/wp-login.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - wp
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в .env}
+      ACME_EMAIL: ${ACME_EMAIL:-${WP_ADMIN_EMAIL:-}}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # Запросы WordPress к самому себе (WP-Cron, «Здоровье сайта») идут
+        # на домен сайта — внутри Docker он указывает на Caddy.
+        aliases:
+          - ${DOMAIN:?Задайте DOMAIN в .env}
+    logging: *logging
+
+  # Только для разработки: перехватывает все письма. Веб-интерфейс — http://localhost:8025
+  # В .env: SMTP_HOST=mailpit, SMTP_PORT=1025, SMTP_SECURE= (пусто).
+  mailpit:
+    image: axllent/mailpit
+    profiles: ["dev"]
+    restart: unless-stopped
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+    logging: *logging
+
+volumes:
+  db_data:
+  wp_content:
+  caddy_data:
+  caddy_config:

@@ -150,7 +150,7 @@
     <div class="phero__foot" data-in="fade" style="--i:8">
       <div><b>Спектр</b>от&nbsp;схемотехника до&nbsp;ML‑инженера</div>
       <div><b>Отбор</b>пять шагов</div>
-      <div><b>Вакансии</b><span class="ph" title="Заглушка: список открытых вакансий">уточняются</span></div>
+      <div><b>Вакансии</b><!-- wp:part vacancies-count --><a class="cr-count" href="#jobs"><i aria-hidden="true"></i><span class="ph" title="Заглушка: пример — на сайте число считается по опубликованным вакансиям">3 открыты</span></a><!-- /wp:part --></div>
       <div><b>Формат работы</b><span class="ph" title="Заглушка: офис, удалённо или гибрид; город">уточняется</span></div>
     </div>
   </section>
@@ -273,6 +273,91 @@
     </div>
   </section>
 
+  <!-- Открытые вакансии: карточки настроены на свою частоту спектра; список и пустое состояние — динамический блок темы -->
+  <section class="sec wrap jobs-sec" id="jobs" aria-labelledby="jb-t">
+    <div class="shead">
+      <div>
+        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Открытые вакансии</p>
+        <h2 class="h2" id="jb-t" data-split>Кого ищем в&nbsp;команду сейчас</h2>
+      </div>
+      <p class="lead" data-in>Роли со&nbsp;спектра, на&nbsp;которые ищем людей прямо сейчас. Список меняется, когда открываем новые.</p>
+    </div>
+    <!-- wp:part vacancies -->
+    <div class="jobs" data-stagger>
+      <article class="job glass" id="job-1" data-spot data-in data-group="g1" style="--beam: var(--c1)">
+        <span class="job__tune" aria-hidden="true"></span>
+        <div class="job__top"><p class="job__grp"><i aria-hidden="true"></i>Устройства и производство</p><span class="job__ex" data-proto>Пример</span></div>
+        <div class="job__name">
+          <h3 class="job__t" id="job-1-t">Инженер АСУ&nbsp;ТП</h3>
+          <ul class="job__meta"><li><span class="ph" title="Заглушка: формат работы — пример">Офис или удалённо</span></li><li>Полная занятость</li><li class="job__pay"><span class="ph" title="Заглушка: вилка зарплаты — пример">от&nbsp;XXX&nbsp;000&nbsp;₽</span></li></ul>
+        </div>
+        <p class="job__sum">Связываете оборудование линии с&nbsp;системой управления: сигналы, режимы, аварии, экраны оператора. Данные линии уходят в&nbsp;MES, сменные задания возвращаются на&nbsp;линию.</p>
+        <div class="job__acts">
+          <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="career" data-message="Отклик на вакансию: Инженер АСУ ТП" data-vacancy="Инженер АСУ ТП"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Откликнуться</button>
+          <button class="btn btn--glass btn--sm job__more" type="button" aria-expanded="false" aria-controls="job-1-d"><span>Задачи и&nbsp;условия</span><i class="job__x" aria-hidden="true"></i></button>
+        </div>
+        <div class="job__d" id="job-1-d" inert>
+          <div class="job__dw">
+            <div class="job__col job__col--do"><h4><i aria-hidden="true"></i>Что делать</h4><ul><li>Проектируете АСУ&nbsp;ТП линии: сигналы, режимы работы, аварии.</li><li>Программируете контроллеры и&nbsp;экраны оператора.</li><li>Передаёте показания датчиков в&nbsp;MES и&nbsp;принимаете обратно сменные задания.</li><li>Проверяете решение на&nbsp;стенде до&nbsp;выезда на&nbsp;площадку.</li></ul></div>
+            <div class="job__col job__col--need"><h4><i aria-hidden="true"></i>Что важно</h4><ul><li>Опыт программирования ПЛК и&nbsp;SCADA.</li><li>Читаете электрические схемы и&nbsp;документацию на&nbsp;оборудование.</li><li>Готовы к&nbsp;выездам на&nbsp;площадку заказчика.</li><li>Можете объяснить решение технологу простыми словами.</li></ul></div>
+            <div class="job__col job__col--give"><h4><i aria-hidden="true"></i>Что предлагаем</h4><ul><li>Задачи целиком: от&nbsp;датчика на&nbsp;линии до&nbsp;отчёта в&nbsp;MES.</li><li>Стенд, на&nbsp;котором путь данных проверяется до&nbsp;запуска.</li><li>Рядом схемотехник, разработчик встроенного&nbsp;ПО и&nbsp;разработчик MES.</li><li><span class="ph" title="Заглушка: оформление, оплата, график, город">Условия работы уточняются</span></li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job glass" id="job-2" data-spot data-in data-group="g3" style="--beam: var(--c3)">
+        <span class="job__tune" aria-hidden="true"></span>
+        <div class="job__top"><p class="job__grp"><i aria-hidden="true"></i>Данные и ИИ</p><span class="job__ex" data-proto>Пример</span></div>
+        <div class="job__name">
+          <h3 class="job__t" id="job-2-t">ML‑инженер</h3>
+          <ul class="job__meta"><li><span class="ph" title="Заглушка: формат работы — пример">Офис или удалённо</span></li><li>Полная занятость</li><li class="job__pay"><span class="ph" title="Заглушка: вилка зарплаты — пример">от&nbsp;XXX&nbsp;000&nbsp;₽</span></li></ul>
+        </div>
+        <p class="job__sum">Обучаете модели прогноза и&nbsp;поиска отклонений, делаете ответы ИИ по&nbsp;документам. Сверяете прогноз с&nbsp;фактом, ответ ИИ&nbsp;— с&nbsp;источником.</p>
+        <div class="job__acts">
+          <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="career" data-message="Отклик на вакансию: ML‑инженер" data-vacancy="ML‑инженер"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Откликнуться</button>
+          <button class="btn btn--glass btn--sm job__more" type="button" aria-expanded="false" aria-controls="job-2-d"><span>Задачи и&nbsp;условия</span><i class="job__x" aria-hidden="true"></i></button>
+        </div>
+        <div class="job__d" id="job-2-d" inert>
+          <div class="job__dw">
+            <div class="job__col job__col--do"><h4><i aria-hidden="true"></i>Что делать</h4><ul><li>Вместе с&nbsp;аналитиком готовите данные производства и&nbsp;продаж.</li><li>Обучаете модели прогноза и&nbsp;поиска отклонений.</li><li>Собираете помощника, который отвечает по&nbsp;документам и&nbsp;показывает источник.</li><li>После запуска сверяете прогноз с&nbsp;фактом.</li></ul></div>
+            <div class="job__col job__col--need"><h4><i aria-hidden="true"></i>Что важно</h4><ul><li>Python и&nbsp;опыт обучения моделей на&nbsp;реальных данных.</li><li>Проверяете модель на&nbsp;отложенных данных, а&nbsp;не&nbsp;на&nbsp;демо.</li><li>Понимаете, откуда приходят данные и&nbsp;где они бывают неполными.</li><li>Объясняете результат людям без подготовки в&nbsp;ML.</li></ul></div>
+            <div class="job__col job__col--give"><h4><i aria-hidden="true"></i>Что предлагаем</h4><ul><li>Модели, которые работают в&nbsp;системе заказчика, а&nbsp;не&nbsp;в&nbsp;презентации.</li><li>Данные производства, продаж и&nbsp;финансов в&nbsp;одной картине.</li><li>Рядом аналитик данных, бэкенд‑разработчик и&nbsp;DevOps‑инженер.</li><li><span class="ph" title="Заглушка: оформление, оплата, график, город">Условия работы уточняются</span></li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job glass" id="job-3" data-spot data-in data-group="all" style="--beam: var(--c1)">
+        <span class="job__tune" aria-hidden="true"></span>
+        <div class="job__top"><p class="job__grp"><i aria-hidden="true"></i>Через весь спектр</p><span class="job__ex" data-proto>Пример</span></div>
+        <div class="job__name">
+          <h3 class="job__t" id="job-3-t">Руководитель проектов</h3>
+          <ul class="job__meta"><li><span class="ph" title="Заглушка: формат работы — пример">Офис или удалённо</span></li><li>Полная занятость</li><li class="job__pay"><span class="ph" title="Заглушка: вилка зарплаты — пример">от&nbsp;XXX&nbsp;000&nbsp;₽</span></li></ul>
+        </div>
+        <p class="job__sum">Ведёте проект от&nbsp;обследования до&nbsp;запуска: план, сроки, стенд, связь с&nbsp;заказчиком. Отвечаете за&nbsp;стыки между направлениями.</p>
+        <div class="job__acts">
+          <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="career" data-message="Отклик на вакансию: Руководитель проектов" data-vacancy="Руководитель проектов"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Откликнуться</button>
+          <button class="btn btn--glass btn--sm job__more" type="button" aria-expanded="false" aria-controls="job-3-d"><span>Задачи и&nbsp;условия</span><i class="job__x" aria-hidden="true"></i></button>
+        </div>
+        <div class="job__d" id="job-3-d" inert>
+          <div class="job__dw">
+            <div class="job__col job__col--do"><h4><i aria-hidden="true"></i>Что делать</h4><ul><li>Проводите обследование вместе с&nbsp;инженерами и&nbsp;собираете требования.</li><li>Держите план и&nbsp;сроки, заранее видите риски.</li><li>Организуете испытания на&nbsp;стенде и&nbsp;запуск у&nbsp;заказчика.</li><li>Остаётесь на&nbsp;связи с&nbsp;заказчиком на&nbsp;каждом этапе.</li></ul></div>
+            <div class="job__col job__col--need"><h4><i aria-hidden="true"></i>Что важно</h4><ul><li>Опыт ведения ИТ‑ или инженерных проектов до&nbsp;запуска.</li><li>Понимаете, как связаны железо, программы и&nbsp;данные.</li><li>Пишете коротко и&nbsp;понятно.</li></ul></div>
+            <div class="job__col job__col--give"><h4><i aria-hidden="true"></i>Что предлагаем</h4><ul><li>Проекты целиком: от&nbsp;платы до&nbsp;модели ИИ.</li><li>Все роли спектра в&nbsp;одной команде.</li><li>Стенд для проверки до&nbsp;выезда к&nbsp;заказчику.</li><li><span class="ph" title="Заглушка: оформление, оплата, график, город">Условия работы уточняются</span></li></ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="jobs__empty" data-in hidden>
+      <div class="radar" aria-hidden="true"><i></i><i></i><i></i><svg class="spark"><use href="#i-spark"/></svg></div>
+      <div class="jobs__etext">
+        <h3>Сейчас открытых вакансий нет</h3>
+        <p>Пришлите резюме&nbsp;— сохраним и&nbsp;напишем, когда появится подходящая роль.</p>
+      </div>
+      <button class="btn" type="button" data-modal-open="contact" data-topic="career" data-message="Хочу в команду ПКБ&nbsp;БЛИК+. Резюме: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить резюме</button>
+    </div>
+    <!-- /wp:part -->
+  </section>
+
   <!-- Отбор: световые ступени -->
   <section class="sec sec--alt wrap" id="hiring" aria-labelledby="hr-t">
     <div class="shead">
@@ -328,31 +413,6 @@
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Вакансии: пример формата и пустое состояние -->
-  <section class="sec sec--tight wrap" id="jobs" aria-labelledby="jb-t">
-    <div class="shead">
-      <div>
-        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Открытые вакансии</p>
-        <h2 class="h2" id="jb-t" data-split>Вакансии</h2>
-      </div>
-      <p class="lead" data-in>Список уточняется. Ниже&nbsp;— пример того, как будут выглядеть вакансии.</p>
-    </div>
-    <p class="vac__tag" data-in><span>Пример формата</span>строки ниже&nbsp;— не&nbsp;реальные вакансии</p>
-    <div class="rows vac" data-stagger>
-      <a class="row" href="#join" data-role="r3" data-in style="--beam: var(--c1)"><span class="row__n">01</span><h3><span class="ph" title="Заглушка: название вакансии (пример формата, не реальная вакансия)">Инженер АСУ&nbsp;ТП</span></h3><p class="vac__meta"><span>Устройства и&nbsp;производство</span><span class="ph" title="Заглушка: город и формат работы">город · формат</span><span class="ph" title="Заглушка: условия">условия</span></p><span class="arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-ur"/></svg></span></a>
-      <a class="row" href="#join" data-role="r5" data-in style="--beam: var(--c2)"><span class="row__n">02</span><h3><span class="ph" title="Заглушка: название вакансии (пример формата, не реальная вакансия)">Бэкенд‑разработчик</span></h3><p class="vac__meta"><span>Бизнес и&nbsp;разработка</span><span class="ph" title="Заглушка: город и формат работы">город · формат</span><span class="ph" title="Заглушка: условия">условия</span></p><span class="arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-ur"/></svg></span></a>
-      <a class="row" href="#join" data-role="r9" data-in style="--beam: var(--c3)"><span class="row__n">03</span><h3><span class="ph" title="Заглушка: название вакансии (пример формата, не реальная вакансия)">ML‑инженер</span></h3><p class="vac__meta"><span>Данные и&nbsp;ИИ</span><span class="ph" title="Заглушка: город и формат работы">город · формат</span><span class="ph" title="Заглушка: условия">условия</span></p><span class="arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-ur"/></svg></span></a>
-    </div>
-    <div class="vac__empty" data-in>
-      <div class="radar" aria-hidden="true"><i></i><i></i><i></i><svg class="spark"><use href="#i-spark"/></svg></div>
-      <div class="vac__etext">
-        <h3>Нет подходящей? Напишите нам</h3>
-        <p>Расскажите, чем занимаетесь и&nbsp;что хотите делать. Резюме можно приложить ссылкой.</p>
-      </div>
-      <button class="btn" type="button" data-modal-open="contact" data-topic="other" data-message="Хочу в команду ПКБ&nbsp;БЛИК+: …"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Написать нам</button>
     </div>
   </section>
 
@@ -418,7 +478,7 @@
   <div class="ftr__bottom">
     <span>© <span data-year>2026</span> ПКБ&nbsp;БЛИК+</span>
     <a href="privacy.html">Политика обработки персональных данных</a>
-    <span>Прототип: тексты — черновики</span>
+    <span data-proto>Прототип: тексты — черновики</span>
   </div>
   <div class="ftr__word" aria-hidden="true" data-reveal>ПКБ&nbsp;БЛИК+</div>
 </footer>

@@ -1,4 +1,4 @@
-/* Карьера: пропуск в команду, спектр ролей (тюнер), ступени отбора, обмен, вакансии, отклик */
+/* Карьера: пропуск в команду, спектр ролей (тюнер), открытые вакансии, ступени отбора, обмен, отклик */
 
 /* ---------- Первый экран: пропуск ---------- */
 .cr-hero::before { background: radial-gradient(closest-side, rgb(var(--c3) / 13%), rgb(var(--c1) / 8%) 45%, transparent 70%); }
@@ -140,22 +140,74 @@
 @keyframes crFlowR { from { transform: translateX(0); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translateX(15.2rem); opacity: 0; } }
 @keyframes crFlowL { from { transform: translateX(15.4rem); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
 
-/* ---------- Вакансии ---------- */
-.vac__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-bottom: 2.4rem; font-size: 1.4rem; color: var(--muted); }
-.vac__tag span { padding: .5rem 1.2rem; border-radius: 10rem; border: 1px dashed rgb(180 240 106 / 55%); font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
-.vac .row { grid-template-columns: 8rem minmax(0, 5fr) minmax(0, 6fr) auto; }
-.vac .row h3 { font-size: 2.8rem; }
-.vac .row h3 .ph { border-bottom-width: 1px; }
-.vac__meta { display: flex; flex-wrap: wrap; gap: .8rem 2rem; font-size: 1.5rem; }
-.vac__meta > span:first-child { color: rgb(var(--beam)); }
-.vac__empty { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4rem; margin-top: 4.8rem; padding: 4rem 4.8rem; border-radius: var(--r); overflow: hidden;
-  background: radial-gradient(60rem 100% at 0% 50%, rgb(97 178 57 / 14%), transparent 60%), var(--panel); border: 1px solid rgb(180 240 106 / 20%); }
-.vac__etext h3 { font: 300 3.2rem/1.1 var(--display); letter-spacing: -.04em; }
-.vac__etext p { margin-top: 1.2rem; max-width: 56rem; color: var(--muted); }
+/* ---------- Открытые вакансии ---------- */
+/* число в первом экране: «живая» точка-сигнал; 0 — точка гаснет */
+.cr-count { display: inline-flex; align-items: center; gap: .9rem; color: var(--text); transition: color .3s; }
+.cr-count i { position: relative; width: .7rem; height: .7rem; flex: none; border-radius: 50%; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
+.cr-count i::after { content: ""; position: absolute; inset: -.5rem; border-radius: 50%; border: 1px solid rgb(180 240 106 / 55%); animation: crPing 2.8s var(--ease) infinite; }
+.cr-count:hover { color: var(--lime); }
+.cr-count--none { color: var(--muted); }
+.cr-count--none i { background: var(--dim); box-shadow: none; }
+.cr-count--none i::after { display: none; }
+
+/* карточка вакансии «настроена» на частоту своей группы: свет сверху стоит там же, где группа на спектре ролей */
+.jobs { display: grid; gap: 1.2rem; }
+.job { --jx: 50%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "top top" "name sum" "name acts" "det det"; column-gap: 6.4rem; padding: 3.2rem 4rem 3.6rem; }
+.job[data-group="g1"] { --jx: 16%; } .job[data-group="g2"] { --jx: 50%; } .job[data-group="g3"] { --jx: 84%; }
+.job__tune { position: absolute; inset: 0 0 auto; z-index: -1; height: 26rem; pointer-events: none; }
+/* свечение под линией: ярче при наведении и в раскрытой карточке */
+.job__tune::after { content: ""; position: absolute; inset: 0; opacity: .6; transition: opacity .6s ease; background: radial-gradient(34% 100% at var(--jx) 0, rgb(var(--beam) / 14%), transparent 70%); }
+.job:hover .job__tune::after, .job.is-open .job__tune::after { opacity: 1; }
+/* линия-частота: разгорается от своей точки спектра при появлении карточки */
+.job__tune::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; transform: scaleX(0); transform-origin: var(--jx) 0; transition: transform 1.6s var(--ease) .35s;
+  background: linear-gradient(90deg, transparent calc(var(--jx) - 30%), rgb(var(--beam)) var(--jx), transparent calc(var(--jx) + 30%)); filter: drop-shadow(0 0 .5rem rgb(var(--beam))); }
+.job.on .job__tune::before { transform: none; }
+/* сквозные роли: пунктир «несущей», как на шкале ролей; через весь спектр — весь спектр */
+.job[data-group="g4"] .job__tune::before { left: var(--r); right: var(--r); height: 1px; filter: none; background: repeating-linear-gradient(90deg, rgb(var(--c4) / 70%) 0 .6rem, transparent .6rem 1.2rem); }
+.job[data-group="all"] .job__tune::after { background: radial-gradient(70% 100% at 50% 0, rgb(var(--c2) / 10%), transparent 70%); }
+.job[data-group="all"] .job__tune::before { left: var(--r); right: var(--r); height: 1px; filter: none; background: linear-gradient(90deg, rgb(var(--c1)), rgb(var(--c2)) 50%, rgb(var(--c3))); box-shadow: 0 0 1.2rem rgb(97 178 57 / 45%); }
+
+.job__top { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 2rem; }
+.job__grp { display: inline-flex; align-items: center; gap: 1rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--beam)); }
+.job__grp i { width: .8rem; height: .8rem; flex: none; border-radius: 50%; background: rgb(var(--beam)); box-shadow: 0 0 1rem rgb(var(--beam)); }
+.job[data-group="all"] .job__grp i { width: 2.4rem; height: .4rem; border-radius: 1rem; background: linear-gradient(90deg, rgb(var(--c1)), rgb(var(--c2)), rgb(var(--c3))); box-shadow: 0 0 1rem rgb(97 178 57 / 60%); }
+.job__ex { padding: .4rem 1.1rem; border-radius: 10rem; border: 1px dashed rgb(180 240 106 / 55%); font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+.job__name { grid-area: name; }
+.job__t { font: 300 3.6rem/1.08 var(--display); letter-spacing: -.045em; }
+.job__meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.job__meta li { padding: .6rem 1.3rem; border-radius: 10rem; background: var(--panel-2); font-size: 1.35rem; line-height: 1.3; color: var(--muted); }
+.job__meta .job__pay { color: var(--text); box-shadow: inset 0 0 0 1px rgb(var(--beam) / 30%); }
+.job__sum { grid-area: sum; align-self: start; max-width: 64rem; color: var(--muted); }
+.job__acts { grid-area: acts; align-self: end; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; }
+.job__more { gap: 1.4rem; }
+.job__x { position: relative; width: 1.2rem; height: 1.2rem; flex: none; transition: transform .6s var(--ease); }
+.job__x::before, .job__x::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -.75px; border-radius: 1px; background: currentColor; }
+.job__x::after { transform: rotate(90deg); }
+.job.is-open .job__x { transform: rotate(135deg); }
+.job.is-open .job__more { box-shadow: inset 0 0 0 1px rgb(var(--beam) / 55%); }
+/* подробности: высота 0fr → 1fr, свёрнутое недоступно с клавиатуры (inert) */
+.job__d { grid-area: det; display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .7s var(--ease), opacity .45s ease, visibility 0s .7s; }
+.job.is-open .job__d { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+.job__dw { min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4rem; }
+/* три канала: задачи — цвет группы, «что важно» идёт от вас (зелёный), «что предлагаем» — от нас (белый) */
+.job__col { --jc: var(--beam); margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid rgb(var(--jc) / 28%); }
+.job__col--need { --jc: var(--c1); }
+.job__col--give { --jc: 255 255 255; }
+.job__col h4 { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; font-size: 1.2rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.job__col h4 i { width: 2.4rem; height: 2px; flex: none; border-radius: 2px; background: rgb(var(--jc)); box-shadow: 0 0 .8rem rgb(var(--jc)); }
+.job__col li { position: relative; padding-left: 2rem; font-size: 1.6rem; color: var(--muted); }
+.job__col li + li { margin-top: 1rem; }
+.job__col li::before { content: ""; position: absolute; left: .2rem; top: 1.05rem; width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--jc)); box-shadow: 0 0 .6rem rgb(var(--jc) / 70%); }
+
+/* пустое состояние: «слушаем эфир» — спокойная карточка с отправкой резюме */
+.jobs__empty { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4rem; padding: 4rem 4.8rem; border-radius: var(--r); overflow: hidden;
+  background: radial-gradient(60rem 100% at 0% 50%, rgb(97 178 57 / 10%), transparent 60%), var(--panel); border: 1px dashed rgb(180 240 106 / 28%); }
+.jobs__etext h3 { font: 300 3.2rem/1.1 var(--display); letter-spacing: -.04em; }
+.jobs__etext p { margin-top: 1.2rem; max-width: 56rem; color: var(--muted); }
 .radar { position: relative; display: grid; place-items: center; width: 12rem; height: 12rem; }
-.radar i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgb(180 240 106 / 45%); animation: crPing 3.6s var(--ease) infinite; }
-.radar i:nth-child(2) { animation-delay: 1.2s; } .radar i:nth-child(3) { animation-delay: 2.4s; }
-.radar .spark { width: 3.6rem; height: 3.6rem; color: #fff; filter: drop-shadow(0 0 1rem var(--lime)); }
+.radar i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgb(180 240 106 / 35%); animation: crPing 4.8s var(--ease) infinite; }
+.radar i:nth-child(2) { animation-delay: 1.6s; } .radar i:nth-child(3) { animation-delay: 3.2s; }
+.radar .spark { width: 3.2rem; height: 3.2rem; color: #fff; filter: drop-shadow(0 0 1rem var(--lime)); animation: twinkle 4s ease-in-out infinite; }
 
 /* ---------- Отклик ---------- */
 .join { position: relative; padding: 14rem var(--pad) 16rem; text-align: center; overflow: hidden; isolation: isolate; }
@@ -213,9 +265,15 @@
   @keyframes crFlowR { from { transform: translateX(0); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translateX(5.2rem); opacity: 0; } }
   @keyframes crFlowL { from { transform: translateX(5.4rem); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
 
-  .vac .row { grid-template-columns: 5rem 1fr auto; }
-  .vac__empty { grid-template-columns: auto 1fr; gap: 2.4rem 3.2rem; padding: 3.2rem; }
-  .vac__empty .btn { grid-column: 1 / -1; justify-self: start; }
+  .job { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "name" "sum" "acts" "det"; padding: 3.2rem; }
+  .job[data-group="g1"] { --jx: 22%; } .job[data-group="g3"] { --jx: 78%; }
+  .job__t { font-size: 3.2rem; }
+  .job__sum { margin-top: 2rem; }
+  .job__dw { grid-template-columns: minmax(0, 1fr); }
+  .job__col { margin-top: 2.8rem; padding-top: 2rem; }
+  .job__col + .job__col { margin-top: 2.4rem; }
+  .jobs__empty { grid-template-columns: auto 1fr; gap: 2.4rem 3.2rem; padding: 3.2rem; }
+  .jobs__empty .btn { grid-column: 1 / -1; justify-self: start; }
   .join h2 { font-size: 5.6rem; }
 }
 @media (max-width: 640px) {
@@ -241,13 +299,20 @@
   .xchg__title::before { content: ""; width: 2.4rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); flex: none; }
   .xchg__col--we .xchg__title::before { background: #fff; box-shadow: 0 0 .8rem #fff; }
 
-  .vac .row { grid-template-columns: 1fr auto; }
-  .vac .row h3 { font-size: 2.2rem; }
-  .vac__meta { font-size: 1.4rem; gap: .4rem 1.6rem; }
-  .vac__empty { grid-template-columns: 1fr; padding: 2.8rem 2.4rem; text-align: left; }
+  .job { padding: 2.4rem 2rem 2.4rem; }
+  .job__top { margin-bottom: 1.6rem; }
+  .job__t { font-size: 2.6rem; }
+  .job__meta { margin-top: 1.6rem; }
+  .job__meta li { font-size: 1.3rem; padding: .5rem 1.1rem; }
+  .job__sum { margin-top: 1.6rem; font-size: 1.6rem; }
+  .job__acts { flex-direction: column; margin-top: 2rem; }
+  .job__acts .btn { width: 100%; }
+  .job__more { justify-content: space-between; padding-inline: 2rem 2.2rem; }
+  .job__col li { font-size: 1.5rem; }
+  .jobs__empty { grid-template-columns: 1fr; padding: 2.8rem 2.4rem; text-align: left; }
   .radar { width: 8rem; height: 8rem; }
-  .vac__etext h3 { font-size: 2.6rem; }
-  .vac__empty .btn { width: 100%; }
+  .jobs__etext h3 { font-size: 2.6rem; }
+  .jobs__empty .btn { width: 100%; }
   .join { padding-block: 9.6rem; }
   .join h2 { font-size: 3.8rem; }
   .join__lead { font-size: 1.7rem; }
@@ -260,4 +325,7 @@
   .stair:last-child .stair__sp { opacity: 1; }
   .arc { stroke-dashoffset: 0; } .arc-pulse { display: none; }
   .xw i { display: none; }
+  .job__tune::before { transform: none; }
+  .cr-count i::after { display: none; }
+  .radar i { animation: none; opacity: .5; } .radar i:nth-child(2) { inset: 1.6rem; } .radar i:nth-child(3) { display: none; }
 }
