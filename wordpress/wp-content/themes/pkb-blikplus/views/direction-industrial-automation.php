@@ -261,8 +261,8 @@
         </div>
         <div class="dwhy">
           <div class="dwhy__nums" data-stagger>
-            <div data-in><b><span class="ph" title="Заглушка: число проектов автоматизации у инженеров команды"><?php blik_t( 'why.span-2002' ); ?></span></b><p><?php blik_t( 'why.p-a874' ); ?></p></div>
-            <div data-in><b><span class="ph" title="Заглушка: средний опыт в промышленных проектах, лет"><?php blik_t( 'why.span-2002-2' ); ?></span></b><p><?php blik_t( 'why.p-99ce' ); ?></p></div>
+            <div data-in><b><?php blik_t( 'why.b-2002' ); ?></b><p><?php blik_t( 'why.p-a874' ); ?></p></div>
+            <div data-in><b><?php blik_t( 'why.b-2002-2' ); ?></b><p><?php blik_t( 'why.p-99ce' ); ?></p></div>
           </div>
           <ul class="dwhy__list" data-stagger>
             <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3><?php blik_t( 'why.h3-5dfa' ); ?></h3><p><?php blik_t( 'why.p-7bc4' ); ?></p></div></li>

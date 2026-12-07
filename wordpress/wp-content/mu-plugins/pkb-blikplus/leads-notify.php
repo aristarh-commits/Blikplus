@@ -90,7 +90,9 @@ function blik_notify_email( array $lead ): array {
 		$add( 'Почта', '<a href="mailto:' . esc_attr( $lead['email'] ) . '" style="color:#3d7a1f">' . esc_html( $lead['email'] ) . '</a>' );
 	}
 	$add( 'Тема', esc_html( $lead['topic_label'] ) );
-	$add( 'Вакансия', esc_html( $lead['vacancy'] ) );
+	if ( 'career' !== $lead['topic'] ) {
+		$add( 'Вакансия', esc_html( $lead['vacancy'] ) );
+	}
 	if ( '' !== $lead['message'] ) {
 		$add( 'Сообщение', nl2br( esc_html( $lead['message'] ) ) );
 	}
@@ -162,7 +164,7 @@ function blik_tg_send( string $token, string $chat, string $html ): array {
 	}
 	return array(
 		'ok'      => false,
-		'message' => 'HTTP ' . $code . ( isset( $json['description'] ) ? ': ' . sanitize_text_field( (string) $json['description'] ) : '' ),
+		'message' => 'Telegram не принял сообщение (HTTP ' . $code . ')' . ( isset( $json['description'] ) ? ': ' . sanitize_text_field( (string) $json['description'] ) : '' ),
 	);
 }
 
@@ -183,7 +185,7 @@ function blik_notify_telegram( array $lead ): ?array {
 	if ( '' !== $lead['email'] ) {
 		$lines[] = '✉️ ' . $e( $lead['email'] );
 	}
-	if ( '' !== $lead['vacancy'] ) {
+	if ( '' !== $lead['vacancy'] && 'career' !== $lead['topic'] ) {
 		$lines[] = '💼 ' . $e( $lead['vacancy'] );
 	}
 	if ( '' !== $lead['message'] ) {
@@ -193,7 +195,7 @@ function blik_notify_telegram( array $lead ): ?array {
 	if ( '' !== $lead['page'] ) {
 		$foot[] = 'со страницы ' . $e( urldecode( $lead['page'] ) );
 	}
-	$foot[]  = '<a href="' . esc_url( blik_lead_admin_url( (int) $lead['id'] ) ) . '">открыть в админке</a>';
+	$foot[]  = '<a href="' . htmlspecialchars( esc_url_raw( blik_lead_admin_url( (int) $lead['id'] ) ), ENT_QUOTES, 'UTF-8' ) . '">открыть в админке</a>';
 	$lines[] = "\n" . implode( ' · ', $foot );
 
 	return blik_tg_send( $token, $chat, implode( "\n", $lines ) );

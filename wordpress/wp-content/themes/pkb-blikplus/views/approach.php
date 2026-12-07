@@ -388,7 +388,7 @@
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-4aa0' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><span class="ph" title="Заглушка: уточнить у заказчика порядок передачи прав на код и документацию"><?php blik_t( 'faq.span-f828' ); ?></span></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-f828' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-618c' ); ?><span class="x" aria-hidden="true"></span></button>

@@ -678,10 +678,10 @@ return [
           'default' => 'Цифры <em>сходятся</em> от линии до учёта',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: число внедрений MES и систем учёта выпуска у инженеров команды">XX</span>',
         ],
         [
           'key' => 'why.p-69f1',
@@ -690,10 +690,10 @@ return [
           'default' => 'внедрений систем учёта производства у инженеров команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт инженеров в производственных системах, лет">XX</span>',
         ],
         [
           'key' => 'why.p-a2e5',

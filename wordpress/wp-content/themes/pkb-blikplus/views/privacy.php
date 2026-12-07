@@ -54,8 +54,8 @@
       </div>
     </div>
     <div class="phero__foot" data-in="fade">
-      <div><b><?php blik_t( 'pv-t.b-b4ae' ); ?></b><span class="ph" title="Заглушка: дата редакции политики"><?php blik_t( 'pv-t.span-666a' ); ?></span></div>
-      <div><b><?php blik_t( 'pv-t.b-839e' ); ?></b><span class="ph" title="Заглушка: полное наименование оператора персональных данных"><?php blik_t( 'pv-t.span-203e' ); ?></span></div>
+      <div><?php blik_t( 'pv-t.div-c0a7' ); ?></div>
+      <div><?php blik_t( 'pv-t.div-dddb' ); ?></div>
       <div><b><?php blik_t( 'pv-t.b-c599' ); ?></b><a href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>"><?php echo esc_html( blik_opt( 'email' ) ); ?></a></div>
     </div>
   </section>
@@ -85,10 +85,10 @@
           <div class="prose">
             <p class="pv-what"><?php blik_t( 'general.p-b3dc' ); ?></p>
             <dl class="pv-facts">
-              <div><dt><?php blik_t( 'general.dt-839e' ); ?></dt><dd><span class="ph" title="Заглушка: полное наименование юрлица"><?php blik_t( 'general.span-23f9' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'general.dt-6e89' ); ?></dt><dd><span class="ph" title="Заглушка: ИНН оператора"><?php blik_t( 'general.span-1c17' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'general.dt-dffe' ); ?></dt><dd><span class="ph" title="Заглушка: ОГРН оператора"><?php blik_t( 'general.span-1734' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'general.dt-8db4' ); ?></dt><dd><span class="ph" title="Заглушка: юридический адрес оператора"><?php blik_t( 'general.span-63e2' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 'general.dt-839e' ); ?></dt><dd><?php blik_t( 'general.dd-23f9' ); ?></dd></div>
+              <div><dt><?php blik_t( 'general.dt-6e89' ); ?></dt><dd><?php blik_t( 'general.dd-1c17' ); ?></dd></div>
+              <div><dt><?php blik_t( 'general.dt-dffe' ); ?></dt><dd><?php blik_t( 'general.dd-1734' ); ?></dd></div>
+              <div><dt><?php blik_t( 'general.dt-8db4' ); ?></dt><dd><?php blik_t( 'general.dd-63e2' ); ?></dd></div>
             </dl>
             <p><?php blik_t( 'general.p-f219' ); ?></p>
           </div>
@@ -134,9 +134,9 @@
           <div class="prose">
             <p class="pv-what"><?php blik_t( 'storage.p-214c' ); ?></p>
             <dl class="pv-facts">
-              <div><dt><?php blik_t( 'storage.dt-c844' ); ?></dt><dd><span class="ph" title="Заглушка: срок хранения данных заявки"><?php blik_t( 'storage.span-8550' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'storage.dt-a73f' ); ?></dt><dd><span class="ph" title="Заглушка: удаление или обезличивание, порядок"><?php blik_t( 'storage.span-513c' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'storage.dt-e8aa' ); ?></dt><dd><span class="ph" title="Заглушка: почтовый ящик, CRM, сервер — уточнить"><?php blik_t( 'storage.span-535e' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 'storage.dt-c844' ); ?></dt><dd><?php blik_t( 'storage.dd-8550' ); ?></dd></div>
+              <div><dt><?php blik_t( 'storage.dt-a73f' ); ?></dt><dd><?php blik_t( 'storage.dd-513c' ); ?></dd></div>
+              <div><dt><?php blik_t( 'storage.dt-e8aa' ); ?></dt><dd><?php blik_t( 'storage.dd-535e' ); ?></dd></div>
             </dl>
           </div>
         </section>
@@ -146,8 +146,8 @@
           <div class="prose">
             <p class="pv-what"><?php blik_t( 'transfer.p-8195' ); ?></p>
             <dl class="pv-facts">
-              <div><dt><?php blik_t( 'transfer.dt-4a0e' ); ?></dt><dd><span class="ph" title="Заглушка: список сервисов и организаций, которым передаются данные"><?php blik_t( 'transfer.span-0753' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'transfer.dt-6599' ); ?></dt><dd><span class="ph" title="Заглушка: есть ли трансграничная передача данных"><?php blik_t( 'transfer.span-535e' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 'transfer.dt-4a0e' ); ?></dt><dd><?php blik_t( 'transfer.dd-0753' ); ?></dd></div>
+              <div><dt><?php blik_t( 'transfer.dt-6599' ); ?></dt><dd><?php blik_t( 'transfer.dd-535e' ); ?></dd></div>
             </dl>
           </div>
         </section>
@@ -186,8 +186,8 @@
             <p class="pv-what"><?php blik_t( 'contacts.p-990d' ); ?></p>
             <a class="pv-mail" href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><?php echo esc_html( blik_opt( 'email' ) ); ?></span></a>
             <dl class="pv-facts">
-              <div><dt><?php blik_t( 'contacts.dt-b947' ); ?></dt><dd><span class="ph" title="Заглушка: ФИО и должность ответственного за обработку персональных данных"><?php blik_t( 'contacts.span-472d' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'contacts.dt-62c7' ); ?></dt><dd><span class="ph" title="Заглушка: почтовый адрес для письменных запросов"><?php blik_t( 'contacts.span-63e2' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 'contacts.dt-b947' ); ?></dt><dd><?php blik_t( 'contacts.dd-472d' ); ?></dd></div>
+              <div><dt><?php blik_t( 'contacts.dt-62c7' ); ?></dt><dd><?php blik_t( 'contacts.dd-63e2' ); ?></dd></div>
             </dl>
           </div>
         </section>
@@ -197,8 +197,8 @@
           <div class="prose">
             <p class="pv-what"><?php blik_t( 'revision.p-5375' ); ?></p>
             <dl class="pv-facts">
-              <div><dt><?php blik_t( 'revision.dt-9a5d' ); ?></dt><dd><span class="ph" title="Заглушка: дата редакции политики"><?php blik_t( 'revision.span-666a' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 'revision.dt-6263' ); ?></dt><dd><span class="ph" title="Заглушка: ссылки на предыдущие редакции, если они будут"><?php blik_t( 'revision.span-ced0' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 'revision.dt-9a5d' ); ?></dt><dd><?php blik_t( 'revision.dd-666a' ); ?></dd></div>
+              <div><dt><?php blik_t( 'revision.dt-6263' ); ?></dt><dd><?php blik_t( 'revision.dd-ced0' ); ?></dd></div>
             </dl>
           </div>
         </section>

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function () {
-		if ( ! wp_next_scheduled( 'blik_leads_retention' ) ) {
+		if ( ! wp_installing() && ! wp_next_scheduled( 'blik_leads_retention' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'blik_leads_retention' );
 		}
 	}
@@ -106,7 +106,7 @@ add_filter(
 						),
 						array(
 							'name'  => 'Тема',
-							'value' => $l['topic_label'],
+							'value' => $l['topic_name'],
 						),
 						array(
 							'name'  => 'Вакансия',

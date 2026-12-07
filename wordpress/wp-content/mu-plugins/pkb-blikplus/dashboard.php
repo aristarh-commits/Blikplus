@@ -54,7 +54,7 @@ function blik_dashboard_start(): void {
 		$tiles[] = blik_dashboard_tile( admin_url( 'edit.php?post_type=blik_case' ), 'dashicons-portfolio', 'Проекты', 'Карточки на странице «Проекты»: ' . $cases . ' ' . blik_plural( $cases, 'опубликован', 'опубликовано', 'опубликовано' ) );
 		$tiles[] = blik_dashboard_tile( admin_url( 'edit.php?post_type=blik_vacancy' ), 'dashicons-id-alt', 'Вакансии', $vacs ? 'На странице «Карьера»: ' . $vacs : 'Пока нет — на сайте показан пример формата' );
 	}
-	if ( current_user_can( 'edit_theme_options' ) ) {
+	if ( current_user_can( 'edit_pages' ) ) {
 		$tiles[] = blik_dashboard_tile( admin_url( 'admin.php?page=blik-globals' ), 'dashicons-align-wide', 'Общие блоки', 'Шапка, меню, подвал, форма заявки, страница 404' );
 	}
 	if ( current_user_can( 'edit_pages' ) ) {
@@ -91,6 +91,15 @@ add_filter(
 	}
 );
 
+// «Консоль → Обновления» не нужна: ядро и тема обновляются вместе с образом Docker (см. security.php)
+add_action(
+	'admin_menu',
+	static function () {
+		remove_submenu_page( 'index.php', 'update-core.php' );
+	},
+	999
+);
+
 add_action(
 	'admin_bar_menu',
 	static function ( WP_Admin_Bar $bar ) {
@@ -103,3 +112,9 @@ add_filter(
 	'admin_footer_text',
 	static fn() => '<span class="blik-footer">ПКБ&nbsp;БЛИК+ · управление сайтом</span>'
 );
+
+// заголовок вкладки браузера: «Заявки ‹ ПКБ БЛИК+», без «— WordPress»
+$blik_strip_wp_title = static fn( $title ) => preg_replace( '/\s*(?:&#8212;|&mdash;|—)\s*WordPress\s*$/u', '', (string) $title ) ?? $title;
+add_filter( 'admin_title', $blik_strip_wp_title );
+add_filter( 'login_title', $blik_strip_wp_title );
+unset( $blik_strip_wp_title );

@@ -274,6 +274,16 @@ function blik_client_ip(): string {
 	return filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '0.0.0.0';
 }
 
+/**
+ * Адрес из частной или служебной сети. Так бывает, когда посетитель пришёл по IPv6, а сеть Docker —
+ * только IPv4: docker-proxy подменяет адрес шлюзом (172.16/12, 10/8, 192.168/16), и все такие
+ * посетители выглядят одним IP. Для них лимиты мягче, чтобы не блокировать всех разом.
+ */
+function blik_ip_is_shared( ?string $ip = null ): bool {
+	$ip = $ip ?? blik_client_ip();
+	return false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+}
+
 /** Необратимый отпечаток IP (для лимитов и мета ip_hash; сам адрес не храним). */
 function blik_ip_hash( ?string $ip = null ): string {
 	return substr( hash( 'sha256', ( $ip ?? blik_client_ip() ) . wp_salt( 'nonce' ) ), 0, 32 );

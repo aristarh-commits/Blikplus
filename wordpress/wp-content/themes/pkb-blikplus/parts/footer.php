@@ -64,7 +64,7 @@
       <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span><?php blik_t( 'modal.span-03c0', '_global' ); ?></span></label>
       <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'modal.span-d6e2', '_global' ); ?></span></label>
       <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead"><?php blik_t( 'modal.span-79bf', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-46bf', '_global' ); ?></span></span><em></em></label>
-      <label class="check"><input type="checkbox" required> <span><?php blik_t( 'modal.span-4b00', '_global' ); ?><a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'modal.a-887c', '_global' ); ?></a></span></label>
+      <label class="check"><input type="checkbox" name="consent" required> <span><?php blik_t( 'modal.span-4b00', '_global' ); ?><a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'modal.a-887c', '_global' ); ?></a></span></label>
       <div class="form__foot"><span class="form__note"><?php blik_t( 'modal.span-7d59', '_global' ); ?></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'modal.button-7d2e', '_global' ); ?></button></div>
     </form>
   </div>

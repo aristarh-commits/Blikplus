@@ -67,10 +67,10 @@ return [
           'default' => 'Отрасль',
         ],
         [
-          'key' => 'ex-t.span-0e03',
-          'label' => 'Подпись',
+          'key' => 'ex-t.dd-0e03',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Отрасль заказчика',
+          'default' => '<span class="ph" title="Заглушка: отрасль заказчика">Отрасль заказчика</span>',
         ],
         [
           'key' => 'ex-t.dt-71e1',
@@ -79,10 +79,10 @@ return [
           'default' => 'Срок',
         ],
         [
-          'key' => 'ex-t.span-8c61',
-          'label' => 'Подпись',
+          'key' => 'ex-t.dd-8c61',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'X месяцев',
+          'default' => '<span class="ph" title="Заглушка: срок проекта">X месяцев</span>',
         ],
         [
           'key' => 'ex-t.dt-01dd',
@@ -451,10 +451,10 @@ return [
           'default' => 'Результат',
         ],
         [
-          'key' => 'result.span-2002',
+          'key' => 'result.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: время на сводку смены после внедрения — подтверждает заказчик">XX</span>',
         ],
         [
           'key' => 'result.p-1525',
@@ -463,10 +463,10 @@ return [
           'default' => 'минут на сводку смены вместо <span class="ph" title="Заглушка: время до внедрения">XX</span>',
         ],
         [
-          'key' => 'result.span-75d8',
+          'key' => 'result.b-75d8',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX%',
+          'default' => '<span class="ph" title="Заглушка: доля смен без ручных правок — подтверждает заказчик">XX%</span>',
         ],
         [
           'key' => 'result.p-2e1a',
@@ -475,10 +475,10 @@ return [
           'default' => 'смен закрыто без ручных правок',
         ],
         [
-          'key' => 'result.span-c032',
+          'key' => 'result.b-c032',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'X',
+          'default' => '<span class="ph" title="Заглушка: сколько ручных переносов осталось">X</span>',
         ],
         [
           'key' => 'result.p-9e4c',
@@ -517,22 +517,16 @@ return [
           'default' => 'Отзыв',
         ],
         [
-          'key' => 'review.span-d550',
-          'label' => 'Подпись',
+          'key' => 'review.p-d550',
+          'label' => 'Текст',
           'multiline' => true,
-          'default' => 'Здесь будет отзыв заказчика: что изменилось в работе смены. Текст и подпись — после согласования.',
+          'default' => '<span class="ph" title="Заглушка: текст отзыва — после согласования с заказчиком">Здесь будет отзыв заказчика: что изменилось в работе смены. Текст и подпись — после согласования.</span>',
         ],
         [
-          'key' => 'review.span-289f',
+          'key' => 'review.span-4ab6',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'Имя Фамилия',
-        ],
-        [
-          'key' => 'review.span-0d0c',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => 'Должность, компания',
+          'default' => '<b><span class="ph" title="Заглушка: имя и фамилия">Имя Фамилия</span></b><span class="ph" title="Заглушка: должность и компания">Должность, компания</span>',
         ],
       ],
     ],

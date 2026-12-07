@@ -636,10 +636,10 @@ return [
           'default' => 'Советуем то, что умеем <em>внедрять</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: число обследований и ИТ‑стратегий у консультантов команды">XX</span>',
         ],
         [
           'key' => 'why.p-d89a',
@@ -648,10 +648,10 @@ return [
           'default' => 'обследований и ИТ‑стратегий у консультантов команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт консультантов в ИТ‑проектах, лет">XX</span>',
         ],
         [
           'key' => 'why.p-2a49',

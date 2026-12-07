@@ -732,10 +732,10 @@ return [
           'default' => 'Копии, которые <em>восста­навливаются</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько площадок и серверов сопровождают инженеры команды">XX</span>',
         ],
         [
           'key' => 'why.p-3e78',
@@ -744,10 +744,10 @@ return [
           'default' => 'площадок и серверов на сопровождении у инженеров команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт инженеров в ИТ‑инфраструктуре, лет">XX</span>',
         ],
         [
           'key' => 'why.p-34d7',

@@ -134,8 +134,8 @@
     <div class="nums" data-stagger>
       <div class="num" data-in><b data-count><?php blik_t( 'about.b-0ade' ); ?></b><p><?php blik_t( 'about.p-3352' ); ?></p></div>
       <div class="num" data-in><b data-count><?php blik_t( 'about.b-1b64' ); ?></b><p><?php blik_t( 'about.p-e695' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: нужна цифра"><?php blik_t( 'about.span-2002' ); ?></span></b><p><?php blik_t( 'about.p-2284' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: нужна цифра"><?php blik_t( 'about.span-d50f' ); ?></span></b><p><?php blik_t( 'about.p-a201' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'about.b-2002' ); ?></b><p><?php blik_t( 'about.p-2284' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'about.b-d50f' ); ?></b><p><?php blik_t( 'about.p-a201' ); ?></p></div>
     </div>
   </section>
 

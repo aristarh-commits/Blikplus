@@ -33,6 +33,7 @@ function blik_lead_forms(): array {
 		'modal'    => 'Окно заявки',
 		'contacts' => 'Страница «Контакты»',
 		'careers'  => 'Страница «Карьера»',
+		'page'     => 'Форма на странице',
 	);
 }
 
@@ -101,7 +102,11 @@ function blik_lead_get( int $post_id ): array {
 	}
 	$lead['note']        = (string) get_post_meta( $post_id, 'note', true );
 	$lead['date']        = (string) get_post_time( 'U', true, $post_id );
-	$lead['topic_label'] = blik_lead_topics()[ $lead['topic'] ] ?? $lead['topic'];
+	$lead['topic_name']  = blik_lead_topics()[ $lead['topic'] ] ?? $lead['topic'];
+	$lead['topic_label'] = $lead['topic_name'];
+	if ( 'career' === $lead['topic'] && '' !== $lead['vacancy'] ) {
+		$lead['topic_label'] .= ' «' . $lead['vacancy'] . '»';
+	}
 	$lead['phone_human'] = '' !== $lead['phone'] ? blik_phone_format( $lead['phone'] ) : '';
 	$lead['status']      = isset( blik_lead_statuses()[ $lead['status'] ] ) ? $lead['status'] : 'new';
 	return $lead;
@@ -234,13 +239,17 @@ function blik_lead_sanitize( array $in ): array {
 	return array( $data, $errors );
 }
 
-/** Превышен ли лимит заявок с этого IP (и учесть новую, если $count). */
+/**
+ * Превышен ли лимит заявок с этого IP (и учесть новую, если $count): 5 за 10 минут.
+ * Частный адрес (шлюз Docker вместо IPv6-посетителя, см. blik_ip_is_shared) — общий для многих людей, лимит 30.
+ */
 function blik_lead_rate_limited( bool $count = false ): bool {
 	$key   = 'blik_rl_' . blik_ip_hash();
 	$now   = time();
+	$limit = blik_ip_is_shared() ? 30 : 5;
 	$times = get_transient( $key );
 	$times = array_values( array_filter( is_array( $times ) ? $times : array(), static fn( $t ) => is_int( $t ) && $t > $now - 10 * MINUTE_IN_SECONDS ) );
-	if ( count( $times ) >= 5 ) {
+	if ( count( $times ) >= $limit ) {
 		return true;
 	}
 	if ( $count ) {
@@ -311,6 +320,9 @@ function blik_lead_rest_submit( WP_REST_Request $request ): WP_REST_Response {
 /** Сохранить заявку. Возвращает ID записи или 0. */
 function blik_lead_store( array $data ): int {
 	$topic = blik_lead_topics()[ $data['topic'] ] ?? '';
+	if ( 'career' === $data['topic'] && '' !== $data['vacancy'] ) {
+		$topic .= ' «' . $data['vacancy'] . '»';
+	}
 	$title = implode(
 		' — ',
 		array_filter(
@@ -358,6 +370,7 @@ function blik_lead_sample(): array {
 		'email'       => 'test@example.com',
 		'message'     => 'Тестовая заявка из настроек сайта.',
 		'topic'       => 'other',
+		'topic_name'  => blik_lead_topics()['other'],
 		'topic_label' => blik_lead_topics()['other'],
 		'form'        => 'modal',
 		'page'        => '/',

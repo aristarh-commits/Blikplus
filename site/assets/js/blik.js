@@ -309,7 +309,7 @@
     const body = {
       form: f.closest('.modal') ? 'modal' : (f.dataset.formName || 'page'), topic,
       name: v('name'), company: v('company'), phone: v('phone'), email: v('email'), message: v('message'),
-      vacancy: f.dataset.vacancy || '', consent: !!f.querySelector('input[type=checkbox]')?.checked,
+      vacancy: f.dataset.vacancy || '', consent: !!(f.querySelector('input[name=consent]') || f.querySelector('input[type=checkbox]'))?.checked,
       page: location.pathname, hp: v('website'), t: Date.now() - (f._t0 || Date.now()),
     };
     const btn = f.querySelector('[type=submit]');

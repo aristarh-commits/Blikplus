@@ -100,7 +100,8 @@ add_filter(
 		if ( '' !== $cfg['from_name'] ) {
 			return $cfg['from_name'];
 		}
-		return ( 'WordPress' === $name || '' === (string) $name ) ? blik_brand() : $name;
+		// в имени отправителя — обычный пробел: неразрывный в заголовке письма ни к чему
+		return ( 'WordPress' === $name || '' === (string) $name ) ? 'ПКБ БЛИК+' : $name;
 	}
 );
 

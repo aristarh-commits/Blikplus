@@ -45,7 +45,7 @@
               <div class="cell" style="--i:1"><dt><?php blik_t( 'ab-t.dt-4817' ); ?></dt><dd><?php blik_t( 'ab-t.dd-55b9' ); ?></dd></div>
               <div class="cell" style="--i:2"><dt><?php blik_t( 'ab-t.dt-2b10' ); ?></dt><dd>4</dd></div>
               <div class="cell" style="--i:3"><dt><?php blik_t( 'ab-t.dt-3dc6' ); ?></dt><dd><?php blik_t( 'ab-t.dd-bcba' ); ?></dd></div>
-              <div class="cell" style="--i:4"><dt><?php blik_t( 'ab-t.dt-cee8' ); ?></dt><dd><span class="ph" title="Заглушка: год основания подразделения"><?php blik_t( 'ab-t.span-e3a8' ); ?></span></dd></div>
+              <div class="cell" style="--i:4"><dt><?php blik_t( 'ab-t.dt-cee8' ); ?></dt><dd><?php blik_t( 'ab-t.dd-e3a8' ); ?></dd></div>
             </dl>
             <i class="stamp__scan" aria-hidden="true"></i>
           </div>
@@ -213,10 +213,10 @@
     <div class="nums ab-nums" data-stagger>
       <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-0ade' ); ?></b><p><?php blik_t( 'numbers.p-fff7' ); ?></p></div>
       <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-1b64' ); ?></b><p><?php blik_t( 'numbers.p-5666' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: год основания подразделения"><?php blik_t( 'numbers.span-e3a8' ); ?></span></b><p><?php blik_t( 'numbers.p-62b7' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: численность сотрудников"><?php blik_t( 'numbers.span-2002' ); ?></span></b><p><?php blik_t( 'numbers.p-3b12' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: сколько в команде инженеров и разработчиков"><?php blik_t( 'numbers.span-2002-2' ); ?></span></b><p><?php blik_t( 'numbers.p-2284' ); ?></p></div>
-      <div class="num" data-in><b><span class="ph" title="Заглушка: число проектов, запущенных инженерами команды"><?php blik_t( 'numbers.span-2002-3' ); ?></span></b><p><?php blik_t( 'numbers.p-4845' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'numbers.b-e3a8' ); ?></b><p><?php blik_t( 'numbers.p-62b7' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002' ); ?></b><p><?php blik_t( 'numbers.p-3b12' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002-2' ); ?></b><p><?php blik_t( 'numbers.p-2284' ); ?></p></div>
+      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002-3' ); ?></b><p><?php blik_t( 'numbers.p-4845' ); ?></p></div>
     </div>
   </section>
 
@@ -241,7 +241,7 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'lead.p-88d6' ); ?></p>
         <h2 class="h2" id="ld-t" data-split><?php blik_t( 'lead.h2-b4f0' ); ?></h2>
         <p class="chief__role"><?php blik_t( 'lead.p-744b' ); ?></p>
-        <p class="chief__bio" data-in><span class="ph" title="Заглушка: короткая биография руководителя — опыт, чем занимался до ПКБ&nbsp;БЛИК+"><?php blik_t( 'lead.span-7a49' ); ?></span></p>
+        <p class="chief__bio" data-in><?php blik_t( 'lead.p-7a49' ); ?></p>
         <div class="btns" data-in>
           <button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'lead.button-7e37' ); ?></button>
         </div>
@@ -264,13 +264,13 @@
         <table class="req__table">
           <caption class="sr-only"><?php blik_t( 'requisites.caption-1dd4' ); ?></caption>
           <tbody>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-643f' ); ?></th><td><span class="ph" title="Заглушка: полное наименование юридического лица"><?php blik_t( 'requisites.span-4b3b' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-5598' ); ?></th><td><span class="ph" title="Заглушка: сокращённое наименование по уставу"><?php blik_t( 'requisites.span-e87f' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-79ff' ); ?></th><td><span class="ph" title="Заглушка: головная компания, в составе которой работает подразделение"><?php blik_t( 'requisites.span-727e' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-a86e' ); ?></th><td class="req__num"><span class="ph" title="Заглушка: ИНН"><?php blik_t( 'requisites.span-1c17' ); ?></span> / <span class="ph" title="Заглушка: КПП"><?php blik_t( 'requisites.span-262d' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-dffe' ); ?></th><td class="req__num"><span class="ph" title="Заглушка: ОГРН"><?php blik_t( 'requisites.span-1734' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-9524' ); ?></th><td><span class="ph" title="Заглушка: юридический адрес"><?php blik_t( 'requisites.span-3312' ); ?></span></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-ac61' ); ?></th><td><span class="ph" title="Заглушка: банковские реквизиты — банк, БИК, расчётный и корреспондентский счета"><?php blik_t( 'requisites.span-6fa3' ); ?></span></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-643f' ); ?></th><td><?php blik_t( 'requisites.td-4b3b' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-5598' ); ?></th><td><?php blik_t( 'requisites.td-e87f' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-79ff' ); ?></th><td><?php blik_t( 'requisites.td-727e' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-a86e' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-fc74' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-dffe' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-1734' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-9524' ); ?></th><td><?php blik_t( 'requisites.td-3312' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-ac61' ); ?></th><td><?php blik_t( 'requisites.td-6fa3' ); ?></td></tr>
           </tbody>
         </table>
       </div>

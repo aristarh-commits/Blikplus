@@ -17,9 +17,9 @@ add_action(
 	'admin_menu',
 	static function () {
 		add_menu_page( 'ПКБ БЛИК+', 'ПКБ&nbsp;БЛИК+', 'edit_pages', 'blik-globals', 'blik_globals_page', blik_menu_icon(), 26 );
-		add_submenu_page( 'blik-globals', 'Общие блоки — ПКБ БЛИК+', 'Общие блоки', 'edit_theme_options', 'blik-globals', 'blik_globals_page' );
-		add_submenu_page( 'blik-globals', 'Что заполнить — ПКБ БЛИК+', 'Что заполнить', 'edit_pages', 'blik-todo', 'blik_todo_page' );
-		add_submenu_page( 'blik-globals', 'Настройки — ПКБ БЛИК+', 'Настройки', 'manage_options', 'blik-settings', 'blik_settings_page' );
+		add_submenu_page( 'blik-globals', 'Общие блоки', 'Общие блоки', 'edit_pages', 'blik-globals', 'blik_globals_page' );
+		add_submenu_page( 'blik-globals', 'Что заполнить', 'Что заполнить', 'edit_pages', 'blik-todo', 'blik_todo_page' );
+		add_submenu_page( 'blik-globals', 'Настройки', 'Настройки', 'manage_options', 'blik-settings', 'blik_settings_page' );
 	}
 );
 
@@ -49,7 +49,7 @@ add_action(
 	'admin_enqueue_scripts',
 	static function ( string $hook ) {
 		if ( str_contains( $hook, 'blik-settings' ) ) {
-			blik_admin_assets();
+			blik_fe_enqueue();
 		}
 	}
 );

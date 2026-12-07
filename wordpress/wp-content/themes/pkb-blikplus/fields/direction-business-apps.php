@@ -774,10 +774,10 @@ return [
           'default' => 'Учёт, связанный с <em>цехом</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: число внедрений 1С и ERP у инженеров команды">XX</span>',
         ],
         [
           'key' => 'why.p-e7ce',
@@ -786,10 +786,10 @@ return [
           'default' => 'внедрений 1С и ERP у инженеров команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт специалистов в проектах 1С и ERP, лет">XX</span>',
         ],
         [
           'key' => 'why.p-53bc',

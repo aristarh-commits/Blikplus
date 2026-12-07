@@ -107,7 +107,13 @@ function blik_login_key(): string {
 	return 'blik_login_' . blik_ip_hash();
 }
 
-// 5 неудачных попыток с одного IP за 15 минут — дальше вход закрыт до конца окна
+/** Сколько неудачных попыток входа разрешено за 15 минут: 5, а с общего частного адреса (шлюз Docker) — 20. */
+function blik_login_limit(): int {
+	return blik_ip_is_shared() ? 20 : 5;
+}
+
+// 5 неудачных попыток с одного IP за 15 минут — дальше вход закрыт до конца окна.
+// Обычный GET /wp-login.php (проверка здоровья контейнера) не затрагивается.
 add_filter(
 	'authenticate',
 	static function ( $user, $username ) {
@@ -115,10 +121,10 @@ add_filter(
 			return $user;
 		}
 		$data = get_transient( blik_login_key() );
-		if ( is_array( $data ) && (int) ( $data['n'] ?? 0 ) >= 5 ) {
+		if ( is_array( $data ) && (int) ( $data['n'] ?? 0 ) >= blik_login_limit() ) {
 			$left = max( 1, (int) ceil( ( (int) ( $data['t'] ?? time() ) + 15 * MINUTE_IN_SECONDS - time() ) / MINUTE_IN_SECONDS ) );
 			wp_die(
-				'<h1>Слишком много попыток входа</h1><p>С вашего адреса было 5 неудачных попыток. Попробуйте снова через ' . (int) $left . ' ' . esc_html( blik_plural( $left, 'минуту', 'минуты', 'минут' ) ) . '.</p><p>Забыли пароль? <a href="' . esc_url( wp_lostpassword_url() ) . '">Восстановить</a></p>',
+				'<h1>Слишком много попыток входа</h1><p>С вашего адреса было ' . (int) blik_login_limit() . ' неудачных попыток. Попробуйте снова через ' . (int) $left . ' ' . esc_html( blik_plural( $left, 'минуту', 'минуты', 'минут' ) ) . '.</p><p>Забыли пароль? <a href="' . esc_url( wp_lostpassword_url() ) . '">Восстановить</a></p>',
 				'Слишком много попыток входа',
 				array( 'response' => 429 )
 			);
@@ -153,11 +159,17 @@ add_action(
 /* ---------- Эмодзи, oEmbed, RSS ---------- */
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+// в админке хуки эмодзи добавляются позже mu-плагинов (wp-admin/includes/admin-filters.php) — снимаем на admin_init
+add_action(
+	'admin_init',
+	static function () {
+		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	}
+);
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
-remove_action( 'admin_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
-remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
@@ -229,6 +241,13 @@ add_action(
 add_filter( 'login_headerurl', static fn() => home_url( '/' ) );
 add_filter( 'login_headertext', static fn() => 'ПКБ БЛИК+' );
 add_filter( 'login_display_language_dropdown', '__return_false' );
+add_filter(
+	'login_message',
+	static function ( $message ) {
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification -- только подпись.
+		return ( '' === (string) $message && 'login' === $action ) ? '<p class="blik-login-caption">Управление сайтом</p>' : $message;
+	}
+);
 
 /* ---------- Обновления ядра — через образ Docker ---------- */
 
@@ -250,6 +269,16 @@ add_filter( 'allow_minor_auto_core_updates', '__return_false' );
 add_filter( 'allow_dev_auto_core_updates', '__return_false' );
 remove_action( 'wp_version_check', 'wp_version_check' );
 remove_action( 'admin_init', '_maybe_update_core' );
+// напоминания об обновлении ядра добавляются в wp-admin/includes/admin-filters.php — позже mu-плагинов
+add_action(
+	'admin_init',
+	static function () {
+		remove_action( 'admin_notices', 'update_nag', 3 );
+		remove_action( 'network_admin_notices', 'update_nag', 3 );
+		remove_action( 'admin_notices', 'maintenance_nag', 10 );
+		remove_action( 'network_admin_notices', 'maintenance_nag', 10 );
+	}
+);
 add_filter(
 	'pre_site_transient_update_core',
 	static function () {

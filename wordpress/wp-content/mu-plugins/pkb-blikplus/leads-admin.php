@@ -87,7 +87,8 @@ add_action(
 		switch ( $column ) {
 			case 'blik_date':
 				$ts = (int) $lead['date'];
-				echo '<span class="blik-nowrap">' . esc_html( wp_date( 'j M Y', $ts ) ) . '</span><br><small class="blik-muted">' . esc_html( wp_date( 'H:i', $ts ) );
+				$day = wp_date( 'Y', $ts ) === wp_date( 'Y' ) ? 'j F' : 'j F Y';
+				echo '<span class="blik-nowrap">' . esc_html( wp_date( $day, $ts ) ) . '</span><br><small class="blik-muted blik-nowrap">' . esc_html( wp_date( 'H:i', $ts ) );
 				if ( time() - $ts < DAY_IN_SECONDS ) {
 					echo ' · ' . esc_html( human_time_diff( $ts ) ) . ' назад';
 				}
@@ -115,7 +116,7 @@ add_action(
 				}
 				break;
 			case 'blik_topic':
-				echo esc_html( $lead['topic_label'] );
+				echo esc_html( $lead['topic_name'] );
 				if ( '' !== $lead['vacancy'] ) {
 					echo '<br><small class="blik-muted">' . esc_html( $lead['vacancy'] ) . '</small>';
 				}
@@ -132,7 +133,7 @@ add_action(
 				echo blik_lead_pill( $lead['status'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- экранировано в blik_lead_pill().
 				$note = (string) get_post_meta( (int) $post_id, 'note', true );
 				if ( '' !== $note ) {
-					echo '<p class="blik-excerpt" title="' . esc_attr( $note ) . '">💬 ' . esc_html( blik_excerpt( $note, 60 ) ) . '</p>';
+					echo '<p class="blik-excerpt" title="' . esc_attr( $note ) . '"><span class="dashicons dashicons-format-chat" aria-hidden="true" style="font-size:14px;width:14px;height:14px;vertical-align:-2px;margin-right:3px"></span>' . esc_html( blik_excerpt( $note, 60 ) ) . '</p>';
 				}
 				break;
 		}
@@ -433,7 +434,7 @@ add_action(
 						blik_csv_cell( $l['company'] ),
 						$l['phone_human'], // формат задаём сами — безопасен
 						blik_csv_cell( $l['email'] ),
-						$l['topic_label'],
+						$l['topic_name'],
 						blik_csv_cell( $l['vacancy'] ),
 						blik_csv_cell( $l['message'] ),
 						'' !== $l['page'] ? home_url( $l['page'] ) : '',
@@ -480,7 +481,7 @@ function blik_lead_box_details( WP_Post $post ): void {
 	$l   = blik_lead_get( $post->ID );
 	$ts  = (int) $l['date'];
 	$dl  = array();
-	$dl['Тема'] = esc_html( $l['topic_label'] );
+	$dl['Тема'] = esc_html( $l['topic_name'] );
 	if ( '' !== $l['vacancy'] ) {
 		$dl['Вакансия'] = esc_html( $l['vacancy'] );
 	}
@@ -642,7 +643,7 @@ add_action(
 	'wp_dashboard_setup',
 	static function () {
 		if ( blik_leads_can_manage() ) {
-			wp_add_dashboard_widget( 'blik_leads', 'Новые заявки', 'blik_leads_widget' );
+			wp_add_dashboard_widget( 'blik_leads', 'Новые заявки', 'blik_leads_widget', null, null, 'side', 'high' );
 		}
 	}
 );

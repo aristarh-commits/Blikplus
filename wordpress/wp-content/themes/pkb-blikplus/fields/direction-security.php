@@ -648,10 +648,10 @@ return [
           'default' => 'Защищаем, не останавливая <em>выпуск</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: в скольких системах инженеры команды настраивали права и роли">XX</span>',
         ],
         [
           'key' => 'why.p-82e4',
@@ -660,10 +660,10 @@ return [
           'default' => 'систем, где инженеры команды настраивали роли и права',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт команды в защите информации, лет">XX</span>',
         ],
         [
           'key' => 'why.p-883d',

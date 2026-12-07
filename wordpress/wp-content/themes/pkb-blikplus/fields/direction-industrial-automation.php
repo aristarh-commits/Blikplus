@@ -744,10 +744,10 @@ return [
           'default' => 'Одна команда от датчика до <em>ERP</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: число проектов автоматизации у инженеров команды">XX</span>',
         ],
         [
           'key' => 'why.p-a874',
@@ -756,10 +756,10 @@ return [
           'default' => 'проектов автоматизации у инженеров команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт в промышленных проектах, лет">XX</span>',
         ],
         [
           'key' => 'why.p-99ce',

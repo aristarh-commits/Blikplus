@@ -816,10 +816,10 @@ return [
           'default' => 'Плата, прошивка и <em>система</em> в одних руках',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько устройств и плат спроектировали инженеры команды">XX</span>',
         ],
         [
           'key' => 'why.p-73df',
@@ -828,10 +828,10 @@ return [
           'default' => 'устройств и плат спроектировали инженеры команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт инженеров в разработке электроники, лет">XX</span>',
         ],
         [
           'key' => 'why.p-0002',

@@ -184,6 +184,56 @@ function blik_fe_value( array $field, array $overrides, ?WP_Post $post = null ):
 	return blik_fe_field_default( $field, $post );
 }
 
+/**
+ * Заглушки, которые тема поставила в вёрстке вокруг поля, а не в его тексте:
+ * <span class="ph" title="…"><?php blik_t( 'ключ' ); ?></span>. Возвращает ключ => подсказка.
+ * Такое поле считается незаполненным, пока его текст не изменён.
+ */
+function blik_fe_layout_ph( string $view ): array {
+	static $cache = array();
+	if ( isset( $cache[ $view ] ) ) {
+		return $cache[ $view ];
+	}
+	$map = array();
+	if ( preg_match( '/^[a-z0-9_-]+$/', $view ) && function_exists( 'get_template_directory' ) ) {
+		$dir   = get_template_directory();
+		$files = '_global' === $view ? (array) glob( $dir . '/parts/*.php' ) : array( $dir . '/views/' . $view . '.php' );
+		foreach ( $files as $file ) {
+			$src = ( is_string( $file ) && is_readable( $file ) ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions -- локальный файл темы.
+			if ( '' === $src || ! str_contains( $src, 'ph' ) ) {
+				continue;
+			}
+			if ( preg_match_all( '/<span\b([^>]*)>\s*<\?php\s+blik_t\(\s*([\'"])([^\'"]+)\2[^)]*\)\s*;?\s*\?>\s*<\/span>/u', $src, $m, PREG_SET_ORDER ) ) {
+				foreach ( $m as $span ) {
+					if ( ! blik_has_placeholder( '<span' . $span[1] . '>' ) ) {
+						continue;
+					}
+					$hints           = blik_placeholder_hints( '<span' . $span[1] . '>' );
+					$map[ $span[3] ] = $hints ? $hints[0] : 'Заглушка';
+				}
+			}
+		}
+	}
+	return $cache[ $view ] = $map; // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
+}
+
+/**
+ * Подсказки заглушек поля; пустой массив — заглушки нет.
+ * Заглушка — <span class="ph"> в тексте поля или в вёрстке вокруг поля, пока текст не изменён.
+ */
+function blik_fe_ph_hints( string $view, array $field, string $value, string $default ): array {
+	if ( blik_has_placeholder( $value ) ) {
+		$hints = blik_placeholder_hints( $value );
+		return $hints ? $hints : array( 'Заглушка' );
+	}
+	$layout = blik_fe_layout_ph( $view );
+	$key    = (string) ( $field['key'] ?? '' );
+	if ( isset( $layout[ $key ] ) && blik_fe_norm( $value ) === blik_fe_norm( $default ) ) {
+		return array( $layout[ $key ] );
+	}
+	return array();
+}
+
 /* ---------- Отрисовка ---------- */
 
 /** Похоже ли поле на заголовок (для шрифта в предпросмотре). */
@@ -193,15 +243,21 @@ function blik_fe_is_heading( array $field ): bool {
 
 /**
  * Одно поле: подпись, исходный текст, панель оформления, поле ввода, предпросмотр.
- * $a: name, id, label, value (HTML), default (HTML или null — без «Вернуть исходный»), multiline, hint, key, heading, bind.
+ * $a: name, id, label, value (HTML), default (HTML или null — без «Вернуть исходный»), multiline, hint, key, heading, bind,
+ * layout_ph — подсказка заглушки, которая стоит в вёрстке вокруг поля (см. blik_fe_layout_ph()).
  */
 function blik_fe_field( array $a ): string {
 	$value     = (string) ( $a['value'] ?? '' );
 	$default   = isset( $a['default'] ) ? (string) $a['default'] : null;
 	$multiline = ! empty( $a['multiline'] );
 	$changed   = null !== $default && blik_fe_norm( $value ) !== blik_fe_norm( $default );
+	$layout_ph = null !== $default ? (string) ( $a['layout_ph'] ?? '' ) : '';
 	$hints     = blik_placeholder_hints( $value );
 	$is_ph     = (bool) $hints || blik_has_placeholder( $value );
+	if ( ! $is_ph && '' !== $layout_ph && ! $changed ) {
+		$is_ph = true;
+		$hints = array( $layout_ph );
+	}
 	$id        = (string) $a['id'];
 	$excerpt   = null !== $default ? blik_excerpt( $default, 90 ) : '';
 
@@ -229,6 +285,9 @@ function blik_fe_field( array $a ): string {
 	}
 	if ( ! empty( $a['bind'] ) ) {
 		$attrs['data-bind'] = (string) $a['bind'];
+	}
+	if ( '' !== $layout_ph ) {
+		$attrs['data-ph-layout'] = $layout_ph;
 	}
 
 	$html = '<div';
@@ -296,10 +355,11 @@ function blik_fe_editor( string $view, array $overrides, array $opts = array() )
 	}
 	$post  = $opts['post'] ?? null;
 	$name  = (string) ( $opts['name'] ?? 'blik_fields' );
-	$total = 0;
-	$ph    = 0;
-	$chg   = 0;
-	$out   = '';
+	$total  = 0;
+	$ph     = 0;
+	$chg    = 0;
+	$out    = '';
+	$layout = blik_fe_layout_ph( $view );
 
 	foreach ( array_values( (array) $schema['sections'] ) as $i => $section ) {
 		$fields = (array) ( $section['fields'] ?? array() );
@@ -327,10 +387,11 @@ function blik_fe_editor( string $view, array $overrides, array $opts = array() )
 					'multiline' => ! empty( $field['multiline'] ),
 					'heading'   => blik_fe_is_heading( $field ),
 					'bind'      => (string) ( $field['bind'] ?? '' ),
+					'layout_ph' => (string) ( $layout[ $key ] ?? '' ),
 				)
 			);
 			++$total;
-			if ( blik_has_placeholder( $value ) ) {
+			if ( blik_fe_ph_hints( $view, $field, $value, $default ) ) {
 				++$s_ph;
 			}
 			if ( blik_fe_norm( $value ) !== blik_fe_norm( $default ) ) {
@@ -355,10 +416,9 @@ function blik_fe_editor( string $view, array $overrides, array $opts = array() )
 	?>
 	<div class="blik-fe" data-blik-fe data-total="<?php echo (int) $total; ?>">
 		<div class="blik-fe__bar">
-			<label class="blik-fe__search"><span class="dashicons dashicons-search" aria-hidden="true"></span><span class="blik-sr">Поиск по текстам</span><input type="search" data-fe-search placeholder="Найти текст на странице…" autocomplete="off"></label>
-			<label class="blik-switch"><input type="checkbox" data-fe-filter="changed"><span class="blik-switch__ui" aria-hidden="true"></span><span>Только изменённые</span></label>
-			<label class="blik-switch"><input type="checkbox" data-fe-filter="ph" id="blik-only-ph"><span class="blik-switch__ui" aria-hidden="true"></span><span>Только заглушки <b class="blik-count" data-fe-ph><?php echo (int) $ph; ?></b></span></label>
-			<span class="blik-fe__stat">Изменено <b data-fe-chg><?php echo (int) $chg; ?></b> из <?php echo (int) $total; ?></span>
+			<label class="blik-fe__search"><span class="dashicons dashicons-search" aria-hidden="true"></span><span class="blik-sr">Поиск по текстам</span><input type="search" data-fe-search placeholder="<?php echo esc_attr( 'Найти среди ' . $total . ' ' . blik_plural( $total, 'текста', 'текстов', 'текстов' ) . '…' ); ?>" autocomplete="off"></label>
+			<label class="blik-switch" title="Поля, где текст отличается от исходного"><input type="checkbox" data-fe-filter="changed"><span class="blik-switch__ui" aria-hidden="true"></span><span>Изменённые <b class="blik-count is-ok" data-fe-chg><?php echo (int) $chg; ?></b></span></label>
+			<label class="blik-switch" title="Поля, где ещё стоит заглушка"><input type="checkbox" data-fe-filter="ph" id="blik-only-ph"><span class="blik-switch__ui" aria-hidden="true"></span><span>Заглушки <b class="blik-count" data-fe-ph><?php echo (int) $ph; ?></b></span></label>
 			<span class="blik-fe__spacer"></span>
 			<button type="button" class="button blik-fe__toggle" data-fe-toggle>Развернуть все</button>
 			<button type="button" class="button button-primary" data-fe-save><?php echo esc_html( (string) ( $opts['save_label'] ?? 'Сохранить' ) ); ?></button>
@@ -556,7 +616,7 @@ function blik_globals_tabs(): array {
 
 /** Страница «ПКБ БЛИК+ → Общие блоки». */
 function blik_globals_page(): void {
-	if ( ! current_user_can( 'edit_theme_options' ) ) {
+	if ( ! current_user_can( 'edit_pages' ) ) {
 		wp_die( 'Недостаточно прав.', 403 );
 	}
 	$tabs = blik_globals_tabs();
@@ -594,7 +654,7 @@ function blik_globals_page(): void {
 add_action(
 	'admin_post_blik_save_globals',
 	static function () {
-		if ( ! current_user_can( 'edit_theme_options' ) ) {
+		if ( ! current_user_can( 'edit_pages' ) ) {
 			wp_die( 'Недостаточно прав.', 403 );
 		}
 		check_admin_referer( 'blik_globals' );
@@ -629,7 +689,7 @@ add_action(
 		}
 		$icon = '<span class="ab-icon dashicons dashicons-edit" aria-hidden="true" style="top:2px"></span>';
 		if ( is_404() ) {
-			if ( current_user_can( 'edit_theme_options' ) ) {
+			if ( current_user_can( 'edit_pages' ) ) {
 				$bar->add_node(
 					array(
 						'id'    => 'blik-edit',
@@ -651,7 +711,7 @@ add_action(
 				)
 			);
 		}
-		if ( $bar->get_node( 'blik-edit' ) && current_user_can( 'edit_theme_options' ) ) {
+		if ( $bar->get_node( 'blik-edit' ) && current_user_can( 'edit_pages' ) ) {
 			$bar->add_node(
 				array(
 					'parent' => 'blik-edit',

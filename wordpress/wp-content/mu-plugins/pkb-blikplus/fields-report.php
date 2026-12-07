@@ -1,7 +1,8 @@
 <?php
 /**
- * «ПКБ БЛИК+ → Что заполнить»: все поля, где ещё стоит заглушка (<span class="ph">),
- * по страницам, проектам и общим блокам — со ссылками на редактирование.
+ * «ПКБ БЛИК+ → Что заполнить»: все поля, где ещё стоит заглушка (<span class="ph"> в тексте поля
+ * или в вёрстке вокруг него, см. blik_fe_layout_ph()), по страницам, проектам и общим блокам —
+ * со ссылками на редактирование.
  * Плюс колонка «Заглушек» в списке страниц и число в меню.
  */
 
@@ -40,13 +41,14 @@ function blik_todo_items( string $view, array $overrides, ?WP_Post $post = null 
 	}
 	foreach ( blik_fe_flat( $schema ) as $key => $field ) {
 		$value = blik_fe_value( $field, $overrides, $post );
-		if ( blik_has_placeholder( $value ) ) {
+		$hints = blik_fe_ph_hints( $view, $field, $value, blik_fe_field_default( $field, $post ) );
+		if ( $hints ) {
 			$items[] = array(
 				'key'     => $key,
 				'section' => (string) $field['section_label'],
 				'label'   => (string) ( $field['label'] ?? '' ),
 				'value'   => $value,
-				'hints'   => blik_placeholder_hints( $value ),
+				'hints'   => $hints,
 			);
 		}
 	}
@@ -230,7 +232,7 @@ add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
 		if ( str_contains( $hook, 'blik-todo' ) ) {
-			blik_admin_assets( false );
+			blik_fe_enqueue();
 		}
 	}
 );
@@ -282,7 +284,9 @@ function blik_todo_page(): void {
 			$anchor = $item['anchor'] ?? 'blik-f-' . $item['key'];
 			echo '<li class="blik-todo__item">';
 			echo '<div class="blik-todo__where"><span>' . esc_html( blik_excerpt( $item['section'], 60 ) ) . '</span> › <b>' . esc_html( $item['label'] ) . '</b></div>';
-			echo '<div class="blik-todo__value">' . blik_kses( $item['value'] ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- очищено blik_kses().
+			// заглушка из вёрстки (вокруг поля) — показываем рамкой весь текст
+			$shown = blik_has_placeholder( $item['value'] ) ? $item['value'] : '<span class="ph">' . $item['value'] . '</span>';
+			echo '<div class="blik-todo__value">' . blik_kses( $shown ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- очищено blik_kses().
 			if ( $item['hints'] ) {
 				echo '<ul class="blik-todo__hints">';
 				foreach ( $item['hints'] as $hint ) {

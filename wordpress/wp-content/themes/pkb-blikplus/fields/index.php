@@ -186,10 +186,10 @@ return [
           'default' => 'группы компетенций в одной команде',
         ],
         [
-          'key' => 'about.span-2002',
+          'key' => 'about.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: нужна цифра">XX</span>',
         ],
         [
           'key' => 'about.p-2284',
@@ -198,10 +198,10 @@ return [
           'default' => 'инженеров и разработчиков',
         ],
         [
-          'key' => 'about.span-d50f',
+          'key' => 'about.b-d50f',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX+',
+          'default' => '<span class="ph" title="Заглушка: нужна цифра">XX+</span>',
         ],
         [
           'key' => 'about.p-a201',

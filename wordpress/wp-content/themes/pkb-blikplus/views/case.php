@@ -28,8 +28,8 @@
       </div>
     </figure>
     <dl class="pass" data-stagger>
-      <div data-in><dt><?php blik_t( 'ex-t.dt-de67' ); ?></dt><dd><span class="ph" title="Заглушка: отрасль заказчика"><?php blik_t( 'ex-t.span-0e03' ); ?></span></dd></div>
-      <div data-in><dt><?php blik_t( 'ex-t.dt-71e1' ); ?></dt><dd><span class="ph" title="Заглушка: срок проекта"><?php blik_t( 'ex-t.span-8c61' ); ?></span></dd></div>
+      <div data-in><dt><?php blik_t( 'ex-t.dt-de67' ); ?></dt><dd><?php blik_t( 'ex-t.dd-0e03' ); ?></dd></div>
+      <div data-in><dt><?php blik_t( 'ex-t.dt-71e1' ); ?></dt><dd><?php blik_t( 'ex-t.dd-8c61' ); ?></dd></div>
       <div data-in><dt><?php blik_t( 'ex-t.dt-01dd' ); ?></dt><dd><a href="<?php echo esc_url( blik_url( 'direction-mes' ) ); ?>"><?php blik_t( 'ex-t.a-b912' ); ?></a>, <a href="<?php echo esc_url( blik_url( 'direction-industrial-automation' ) ); ?>"><?php blik_t( 'ex-t.a-16fc' ); ?></a>, <a href="<?php echo esc_url( blik_url( 'direction-business-apps' ) ); ?>"><?php blik_t( 'ex-t.a-9256' ); ?></a></dd></div>
       <div data-in><dt><?php blik_t( 'ex-t.dt-80fd' ); ?></dt><dd><?php blik_t( 'ex-t.dd-532d' ); ?></dd></div>
     </dl>
@@ -113,9 +113,9 @@
         <section class="ex-sec ex-res" id="result" data-toc-title="Результат" aria-labelledby="result-t">
           <div class="ex-sec__h"><small>05</small><h2 id="result-t"><?php blik_t( 'result.h2-9fa2' ); ?></h2></div>
           <div class="nums" data-stagger>
-            <div class="num" data-in><b><span class="ph" title="Заглушка: время на сводку смены после внедрения — подтверждает заказчик"><?php blik_t( 'result.span-2002' ); ?></span></b><p><?php blik_t( 'result.p-1525' ); ?></p></div>
-            <div class="num" data-in><b><span class="ph" title="Заглушка: доля смен без ручных правок — подтверждает заказчик"><?php blik_t( 'result.span-75d8' ); ?></span></b><p><?php blik_t( 'result.p-2e1a' ); ?></p></div>
-            <div class="num" data-in><b><span class="ph" title="Заглушка: сколько ручных переносов осталось"><?php blik_t( 'result.span-c032' ); ?></span></b><p><?php blik_t( 'result.p-9e4c' ); ?></p></div>
+            <div class="num" data-in><b><?php blik_t( 'result.b-2002' ); ?></b><p><?php blik_t( 'result.p-1525' ); ?></p></div>
+            <div class="num" data-in><b><?php blik_t( 'result.b-75d8' ); ?></b><p><?php blik_t( 'result.p-2e1a' ); ?></p></div>
+            <div class="num" data-in><b><?php blik_t( 'result.b-c032' ); ?></b><p><?php blik_t( 'result.p-9e4c' ); ?></p></div>
           </div>
           <ul class="ex-res__list" data-stagger>
             <li data-in><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><?php blik_t( 'result.li-5cd5' ); ?></li>
@@ -129,8 +129,8 @@
           <div class="ex-sec__h"><small>06</small><h2 id="review-t"><?php blik_t( 'review.h2-0fa8' ); ?></h2></div>
           <figure class="ex-quote" data-in>
             <svg class="ex-quote__mark" viewBox="0 0 72 56" aria-hidden="true"><path class="draw" pathLength="1" d="M28 4C12 10 4 22 4 36c0 9 5 16 13 16 7 0 12-5 12-12s-5-11-11-11c-2 0-3 0-4 1 2-9 8-16 16-20"/><path class="draw" pathLength="1" d="M66 4C50 10 42 22 42 36c0 9 5 16 13 16 7 0 12-5 12-12s-5-11-11-11c-2 0-3 0-4 1 2-9 8-16 16-20" style="--i:2"/></svg>
-            <blockquote><p><span class="ph" title="Заглушка: текст отзыва — после согласования с заказчиком"><?php blik_t( 'review.span-d550' ); ?></span></p></blockquote>
-            <figcaption><i aria-hidden="true"></i><span><b><span class="ph" title="Заглушка: имя и фамилия"><?php blik_t( 'review.span-289f' ); ?></span></b><span class="ph" title="Заглушка: должность и компания"><?php blik_t( 'review.span-0d0c' ); ?></span></span></figcaption>
+            <blockquote><p><?php blik_t( 'review.p-d550' ); ?></p></blockquote>
+            <figcaption><i aria-hidden="true"></i><span><?php blik_t( 'review.span-4ab6' ); ?></span></figcaption>
           </figure>
         </section>
       </div>

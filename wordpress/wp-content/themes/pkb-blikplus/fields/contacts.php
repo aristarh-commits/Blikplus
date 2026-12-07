@@ -63,7 +63,7 @@ return [
           'key' => 'ct-t.span-249a',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX:XX–XX:XX',
+          'default' => '<span class="ph" title="Заглушка: часы работы">XX:XX–XX:XX</span>',
         ],
         [
           'key' => 'ct-t.span-87ec',
@@ -432,16 +432,10 @@ return [
           'default' => 'Адрес офиса уточняется. Пока договориться о встрече можно по телефону или почте.',
         ],
         [
-          'key' => 'office-t.b-759a',
+          'key' => 'office-t.span-67f8',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'Офис ПКБ БЛИК+',
-        ],
-        [
-          'key' => 'office-t.span-5b0b',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => 'Адрес уточняется',
+          'default' => '<b>Офис ПКБ БЛИК+</b><span class="ph" title="Заглушка: адрес офиса, нужна точка на карте">Адрес уточняется</span>',
         ],
         [
           'key' => 'office-t.dt-e7bb',
@@ -450,10 +444,10 @@ return [
           'default' => 'Адрес офиса',
         ],
         [
-          'key' => 'office-t.span-0669',
-          'label' => 'Подпись',
+          'key' => 'office-t.dd-0669',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Город, улица, дом',
+          'default' => '<span class="ph" title="Заглушка: адрес офиса">Город, улица, дом</span>',
         ],
         [
           'key' => 'office-t.dt-9695',
@@ -462,10 +456,10 @@ return [
           'default' => 'Часы работы',
         ],
         [
-          'key' => 'office-t.span-111f',
-          'label' => 'Подпись',
+          'key' => 'office-t.dd-111f',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Пн–пт, XX:XX–XX:XX',
+          'default' => '<span class="ph" title="Заглушка: часы работы и выходные">Пн–пт, XX:XX–XX:XX</span>',
         ],
         [
           'key' => 'office-t.dt-e5de',
@@ -474,10 +468,10 @@ return [
           'default' => 'Мессенджеры',
         ],
         [
-          'key' => 'office-t.span-e671',
-          'label' => 'Подпись',
+          'key' => 'office-t.dd-e671',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Уточняются',
+          'default' => '<span class="ph" title="Заглушка: ссылки на мессенджеры, если они есть">Уточняются</span>',
         ],
         [
           'key' => 'office-t.dt-73c0',
@@ -504,10 +498,10 @@ return [
           'default' => 'Полное наименование',
         ],
         [
-          'key' => 's2.span-23f9',
-          'label' => 'Подпись',
+          'key' => 's2.dd-23f9',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Полное наименование организации',
+          'default' => '<span class="ph" title="Заглушка: полное наименование юрлица">Полное наименование организации</span>',
         ],
         [
           'key' => 's2.dt-a86e',
@@ -516,10 +510,10 @@ return [
           'default' => 'ИНН / КПП',
         ],
         [
-          'key' => 's2.span-fc74',
-          'label' => 'Подпись',
+          'key' => 's2.dd-fc74',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'XXXXXXXXXX / XXXXXXXXX',
+          'default' => '<span class="ph" title="Заглушка: ИНН и КПП">XXXXXXXXXX / XXXXXXXXX</span>',
         ],
         [
           'key' => 's2.dt-dffe',
@@ -528,10 +522,10 @@ return [
           'default' => 'ОГРН',
         ],
         [
-          'key' => 's2.span-1734',
-          'label' => 'Подпись',
+          'key' => 's2.dd-1734',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'XXXXXXXXXXXXX',
+          'default' => '<span class="ph" title="Заглушка: ОГРН">XXXXXXXXXXXXX</span>',
         ],
         [
           'key' => 's2.dt-9524',
@@ -540,10 +534,10 @@ return [
           'default' => 'Юридический адрес',
         ],
         [
-          'key' => 's2.span-63e2',
-          'label' => 'Подпись',
+          'key' => 's2.dd-63e2',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Индекс, город, улица, дом',
+          'default' => '<span class="ph" title="Заглушка: юридический адрес">Индекс, город, улица, дом</span>',
         ],
         [
           'key' => 's2.dt-ac61',
@@ -552,10 +546,10 @@ return [
           'default' => 'Банк',
         ],
         [
-          'key' => 's2.span-22f7',
-          'label' => 'Подпись',
+          'key' => 's2.dd-22f7',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'Банк, БИК, р/с, к/с',
+          'default' => '<span class="ph" title="Заглушка: банк, БИК, расчётный и корреспондентский счета">Банк, БИК, р/с, к/с</span>',
         ],
         [
           'key' => 's2.button-b1ae',

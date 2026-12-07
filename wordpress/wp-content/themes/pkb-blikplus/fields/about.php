@@ -120,10 +120,10 @@ return [
           'default' => 'Основано',
         ],
         [
-          'key' => 'ab-t.span-e3a8',
-          'label' => 'Подпись',
+          'key' => 'ab-t.dd-e3a8',
+          'label' => 'Значение',
           'multiline' => false,
-          'default' => 'XXXX',
+          'default' => '<span class="ph" title="Заглушка: год основания подразделения">XXXX</span>',
         ],
       ],
     ],
@@ -468,10 +468,10 @@ return [
           'default' => 'группы: устройства, бизнес, данные, инфраструктура',
         ],
         [
-          'key' => 'numbers.span-e3a8',
+          'key' => 'numbers.b-e3a8',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XXXX',
+          'default' => '<span class="ph" title="Заглушка: год основания подразделения">XXXX</span>',
         ],
         [
           'key' => 'numbers.p-62b7',
@@ -480,10 +480,10 @@ return [
           'default' => 'год основания',
         ],
         [
-          'key' => 'numbers.span-2002',
+          'key' => 'numbers.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: численность сотрудников">XX</span>',
         ],
         [
           'key' => 'numbers.p-3b12',
@@ -492,10 +492,10 @@ return [
           'default' => 'сотрудников',
         ],
         [
-          'key' => 'numbers.span-2002-2',
+          'key' => 'numbers.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько в команде инженеров и разработчиков">XX</span>',
         ],
         [
           'key' => 'numbers.p-2284',
@@ -504,10 +504,10 @@ return [
           'default' => 'инженеров и разработчиков',
         ],
         [
-          'key' => 'numbers.span-2002-3',
+          'key' => 'numbers.b-2002-3',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: число проектов, запущенных инженерами команды">XX</span>',
         ],
         [
           'key' => 'numbers.p-4845',
@@ -540,10 +540,10 @@ return [
           'default' => 'Генеральный директор ПКБ БЛИК+',
         ],
         [
-          'key' => 'lead.span-7a49',
-          'label' => 'Подпись',
+          'key' => 'lead.p-7a49',
+          'label' => 'Текст',
           'multiline' => false,
-          'default' => 'Здесь будет короткий рассказ о руководителе: опыт, отрасли, проекты.',
+          'default' => '<span class="ph" title="Заглушка: короткая биография руководителя — опыт, чем занимался до ПКБ БЛИК+">Здесь будет короткий рассказ о руководителе: опыт, отрасли, проекты.</span>',
         ],
         [
           'key' => 'lead.button-7e37',
@@ -606,10 +606,10 @@ return [
           'default' => 'Полное наименование',
         ],
         [
-          'key' => 'requisites.span-4b3b',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-4b3b',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'Наименование уточняется',
+          'default' => '<span class="ph" title="Заглушка: полное наименование юридического лица">Наименование уточняется</span>',
         ],
         [
           'key' => 'requisites.th-5598',
@@ -618,10 +618,10 @@ return [
           'default' => 'Сокращённое наименование',
         ],
         [
-          'key' => 'requisites.span-e87f',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-e87f',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'ПКБ БЛИК+',
+          'default' => '<span class="ph" title="Заглушка: сокращённое наименование по уставу">ПКБ БЛИК+</span>',
         ],
         [
           'key' => 'requisites.th-79ff',
@@ -630,10 +630,10 @@ return [
           'default' => 'Головная организация',
         ],
         [
-          'key' => 'requisites.span-727e',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-727e',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'уточняется',
+          'default' => '<span class="ph" title="Заглушка: головная компания, в составе которой работает подразделение">уточняется</span>',
         ],
         [
           'key' => 'requisites.th-a86e',
@@ -642,16 +642,10 @@ return [
           'default' => 'ИНН / КПП',
         ],
         [
-          'key' => 'requisites.span-1c17',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-fc74',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'XXXXXXXXXX',
-        ],
-        [
-          'key' => 'requisites.span-262d',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => 'XXXXXXXXX',
+          'default' => '<span class="ph" title="Заглушка: ИНН">XXXXXXXXXX</span> / <span class="ph" title="Заглушка: КПП">XXXXXXXXX</span>',
         ],
         [
           'key' => 'requisites.th-dffe',
@@ -660,10 +654,10 @@ return [
           'default' => 'ОГРН',
         ],
         [
-          'key' => 'requisites.span-1734',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-1734',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'XXXXXXXXXXXXX',
+          'default' => '<span class="ph" title="Заглушка: ОГРН">XXXXXXXXXXXXX</span>',
         ],
         [
           'key' => 'requisites.th-9524',
@@ -672,10 +666,10 @@ return [
           'default' => 'Юридический адрес',
         ],
         [
-          'key' => 'requisites.span-3312',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-3312',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'индекс, город, улица, дом',
+          'default' => '<span class="ph" title="Заглушка: юридический адрес">индекс, город, улица, дом</span>',
         ],
         [
           'key' => 'requisites.th-ac61',
@@ -684,10 +678,10 @@ return [
           'default' => 'Банк',
         ],
         [
-          'key' => 'requisites.span-6fa3',
-          'label' => 'Подпись',
+          'key' => 'requisites.td-6fa3',
+          'label' => 'Ячейка',
           'multiline' => false,
-          'default' => 'банк, БИК, р/с, к/с',
+          'default' => '<span class="ph" title="Заглушка: банковские реквизиты — банк, БИК, расчётный и корреспондентский счета">банк, БИК, р/с, к/с</span>',
         ],
       ],
     ],

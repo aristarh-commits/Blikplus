@@ -666,10 +666,10 @@ return [
           'default' => 'ИИ, который можно <em>проверить</em>',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько моделей ИИ инженеры команды довели до работы">XX</span>',
         ],
         [
           'key' => 'why.p-b800',
@@ -678,10 +678,10 @@ return [
           'default' => 'моделей инженеры команды довели до работы',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: средний опыт команды в машинном обучении, лет">XX</span>',
         ],
         [
           'key' => 'why.p-97f9',

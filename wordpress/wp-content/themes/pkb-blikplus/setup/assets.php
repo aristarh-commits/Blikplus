@@ -38,7 +38,7 @@ return [
   'img/logo-ondark.svg' => 'ab1effb0',
   'img/logo.svg' => '58db0085',
   'img/og.png' => 'e9057465',
-  'js/blik.js' => 'cfd59409',
+  'js/blik.js' => 'd4d661dc',
   'js/pages/404.js' => 'a95b30cf',
   'js/pages/about.js' => 'a50e2896',
   'js/pages/approach.js' => '4f44d92d',

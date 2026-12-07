@@ -293,7 +293,9 @@ function transform(src, opts) {
   }
   function handleRun(run, parent) {
     const direct = run.some((n) => n.nodeName === '#text' && /[\p{L}\p{N}]/u.test(decodeHTML(n.value)));
-    if (!direct) { for (const n of run) if (n.tagName) { if (inCut(n.sourceCodeLocation.startOffset)) continue; children(n); } return; }
+    // рамка заглушки <span class="ph"> — часть поля: редактор снимает её вместе с текстом
+    const ph = run.some((n) => n.tagName === 'span' && /\bph\b/.test(attr(n, 'class') || ''));
+    if (!direct && !ph) { for (const n of run) if (n.tagName) { if (inCut(n.sourceCodeLocation.startOffset)) continue; children(n); } return; }
     let s = run[0].sourceCodeLocation.startOffset, e = run.at(-1).sourceCodeLocation.endOffset;
     if (inCut(s)) return;
     const raw = src.slice(s, e);

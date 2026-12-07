@@ -1,0 +1,157 @@
+/*
+ * Экран входа ПКБ БЛИК+: тёмный фон, свет лайма, стеклянная форма, лаймовая кнопка.
+ * Логотип подставляется из темы (assets/img/logo-ondark.svg).
+ */
+
+body.login {
+	min-height: 100vh;
+	background: #090b0a;
+	color: #edf0eb;
+	font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	position: relative;
+	isolation: isolate;
+}
+body.login::before {
+	content: "";
+	position: fixed;
+	z-index: -1;
+	left: 50%;
+	top: -32vh;
+	width: 120vh;
+	height: 90vh;
+	transform: translateX(-50%);
+	background: radial-gradient(closest-side, rgb(180 240 106 / 16%), rgb(97 178 57 / 6%) 55%, transparent 75%);
+	pointer-events: none;
+}
+body.login::after {
+	content: "";
+	position: fixed;
+	z-index: -1;
+	inset: 0;
+	background-image: linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%);
+	pointer-events: none;
+}
+
+#login { width: 360px; padding: 9vh 0 24px; }
+
+.login h1 a {
+	width: 250px;
+	height: 76px;
+	margin: 0 auto 10px;
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+.blik-login-caption {
+	margin: 0 0 22px;
+	text-align: center;
+	font-size: 12px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: #8c948e;
+}
+
+.login form {
+	margin-top: 0;
+	padding: 28px 28px 24px;
+	background: rgb(255 255 255 / 3%);
+	border: 1px solid rgb(255 255 255 / 9%);
+	border-radius: 22px;
+	box-shadow: 0 30px 80px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 5%);
+	backdrop-filter: blur(12px);
+}
+.login label { color: #a9b0aa; font-size: 13px; }
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+	background: #0e1110;
+	border: 1px solid rgb(255 255 255 / 16%);
+	border-radius: 12px;
+	color: #edf0eb;
+	font-size: 17px;
+	padding: 6px 14px;
+	min-height: 46px;
+	box-shadow: none;
+}
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+	border-color: #b4f06a;
+	box-shadow: 0 0 0 3px rgb(180 240 106 / 20%);
+	outline: none;
+}
+.login input:-webkit-autofill {
+	-webkit-box-shadow: 0 0 0 40px #0e1110 inset;
+	-webkit-text-fill-color: #edf0eb;
+	caret-color: #edf0eb;
+}
+.login .button.wp-hide-pw { color: #8c948e; min-height: 46px; height: 46px; }
+.login .button.wp-hide-pw:focus { border-color: #b4f06a; box-shadow: 0 0 0 2px rgb(180 240 106 / 35%); }
+.login .button.wp-hide-pw .dashicons { color: #8c948e; top: .4rem; }
+
+.login input[type="checkbox"] {
+	background: #0e1110;
+	border-color: rgb(255 255 255 / 25%);
+	border-radius: 5px;
+}
+.login input[type="checkbox"]:checked::before { filter: hue-rotate(40deg) saturate(2) brightness(1.4); }
+.login input[type="checkbox"]:focus { border-color: #b4f06a; box-shadow: 0 0 0 2px rgb(180 240 106 / 30%); }
+.login form .forgetmenot label { color: #8c948e; }
+
+.wp-core-ui.login .button-primary,
+.login .button-primary {
+	float: right;
+	min-height: 42px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 999px;
+	background: #b4f06a;
+	color: #090b0a;
+	font-weight: 600;
+	font-size: 15px;
+	text-shadow: none;
+	box-shadow: 0 0 28px rgb(180 240 106 / 22%);
+	transition: background .15s, box-shadow .15s;
+}
+.wp-core-ui.login .button-primary:hover,
+.wp-core-ui.login .button-primary:focus {
+	background: #c9f78f;
+	color: #090b0a;
+	box-shadow: 0 0 0 3px rgb(180 240 106 / 30%), 0 0 36px rgb(180 240 106 / 35%);
+}
+.login .submit { margin-top: 6px; }
+
+.login #nav,
+.login #backtoblog { text-align: center; padding: 0; margin: 18px 0 0; }
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a { color: #8c948e; text-decoration: none; }
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login .privacy-policy-page-link a:hover { color: #b4f06a; }
+
+.login .message,
+.login .notice,
+.login .success,
+.login #login_error {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	background: #141816;
+	color: #edf0eb;
+	border: 1px solid rgb(255 255 255 / 9%);
+	border-left: 3px solid #b4f06a;
+	border-radius: 12px;
+	box-shadow: none;
+}
+.login #login_error,
+.login .notice-error { border-left-color: #ff7a6b; }
+.login .message a, .login #login_error a { color: #b4f06a; }
+
+.login .language-switcher { display: none; }
+
+#login form p.submit .button-primary.button-large { min-height: 42px; }
+.interim-login.login form { margin-top: 0; }

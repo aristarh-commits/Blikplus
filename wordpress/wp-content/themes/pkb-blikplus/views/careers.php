@@ -45,7 +45,7 @@
       <div><?php blik_t( 'cr-t.div-ba5c' ); ?></div>
       <div><?php blik_t( 'cr-t.div-1a42' ); ?></div>
       <div><b><?php blik_t( 'cr-t.b-13ce' ); ?></b><?php blik_part( 'vacancies-count' ); ?></div>
-      <div><b><?php blik_t( 'cr-t.b-80fd' ); ?></b><span class="ph" title="Заглушка: офис, удалённо или гибрид; город"><?php blik_t( 'cr-t.span-727e' ); ?></span></div>
+      <div><?php blik_t( 'cr-t.div-1092' ); ?></div>
     </div>
   </section>
 
@@ -230,7 +230,7 @@
             <li class="xcell" data-in style="--i:0"><b><?php blik_t( 'values.b-acb6' ); ?></b><p><?php blik_t( 'values.p-0850' ); ?></p></li>
             <li class="xcell" data-in style="--i:1"><b><?php blik_t( 'values.b-5eca' ); ?></b><p><?php blik_t( 'values.p-9ae0' ); ?></p></li>
             <li class="xcell" data-in style="--i:2"><b><?php blik_t( 'values.b-7435' ); ?></b><p><?php blik_t( 'values.p-23a7' ); ?></p></li>
-            <li class="xcell" data-in style="--i:3"><b><?php blik_t( 'values.b-ade7' ); ?></b><p><span class="ph" title="Заглушка: условия работы — оформление, оплата, формат, график"><?php blik_t( 'values.span-3738' ); ?></span></p></li>
+            <li class="xcell" data-in style="--i:3"><b><?php blik_t( 'values.b-ade7' ); ?></b><p><?php blik_t( 'values.p-3738' ); ?></p></li>
           </ul>
         </div>
       </div>

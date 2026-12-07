@@ -660,10 +660,10 @@ return [
           'default' => 'Отчёт, которому <em>верят</em> все отделы',
         ],
         [
-          'key' => 'why.span-2002',
+          'key' => 'why.b-2002',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько систем-источников подключали инженеры команды">XX</span>',
         ],
         [
           'key' => 'why.p-e1e5',
@@ -672,10 +672,10 @@ return [
           'default' => 'систем-источников подключали инженеры команды',
         ],
         [
-          'key' => 'why.span-2002-2',
+          'key' => 'why.b-2002-2',
           'label' => 'Подпись',
           'multiline' => false,
-          'default' => 'XX',
+          'default' => '<span class="ph" title="Заглушка: сколько отчётов перевели с ручного сбора на автоматический расчёт">XX</span>',
         ],
         [
           'key' => 'why.p-9115',

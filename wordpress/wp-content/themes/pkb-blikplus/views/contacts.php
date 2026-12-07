@@ -35,7 +35,7 @@
         <div class="ct-console glass" data-spot data-in="right" style="--i:3">
           <div class="ct-console__top">
             <span class="ct-led" aria-hidden="true"></span><span><?php blik_t( 'ct-t.span-d28d' ); ?></span>
-            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><span class="ph" title="Заглушка: часы работы"><?php blik_t( 'ct-t.span-249a' ); ?></span></span>
+            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'ct-t.span-249a' ); ?></span>
           </div>
           <div class="ct-line">
             <span class="ct-line__k"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><?php blik_t( 'ct-t.span-87ec' ); ?></span>
@@ -118,7 +118,7 @@
       <div class="ct-form glass" data-spot data-in>
         <p class="ct-form__to"><span class="ct-led" aria-hidden="true"></span><?php blik_t( 'form.p-586a' ); ?> <b data-route-name><?php blik_t( 'form.b-ab99' ); ?></b></p>
         <div class="ct-form__body">
-          <form class="form" data-form novalidate aria-labelledby="form-t">
+          <form class="form" data-form data-form-name="contacts" novalidate aria-labelledby="form-t">
             <input type="hidden" name="topic" value="task">
             <div class="chips" role="group" aria-label="Тема обращения">
               <button class="chip" type="button" data-topic="task" aria-pressed="true"><?php blik_t( 'form.button-e198' ); ?></button>
@@ -177,13 +177,13 @@
             <path class="m-pin__spark" d="M497 179C497.9 189.6 503.4 195.1 515 197 503.4 198.9 497.9 204.4 497 215 496.1 204.4 490.6 198.9 479 197 490.6 195.1 496.1 189.6 497 179Z"/>
           </g>
         </svg>
-        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><b><?php blik_t( 'office-t.b-759a' ); ?></b><span class="ph" title="Заглушка: адрес офиса, нужна точка на карте"><?php blik_t( 'office-t.span-5b0b' ); ?></span></span></div>
+        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><?php blik_t( 'office-t.span-67f8' ); ?></span></div>
         <p class="ct-map__note" aria-hidden="true">Схема условная</p>
       </div>
       <dl class="ct-info" data-stagger>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><?php blik_t( 'office-t.dt-e7bb' ); ?></dt><dd><span class="ph" title="Заглушка: адрес офиса"><?php blik_t( 'office-t.span-0669' ); ?></span></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'office-t.dt-9695' ); ?></dt><dd><span class="ph" title="Заглушка: часы работы и выходные"><?php blik_t( 'office-t.span-111f' ); ?></span></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-chat"/></svg><?php blik_t( 'office-t.dt-e5de' ); ?></dt><dd><span class="ph" title="Заглушка: ссылки на мессенджеры, если они есть"><?php blik_t( 'office-t.span-e671' ); ?></span></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><?php blik_t( 'office-t.dt-e7bb' ); ?></dt><dd><?php blik_t( 'office-t.dd-0669' ); ?></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'office-t.dt-9695' ); ?></dt><dd><?php blik_t( 'office-t.dd-111f' ); ?></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-chat"/></svg><?php blik_t( 'office-t.dt-e5de' ); ?></dt><dd><?php blik_t( 'office-t.dd-e671' ); ?></dd></div>
         <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><?php blik_t( 'office-t.dt-73c0' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>"><?php echo esc_html( blik_opt( 'email' ) ); ?></a></dd></div>
       </dl>
     </div>
@@ -197,11 +197,11 @@
         <div class="acc__a" id="req-body"><div>
           <div class="ct-req__body">
             <dl class="ct-req__list" data-req>
-              <div><dt><?php blik_t( 's2.dt-643f' ); ?></dt><dd><span class="ph" title="Заглушка: полное наименование юрлица"><?php blik_t( 's2.span-23f9' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 's2.dt-a86e' ); ?></dt><dd><span class="ph" title="Заглушка: ИНН и КПП"><?php blik_t( 's2.span-fc74' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 's2.dt-dffe' ); ?></dt><dd><span class="ph" title="Заглушка: ОГРН"><?php blik_t( 's2.span-1734' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 's2.dt-9524' ); ?></dt><dd><span class="ph" title="Заглушка: юридический адрес"><?php blik_t( 's2.span-63e2' ); ?></span></dd></div>
-              <div><dt><?php blik_t( 's2.dt-ac61' ); ?></dt><dd><span class="ph" title="Заглушка: банк, БИК, расчётный и корреспондентский счета"><?php blik_t( 's2.span-22f7' ); ?></span></dd></div>
+              <div><dt><?php blik_t( 's2.dt-643f' ); ?></dt><dd><?php blik_t( 's2.dd-23f9' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-a86e' ); ?></dt><dd><?php blik_t( 's2.dd-fc74' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-dffe' ); ?></dt><dd><?php blik_t( 's2.dd-1734' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-9524' ); ?></dt><dd><?php blik_t( 's2.dd-63e2' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-ac61' ); ?></dt><dd><?php blik_t( 's2.dd-22f7' ); ?></dd></div>
             </dl>
             <div class="ct-req__foot">
               <button class="btn btn--sm btn--glass" type="button" data-copy-req><svg class="ico" aria-hidden="true"><use href="#ct-i-copy"/></svg><?php blik_t( 's2.button-b1ae' ); ?></button>

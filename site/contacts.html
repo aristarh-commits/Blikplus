@@ -224,7 +224,7 @@
       <div class="ct-form glass" data-spot data-in>
         <p class="ct-form__to"><span class="ct-led" aria-hidden="true"></span>Получит: <b data-route-name>инженер направления</b></p>
         <div class="ct-form__body">
-          <form class="form" data-form novalidate aria-labelledby="form-t">
+          <form class="form" data-form data-form-name="contacts" novalidate aria-labelledby="form-t">
             <input type="hidden" name="topic" value="task">
             <div class="chips" role="group" aria-label="Тема обращения">
               <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
@@ -385,7 +385,7 @@
       <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
       <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
       <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
-      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике</a></span></label>
+      <label class="check"><input type="checkbox" name="consent" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике</a></span></label>
       <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
     </form>
   </div>

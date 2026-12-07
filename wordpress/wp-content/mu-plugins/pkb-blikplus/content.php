@@ -416,3 +416,51 @@ add_action(
 		}
 	}
 );
+
+// подсказка в поле названия
+add_filter(
+	'enter_title_here',
+	static function ( $text, $post ) {
+		$hints = array(
+			'blik_case'    => 'Название проекта, например «План и факт смены на одном экране»',
+			'blik_vacancy' => 'Название вакансии, например «Инженер АСУ ТП»',
+		);
+		return $hints[ $post->post_type ?? '' ] ?? $text;
+	},
+	10,
+	2
+);
+
+// сообщения после сохранения: «Проект обновлён», «Вакансия опубликована»
+add_filter(
+	'post_updated_messages',
+	static function ( $messages ) {
+		$post = get_post();
+		$link = '';
+		if ( $post && 'blik_case' === $post->post_type && 'publish' === $post->post_status ) {
+			$link = ' <a href="' . esc_url( get_permalink( $post ) ) . '" target="_blank" rel="noopener">Открыть на сайте ↗</a>';
+		}
+		$messages['blik_case']    = array(
+			0  => '',
+			1  => 'Проект обновлён.' . $link,
+			4  => 'Проект обновлён.',
+			6  => 'Проект опубликован.' . $link,
+			7  => 'Проект сохранён.',
+			8  => 'Проект отправлен на проверку.',
+			9  => 'Проект запланирован.',
+			10 => 'Черновик проекта обновлён.',
+		);
+		$careers                  = function_exists( 'blik_url' ) ? ' <a href="' . esc_url( blik_url( 'careers' ) ) . '" target="_blank" rel="noopener">Страница «Карьера» ↗</a>' : '';
+		$messages['blik_vacancy'] = array(
+			0  => '',
+			1  => 'Вакансия обновлена.' . $careers,
+			4  => 'Вакансия обновлена.',
+			6  => 'Вакансия опубликована.' . $careers,
+			7  => 'Вакансия сохранена.',
+			8  => 'Вакансия отправлена на проверку.',
+			9  => 'Вакансия запланирована.',
+			10 => 'Черновик вакансии обновлён.',
+		);
+		return $messages;
+	}
+);

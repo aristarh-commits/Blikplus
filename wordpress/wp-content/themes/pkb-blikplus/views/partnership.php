@@ -271,7 +271,7 @@
       <div class="acc" data-acc="single" data-in>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-78f9' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><span class="ph" title="Заглушка: подтвердить порядок подписания NDA"><?php blik_t( 'faq.span-a719' ); ?></span></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-a719' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-5b59' ); ?><span class="x" aria-hidden="true"></span></button>
