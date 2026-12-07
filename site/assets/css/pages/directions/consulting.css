@@ -173,6 +173,7 @@
 }
 @media (max-width: 640px) {
   .dhero .h1 { font-size: 3.4rem; }
+  .cons .cn__t { font-size: 15px; }
   .smap__bar { gap: 2rem; }
   .smap__seg { width: 100%; }
   .smap__seg button { padding: 0 1.2rem; font-size: 1.5rem; }
