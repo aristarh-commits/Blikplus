@@ -378,6 +378,7 @@ put('fields/_global.php', phpFile('Общие блоки: шапка, подва
 // страницы
 const manifest = [];
 let samples = [];
+let vacancies = [];
 const report = [];
 for (const rel of pages) {
   const view = viewOf(rel);
@@ -402,6 +403,7 @@ for (const rel of pages) {
     seo_desc: r.meta.description || '',
   });
   if (view === 'cases') samples = readSamples(src);
+  if (view === 'careers') vacancies = readVacancies(src);
 }
 // служебные виды: раздел (data-page) для подсветки меню
 const special = {};
@@ -413,6 +415,7 @@ for (const rel of ['cases/example.html', '404.html']) {
 manifest.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || a.order - b.order);
 put('setup/pages.php', phpFile('Страницы сайта: wp blik setup создаёт их по этому списку', { pages: manifest, special }));
 put('setup/samples.php', phpFile('Примеры проектов из карточек site/cases.html (создаются один раз при первом запуске)', samples));
+put('setup/vacancies.php', phpFile('Примеры вакансий из site/careers.html (создаются один раз при первом запуске — черновиками)', vacancies));
 
 // карточки проектов → примеры записей
 function readSamples(src) {
@@ -456,6 +459,37 @@ function card(a, src, order) {
     badge: badge ? plain(html(badge)) : '',
     order,
   };
+}
+
+// вакансии careers.html → примеры-черновики: текст без разметки, неразрывные пробелы — символами
+function readVacancies(src) {
+  const m = src.match(/<!-- wp:part vacancies -->([\s\S]*?)<!-- \/wp:part -->/);
+  if (!m) { console.warn('! careers.html: не нашёл вакансии (<!-- wp:part vacancies -->)'); return []; }
+  const part = m[1];
+  const text = (n) => { const L = n.sourceCodeLocation; return decodeHTML(part.slice(L.startTag.endOffset, L.endTag.startOffset).replace(/<[^>]+>/g, '')).replace(/[ \t\r\n]+/g, ' ').trim(); };
+  const cls = (n, c) => new RegExp(`\\b${c}\\b`).test(attr(n, 'class') || '');
+  const find = (root, f, all = []) => { for (const c of root.childNodes || []) { if (!c.tagName) continue; if (f(c)) all.push(c); find(c, f, all); } return all; };
+  const lis = (col) => (col ? find(col, (n) => n.tagName === 'li').map(text) : []);
+  let order = 0;
+  return find(parseFragment(part, { sourceCodeLocationInfo: true }), (n) => n.tagName === 'article' && cls(n, 'job')).map((a) => {
+    const q = (f) => find(a, f)[0];
+    const meta = q((n) => cls(n, 'job__meta'));
+    const metaLi = meta ? meta.childNodes.filter((n) => n.tagName === 'li') : [];
+    const pay = metaLi.find((n) => cls(n, 'job__pay'));
+    const rest = metaLi.filter((n) => n !== pay);
+    return {
+      title: text(q((n) => cls(n, 'job__t'))),
+      group: attr(a, 'data-group') || '',
+      format: rest[0] ? text(rest[0]) : '',
+      employment: rest[1] ? text(rest[1]) : '',
+      salary: pay ? text(pay) : '',
+      summary: text(q((n) => cls(n, 'job__sum'))),
+      duties: lis(q((n) => cls(n, 'job__col--do'))),
+      requirements: lis(q((n) => cls(n, 'job__col--need'))),
+      conditions: lis(q((n) => cls(n, 'job__col--give'))),
+      order: ++order,
+    };
+  });
 }
 
 // версии файлов
@@ -504,7 +538,7 @@ changed += syncAssets(path.join(SITE, 'assets'), path.join(THEME, 'assets'));
 
 if (!CHECK) {
   console.log(report.join('\n'));
-  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; примеров проектов: ${samples.length}`);
+  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; примеров проектов: ${samples.length}; примеров вакансий: ${vacancies.length}`);
 }
 console.log(`${CHECK ? 'устаревших файлов' : 'изменено файлов'}: ${changed}`);
 if (CHECK && changed) process.exit(1);

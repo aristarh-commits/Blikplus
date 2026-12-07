@@ -135,7 +135,7 @@ function blik_field( string $key, ?string $view = null, ?int $post_id = null ): 
 		$value = strtr(
 			$value,
 			array(
-				'{phone}' => esc_html( blik_contact( 'phone' ) ),
+				'{phone}' => esc_html( str_replace( ' ', "\u{00A0}", blik_contact( 'phone' ) ) ), // номер не переносится
 				'{email}' => esc_html( blik_contact( 'email' ) ),
 			)
 		);

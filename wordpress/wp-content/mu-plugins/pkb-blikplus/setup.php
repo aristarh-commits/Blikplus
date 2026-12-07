@@ -254,6 +254,55 @@ function blik_setup_run(): array {
 		}
 	}
 
+	/* --- Примеры вакансий (только при первом запуске; черновики — на сайте не видны) --- */
+	if ( get_option( 'blik_setup_vacancies_done' ) ) {
+		$out[] = array( 'log', 'Примеры вакансий: пропущено — уже создавались при первом запуске.' );
+	} else {
+		$vacancies = blik_setup_read( 'vacancies' );
+		if ( null === $vacancies ) {
+			$out[] = array( 'warning', 'В теме нет setup/vacancies.php — примеры вакансий не созданы.' );
+		} else {
+			$made = 0;
+			$line = static fn( $v ): string => blik_typograph( sanitize_text_field( is_scalar( $v ) ? (string) $v : '' ) );
+			$list = static fn( $v ): string => implode( "\n", array_filter( array_map( $line, (array) $v ), 'strlen' ) );
+			foreach ( $vacancies as $v ) {
+				if ( ! is_array( $v ) || empty( $v['title'] ) ) {
+					continue;
+				}
+				$id = wp_insert_post(
+					wp_slash(
+						array(
+							'post_type'      => 'blik_vacancy',
+							'post_status'    => 'draft',
+							'post_title'     => sanitize_text_field( (string) $v['title'] ),
+							'menu_order'     => (int) ( $v['order'] ?? 0 ),
+							'comment_status' => 'closed',
+							'ping_status'    => 'closed',
+							'meta_input'     => array(
+								'_blik_vacancy' => array(
+									'group'        => isset( blik_vacancy_groups()[ $v['group'] ?? '' ] ) ? (string) $v['group'] : '',
+									'format'       => $line( $v['format'] ?? '' ),
+									'employment'   => $line( $v['employment'] ?? '' ),
+									'salary'       => $line( $v['salary'] ?? '' ),
+									'summary'      => $line( $v['summary'] ?? '' ),
+									'duties'       => $list( $v['duties'] ?? array() ),
+									'requirements' => $list( $v['requirements'] ?? array() ),
+									'conditions'   => $list( $v['conditions'] ?? array() ),
+								),
+							),
+						)
+					),
+					true
+				);
+				if ( ! is_wp_error( $id ) ) {
+					++$made;
+				}
+			}
+			update_option( 'blik_setup_vacancies_done', 1, false );
+			$out[] = array( 'log', 'Примеры вакансий: создано черновиков ' . $made . ' — заполните и опубликуйте в разделе «Вакансии».' );
+		}
+	}
+
 	/* --- Настройки --- */
 	$saved = get_option( 'blik_settings', array() );
 	$saved = is_array( $saved ) ? $saved : array();
