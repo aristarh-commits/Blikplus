@@ -99,7 +99,7 @@ foreach ( $blik_items as $blik_post ) {
 <?php if ( $blik_tags ) : ?>
           <ul class="pcard__tags"><?php foreach ( $blik_tags as $blik_tag ) : ?><li><?php echo esc_html( $blik_tag ); ?></li><?php endforeach; ?></ul>
 <?php endif; ?>
-          <p class="pcard__foot"><span><?php if ( '' !== $blik_cli ) : ?>Заказчик: <?php echo $blik_cli; // phpcs:ignore WordPress.Security.EscapeOutput -- blik_kses ?><?php endif; ?></span><?php if ( $blik_feat ) : ?><span class="pcard__go">Открыть пример<span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span><?php else : ?><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span><?php endif; ?></p>
+          <p class="pcard__foot"><span><?php if ( '' !== $blik_cli ) : ?>Заказчик: <?php echo $blik_cli; // phpcs:ignore WordPress.Security.EscapeOutput -- blik_kses ?><?php endif; ?></span><?php if ( $blik_feat ) : ?><span class="pcard__go"><?php echo '' !== $blik_badge && false !== mb_stripos( $blik_badge, 'пример' ) ? 'Открыть пример' : 'Открыть проект'; ?><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span><?php else : ?><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span><?php endif; ?></p>
         </div>
       </a>
 <?php
