@@ -327,12 +327,14 @@ function blik_lead_store( array $data ): int {
 	}
 
 	$post_id = wp_insert_post(
-		array(
-			'post_type'   => 'blik_lead',
-			'post_status' => 'publish',
-			'post_title'  => $title,
-			'post_author' => 0,
-			'meta_input'  => $meta,
+		wp_slash(
+			array(
+				'post_type'   => 'blik_lead',
+				'post_status' => 'publish',
+				'post_title'  => $title,
+				'post_author' => 0,
+				'meta_input'  => $meta,
+			)
 		),
 		true,
 		false

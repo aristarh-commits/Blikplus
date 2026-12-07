@@ -36,7 +36,7 @@ function blik_notify_log( int $post_id, string $channel, bool $ok, string $messa
 		'ok'      => $ok,
 		'message' => mb_substr( $message, 0, 500 ),
 	);
-	update_post_meta( $post_id, 'notify_log', array_slice( $log, -30 ) );
+	update_post_meta( $post_id, 'notify_log', wp_slash( array_slice( $log, -30 ) ) );
 	if ( ! $ok ) {
 		error_log( sprintf( '[ПКБ БЛИК+] Уведомление о заявке #%d (%s) не отправлено: %s', $post_id, $channel, $message ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
 	}

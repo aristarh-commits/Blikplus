@@ -146,13 +146,19 @@ function blik_brand(): string {
 
 /* ---------- HTML полей ---------- */
 
-/** Разрешённый HTML в значениях полей (ARCHITECTURE.md, §3.2). */
+/**
+ * Разрешённый HTML в значениях полей (ARCHITECTURE.md, §3.2).
+ * Плюс то, что генератор темы уже ставит в тексты по умолчанию: i[class] (цвет в схемах), s, wbr —
+ * иначе правка такого поля теряла бы оформление.
+ */
 function blik_kses_allowed(): array {
 	return array(
 		'em'     => array(),
 		'b'      => array(),
 		'strong' => array(),
-		'i'      => array(),
+		'i'      => array( 'class' => true ),
+		's'      => array(),
+		'wbr'    => array(),
 		'br'     => array(),
 		'small'  => array(),
 		'sup'    => array(),
