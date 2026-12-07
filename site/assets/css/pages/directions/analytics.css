@@ -150,7 +150,7 @@
   .drill__lane li em { text-align: right; }
 }
 @media (max-width: 640px) {
-  .dhero .btns .btn { flex: none; }
+  .dhero .btns .btn { flex: none; } /* в колонке flex-basis 100% схлопывает высоту кнопки */
   .drill__board { padding: 2.4rem 1.6rem 2rem; margin-inline: calc(var(--pad) * -.5); }
   .drill__head { flex-direction: column; gap: 1.2rem; }
   .drill__k { font-size: 1.9rem; }

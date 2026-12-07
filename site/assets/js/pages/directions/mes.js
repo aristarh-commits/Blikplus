@@ -60,7 +60,7 @@
   const LINES = [
     { name: 'Линия 1', rate: 63, jobs: [['П‑211', 240], ['П‑212', 300], ['П‑213', 180]], downs: [[3.1, .35, 'Переналадка'], [8.4, .25, 'Замена инструмента']] },
     { name: 'Линия 2', rate: 53, jobs: [['П‑221', 200], ['П‑222', 200], ['П‑223', 200]], downs: [[1.4, .5, 'Нет сырья'], [5.2, 1, 'Ремонт привода']] },
-    { name: 'Линия 3', rate: 41, jobs: [['П‑231', 240], ['П‑232', 240]], downs: [[6.5, .3, 'Ожидание ОТК']] },
+    { name: 'Линия 3', rate: 41.2, jobs: [['П‑231', 240], ['П‑232', 240]], downs: [[6.5, .3, 'Ожидание ОТК']] },
     { name: 'Упаковка', rate: 78, jobs: [['П‑241', 300], ['П‑242', 300], ['П‑243', 300]], downs: [[4, .4, 'Нет тары'], [9.6, .3, 'Переналадка']] },
   ];
   const LATE = -.04, SPEED = 12 / 32; // часов смены за секунду
@@ -90,7 +90,7 @@
     const jobs = l.jobs.map(([id, q]) => { const done = Math.max(0, Math.min(q, rest)); rest -= done; const o = { id, q, done }; if (!job && done < q) job = o; return o; });
     return { fact, plan, dev: plan > 1 ? fact / plan - 1 : 0, down: cur, downMin: dn * 60, jobs, job, done: fact >= l.total };
   };
-  const pct = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100))} %`;
+  const pct = (v) => { const r = Math.round(v * 100); return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r)}\u00a0%`; };
   const set = (el, key, v, cache) => { if (cache[key] !== v) { cache[key] = v; el.textContent = v; } };
 
   let t = 2.5, sel = 1, paused = false, userPaused = false, closedAt = 0, raf = 0, last = 0, vis = false, lastDetail = -1;
@@ -101,7 +101,7 @@
     lastDetail = stamp;
     const l = LINES[sel], s = state(l, t);
     const late = s.dev < LATE && !s.done;
-    const title = t < .05 ? 'Смена начинается' : s.done ? 'Задание выполнено' : s.down ? `Простой: ${s.down[2].toLowerCase()}` : late ? `Отстаёт на&nbsp;${Math.abs(Math.round(s.dev * 100))}&nbsp;%` : 'Идёт по&nbsp;плану';
+    const title = t < .05 ? 'Смена начинается' : s.done ? 'Задание выполнено' : t >= 12 ? `Не&nbsp;хватило ${num(l.total - s.fact)}&nbsp;шт` : s.down ? `Простой: ${s.down[2].toLowerCase()}` : late ? `Отстаёт на&nbsp;${Math.abs(Math.round(s.dev * 100))}&nbsp;%` : 'Идёт по&nbsp;плану';
     const downs = l.downs.filter(([a]) => t >= a);
     detail.innerHTML = `<p class="sd__k"><span>0${sel + 1}</span>${l.name} · пример</p>`
       + `<h3 class="${late || s.down ? 'is-late' : ''}">${title}</h3>`
@@ -125,7 +125,7 @@
       u.marks.forEach((m, k) => m.classList.toggle('on', t >= l.downs[k][0]));
       const late = s.dev < LATE && !s.done;
       u.row.classList.toggle('is-late', late); u.row.classList.toggle('is-down', !!s.down); u.row.classList.toggle('is-done', s.done);
-      set(u.st, 'st', s.done ? 'задание выполнено' : s.down ? `простой · ${s.down[2].toLowerCase()}` : `работает · ${s.job ? s.job.id : ''}`, u.last);
+      set(u.st, 'st', s.done ? 'задание выполнено' : t >= 12 ? `не\u00a0хватило ${num(l.total - s.fact)}\u00a0шт` : s.down ? `простой · ${s.down[2].toLowerCase()}` : `работает · ${s.job ? s.job.id : ''}`, u.last);
       set(u.fact, 'f', num(s.fact), u.last); set(u.plan, 'p', num(s.plan), u.last); set(u.dev, 'd', pct(s.dev), u.last);
     });
     const dev = P > 1 ? F / P - 1 : 0;

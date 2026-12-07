@@ -167,7 +167,7 @@
   .fc__info { padding: 3.2rem; }
 }
 @media (max-width: 640px) {
-  .dhero .btns .btn { flex: none; }
+  .dhero .btns .btn { flex: none; } /* в колонке flex-basis 100% схлопывает высоту кнопки */
   .aiscene > .tabs__list { display: flex; width: 100%; }
   .aiscene > .tabs__list [role="tab"] { flex: 1; padding: 0 1.2rem; font-size: 1.35rem; }
   .qa__chat, .qa__doc { padding: 2.4rem 2rem; }

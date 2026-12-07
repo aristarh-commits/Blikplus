@@ -81,7 +81,7 @@
 .trk { position: relative; display: block; height: 2.6rem; border-radius: .8rem; background: rgb(255 255 255 / 2.5%); box-shadow: inset 0 0 0 1px var(--stroke); overflow: hidden; }
 .trk__plan { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgb(var(--warm) / 20%) 0 2px, transparent 2px 7px); transform: translateX(calc((var(--p, 0) - 1) * 100%)); }
 .trk__plan::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 .8rem #fff; }
-.trk__fact { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--f, 0)); background: linear-gradient(90deg, rgb(97 178 57 / 45%), rgb(180 240 106 / 85%)); }
+.trk__fact { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--f, 0)); background: linear-gradient(90deg, rgb(44 78 30), rgb(120 178 62) 70%, rgb(190 246 120)); }
 .trk__cuts i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(9 11 10 / 70%); }
 .trk__marks i { position: absolute; bottom: 0; height: 3px; border-radius: 2px; background: rgb(var(--warm)); box-shadow: 0 0 .8rem rgb(var(--warm)); opacity: 0; transition: opacity .4s; }
 .trk__marks i.on { opacity: 1; }
@@ -94,7 +94,7 @@
 .shift__num em { font-style: normal; font-size: 1.3rem; color: var(--lime); font-variant-numeric: tabular-nums; transition: color .4s; }
 .shift__row.is-late .shift__num em { color: rgb(var(--warm)); }
 
-.shift__sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem; margin-top: 3.2rem; }
+.shift__sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 2.4rem; margin-top: 3.2rem; }
 .shift__sum small { display: block; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .shift__sum b { display: block; margin-top: .8rem; font: 300 3.2rem/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .shift__sum b.l { color: var(--lime); text-shadow: 0 0 2rem rgb(180 240 106 / 35%); }
@@ -134,6 +134,7 @@
   .shift { grid-template-columns: 1fr; row-gap: 1.6rem; }
   .shift__board, .shift__detail { grid-column: 1; }
   .shift__grid { --c1: 15rem; --c3: 11rem; --g: 1.6rem; }
+  .shift__ex { order: 3; }
 }
 @media (max-width: 640px) {
   .shift__board { padding: 2.4rem 1.6rem 2.8rem; }

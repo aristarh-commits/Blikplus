@@ -2,6 +2,8 @@
 
 /* тёплый белый — ручной перенос и расхождения; без красного */
 .dir { --warm: 255 226 186; }
+.dhero .h1 { font-size: 6.6rem; }
+@media (max-width: 1023px) { .dhero .h1 { font-size: 5.2rem; } }
 
 /* ---------- первый экран: заказ → счёт и накладная ---------- */
 .bastack { fill: none; }
@@ -71,9 +73,9 @@
 .once__rail.is-v::before { left: -1px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgb(var(--warm) / 55%) 0 .6rem, transparent .6rem 1.2rem); }
 .is-after .once__rail.is-v::before { background: rgb(255 255 255 / 12%); }
 .once__rail.is-v .once__fill { left: -1px; top: 0; width: 2px; height: 100%; transform-origin: center top; background: linear-gradient(180deg, var(--green), var(--lime)); }
-.once__dot { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: 3.6rem; height: 4.4rem; border-radius: .9rem; background: rgb(var(--warm)); color: var(--bg); box-shadow: 0 0 2.4rem rgb(var(--warm) / 45%); opacity: 0; transition: opacity .4s, background .5s, box-shadow .5s; }
+.once__dot { position: absolute; left: 0; top: 0; z-index: 3; --lift: 5.2rem; display: grid; place-items: center; width: 3.6rem; height: 4.4rem; border-radius: .9rem; background: rgb(var(--warm)); color: var(--bg); box-shadow: 0 0 2.4rem rgb(var(--warm) / 45%); opacity: 0; transition: opacity .4s, background .5s, box-shadow .5s; }
 .once__dot svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.is-after .once__dot { background: var(--lime); box-shadow: 0 0 1.6rem var(--lime), 0 0 4rem rgb(180 240 106 / 40%); }
+.is-after .once__dot { --lift: 0px; background: var(--lime); box-shadow: 0 0 1.6rem var(--lime), 0 0 4rem rgb(180 240 106 / 40%); }
 .once:has(.is-sent) .once__dot { opacity: 1; }
 .once.is-end .once__dot { opacity: 0; }
 
@@ -111,7 +113,8 @@
 .once__val .is-b { display: none; }
 .is-after .once__val .is-a { display: none; } .is-after .once__val .is-b { display: inline; }
 .is-typing .once__val > span { clip-path: inset(0 0 0 0); animation: onceType 1.3s steps(14) both; }
-.is-typing .once__val::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 2px; height: 1.8rem; margin-top: .3rem; background: rgb(var(--warm)); animation: baBlink .6s steps(1) infinite; }
+.once__val { transition: box-shadow .4s; }
+.is-typing .once__val { box-shadow: inset 0 -1px 0 rgb(var(--warm) / 80%); }
 @keyframes onceType { from { clip-path: inset(0 100% 0 0); } }
 .is-manual .once__val > span, .is-done .once__val > span { clip-path: inset(0 0 0 0); transition: clip-path .7s var(--ease); }
 .is-manual .once__val b { color: rgb(var(--warm)); }
@@ -137,6 +140,8 @@
 }
 @media (max-width: 640px) {
   .dhero .h1 { font-size: 3.4rem; }
+  .bastack .svg-t { font-size: 14px; }
+  .bastack .ba-done .svg-t { font-size: 13px; }
   .once__bar { gap: 1.6rem; margin-bottom: 3.2rem; }
   .once__seg { width: 100%; }
   .once__seg button { padding: 0 1.2rem; font-size: 1.5rem; }

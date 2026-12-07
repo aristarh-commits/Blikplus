@@ -64,6 +64,7 @@
     rail.style.left = a[0] + 'px'; rail.style.top = a[1] + 'px';
     rail.style.width = v ? '0px' : len + 'px'; rail.style.height = v ? len + 'px' : '0px';
     rail.classList.toggle('is-v', v);
+    dot.style.left = a[0] + 'px'; dot.style.top = a[1] + 'px';
     geo = { v, len, stops: pts.map((p) => (v ? p[1] - a[1] : p[0] - a[0]) / len) };
     setP(curP);
   };
@@ -71,7 +72,8 @@
   const setP = (p) => {
     curP = p; if (!geo) return;
     const d = p * geo.len;
-    dot.style.transform = geo.v ? `translate(-50%, calc(-50% + ${d}px))` : `translate(calc(-50% + ${d}px), -50%)`;
+    // в режиме «как сейчас» бумага едет над рельсом (--lift), чтобы не закрывать значок станции
+    dot.style.transform = geo.v ? `translate(-50%, calc(-50% + ${d}px))` : `translate(calc(-50% + ${d}px), calc(-50% - var(--lift, 0px)))`;
     fill.style.transform = geo.v ? `scaleY(${p})` : `scaleX(${p})`;
   };
   const tween = (to, dur, tk) => new Promise((res) => {
@@ -95,6 +97,7 @@
     setP(0);
   };
   const final = () => { // конечное состояние без анимации
+    reset();
     cols[0].classList.add('is-sent');
     st.forEach((s) => s.classList.add(mode === 'after' ? 'is-done' : 'is-manual'));
     setP(1); box.classList.add('is-end');
@@ -171,7 +174,7 @@
     if (B.reduced) { if (!started) { started = true; final(); } return; }
     if (vis && !touched && !started) { started = true; setTimeout(autoplay, 900); }
     else if (vis && !touched && !auto) autoplay();
-    else if (!vis && !touched) token++; // пауза: текущий проход прерываем
+    else if (!vis && !touched) { token++; final(); } // пауза: прерываем проход и показываем итог
   }, { threshold: .3 }).observe(line);
-  if (B.reduced) final();
+  final(); // до первого показа — итоговое состояние, без пустых карточек
 })();

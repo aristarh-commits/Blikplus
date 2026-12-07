@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Заказная разработка ПО — ПКБ Блик+</title>
+<meta name="description" content="Пишем веб- и мобильные приложения, личные кабинеты, модули к платформам и интеграции через API — там, где типовой платформы не хватает. Показываем рабочую версию после каждого спринта.">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0a">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/blik.css">
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/custom-development.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c2)">
+<!-- @header -->
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+</svg>
+<header class="hdr">
+  <a class="logo" href="../index.html" aria-label="ПКБ Блик+ — на главную"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>Блик+</span></a>
+  <nav class="pill" aria-label="Основное меню">
+    <button type="button" data-mega-btn data-nav="directions" aria-current="page" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="../approach.html" data-nav="approach">Как работаем</a>
+    <a href="../partnership.html" data-nav="partnership">Партнёрство</a>
+    <a href="../cases.html" data-nav="cases">Проекты</a>
+    <a href="../about.html" data-nav="about">О компании</a>
+    <a href="../contacts.html" data-nav="contacts">Контакты</a>
+  </nav>
+  <div class="hdr__end">
+    <button class="btn btn--sm" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mega" id="mega">
+  <div class="mega__g" style="--beam: var(--c1)">
+    <h3><small>01</small>Устройства и&nbsp;производство</h3>
+    <a href="../directions/electronics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Электроника и встроенное ПО</a>
+    <a href="../directions/industrial-automation.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Промышленная автоматизация</a>
+    <a href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Производственные системы (MES)</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c2)">
+    <h3><small>02</small>Бизнес и&nbsp;разработка</h3>
+    <a href="../directions/consulting.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑консалтинг и стратегия</a>
+    <a href="../directions/business-apps.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Бизнес‑приложения (ERP, 1С)</a>
+    <a href="../directions/custom-development.html" aria-current="page"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заказная разработка ПО</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c3)">
+    <h3><small>03</small>Данные и&nbsp;ИИ</h3>
+    <a href="../directions/analytics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обработка данных и сквозная аналитика</a>
+    <a href="../directions/ai.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Искусственный интеллект</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c4)">
+    <h3><small>04</small>Инфраструктура и&nbsp;защита</h3>
+    <a href="../directions/infrastructure.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑инфраструктура</a>
+    <a href="../directions/security.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Информационная безопасность</a>
+  </div>
+  <div class="mega__cta">
+    <p>Не&nbsp;знаете, какое направление нужно? Опишите задачу&nbsp;— подскажем.</p>
+    <div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Описать задачу</button>
+      <p style="margin-top:2rem"><a class="more" href="../directions.html"><span>Все направления</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Разделы сайта">
+    <ul class="menu__main">
+      <li><a href="../directions.html"><small>01</small>Направления</a></li>
+      <li><a href="../approach.html"><small>02</small>Как работаем</a></li>
+      <li><a href="../partnership.html"><small>03</small>Партнёрство</a></li>
+      <li><a href="../cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="../industries.html"><small>05</small>Отрасли</a></li>
+      <li><a href="../about.html"><small>06</small>О компании</a></li>
+      <li><a href="../careers.html"><small>07</small>Карьера</a></li>
+      <li><a href="../contacts.html"><small>08</small>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="menu__side">
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника и встроенное ПО</a></li>
+        <li><a href="../directions/industrial-automation.html">Промышленная автоматизация</a></li>
+        <li><a href="../directions/mes.html">Производственные системы (MES)</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг и стратегия</a></li>
+        <li><a href="../directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></li>
+        <li><a href="../directions/custom-development.html" aria-current="page">Заказная разработка ПО</a></li>
+        <li><a href="../directions/analytics.html">Обработка данных и аналитика</a></li>
+        <li><a href="../directions/ai.html">Искусственный интеллект</a></li>
+        <li><a href="../directions/infrastructure.html">ИТ‑инфраструктура</a></li>
+        <li><a href="../directions/security.html">Информационная безопасность</a></li>
+      </ul>
+    </div>
+    <div class="menu__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+    </div>
+    <div><button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button></div>
+  </div>
+</div>
+<!-- /@header -->
+<main id="main">
+
+<!-- ============ Первый экран: каркас браузера и телефона рисуется линиями ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Заказная разработка&nbsp;ПО</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>02</b><i></i>Бизнес и&nbsp;разработка</a>
+      <h1 class="h1" data-split>Заказная <em>разработка&nbsp;ПО</em></h1>
+      <p class="lead" data-in>Где типовой платформы не&nbsp;хватает, пишем свои модули. Веб- и&nbsp;мобильные приложения, личные кабинеты, интеграции через API&nbsp;— связанные с&nbsp;вашими системами.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="Заказная разработка ПО: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal>
+      <svg class="cdw" viewBox="0 0 540 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="cd-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4f06a" stop-opacity=".3"/><stop offset="1" stop-color="#b4f06a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <!-- браузер: личный кабинет -->
+        <g class="cd-web">
+          <rect class="cd-frame draw" pathLength="1" x="10" y="60" width="400" height="300" rx="16"/>
+          <path class="cd-line" d="M10 96H410"/>
+          <g class="cd-dots"><circle cx="30" cy="78" r="4"/><circle cx="46" cy="78" r="4"/><circle cx="62" cy="78" r="4"/></g>
+          <rect class="cd-url" x="86" y="68" width="190" height="20" rx="10"/>
+          <text class="svg-t" x="100" y="82">кабинет · заказы</text>
+          <g class="cd-in" style="--i:0"><rect class="cd-wire" x="26" y="112" width="70" height="232" rx="8"/><path class="cd-ink" d="M40 136h42M40 184h38M40 208h28M40 232h34"/><path class="cd-acc" d="M40 160h32"/></g>
+          <g class="cd-in" style="--i:1"><rect class="cd-wire" x="108" y="112" width="286" height="28" rx="8"/><path class="cd-ink" d="M120 126h76"/><path class="cd-caret" d="M204 119v14"/><rect class="cd-btn" x="318" y="118" width="64" height="16" rx="8"/></g>
+          <g class="cd-in" style="--i:2"><rect class="cd-wire" x="108" y="152" width="88" height="54" rx="8"/><path class="cd-ink" d="M120 168h40"/><path class="cd-acc" d="M120 188h52"/></g>
+          <g class="cd-in" style="--i:3"><rect class="cd-wire" x="207" y="152" width="88" height="54" rx="8"/><path class="cd-ink" d="M219 168h34"/><path class="cd-acc" d="M219 188h40"/></g>
+          <g class="cd-in" style="--i:4"><rect class="cd-wire" x="306" y="152" width="88" height="54" rx="8"/><path class="cd-ink" d="M318 168h44"/><path class="cd-acc" d="M318 188h30"/></g>
+          <g class="cd-in" style="--i:5"><rect class="cd-wire" x="108" y="218" width="188" height="126" rx="8"/><path class="cd-grid" d="M120 250h164M120 280h164M120 310h164"/><path class="cd-area" d="M120 330L148 300L176 310L204 270L232 284L260 246L284 256V334H120Z"/><path class="cd-chart" pathLength="1" d="M120 330L148 300L176 310L204 270L232 284L260 246L284 256"/></g>
+          <g class="cd-in" style="--i:6"><rect class="cd-wire" x="306" y="218" width="88" height="126" rx="8"/><path class="cd-ink" d="M318 240h56M318 262h44M318 284h52M318 306h36M318 328h48"/></g>
+        </g>
+        <!-- API и база между экранами -->
+        <g class="cd-api">
+          <path class="cd-link" d="M180 360V420M240 433H350M240 447H350M100 440H120"/>
+          <path class="pulse cd-p" pathLength="100" d="M180 420V360" style="--d:-.6s"/>
+          <path class="pulse cd-p" pathLength="100" d="M240 433H350" style="--d:-2.4s"/>
+          <path class="pulse pulse--w cd-p" pathLength="100" d="M240 447H350" style="--d:-1.2s"/>
+          <rect class="cd-chip" x="120" y="420" width="120" height="40" rx="20"/>
+          <text class="svg-t svg-t--b" x="180" y="444" text-anchor="middle">API</text>
+          <rect class="cd-chip cd-chip--db" x="20" y="420" width="80" height="40" rx="12"/>
+          <text class="svg-t" x="60" y="444" text-anchor="middle">БАЗА</text>
+          <text class="svg-t cd-cap" x="20" y="504">&lt;/&gt; ВЕБ · МОБИЛЬНОЕ · API</text>
+        </g>
+        <!-- телефон: то же приложение -->
+        <g class="cd-mob">
+          <rect class="cd-frame cd-phone draw" pathLength="1" x="350" y="180" width="170" height="330" rx="28" style="--i:2"/>
+          <rect class="cd-notch" x="410" y="192" width="50" height="8" rx="4"/>
+          <g class="cd-in" style="--i:7"><path class="cd-ink cd-ink--b" d="M368 224h60"/><circle class="cd-ava" cx="496" cy="222" r="8"/></g>
+          <g class="cd-in" style="--i:8"><rect class="cd-wire" x="364" y="240" width="142" height="70" rx="12"/><path class="cd-ink" d="M376 258h40"/><path class="cd-acc" d="M376 282h50"/><path class="cd-spark" d="M440 296l12-8 10 4 12-12 12 6"/></g>
+          <g class="cd-in" style="--i:9"><rect class="cd-wire" x="364" y="320" width="142" height="30" rx="8"/><circle class="cd-dotc" cx="380" cy="335" r="5"/><path class="cd-ink cd-ink--s" d="M394 331h56M394 340h34"/></g>
+          <g class="cd-in" style="--i:10"><rect class="cd-wire" x="364" y="358" width="142" height="30" rx="8"/><circle class="cd-dotc" cx="380" cy="373" r="5"/><path class="cd-ink cd-ink--s" d="M394 369h48M394 378h40"/></g>
+          <g class="cd-in" style="--i:11"><rect class="cd-wire" x="364" y="396" width="142" height="30" rx="8"/><circle class="cd-dotc" cx="380" cy="411" r="5"/><path class="cd-ink cd-ink--s" d="M394 407h60M394 416h28"/></g>
+          <g class="cd-in" style="--i:12"><rect class="cd-cta" x="364" y="440" width="142" height="32" rx="16"/><circle class="cd-tap" cx="435" cy="456" r="14"/></g>
+          <path class="cd-tabs" d="M386 492h0M416 492h0M446 492h0M476 492h0"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Бизнес и&nbsp;разработка</div>
+    <div><b>Что пишем</b>веб · мобильные · модули · API</div>
+    <div><b>Ритм</b>рабочая версия после каждого спринта</div>
+    <div><b>Связь</b>с&nbsp;1С, ERP, CRM и&nbsp;MES</div>
+  </div>
+</section>
+
+<!-- ============ Фирменная сцена: сборка приложения ============ -->
+<section class="sec wrap dscene beam-top" id="build" data-toc-title="Сборка приложения">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Сборка приложения</p><h2 class="h2" data-split>Каждый спринт&nbsp;— <em>рабочая версия</em></h2></div>
+    <p class="lead" data-in>Приложение собираем из&nbsp;модулей: интерфейс, API, база данных, интеграции. После каждого спринта показываем, что уже работает. Выберите тип приложения и&nbsp;спринт.</p>
+  </div>
+  <div class="build" data-build data-type="web" data-k="4">
+    <div class="build__bar" data-in>
+      <div class="build__seg" role="group" aria-label="Тип приложения">
+        <i class="build__ind" aria-hidden="true"></i>
+        <button type="button" data-type="web" aria-pressed="true">Веб</button>
+        <button type="button" data-type="mob" aria-pressed="false">Мобильное</button>
+        <button type="button" data-type="mod" aria-pressed="false">Модуль к&nbsp;платформе</button>
+      </div>
+      <div class="build__meta"><p class="build__state"><i aria-hidden="true"></i><span data-build-state>В&nbsp;работе у&nbsp;пользователей</span></p><p class="build__tag">Пример экранов</p></div>
+    </div>
+
+    <div class="build__main" data-reveal>
+      <svg class="build__wires" aria-hidden="true"></svg>
+      <ul class="build__mods build__mods--l">
+        <li class="mod" data-m="ui" data-s="3"><span class="mod__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></span><span class="mod__t">Интерфейс<small><span data-for="web">веб и&nbsp;личный кабинет</span><span data-for="mob">iOS и&nbsp;Android</span><span data-for="mod">формы внутри платформы</span></small></span><span class="mod__s"><span class="mod__plan">Спринт&nbsp;3</span><span class="mod__ok">готово</span></span></li>
+        <li class="mod" data-m="db" data-s="2"><span class="mod__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><span class="mod__t">База данных<small><span data-for="web">данные и&nbsp;права доступа</span><span data-for="mob">данные и&nbsp;работа без сети</span><span data-for="mod">данные модуля</span></small></span><span class="mod__s"><span class="mod__plan">Спринт&nbsp;2</span><span class="mod__ok">готово</span></span></li>
+      </ul>
+
+      <div class="build__stage" aria-hidden="true">
+        <!-- веб -->
+        <div class="dev dev--web" data-dev="web">
+          <div class="dev__bar"><i></i><i></i><i></i><span>кабинет · заказы</span></div>
+          <div class="dev__screen">
+            <div class="blk blk--side" data-t="ui"><b class="t">Блик</b><i></i><i class="on"></i><i></i><i></i></div>
+            <div class="blk blk--head" data-t="ui"><b class="t">Заказы</b><span class="blk__btn">Новый заказ</span></div>
+            <div class="blk blk--kpi" data-t="api"><small>В&nbsp;работе</small><strong>24</strong><i></i></div>
+            <div class="blk blk--kpi" data-t="api"><small>Готово</small><strong>118</strong><i></i></div>
+            <div class="blk blk--kpi" data-t="api"><small>Ждут оплаты</small><strong>7</strong><i></i></div>
+            <div class="blk blk--chart" data-t="db"><small>Заказы по&nbsp;дням</small><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path class="ch-a" d="M0 70L25 52L50 58L75 34L100 42L125 20L150 28L175 14L200 18V80H0Z"/><path class="ch-l" pathLength="1" d="M0 70L25 52L50 58L75 34L100 42L125 20L150 28L175 14L200 18"/></svg></div>
+            <div class="blk blk--table" data-t="db"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
+          </div>
+          <p class="dev__toast" data-t="int"><i></i>Заказ получен из&nbsp;1С</p>
+        </div>
+        <!-- мобильное -->
+        <div class="dev dev--mob" data-dev="mob">
+          <div class="dev__notch"></div>
+          <div class="dev__screen">
+            <div class="blk blk--mhead" data-t="ui"><b class="t">Мои заказы</b><i class="ava"></i></div>
+            <div class="blk blk--card" data-t="api"><small>В&nbsp;работе</small><strong>3</strong><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path class="ch-l" pathLength="1" d="M0 26L20 18L40 22L60 8L80 12L100 2"/></svg></div>
+            <div class="blk blk--row" data-t="db"><i class="d"></i><span><i></i><i></i></span></div>
+            <div class="blk blk--row" data-t="db"><i class="d"></i><span><i></i><i></i></span></div>
+            <div class="blk blk--row" data-t="db"><i class="d"></i><span><i></i><i></i></span></div>
+            <div class="blk blk--cta" data-t="ui">Новый заказ</div>
+            <div class="blk blk--tabs" data-t="ui"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="dev__toast" data-t="int"><i></i>Статус обновлён</p>
+        </div>
+        <!-- модуль к платформе -->
+        <div class="dev dev--mod" data-dev="mod">
+          <div class="dev__bar dev__bar--mod"><span>Учётная система</span><em>Продажи</em><em>Склад</em><em class="on">Доставка</em></div>
+          <div class="dev__screen">
+            <div class="blk blk--form" data-t="api"><small>Типовая форма</small><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
+            <div class="blk blk--plug" data-t="ui"><small>Наш модуль</small><b class="t">График доставки</b><div class="gantt" data-t="db"><span style="--a:4%;--b:38%"><i></i></span><span style="--a:28%;--b:72%"><i></i></span><span style="--a:14%;--b:52%"><i></i></span><span style="--a:48%;--b:94%"><i></i></span></div></div>
+          </div>
+          <p class="dev__toast" data-t="int"><i></i>Маршрут передан водителю</p>
+        </div>
+      </div>
+
+      <ul class="build__mods build__mods--r">
+        <li class="mod" data-m="api" data-s="1"><span class="mod__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="mod__t">API<small><span data-for="web">для веба и&nbsp;мобильного</span><span data-for="mob">для приложения</span><span data-for="mod">обмен с&nbsp;платформой</span></small></span><span class="mod__s"><span class="mod__plan">Спринт&nbsp;1</span><span class="mod__ok">готово</span></span></li>
+        <li class="mod" data-m="int" data-s="4"><span class="mod__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg></span><span class="mod__t">Интеграции<small><span data-for="web">1С, CRM, почта</span><span data-for="mob">уведомления, 1С</span><span data-for="mod">ERP, склад, отчёты</span></small></span><span class="mod__s"><span class="mod__plan">Спринт&nbsp;4</span><span class="mod__ok">готово</span></span></li>
+      </ul>
+    </div>
+
+    <ol class="build__sprints" style="--k:1">
+      <li><button type="button" data-sprint="1" aria-pressed="false"><small>Спринт 1</small><b>Каркас и&nbsp;API</b><span>Согласуем экраны, поднимаем API и&nbsp;тестовый стенд.</span></button></li>
+      <li><button type="button" data-sprint="2" aria-pressed="false"><small>Спринт 2</small><b>Данные</b><span>Проектируем базу, загружаем ваши данные, настраиваем права.</span></button></li>
+      <li><button type="button" data-sprint="3" aria-pressed="false"><small>Спринт 3</small><b>Интерфейс</b><span>Доводим экраны и&nbsp;проверяем сценарии на&nbsp;пользователях.</span></button></li>
+      <li><button type="button" data-sprint="4" aria-pressed="true"><small>Спринт 4</small><b>Интеграции и&nbsp;запуск</b><span>Подключаем 1С, CRM и&nbsp;уведомления, выпускаем в&nbsp;работу.</span></button></li>
+    </ol>
+    <p class="sr-only" aria-live="polite" data-build-live></p>
+  </div>
+  <div class="dscene__legend" data-in><span><i></i>данные к&nbsp;экрану</span><span><i class="w"></i>запросы и&nbsp;команды</span></div>
+</section>
+
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>Пишем то, чего нет в&nbsp;типовых системах</h2>
+          <p data-in>Новое приложение с&nbsp;нуля, модуль к&nbsp;платформе, которой вы уже пользуетесь, или развитие кода, который достался от&nbsp;другого подрядчика.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="web" aria-pressed="false">Веб</button>
+            <button class="chip" type="button" data-f="mob" aria-pressed="false">Мобильные</button>
+            <button class="chip" type="button" data-f="int" aria-pressed="false">Модули и&nbsp;интеграции</button>
+            <button class="chip" type="button" data-f="sup" aria-pressed="false">Поддержка и&nbsp;развитие</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="web"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Веб</span></div><h3>Веб‑приложения</h3><p>Внутренние системы и&nbsp;сервисы для клиентов: заявки, расчёты, согласования, каталоги.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="web"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Веб</span></div><h3>Личные кабинеты</h3><p>Клиенты и&nbsp;партнёры видят заказы, документы и&nbsp;статусы без звонков менеджеру.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="web"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Веб</span></div><h3>Прототипы</h3><p>Кликабельный прототип, чтобы проверить идею на&nbsp;пользователях до&nbsp;начала разработки.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mob"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Мобильные</span></div><h3>Мобильные приложения</h3><p>Для iOS и&nbsp;Android: заявки, статусы, уведомления. Работают и&nbsp;там, где нет сети.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mob"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">Мобильные</span></div><h3>Приложения для сотрудников</h3><p>Обходы, приёмка, инвентаризация: телефон или терминал вместо бумажных бланков.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="int"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">Модули</span></div><h3>Модули к&nbsp;платформам</h3><p>Дописываем то, чего нет в&nbsp;типовой ERP, 1С или CRM, и&nbsp;встраиваем в&nbsp;привычный интерфейс.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="int"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">Интеграции</span></div><h3>Интеграции и&nbsp;API</h3><p>Связываем ваши системы с&nbsp;внешними сервисами: банками, службами доставки, ЭДО, маркетплейсами.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="sup"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Поддержка</span></div><h3>Поддержка и&nbsp;развитие</h3><p>Исправляем ошибки, выпускаем обновления, следим за&nbsp;нагрузкой и&nbsp;работой серверов.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="sup"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Развитие</span></div><h3>Чужой код</h3><p>Разбираем код от&nbsp;другого подрядчика, описываем его и&nbsp;продолжаем развивать.</p></article>
+        </div>
+      </section>
+
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Приоритеты можно менять после каждого спринта</h2>
+          <p data-in>Рабочую версию вы видите на&nbsp;стенде задолго до&nbsp;запуска.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Разбираем задачу, пользователей и&nbsp;системы, с&nbsp;которыми нужно связаться.</p><span class="res">На&nbsp;выходе<b>сценарии и&nbsp;требования</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Рисуем прототип экранов, описываем API и&nbsp;обмены, делим работу на&nbsp;спринты.</p><span class="res">На&nbsp;выходе<b>прототип и&nbsp;план спринтов</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Стенд</h3><p>После каждого спринта показываем рабочую версию на&nbsp;стенде, вы даёте замечания.</p><span class="res">На&nbsp;выходе<b>демо каждого спринта</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Переносим данные, выпускаем приложение в&nbsp;магазины или на&nbsp;ваши серверы.</p><span class="res">На&nbsp;выходе<b>приложение у&nbsp;пользователей</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Следим за&nbsp;ошибками и&nbsp;нагрузкой, выпускаем обновления по&nbsp;плану.</p><span class="res">На&nbsp;выходе<b>поддержка и&nbsp;развитие</b></span></li>
+        </ol>
+      </section>
+
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Приложение, которое знает ваши <em>данные</em></h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: число проектов заказной разработки у инженеров команды">XX</span></b><p>проектов заказной разработки у&nbsp;инженеров команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: средний опыт разработчиков, лет">XX</span></b><p>лет средний опыт разработчиков</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Связываем с&nbsp;тем, что уже работает</h3><p>Рядом инженеры 1С, ERP и&nbsp;инфраструктуры. Приложение с&nbsp;первого спринта работает с&nbsp;вашими данными, а&nbsp;не&nbsp;с&nbsp;заглушками.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Рабочая версия каждый спринт</h3><p>Вы видите результат на&nbsp;стенде и&nbsp;можете поменять приоритеты, пока это дёшево.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Код и&nbsp;документация у&nbsp;вас</h3><p>Передаём исходный код, описание API и&nbsp;инструкции по&nbsp;развёртыванию. Развивать приложение можно и&nbsp;без нас.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно нужно вместе с&nbsp;разработкой</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="business-apps.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Бизнес‑приложения (ERP,&nbsp;1С)</h3><p>Данные для приложения&nbsp;— прямо из&nbsp;учёта.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="consulting.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>ИТ‑консалтинг и&nbsp;стратегия</h3><p>Решаем, писать своё или настроить типовое.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="ai.html" data-spot data-in style="--beam: var(--c3)"><span class="drel__g"><i></i>Данные и&nbsp;ИИ</span><h3>Искусственный интеллект</h3><p>Поиск по&nbsp;документам, распознавание и&nbsp;прогнозы внутри приложения.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="security.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>Информационная безопасность</h3><p>Права доступа и&nbsp;защита данных пользователей.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">Когда писать своё, а&nbsp;не&nbsp;брать готовое?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Когда типовое решение не&nbsp;закрывает процесс, а&nbsp;доработки сложнее нового модуля. До&nbsp;начала работ сравниваем оба варианта по&nbsp;затратам и&nbsp;срокам.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Можно начать с&nbsp;небольшой версии?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. Выпускаем первую версию с&nbsp;главным сценарием, остальное добавляем по&nbsp;результатам работы пользователей.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Что вы передаёте после запуска?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Исходный код, описание API, инструкции по&nbsp;развёртыванию и&nbsp;доступы к&nbsp;стендам. Состав передачи фиксируем в&nbsp;договоре.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Кто поддерживает приложение?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Договариваемся заранее. Можем сопровождать сами или передать приложение вашей команде вместе с&nbsp;документацией и&nbsp;обучением.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="Заказная разработка ПО: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<section class="ask" id="ask" aria-labelledby="ask-t">
+  <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заявка</p>
+  <h2 id="ask-t" data-sweep>Расскажите, что хотите изменить</h2>
+  <p>Одной-двумя фразами. Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+  <form class="ask__form" data-ask>
+    <input aria-label="Опишите задачу" placeholder="Например: хотим видеть выпуск по сменам в 1С">
+    <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Продолжить</button>
+  </form>
+  <div class="ask__contacts"><a href="tel:+79627600176">+7 (962) 760‑01‑76</a><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></div>
+</section>
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="../index.html"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника</a></li>
+        <li><a href="../directions/industrial-automation.html">Промавтоматизация</a></li>
+        <li><a href="../directions/mes.html">MES</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="../directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="../directions/custom-development.html" aria-current="page">Заказная разработка</a></li>
+        <li><a href="../directions/analytics.html">Аналитика</a></li>
+        <li><a href="../directions/ai.html">ИИ</a></li>
+        <li><a href="../directions/infrastructure.html">Инфраструктура</a></li>
+        <li><a href="../directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="../approach.html">Как работаем</a></li>
+        <li><a href="../partnership.html">Партнёрство</a></li>
+        <li><a href="../cases.html">Проекты</a></li>
+        <li><a href="../industries.html">Отрасли</a></li>
+        <li><a href="../about.html">О компании</a></li>
+        <li><a href="../careers.html">Карьера</a></li>
+        <li><a href="../contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="../privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="../privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/blik.js"></script>
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/custom-development.js"></script>
+</body>
+</html>

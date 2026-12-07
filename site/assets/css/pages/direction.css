@@ -114,6 +114,7 @@ a.dhero__grp:hover { color: var(--text); }
 }
 @media (max-width: 640px) {
   .dhero .btns { flex-direction: column; }
+  .dhero .btns .btn { flex: none; } /* в колонке flex-basis 100% из blik.css схлопнул бы высоту */
   .dhero__grp { margin-top: 3.2rem; font-size: 1.15rem; }
   .dhero .phero__art { aspect-ratio: 1 / 1; }
   .dblock { padding-block: 6.4rem; }

@@ -1,0 +1,180 @@
+/* Информационная безопасность: щит со сканирующим периметром и сцена «роли × системы» с журналом изменений */
+
+.dir { --warm: 255 236 204; }
+
+/* ---------- первый экран: щит и периметр ---------- */
+.shero { fill: none; }
+.sh-glow { fill: url(#sh-core); }
+.sh-rim { stroke: rgb(var(--beam) / 22%); stroke-width: 1; transition-duration: 2.4s; }
+.sh-ticks { stroke: rgb(var(--beam) / 32%); stroke-width: 1; }
+.sh-scan { transform-box: view-box; transform-origin: 270px 270px; animation: spin 7s linear infinite; }
+.sh-wedge { fill: url(#sh-wg); }
+.sh-ray { stroke: rgb(255 255 255 / 85%); stroke-width: 1.4; filter: drop-shadow(0 0 5px #fff); }
+.sh-nodes rect { fill: rgb(255 255 255 / 3%); stroke: rgb(var(--beam) / 38%); stroke-width: 1; animation: shHit 7s linear infinite; animation-delay: var(--d); }
+.sh-nodes circle { fill: rgb(var(--beam) / 60%); }
+.sh-n--s circle { fill: var(--lime); filter: drop-shadow(0 0 3px var(--lime)); }
+@keyframes shHit { 0% { stroke: #fff; fill: rgb(255 255 255 / 16%); } 22%, 100% { stroke: rgb(220 228 222 / 38%); fill: rgb(255 255 255 / 3%); } }
+.sh-ports circle { fill: var(--bg); stroke: rgb(var(--beam) / 60%); stroke-width: 1.2; animation: shPort 7s linear infinite; animation-delay: var(--d); }
+@keyframes shPort { 0% { fill: #fff; stroke: #fff; } 18%, 100% { fill: var(--bg); stroke: rgb(220 228 222 / 60%); } }
+.sh-shield { fill: rgb(255 255 255 / 2.5%); stroke: rgb(255 255 255 / 60%); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgb(var(--beam) / 40%)); transition-duration: 2.2s; transition-delay: .3s; }
+.sh-shield2 { stroke: rgb(255 255 255 / 12%); stroke-width: 1; stroke-dasharray: 3 5; }
+.sh-link { stroke: rgb(255 255 255 / 22%); stroke-width: 1; }
+.sh-link--v { stroke-dasharray: 2 4; }
+.sh-wall { stroke: rgb(var(--beam) / 80%); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 6px rgb(var(--beam) / 80%)); }
+.sh-gate { fill: var(--bg); stroke: #fff; stroke-width: 1.2; }
+.sh-lock { stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.sh-p { stroke-width: 2.6; animation-duration: 3.6s; }
+.sh-p--w { animation-duration: 4.6s; }
+.sh-threat { stroke: rgb(var(--warm) / 30%); stroke-width: 1; stroke-dasharray: 3 5; }
+.sh-tp { stroke: rgb(var(--warm)); filter: drop-shadow(0 0 6px rgb(var(--warm))); animation-duration: 3.2s; }
+.sh-hit { stroke: rgb(var(--warm)); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: shBlock 3.2s linear infinite; }
+@keyframes shBlock { 0% { opacity: 0; transform: scale(.5); } 3% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(2.6); } }
+.shero > :is(.sh-ticks, .sh-scan, .sh-nodes, .sh-ports, .sh-in, .sh-shield2, .sh-p, .sh-threat, .sh-tp, .sh-hit, .sh-glow) { opacity: 0; transition: opacity 1.2s var(--ease) 1.1s; }
+.on > .shero > :is(.sh-ticks, .sh-scan, .sh-nodes, .sh-ports, .sh-in, .sh-shield2, .sh-glow) { opacity: 1; }
+.on > .shero > :is(.sh-p, .sh-threat, .sh-tp, .sh-hit) { opacity: 1; transition-delay: 2s; }
+
+/* ---------- сцена: роли × системы ---------- */
+.rx__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3.2rem; margin-bottom: 2.4rem; }
+.rx__mode { display: inline-flex; gap: .4rem; padding: .6rem; border-radius: 10rem; background: var(--panel); border: 1px solid var(--stroke); }
+.rx__mode button { height: 4.4rem; padding: 0 2.2rem; border: 0; border-radius: 10rem; background: none; font-size: 1.5rem; color: var(--muted); white-space: nowrap; transition: color .3s, background .4s, box-shadow .4s; }
+.rx__mode button:hover { color: var(--text); }
+.rx__mode [data-mode="after"][aria-pressed="true"] { background: rgb(var(--beam)); color: var(--bg); box-shadow: 0 0 2.4rem rgb(var(--beam) / 30%); }
+.rx__mode [data-mode="before"][aria-pressed="true"] { background: rgb(var(--warm)); color: var(--bg); box-shadow: 0 0 2.4rem rgb(var(--warm) / 22%); }
+.rx__hint { font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+
+.rx__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: stretch; }
+.rx__board { grid-column: 1 / 9; padding: 4.8rem 3.2rem 2.8rem; }
+.rx__info { grid-column: 9 / 13; display: flex; flex-direction: column; padding: 3.6rem; }
+
+/* таблица прав */
+.rx__t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.rx__t th, .rx__t td { padding: 0; text-align: center; font-weight: 400; }
+.rx__t thead td:first-child, .rx__t tbody th { width: 30%; }
+.rx__zones th { position: relative; padding-bottom: 1.2rem; font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.rx__zones th::after { content: ""; position: absolute; left: 1.2rem; right: 1.2rem; bottom: .4rem; height: 1px; background: linear-gradient(90deg, transparent, var(--stroke-2) 20% 80%, transparent); }
+.rx__sys th { padding: 1rem .4rem 1.6rem; font-size: 1.45rem; color: var(--muted); }
+.rx__sys .s { display: none; }
+.rx__t .z { position: relative; }
+.rx__t .z::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: rgb(var(--beam)); box-shadow: 0 0 1.2rem rgb(var(--beam) / 80%); transition: opacity .5s; }
+.rx__zones .z::after { content: none; }
+.rx__zones th.z > .gate { position: absolute; left: 0; top: -1.2rem; transform: translate(-50%, -100%); padding: .4rem 1rem; border-radius: 10rem; background: var(--bg-3); border: 1px solid rgb(var(--beam) / 60%); font-size: 1.1rem; letter-spacing: .08em; color: var(--text); white-space: nowrap; transition: border-color .4s, color .4s; }
+.rx__zones th.z > .gate::before { content: "шлюз"; }
+.rx.is-before .rx__t .z::before { background: repeating-linear-gradient(180deg, rgb(var(--warm) / 55%) 0 .4rem, transparent .4rem .9rem); box-shadow: none; }
+.rx.is-before .rx__zones th.z > .gate { border: 1px dashed rgb(var(--warm) / 60%); color: rgb(var(--warm)); }
+.rx.is-before .rx__zones th.z > .gate::before { content: "одна сеть"; }
+
+.rx__t tbody td { height: 6.2rem; transition: background .5s; transition-delay: calc(var(--c, 0) * 50ms); }
+.rx__t tbody tr.is-on td { background: rgb(var(--beam) / 6%); }
+.rx__t tbody tr.is-on td:last-child { border-radius: 0 1.2rem 1.2rem 0; }
+.rx__t tbody tr + tr > * { border-top: 1px solid var(--stroke); }
+.rx__r { display: flex; align-items: center; gap: 1.2rem; width: 100%; min-height: 6.2rem; padding: .8rem 1.4rem; border: 0; border-radius: 1.2rem 0 0 1.2rem; background: none; text-align: left; font-size: 1.6rem; line-height: 1.25; color: var(--muted); transition: color .4s, background .5s; }
+.rx__r b { font: 300 1.2rem var(--display); letter-spacing: .04em; color: var(--dim); transition: color .4s, text-shadow .4s; }
+.rx__r:hover { color: var(--text); }
+.rx__t tbody tr.is-on .rx__r { color: var(--text); background: rgb(var(--beam) / 6%); }
+.rx__t tbody tr.is-on .rx__r b { color: rgb(var(--beam)); text-shadow: 0 0 1rem rgb(var(--beam)); }
+.rx__t tbody tr:not(.is-on) .rx__c { opacity: .5; }
+
+/* значки уровня доступа */
+.rx__c { --lc: var(--beam); display: inline-block; vertical-align: middle; width: 1.8rem; height: 1.8rem; border-radius: 50%; transition: opacity .5s, background .4s, border-color .4s, box-shadow .4s; }
+.rx__c[data-l="0"] { width: .6rem; height: .6rem; background: var(--dim); }
+.rx__c[data-l="r"] { border: 1.5px solid rgb(var(--lc) / 80%); }
+.rx__c[data-l="w"] { background: rgb(var(--lc)); box-shadow: 0 0 1.2rem rgb(var(--lc) / 60%); }
+.rx__c[data-l="a"] { background: rgb(var(--lc)); box-shadow: 0 0 0 .35rem var(--bg-2), 0 0 0 .5rem rgb(var(--lc) / 70%), 0 0 1.6rem rgb(var(--lc) / 50%); }
+.rx__c[data-l="t"] { border: 1.5px dashed rgb(var(--lc)); background: radial-gradient(circle, rgb(var(--lc)) 0 .25rem, transparent .3rem); }
+.rx__c.is-x { --lc: var(--warm); }
+.rx__c.is-pop { animation: rxPop .7s var(--ease) both; animation-delay: var(--dl, 0s); }
+@keyframes rxPop { from { opacity: 0; transform: scale(.2); } }
+
+.rx__legend { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin-top: 2.8rem; padding-top: 2rem; border-top: 1px solid var(--stroke); font-size: 1.3rem; color: var(--muted); }
+.rx__legend li { display: inline-flex; align-items: center; gap: 1rem; }
+.rx__legend .rx__c { width: 1.4rem; height: 1.4rem; }
+.rx__legend .rx__c[data-l="0"] { width: .6rem; height: .6rem; }
+.rx__legend .rx__c[data-l="a"] { box-shadow: 0 0 0 .3rem var(--bg-2), 0 0 0 .42rem rgb(var(--lc) / 70%); }
+
+/* панель роли */
+.rx__bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin-bottom: 3.2rem; }
+.rx__bars i { height: 2px; border-radius: 2px; background: var(--stroke-2); transition: background .5s, box-shadow .5s; }
+.rx__bars i.is-on { background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); }
+.rx__k { display: flex; align-items: center; gap: 1.2rem; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rx__k span { font: 300 1.3rem var(--display); letter-spacing: .04em; color: rgb(var(--beam)); }
+.rx__info h3 { margin: 1.6rem 0 2.4rem; font: 300 3.6rem/1.1 var(--display); letter-spacing: -.04em; }
+.rx__txt { color: var(--muted); font-size: 1.6rem; }
+.rx__st { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 2.4rem; padding: 1.6rem 1.8rem; border-radius: 1.6rem; font-size: 1.45rem; line-height: 1.45; color: var(--muted); background: rgb(var(--beam) / 6%); border: 1px solid rgb(var(--beam) / 22%); }
+.rx__st .ico { width: 1.8rem; height: 1.8rem; color: rgb(var(--beam)); }
+.rx__st .wi { flex: none; width: 1.8rem; text-align: center; font: 400 1.8rem/1.4rem var(--display); color: rgb(var(--warm)); }
+.rx__st b { display: block; font-weight: 500; color: var(--text); margin-bottom: .2rem; }
+.rx__st.is-warn { background: rgb(var(--warm) / 5%); border: 1px dashed rgb(var(--warm) / 45%); }
+.rx__nav { display: flex; gap: .8rem; margin-top: auto; padding-top: 2.8rem; }
+.rx__nav .arrow { background: none; }
+.rx__nav .arrow:hover { transform: none; }
+.rx__nav [data-rx-step="-1"] .ico { transform: rotate(-90deg); }
+.rx__nav [data-rx-step="1"] .ico { transform: rotate(90deg); }
+
+/* журнал изменений */
+.rx__log { margin-top: 1.6rem; padding: 2.8rem 3.2rem 2.4rem; }
+.rx__lh { display: flex; justify-content: space-between; align-items: center; gap: 2.4rem; flex-wrap: wrap; }
+.rx__lh p { display: flex; align-items: center; gap: 1.2rem; font: 400 1.9rem/1.2 var(--display); letter-spacing: -.02em; }
+.rx__lh p i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 1rem var(--lime); animation: breathe 2s ease-in-out infinite; }
+.rx__lh span { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.rx__cols, .rx__lines li { display: grid; grid-template-columns: 7.2rem 17rem 9rem minmax(0, 1fr) 14rem; column-gap: 2rem; align-items: center; }
+.rx__cols { margin-top: 2rem; padding: 0 1.6rem 1rem; border-bottom: 1px solid var(--stroke); font-size: 1.15rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.rx__lines { display: grid; gap: .2rem; margin-top: .8rem; align-content: start; }
+.rx__lines li { min-height: 4.8rem; padding: .8rem 1.6rem; border-radius: 1rem; font-size: 1.5rem; transition: background .5s, box-shadow .5s; }
+.rx__lines li.is-me { background: rgb(var(--beam) / 7%); box-shadow: inset 2px 0 0 rgb(var(--beam)); }
+.rx__lines li.is-new { animation: rxType 1s var(--ease) both; }
+@keyframes rxType { from { clip-path: inset(0 100% 0 0); background: rgb(var(--beam) / 14%); } 60% { background: rgb(var(--beam) / 10%); } }
+.rx__lines .t { font: 300 1.35rem var(--display); letter-spacing: .02em; color: var(--dim); font-variant-numeric: tabular-nums; }
+.rx__lines .who { color: var(--text); }
+.rx__lines .who.is-anon { color: rgb(var(--warm)); }
+.rx__lines .sys { color: var(--muted); }
+.rx__lines .act { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rx__lines .res { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; height: 2.8rem; padding: 0 1.2rem; border-radius: 10rem; font-size: 1.3rem; white-space: nowrap; }
+.rx__lines .res::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 .8rem currentColor; }
+.rx__lines .res.ok { color: var(--lime); background: rgb(180 240 106 / 7%); }
+.rx__lines .res.deny { color: var(--text); border: 1px solid rgb(var(--beam) / 40%); }
+.rx__lines .res.x { color: rgb(var(--warm)); border: 1px dashed rgb(var(--warm) / 50%); }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1023px) {
+  .rx__grid { grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .rx__board, .rx__info { grid-column: 1; }
+  .rx__info { padding: 3.2rem; }
+  .rx__cols, .rx__lines li { grid-template-columns: 6.4rem 14rem 7rem minmax(0, 1fr) 12.4rem; column-gap: 1.4rem; }
+}
+@media (max-width: 640px) {
+  .dhero .btns .btn { flex: none; } /* в колонке flex-basis 100% схлопывает высоту кнопки */
+  .se-h1 { font-size: 3.1rem; } /* «Информационная» не помещается в колонку при 3.8rem */
+  .rx__mode { display: flex; width: 100%; }
+  .rx__mode button { flex: 1; padding: 0 1rem; font-size: 1.4rem; }
+  .rx__hint { font-size: 1.15rem; }
+  .rx__board { padding: 4.4rem 1rem 2rem; margin-inline: calc(var(--pad) * -.5); }
+  .rx__t thead td:first-child, .rx__t tbody th { width: 34%; }
+  .rx__zones th { font-size: .95rem; letter-spacing: .06em; }
+  .rx__zones th.z > .gate { font-size: 1rem; padding: .3rem .8rem; }
+  .rx__sys th { font-size: 1.2rem; padding: .8rem .2rem 1.2rem; }
+  .rx__sys .s { display: inline; }
+  .rx__sys .l { display: none; }
+  .rx__t tbody td { height: 5.4rem; }
+  .rx__r { min-height: 5.4rem; gap: .6rem; padding: .6rem .8rem; font-size: 1.3rem; }
+  .rx__r b { display: none; }
+  .rx__c { width: 1.5rem; height: 1.5rem; }
+  .rx__legend { gap: .8rem 1.6rem; padding-inline: 1rem; font-size: 1.2rem; }
+  .rx__info { padding: 2.8rem 2.4rem; }
+  .rx__info h3 { font-size: 2.8rem; }
+  .rx__log { padding: 2.4rem 1.6rem 2rem; margin-inline: calc(var(--pad) * -.5); }
+  .rx__lh p { font-size: 1.6rem; }
+  .rx__cols { display: none; }
+  .rx__lines { min-height: 0; margin-top: 1.6rem; }
+  .rx__lines li { grid-template-columns: 5.2rem minmax(0, 1fr) auto; grid-template-areas: "t who res" ". act act"; row-gap: .4rem; column-gap: 1rem; padding: 1rem 1.2rem; font-size: 1.35rem; }
+  .rx__lines .t { grid-area: t; font-size: 1.15rem; }
+  .rx__lines .who { grid-area: who; }
+  .rx__lines .sys { display: none; }
+  .rx__lines .act { grid-area: act; white-space: normal; font-size: 1.3rem; }
+  .rx__lines .res { grid-area: res; height: 2.4rem; padding: 0 .9rem; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-scan, .sh-nodes rect, .sh-ports circle, .sh-hit { animation: none; }
+  .sh-p, .sh-tp, .sh-hit { display: none; }
+  .shero > * { opacity: 1; }
+  .rx__c.is-pop, .rx__lines li.is-new { animation: none; }
+}
