@@ -349,7 +349,7 @@ for (const name of ['head', 'header', 'cta', 'footer']) {
   let php = r.php;
   if (name === 'head') {
     php = php.replace(/<meta name="robots"[^>]*>\n?/, '');
-    php = `<?php if ( function_exists( 'blik_seo_head' ) ) { blik_seo_head(); } ?>\n` + php + `<?php wp_head(); ?>\n`;
+    php = `<?php if ( function_exists( 'blik_seo_head' ) ) { blik_seo_head(); } else { blik_fallback_title(); } ?>\n` + php + `<?php wp_head(); ?>\n`;
   }
   if (name === 'footer') {
     php = php.replace(/(<script src="[^"]*blik_asset\( 'js\/blik\.js' \)[^"]*"><\/script>)/, `<?php blik_front_config(); ?>\n$1`);

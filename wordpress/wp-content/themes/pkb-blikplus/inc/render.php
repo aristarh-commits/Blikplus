@@ -56,3 +56,11 @@ function blik_front_config(): void {
 	);
 	echo '<script>window.BLIK_WP = ' . wp_json_encode( $config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . ";</script>\n";
 }
+
+/** <title> без плагина: заголовок из site/ (setup/pages.php) или стандартный WordPress. */
+function blik_fallback_title(): void {
+	$view  = blik_current_view();
+	$entry = blik_manifest_entry( $view );
+	$title = ( $entry && ! empty( $entry['seo_title'] ) && 'case' !== $view ) ? $entry['seo_title'] : wp_get_document_title();
+	echo '<title>' . esc_html( $title ) . "</title>\n";
+}
