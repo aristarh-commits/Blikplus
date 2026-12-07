@@ -1,0 +1,194 @@
+/* ИТ‑консалтинг: созвездие систем под лучом обзора (первый экран) и сцена «карта систем» */
+
+/* тёплый белый — проблемные места (ручной перенос, дубли); без красного */
+.dir { --warm: 255 226 186; }
+
+/* ---------- первый экран: созвездие под лучом обзора ---------- */
+.cons { fill: none; }
+.cs-grid { stroke: rgb(255 255 255 / 10%); stroke-width: 1; }
+.cs-grid .draw { transition-duration: 2.4s; }
+.cs-outer { stroke: rgb(var(--beam) / 30%); stroke-dasharray: 2 6; }
+.cs-cross { stroke: rgb(255 255 255 / 5%); }
+.cs-ticks { stroke: rgb(var(--beam) / 50%); stroke-width: 1.4; }
+.cs-sweep { transform-box: view-box; transform-origin: 270px 270px; }
+.cs-wedge { fill: url(#cs-sweep); }
+.cs-beam { stroke: var(--lime); stroke-width: 1.4; filter: drop-shadow(0 0 5px var(--lime)); }
+.on .cs-sweep { animation: spin 8s linear infinite; }
+.cs-sky, .cs-grid { transition: transform 1s var(--ease); }
+.cs-sky { transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px)); }
+.cs-grid { transform: translate(calc(var(--px, 0) * 3px), calc(var(--py, 0) * 3px)); }
+.cs-l { stroke: rgb(180 240 106 / 30%); stroke-width: 1.1; }
+.cs-l--m { stroke: rgb(var(--warm) / 38%); stroke-dasharray: 3 5; animation: csCrawl 1.4s linear infinite; }
+@keyframes csCrawl { to { stroke-dashoffset: -16; } }
+.cs-p { stroke-width: 2.4; animation-duration: 4.6s; animation-delay: var(--d, 0s); }
+.cn__c { fill: var(--bg); stroke: var(--lime); stroke-width: 1.4; }
+.cn__r { fill: rgb(180 240 106 / 10%); stroke: rgb(180 240 106 / 55%); stroke-width: 1; opacity: .25; transform-box: fill-box; transform-origin: center; }
+.cn__t { fill: var(--muted); }
+.cn--w .cn__c { stroke: rgb(var(--warm)); }
+.cn--w .cn__r { fill: rgb(var(--warm) / 8%); stroke: rgb(var(--warm) / 60%); }
+.cn__dup { stroke: rgb(var(--warm) / 45%); stroke-dasharray: 2 4; transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+/* узел вспыхивает, когда над ним проходит луч (задержка --d = угол узла / 360° × 8 с) */
+.on .cn__r { animation: cnFlare 8s linear var(--d) infinite; }
+.on .cn__t { animation: cnText 8s linear var(--d) infinite; }
+.on .cn__c { animation: cnCore 8s linear var(--d) infinite; }
+@keyframes cnFlare { 0% { opacity: 1; transform: scale(1.9); } 14% { opacity: .25; transform: scale(1); } 100% { opacity: .25; transform: scale(1); } }
+@keyframes cnText { 0% { fill: var(--text); } 18%, 100% { fill: var(--muted); } }
+@keyframes cnCore { 0% { fill: var(--lime); } 12%, 100% { fill: var(--bg); } }
+.cn--w .cn__t { animation-name: cnTextW; }
+@keyframes cnTextW { 0% { fill: rgb(var(--warm)); } 18%, 100% { fill: var(--muted); } }
+.cn--w .cn__c { animation: none; }
+.cs-star { fill: #fff; filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 14px var(--lime)); transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+.cs-status circle { fill: var(--lime); filter: drop-shadow(0 0 4px var(--lime)); transform-box: fill-box; transform-origin: center; animation: breathe 2.4s ease-in-out infinite; }
+.cs-key path { stroke: rgb(180 240 106 / 70%); stroke-width: 1.6; }
+.cs-key path.m { stroke: rgb(var(--warm) / 70%); stroke-dasharray: 3 4; }
+.cons > :not(.cs-grid):not(defs) { opacity: 0; transition: opacity 1.4s var(--ease) .8s; }
+.on > .cons > :not(defs) { opacity: 1; }
+
+/* ---------- сцена «карта систем» ---------- */
+.smap__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2.4rem 4rem; margin-bottom: 2.4rem; }
+.smap__seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: .6rem; border-radius: 10rem; background: var(--panel); border: 1px solid var(--stroke); }
+.smap__seg button { position: relative; z-index: 1; height: 4.8rem; padding: 0 2.8rem; border: 0; border-radius: 10rem; background: none; font-size: 1.6rem; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .4s; }
+.smap__seg button:hover { color: var(--text); }
+.smap__seg button[aria-pressed="true"] { color: var(--bg); }
+.smap__ind { position: absolute; z-index: 0; left: .6rem; top: .6rem; bottom: .6rem; width: calc(50% - .6rem); border-radius: 10rem; background: rgb(var(--warm)); box-shadow: 0 0 2.4rem rgb(var(--warm) / 25%); transition: transform .8s var(--ease), background .6s, box-shadow .6s; }
+.is-after .smap__ind { transform: translateX(100%); background: var(--lime); box-shadow: 0 0 2.4rem var(--glow); }
+.smap__stats { display: flex; gap: 4rem; }
+.smap__stats div { display: grid; gap: .4rem; }
+.smap__stats dt { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.smap__stats dd { font: 300 3.2rem/1 var(--display); letter-spacing: -.04em; color: rgb(var(--warm)); transition: color .6s; }
+.is-after .smap__stats dd { color: var(--lime); }
+.smap__stats b { display: inline-block; font-weight: 300; }
+.smap__stats b.is-flip { animation: smFlip .8s var(--ease); }
+@keyframes smFlip { from { opacity: 0; transform: translateY(-.6em); filter: blur(4px); } }
+
+.smap__stage { position: relative; border-radius: var(--r); border: 1px solid var(--stroke); overflow: hidden; isolation: isolate;
+  background: radial-gradient(70% 90% at 50% 0%, rgb(var(--beam) / 7%), transparent 70%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / 7%) 1px, transparent 1.4px) 0 0 / 2.4rem 2.4rem, var(--bg-2); }
+.smap__stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 50% 50%, rgb(var(--warm) / 5%), transparent 70%); transition: opacity 1s; }
+.is-after .smap__stage::after { opacity: 0; }
+.smap__svg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 560; overflow: visible; }
+.smap__svg.is-t { aspect-ratio: 900 / 560; }
+.smap__svg.is-m { aspect-ratio: 360 / 630; }
+.smap__tag { position: absolute; right: 2rem; bottom: 1.6rem; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); pointer-events: none; }
+
+/* связи «как сейчас»: рисуются после переезда узлов назад, стираются первыми при переходе вперёд */
+.sm-la { fill: none; stroke: rgb(255 255 255 / 18%); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--ease) calc(1.3s + var(--i) * .05s), stroke .4s, stroke-width .4s; }
+.sm-la.is-m { stroke: rgb(var(--warm) / 22%); }
+.sm-la.is-hl { stroke: rgb(var(--warm) / 55%); stroke-width: 1.6; }
+.is-after .sm-la { stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease calc(var(--i) * .02s), stroke .4s; }
+.smap__stage:not(.on) .sm-la { stroke-dashoffset: 1; }
+.sm-lc { fill: none; stroke: rgb(var(--warm) / 55%); stroke-width: 1.4; stroke-dasharray: 3 7; animation: csCrawl 1.2s linear infinite; opacity: .7; transition: opacity .4s, stroke .4s; }
+.is-moving .sm-lc { transition: opacity .6s ease 2s, stroke .4s; }
+.sm-lc.is-hl { stroke: rgb(var(--warm)); stroke-width: 2; opacity: 1; filter: drop-shadow(0 0 4px rgb(var(--warm) / 70%)); }
+.is-after .sm-lc, .smap__stage:not(.on) .sm-lc { opacity: 0; transition: opacity .3s; }
+
+/* как будет: шина, отводы, импульсы */
+.sm-lb { fill: none; stroke: rgb(var(--beam) / 50%); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s ease, stroke .4s; }
+.sm-lb--bus { stroke: rgb(180 240 106 / 60%); stroke-width: 2; filter: drop-shadow(0 0 6px rgb(180 240 106 / 50%)); }
+.sm-lb.is-hlb { stroke: var(--lime); }
+.is-after .sm-lb { stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--ease) calc(1.25s + var(--i) * .07s), stroke .4s; }
+.sm-j { fill: var(--bg); stroke: rgb(180 240 106 / 70%); stroke-width: 1.4; opacity: 0; transition: opacity .3s, fill .4s; }
+.sm-j.is-hlb { fill: var(--lime); }
+.is-after .sm-j { opacity: 1; transition: opacity .6s ease calc(1.5s + var(--i) * .07s), fill .4s; }
+.sm-bus-t { font: 500 10px var(--sans); letter-spacing: .14em; fill: rgb(180 240 106 / 70%); opacity: 0; transition: opacity .3s; }
+.is-after .sm-bus-t { opacity: 1; transition: opacity .8s ease 1.8s; }
+.sm-route { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; opacity: 0; transition: opacity .5s; filter: drop-shadow(0 0 5px var(--lime)); }
+.sm-route--w { stroke: #fff; filter: drop-shadow(0 0 5px #fff); }
+.is-after .sm-route.is-hl { opacity: .75; transition: opacity .8s ease .3s; }
+.sm-p { opacity: 0; stroke-width: 2.6; stroke-linejoin: round; animation-duration: 4.4s; animation-delay: var(--d); transition: opacity .3s; }
+.is-after .sm-p { opacity: 1; transition: opacity .8s ease 2.2s; }
+
+/* системы: карточки едут из «как сейчас» (--a*) в «как будет» (--b*) */
+.sm-n, .sm-tag, .sm-m { transform-box: view-box; transform-origin: 0 0; }
+.sm-n, .sm-tag { transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)) rotate(calc(var(--ar) * 1deg)) scale(var(--as)); opacity: var(--ao);
+  transition: transform 1.3s var(--ease-io) .25s, opacity .6s ease .25s; }
+.is-after :is(.sm-n, .sm-tag) { transform: translate(calc(var(--bx) * 1px), calc(var(--by) * 1px)) rotate(calc(var(--br) * 1deg)) scale(var(--bs)); opacity: var(--bo); }
+.is-after .sm-n--gone, .is-after .sm-tag { transition: transform 1.3s var(--ease-io) .25s, opacity .5s ease 1.15s; }
+.sm-n--born { transition: transform 1.3s var(--ease-io) .25s, opacity .35s ease; }
+.is-after .sm-n--born { transition: transform 1.3s var(--ease-io) .25s, opacity .8s ease 1.3s; }
+.sm-n__in { transform-box: fill-box; transform-origin: center; transition: opacity .8s var(--ease) calc(.1s + var(--i) * .07s), transform 1s var(--ease) calc(.1s + var(--i) * .07s); }
+.smap__stage:not(.on) .sm-n__in { opacity: 0; transform: scale(.85); }
+.sm-n rect { fill: rgb(16 20 18 / 94%); stroke: rgb(255 255 255 / 18%); stroke-width: 1; transition: stroke .5s, fill .5s; }
+.sm-t { font: 500 13px var(--sans); fill: var(--text); letter-spacing: -.01em; }
+.sm-s { font: 400 10.5px var(--sans); fill: var(--muted); letter-spacing: .02em; }
+.is-t .sm-t { font-size: 16px; } .is-t .sm-s { font-size: 12.5px; } .is-t .sm-tag-t { font-size: 11.5px; } .is-t .sm-bus-t { font-size: 11.5px; }
+.is-m .sm-t { font-size: 12.5px; } .is-m .sm-s { font-size: 10px; }
+.sm-n--gone rect { stroke: rgb(var(--warm) / 45%); stroke-dasharray: 4 4; }
+.sm-n--born rect { stroke: rgb(var(--beam) / 70%); fill: rgb(22 34 20 / 96%); }
+.smap:not(.is-after) .sm-n.is-hla rect { stroke: rgb(var(--warm) / 75%); fill: rgb(30 27 22 / 96%); }
+.is-after .sm-n.is-hlb rect { stroke: var(--lime); fill: rgb(24 36 20 / 96%); filter: drop-shadow(0 0 8px rgb(180 240 106 / 30%)); }
+.sm-tag rect { fill: rgb(16 20 18 / 94%); stroke: rgb(var(--warm) / 40%); stroke-dasharray: 3 3; transition: stroke .5s; }
+.sm-tag.is-hla rect { stroke: rgb(var(--warm)); }
+.sm-tag-t { font: 500 10px var(--sans); fill: rgb(var(--warm) / 80%); letter-spacing: .04em; }
+
+/* метки находок: номер «как сейчас», галочка «как будет» */
+.sm-m { cursor: pointer; transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)); transition: transform 1.3s var(--ease-io) .25s, opacity .6s ease 1.1s; }
+.is-after .sm-m { transform: translate(calc(var(--bx) * 1px), calc(var(--by) * 1px)); }
+.smap__stage:not(.on) .sm-m { opacity: 0; }
+.sm-m__h { fill: rgb(var(--warm) / 12%); stroke: rgb(var(--warm) / 40%); opacity: 0; transform-box: fill-box; transform-origin: center; transition: fill .5s, stroke .5s; }
+.sm-m.is-hl .sm-m__h { animation: smHalo 2.2s var(--ease) infinite; }
+@keyframes smHalo { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.5); } }
+.sm-m__c { fill: var(--bg); stroke: rgb(var(--warm) / 70%); stroke-width: 1.2; transition: fill .4s, stroke .4s; }
+.is-moving .sm-m__c { transition-delay: 1.2s; }
+.sm-m.is-hl .sm-m__c { fill: rgb(var(--warm)); stroke: rgb(var(--warm)); filter: drop-shadow(0 0 6px rgb(var(--warm) / 60%)); }
+.sm-m__t { font: 400 9.5px var(--display); fill: rgb(var(--warm)); transition: opacity .3s; }
+.is-moving:not(.is-after) .sm-m__t { transition-delay: 1.2s; }
+.sm-m.is-hl .sm-m__t { fill: var(--bg); }
+.sm-m__k { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s; }
+.is-after .sm-m__h { fill: rgb(180 240 106 / 12%); stroke: rgb(180 240 106 / 50%); }
+.is-after .sm-m__c { fill: rgb(180 240 106 / 30%); stroke: var(--lime); }
+.is-after .sm-m.is-hl .sm-m__c { fill: var(--lime); filter: drop-shadow(0 0 6px var(--lime)); }
+.is-after .sm-m__t { opacity: 0; }
+.is-after .sm-m__k { opacity: 1; }
+.is-moving.is-after .sm-m__k { transition-delay: 1.5s; }
+.is-after .sm-m:not(.is-hl) .sm-m__k { stroke: var(--lime); }
+.smap.no-tr *, .smap.no-tr *::before { transition: none !important; }
+
+/* находки под картой */
+.smap__finds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.smap__f { position: relative; display: grid; grid-template-columns: auto 1fr; gap: .8rem 1.4rem; align-content: start; width: 100%; height: 100%; padding: 2.2rem 2.4rem 2.4rem; border: 1px solid var(--stroke); border-radius: 2rem; background: var(--panel); text-align: left; transition: border-color .4s, background .4s; }
+.smap__f:hover { border-color: var(--stroke-2); }
+.smap__fn { grid-row: 1; font: 300 1.3rem/1.6 var(--display); color: rgb(var(--warm) / 70%); letter-spacing: .04em; transition: color .5s; }
+.smap__ft { font: 400 1.7rem/1.3 var(--display); letter-spacing: -.02em; color: var(--text); }
+.smap__fx { grid-column: 2; display: grid; font-size: 1.45rem; line-height: 1.5; color: var(--muted); }
+.smap__fx > span { grid-area: 1 / 1; transition: opacity .6s ease, transform .8s var(--ease), visibility 0s; }
+.smap__fx .is-b, .is-after .smap__fx .is-a { opacity: 0; visibility: hidden; transform: translateY(.8rem); transition: opacity .3s, transform .3s, visibility 0s .3s; }
+.is-after .smap__fx .is-b { opacity: 1; visibility: visible; transform: none; transition-delay: .9s, .9s, 0s; }
+.smap__f[aria-pressed="true"] { border-color: rgb(var(--warm) / 45%); background: rgb(var(--warm) / 5%); }
+.smap__f[aria-pressed="true"] .smap__fn { color: rgb(var(--warm)); }
+.is-after .smap__f[aria-pressed="true"] { border-color: rgb(180 240 106 / 45%); background: rgb(180 240 106 / 5%); }
+.is-after .smap__fn { color: rgb(180 240 106 / 60%); }
+.is-after .smap__f[aria-pressed="true"] .smap__fn { color: var(--lime); }
+.smap__f::after { content: ""; position: absolute; left: 2.4rem; right: 2.4rem; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--warm)), transparent); opacity: 0; transition: opacity .4s; }
+.smap__f[aria-pressed="true"]::after { opacity: 1; }
+.is-after .smap__f::after { background: linear-gradient(90deg, transparent, var(--lime), transparent); }
+
+.dscene__legend i.m { background: repeating-linear-gradient(90deg, rgb(var(--warm)) 0 .5rem, transparent .5rem .9rem); box-shadow: none; }
+
+@media (max-width: 1023px) {
+  .smap__finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .smap__stats { gap: 3.2rem; }
+}
+@media (max-width: 640px) {
+  .dhero .h1 { font-size: 3.4rem; }
+  .cons .cn__t { font-size: 15px; }
+  .smap__bar { gap: 2rem; }
+  .smap__seg { width: 100%; }
+  .smap__seg button { padding: 0 1.2rem; font-size: 1.5rem; }
+  .smap__stats { width: 100%; justify-content: space-between; gap: 1.2rem; }
+  .smap__stats dt { font-size: 1rem; letter-spacing: .06em; }
+  .smap__stats dd { font-size: 2.6rem; }
+  .smap__tag { left: 1.6rem; right: auto; bottom: 1.2rem; font-size: 1rem; }
+  .smap__finds { grid-template-columns: 1fr; gap: .8rem; }
+  .smap__f { padding: 1.6rem 1.8rem 1.8rem; border-radius: 1.6rem; }
+  .smap__ft { font-size: 1.6rem; }
+  .smap__fx { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cons > :not(defs) { opacity: 1; }
+  .on .cs-sweep, .cs-l--m, .cn__dup, .sm-lc, .sm-p { animation: none; }
+  .cs-sweep { opacity: .6; }
+  .smap__stage:not(.on) .sm-la { stroke-dashoffset: 0; }
+  .smap__stage:not(.on) .sm-n__in { opacity: 1; transform: none; }
+  .smap__stage:not(.on) .sm-m { opacity: 1; }
+  .is-after .sm-p { opacity: 0; }
+}

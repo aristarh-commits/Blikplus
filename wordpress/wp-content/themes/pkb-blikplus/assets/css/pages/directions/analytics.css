@@ -1,0 +1,186 @@
+/* Обработка данных и сквозная аналитика: три потока на первом экране и сцена «от цифры к источнику» */
+
+/* цвета источников: продажи — бирюза группы, производство — лайм (данные цеха), финансы — серебро */
+.dir { --ss: 120 230 200; --sp: 180 240 106; --sf: 220 228 222; }
+
+.an-h1 { max-width: 13ch; }
+
+/* ---------- первый экран: источники → сверка → единый отчёт ---------- */
+.ahero { fill: none; }
+.ah-ring { stroke: rgb(var(--c) / 14%); stroke-width: 1; stroke-dasharray: 2 5; transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+.ah-node { fill: rgb(var(--c) / 5%); stroke: rgb(var(--c) / 55%); stroke-width: 1.2; }
+.ah-ico { stroke: rgb(var(--c)); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px rgb(var(--c) / 60%)); }
+.ah-src { opacity: 0; transform: translateX(-24px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: calc(.2s + var(--i) * .15s); }
+.on .ah-src { opacity: 1; transform: none; }
+.ah-s { stroke: rgb(var(--c) / 30%); stroke-width: 1.4; transition-delay: .6s; }
+.ah-p { stroke: rgb(var(--c)); stroke-width: 2.6; filter: drop-shadow(0 0 6px rgb(var(--c))); animation-duration: 3.4s; animation-delay: var(--d, 0s); opacity: 0; transition: opacity .8s 1.6s; }
+.on .ah-p { opacity: 1; }
+.ah-chk__c { fill: var(--bg); stroke: rgb(var(--beam)); stroke-width: 1.4; filter: drop-shadow(0 0 8px rgb(var(--beam) / 60%)); }
+.ah-chk__v { stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ah-chk__halo { fill: rgb(var(--beam) / 30%); transform-box: fill-box; transform-origin: center; animation: ahHalo 3.4s var(--ease) infinite; }
+@keyframes ahHalo { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+.ah-chk, .ah-out { opacity: 0; transition: opacity 1s var(--ease) 1.1s; }
+.on .ah-chk, .on .ah-out { opacity: 1; }
+.ah-out { stroke: rgb(var(--beam) / 60%); stroke-width: 2; }
+.ah-p--out { --c: var(--beam); stroke-width: 3; animation-duration: 1.7s; }
+.ah-panel { fill: rgb(255 255 255 / 2.5%); stroke: var(--stroke-2); stroke-width: 1; }
+.ah-in { opacity: 0; transition: opacity 1.2s var(--ease) 1s; }
+.on .ah-in { opacity: 1; }
+.ah-div { stroke: var(--stroke); }
+.ah-grid { stroke: rgb(255 255 255 / 5%); stroke-dasharray: 2 4; }
+.ah-base { stroke: rgb(255 255 255 / 22%); }
+.ah-live { fill: rgb(var(--beam)); filter: drop-shadow(0 0 4px rgb(var(--beam))); transform-box: fill-box; transform-origin: center; animation: breathe 2.4s ease-in-out infinite; }
+.ah-bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1.3s var(--ease); transition-delay: calc(1.3s + var(--i) * .12s); }
+.on .ah-bar { transform: none; }
+.ah-bar .b1 { fill: rgb(var(--sp) / 26%); }
+.ah-bar .b2 { fill: rgb(var(--ss) / 30%); }
+.ah-bar .b3 { fill: rgb(var(--sf) / 26%); }
+.ah-bar .cap { stroke: rgb(255 255 255 / 70%); stroke-width: 1.4; }
+.ah-bar--now .b1 { fill: rgb(var(--sp) / 50%); } .ah-bar--now .b2 { fill: rgb(var(--ss) / 55%); } .ah-bar--now .b3 { fill: rgb(var(--sf) / 45%); }
+.ah-bar--now .cap { stroke: #fff; filter: drop-shadow(0 0 5px #fff); }
+.ah-trend { stroke: rgb(var(--beam)); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgb(var(--beam) / 70%)); transition-delay: 2s; }
+.ah-dots circle { fill: var(--bg); stroke: rgb(var(--beam)); stroke-width: 1.4; opacity: 0; transition: opacity .6s 2.6s; }
+.ah-dots .now { fill: #fff; stroke: none; filter: drop-shadow(0 0 6px rgb(var(--beam))); }
+.on .ah-dots circle { opacity: 1; }
+.ah-spark { fill: #fff; filter: drop-shadow(0 0 6px rgb(var(--beam))); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.on .ah-spark { animation: ahSpark 1s var(--ease) 3s forwards, twinkle 3s ease-in-out 4s infinite; }
+@keyframes ahSpark { from { opacity: 0; transform: scale(0) rotate(-120deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- сцена «от цифры к источнику» ---------- */
+.drill { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: stretch; }
+.drill__board { grid-column: 1 / 9; display: flex; flex-direction: column; padding: 3.2rem 3.2rem 3.6rem; }
+.drill__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; z-index: 0; }
+.drill__board > :not(svg) { position: relative; z-index: 1; }
+.drill__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2.4rem; }
+.drill__k { font: 400 2.2rem/1.2 var(--display); letter-spacing: -.03em; }
+.drill__sub { margin-top: .6rem; font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.drill__hint { display: inline-flex; align-items: center; gap: 1rem; font-size: 1.4rem; color: var(--muted); white-space: nowrap; }
+.drill__hint::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: rgb(var(--beam)); box-shadow: 0 0 1rem rgb(var(--beam)); animation: breathe 2.4s ease-in-out infinite; }
+
+/* столбцы */
+.drill__chart { position: relative; display: flex; gap: 1.2rem; flex: 1 0 auto; min-height: 26rem; margin-top: 3.2rem; padding-bottom: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 calc(25% - 1px), rgb(255 255 255 / 5%) calc(25% - 1px) 25%); background-size: 100% calc(100% - 3.6rem); background-repeat: no-repeat; }
+.drill__chart::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3.6rem; height: 1px; background: rgb(255 255 255 / 20%); pointer-events: none; }
+.drill__b { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; border-radius: 1.2rem; background: none; color: var(--muted); font: inherit; }
+.drill__bw { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.drill__col { position: relative; width: min(6.4rem, 64%); height: calc(var(--h) * 82%); border-radius: .8rem .8rem 0 0; background: linear-gradient(0deg, rgb(var(--beam) / 6%), rgb(var(--beam) / 22%)); box-shadow: inset 0 2px 0 rgb(var(--beam) / 55%);
+  transform-origin: 50% 100%; transition: background .5s, box-shadow .5s, transform 1.2s var(--ease); transition-delay: 0s, 0s, calc(.3s + var(--i) * .08s); }
+.drill__col b { position: absolute; left: 50%; bottom: calc(100% + .8rem); transform: translateX(-50%); font: 300 1.5rem/1 var(--display); letter-spacing: -.02em; color: var(--muted); white-space: nowrap; transition: color .4s; }
+.drill__col::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg, transparent, rgb(255 255 255 / 55%) 50%, transparent); background-size: 100% 300%; background-position: 0 100%; opacity: 0; }
+.drill__m { display: flex; align-items: center; justify-content: center; height: 3.6rem; font-size: 1.4rem; transition: color .4s; }
+.drill__board:not(.on) .drill__col { transform: scaleY(0); }
+.drill__b:hover .drill__col { background: linear-gradient(0deg, rgb(var(--beam) / 10%), rgb(var(--beam) / 34%)); }
+.drill__b:hover .drill__m, .drill__b:hover .drill__col b { color: var(--text); }
+.drill__b[aria-pressed="true"] .drill__col { background: linear-gradient(0deg, rgb(var(--beam) / 22%), rgb(var(--beam) / 70%)); box-shadow: inset 0 2px 0 #fff, 0 0 3.2rem rgb(var(--beam) / 35%); }
+.drill__b[aria-pressed="true"] .drill__col::after { animation: drillScan 1.1s var(--ease); }
+.drill__b[aria-pressed="true"] .drill__col b { color: #fff; text-shadow: 0 0 1.2rem rgb(var(--beam)); }
+.drill__b[aria-pressed="true"] .drill__m { color: var(--text); }
+.drill__b.is-warn .drill__m::after { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-left: .6rem; border-radius: 50%; border: 1px dashed rgb(255 236 204 / 80%); vertical-align: middle; }
+@keyframes drillScan { from { opacity: 1; background-position: 0 100%; } to { opacity: 0; background-position: 0 0; } }
+
+/* провода от столбца к источникам */
+.drill__w { stroke: rgb(var(--c) / 38%); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease); }
+.drill__w.is-in { stroke-dashoffset: 0; }
+.drill__p { stroke: rgb(var(--c)); stroke-width: 2.8; filter: drop-shadow(0 0 6px rgb(var(--c))); animation-duration: 2.6s; animation-delay: var(--d, 0s); opacity: 0; transition: opacity .5s .7s; }
+.drill__p.is-in { opacity: 1; }
+.drill__dot { fill: rgb(var(--c)); filter: drop-shadow(0 0 5px rgb(var(--c))); }
+
+/* источники */
+.drill__lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 8.8rem; }
+.drill__lane { position: relative; display: flex; flex-direction: column; padding: 1.6rem; border-radius: 1.8rem; background: rgb(var(--c) / 3%); border: 1px solid rgb(var(--c) / 18%); }
+.drill__lane::before { content: ""; position: absolute; left: 1.6rem; right: 1.6rem; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--c)), transparent); box-shadow: 0 0 1.2rem rgb(var(--c)); }
+.drill__lh { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1rem; padding: .4rem .4rem 1.4rem; }
+.drill__lh i { width: .8rem; height: .8rem; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 1rem rgb(var(--c)); }
+.drill__lh b { font: 400 1.6rem/1.2 var(--display); letter-spacing: -.02em; }
+.drill__lh small { grid-column: 2; margin-top: .4rem; font-size: 1.25rem; color: var(--dim); }
+.drill__lane ul { display: grid; gap: .6rem; }
+.drill__lane li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 1.1rem; background: rgb(255 255 255 / 3.5%); border: 1px solid var(--stroke); font-size: 1.4rem; animation: drillRec .7s var(--ease) both; animation-delay: calc(.35s + var(--k) * .09s); }
+.drill__lane li b { font: 400 1.3rem/1.2 var(--display); letter-spacing: 0; color: rgb(var(--c)); white-space: nowrap; }
+.drill__lane li span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drill__lane li em { font-style: normal; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.drill__lane li.is-warn { border: 1px dashed rgb(255 236 204 / 55%); background: rgb(255 236 204 / 5%); }
+.drill__lane li.is-warn em::after { content: " ≠"; color: rgb(255 236 204 / 85%); }
+@keyframes drillRec { from { opacity: 0; transform: translateY(-1rem); } }
+.drill__sum { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding: 1.4rem .4rem 0; font-size: 1.3rem; color: var(--dim); }
+.drill__sum b { font: 300 1.7rem/1 var(--display); letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.drill__lanes { align-items: stretch; }
+.drill__lane ul { margin-bottom: .2rem; }
+
+/* панель итога */
+.drill__info { grid-column: 9 / 13; display: flex; flex-direction: column; padding: 3.6rem; }
+.drill__bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin-bottom: 3.2rem; }
+.drill__bar i { height: 2px; border-radius: 2px; background: var(--stroke-2); transition: background .5s, box-shadow .5s; }
+.drill__bar i.is-on { background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); }
+.drill__ik { display: flex; align-items: center; gap: 1.2rem; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill__ik span { font: 300 1.3rem var(--display); letter-spacing: .04em; color: rgb(var(--beam)); }
+.drill__ik b { font-weight: 400; }
+.drill__big { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 2.4rem 0 3.2rem; }
+.drill__big b { font: 200 8.8rem/1 var(--display); letter-spacing: -.06em; background: linear-gradient(180deg, #fff 35%, rgb(var(--beam) / 50%)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.drill__big span { font-size: 1.4rem; color: var(--muted); }
+.drill__f { display: grid; border-top: 1px solid var(--stroke); }
+.drill__f > div { display: flex; justify-content: space-between; align-items: center; gap: 1.6rem; padding: 1.4rem 0; border-bottom: 1px solid var(--stroke); }
+.drill__f dt { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1rem; font-size: 1.6rem; }
+.drill__f dt i { width: 2rem; height: 2px; border-radius: 2px; background: rgb(var(--c)); box-shadow: 0 0 .8rem rgb(var(--c)); }
+.drill__f dt small { grid-column: 2; font-size: 1.25rem; color: var(--dim); }
+.drill__f dd { font: 300 2rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.drill__st { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 2.4rem; padding: 1.6rem 1.8rem; border-radius: 1.6rem; font-size: 1.45rem; line-height: 1.45; background: rgb(var(--beam) / 6%); border: 1px solid rgb(var(--beam) / 22%); color: var(--muted); }
+.drill__st .ico { width: 1.8rem; height: 1.8rem; margin-top: .1rem; color: rgb(var(--beam)); }
+.drill__wi { flex: none; width: 1.8rem; text-align: center; font: 400 1.8rem/1.4rem var(--display); color: rgb(255 236 204); }
+.drill__st b { display: block; font-weight: 500; color: var(--text); margin-bottom: .2rem; }
+.drill__st.is-warn { background: rgb(255 236 204 / 5%); border: 1px dashed rgb(255 236 204 / 45%); }
+.drill__st.is-warn .ico { color: rgb(255 236 204); }
+.drill__note { margin-top: 2.4rem; font-size: 1.4rem; line-height: 1.5; color: var(--dim); }
+.drill__nav { display: flex; gap: .8rem; margin-top: auto; padding-top: 2.8rem; }
+.drill__nav .arrow { background: none; }
+.drill__nav .arrow:hover { transform: none; }
+.drill__nav [data-drill-step="-1"] .ico { transform: rotate(180deg); }
+
+.drill__legend span i { background: rgb(var(--c)); box-shadow: 0 0 1rem rgb(var(--c)); }
+.drill__legend span.warn i { height: 1.2rem; width: 3.2rem; border-radius: .4rem; background: rgb(255 236 204 / 6%); border: 1px dashed rgb(255 236 204 / 60%); box-shadow: none; }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1023px) {
+  .an-h1 { max-width: none; }
+  .drill { grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .drill__board, .drill__info { grid-column: 1; }
+  .drill__info { padding: 3.2rem; }
+  .drill__nav { padding-top: 2.4rem; }
+  .drill__lh small, .drill__lane li span { display: none; }
+  .drill__lane li { grid-template-columns: auto minmax(0, 1fr); }
+  .drill__lane li em { text-align: right; }
+}
+@media (max-width: 640px) {
+  .dhero .btns .btn { flex: none; } /* в колонке flex-basis 100% схлопывает высоту кнопки */
+  .drill__board { padding: 2.4rem 1.6rem 2rem; margin-inline: calc(var(--pad) * -.5); }
+  .drill__head { flex-direction: column; gap: 1.2rem; }
+  .drill__k { font-size: 1.9rem; }
+  .drill__chart { gap: .4rem; min-height: 22rem; margin-top: 2.4rem; }
+  .drill__col { width: 78%; }
+  .drill__col b { font-size: 1.2rem; }
+  .drill__m { font-size: 1.2rem; }
+  .drill__lanes { gap: .6rem; margin-top: 7.2rem; }
+  .drill__lane { padding: 1rem .6rem; border-radius: 1.2rem; }
+  .drill__lane::before { left: .8rem; right: .8rem; }
+  .drill__lh { grid-template-columns: 1fr; justify-items: center; row-gap: .6rem; padding: .2rem 0 1rem; text-align: center; }
+  .drill__lh b { font-size: 1.05rem; letter-spacing: -.04em; }
+  .drill__lh small { display: none; }
+  .drill__lane ul { gap: .4rem; }
+  .drill__lane li { grid-template-columns: 1fr; justify-items: center; row-gap: .2rem; padding: .8rem .4rem; border-radius: .8rem; font-size: 1.3rem; }
+  .drill__lane li span { display: none; }
+  .drill__lane li b { font-size: 1.1rem; }
+  .drill__lane li.is-warn em::after { content: none; }
+  .drill__sum { flex-direction: column; align-items: center; gap: .4rem; padding-top: 1rem; font-size: 1.1rem; }
+  .drill__sum b { font-size: 1.5rem; }
+  .drill__info { padding: 2.8rem 2.4rem; }
+  .drill__big b { font-size: 6.4rem; }
+  .drill__f dd { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-src, .ah-chk, .ah-out, .ah-in, .ah-dots circle, .ah-spark { opacity: 1; transform: none; }
+  .ah-p { display: none; }
+  .ah-bar, .drill__board:not(.on) .drill__col { transform: none; }
+  .ah-ring, .ah-chk__halo { animation: none; }
+  .ah-chk__halo { opacity: 0; }
+  .drill__w { stroke-dashoffset: 0; }
+  .drill__p { display: none; }
+}

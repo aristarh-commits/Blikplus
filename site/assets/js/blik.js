@@ -25,6 +25,7 @@
   const d = document, root = d.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const WP = window.BLIK_WP || null; // сайт на WordPress: адрес приёма заявок и тексты печатает тема; без него — прототип
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
@@ -36,9 +37,12 @@
     d.addEventListener('click', (e) => {
       const a = e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
-      const href = a.getAttribute('href');
-      if (!/\.html(\?|#|$)/.test(href) || /^(https?:|mailto:|tel:)/.test(href)) return;
-      const url = new URL(a.href);
+      const href = a.getAttribute('href') || '';
+      if (/^(mailto:|tel:|#|javascript:)/i.test(href)) return;
+      const url = new URL(a.href, location.href);
+      // свои страницы: *.html в прототипе, адреса сайта на WordPress (кроме админки и файлов)
+      const own = url.origin === location.origin && (/\.html$/.test(url.pathname) || (WP && !/^\/wp-(admin|login)|\.[a-z0-9]{2,5}$/i.test(url.pathname)));
+      if (!own) return;
       if (url.pathname === location.pathname && url.hash) return;
       e.preventDefault(); root.classList.add('is-leaving');
       setTimeout(() => { location.href = a.href; }, 420);
@@ -231,6 +235,8 @@
     lastFocus = d.activeElement; m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden';
     if (opts.message) { const ta = $('textarea', m); if (ta) ta.value = opts.message; }
     if (opts.topic) $$('.chip[data-topic]', m).forEach((c) => c.setAttribute('aria-pressed', c.dataset.topic === opts.topic));
+    const mf = $('form[data-form]', m);
+    if (mf) { mf.dataset.topic = opts.topic || ''; mf.dataset.vacancy = opts.vacancy || ''; mf._t0 = Date.now(); }
     setTimeout(() => $('input, textarea', m)?.focus({ preventScroll: true }), 350);
   };
   const closeModal = (m) => { m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); d.body.style.overflow = ''; lastFocus?.focus?.({ preventScroll: true }); };
@@ -240,13 +246,18 @@
   });
   d.addEventListener('click', (e) => {
     const b = e.target.closest('[data-modal-open]'); if (!b) return;
-    e.preventDefault(); openModal(b.dataset.modalOpen || 'contact', { topic: b.dataset.topic, message: b.dataset.message });
+    e.preventDefault(); openModal(b.dataset.modalOpen || 'contact', { topic: b.dataset.topic, message: b.dataset.message, vacancy: b.dataset.vacancy });
   });
   $$('[data-ask]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', f).value.trim(); openModal('contact', { message: v }); }));
 
   // формы: темы-чипы, маска телефона, счётчик, проверка, «спасибо»
   $$('form[data-form]').forEach((f) => {
-    $$('.chip[data-topic]', f).forEach((c) => c.addEventListener('click', () => { $$('.chip[data-topic]', f).forEach((x) => x.setAttribute('aria-pressed', x === c)); }));
+    $$('.chip[data-topic]', f).forEach((c) => c.addEventListener('click', () => { $$('.chip[data-topic]', f).forEach((x) => x.setAttribute('aria-pressed', x === c)); f.dataset.topic = ''; }));
+    f._t0 = Date.now();
+    if (WP) { // ловушка для ботов: людям не видна
+      const hp = d.createElement('label'); hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
+      hp.innerHTML = '<input type="text" name="website" tabindex="-1" autocomplete="off">'; f.appendChild(hp);
+    }
     $$('input[type=tel]', f).forEach((i) => i.addEventListener('input', () => {
       let v = i.value.replace(/\D/g, ''); if (v.startsWith('8')) v = '7' + v.slice(1); if (!v.startsWith('7')) v = '7' + v; v = v.slice(0, 11);
       const p = [v.slice(1, 4), v.slice(4, 7), v.slice(7, 9), v.slice(9, 11)];
@@ -268,14 +279,45 @@
       });
       if (!ok) { $('.is-error input, .is-error textarea', f)?.focus(); return; }
       const box = f.closest('.modal__box, [data-form-box]') || f.parentElement;
-      box.innerHTML = `<div class="done"><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><h2 class="h3">Спасибо! Заявка у&nbsp;нас</h2><p>Это прототип: данные никуда не&nbsp;отправлены.<br>На&nbsp;рабочем сайте здесь будет подтверждение и&nbsp;срок ответа.</p></div>`;
-      const done = $('.done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
+      const thanks = (title, text) => {
+        box.innerHTML = `<div class="done"><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><h2 class="h3">${title}</h2><p>${text}</p></div>`;
+        const done = $('.done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
+      };
+      if (!WP) return thanks('Спасибо! Заявка у&nbsp;нас', 'Это прототип: данные никуда не&nbsp;отправлены.<br>На&nbsp;рабочем сайте здесь будет подтверждение и&nbsp;срок ответа.');
+      sendLead(f).then((r) => {
+        if (r.ok) { thanks(WP.done.title, WP.done.text); d.dispatchEvent(new CustomEvent('blik:lead', { detail: { topic: r.topic } })); return; }
+        if (r.fields) Object.keys(r.fields).forEach((n) => { const i = $(`[name="${n}"]`, f); const w = i && i.closest('.field, .check'); if (w) { w.classList.add('is-error'); i.setAttribute('aria-invalid', 'true'); } });
+        toast(r.code === 'rate' ? 'Слишком много заявок подряд. Попробуйте через несколько минут' : r.fields ? 'Проверьте отмеченные поля' : WP.fail);
+        $('.is-error input, .is-error textarea', f)?.focus();
+      });
     });
     $$('input, textarea', f).forEach((i) => i.addEventListener('input', () => { i.closest('.is-error')?.classList.remove('is-error'); i.removeAttribute('aria-invalid'); }));
   });
 
+  // заявка → WordPress (REST blik/v1/lead); ответ: { ok, code, fields }
+  function sendLead(f) {
+    const v = (n) => (f.querySelector(`[name="${n}"]`)?.value || '').trim();
+    const pressed = f.querySelector('.chip[data-topic][aria-pressed="true"]');
+    const topic = v('topic') || f.dataset.topic || pressed?.dataset.topic || 'other';
+    const body = {
+      form: f.closest('.modal') ? 'modal' : (f.dataset.formName || 'page'), topic,
+      name: v('name'), company: v('company'), phone: v('phone'), email: v('email'), message: v('message'),
+      vacancy: f.dataset.vacancy || '', consent: !!f.querySelector('input[type=checkbox]')?.checked,
+      page: location.pathname, hp: v('website'), t: Date.now() - (f._t0 || Date.now()),
+    };
+    const btn = f.querySelector('[type=submit]');
+    btn?.setAttribute('disabled', ''); f.setAttribute('aria-busy', 'true');
+    return fetch(WP.lead, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' })
+      .then((r) => r.json().catch(() => ({})).then((j) => ({ ...j, ok: r.ok && j.ok !== false, topic })))
+      .catch(() => ({ ok: false }))
+      .finally(() => { btn?.removeAttribute('disabled'); f.removeAttribute('aria-busy'); });
+  }
+
   /* ---------- подвал ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  window.Blik = { toast, openModal, observe, reduced, fine };
+  // адрес своей страницы: «directions/mes» → directions/mes.html в прототипе, /directions/mes/ на WordPress
+  const url = (p) => (WP ? WP.base + p.replace(/^[/]+|[/]+$/g, '') + '/' : p + '.html');
+
+  window.Blik = { toast, openModal, observe, reduced, fine, url };
 })();

@@ -1,0 +1,205 @@
+# Сайт ПКБ БЛИК+ на WordPress — устройство
+
+Документ — договорённость между частями системы: Docker, тема, плагин. Кто меняет имя функции, ключ, путь или формат, правит этот файл в том же коммите.
+
+Источник дизайна — статический сайт `site/`. Тема WordPress **генерируется** из него скриптом `wordpress/tools/build-theme.mjs`: вёрстка, стили, скрипты и анимации не переписываются руками. Руками пишутся только PHP-логика темы (`inc/`, `parts/dyn/`), плагин и Docker.
+
+## 1. Папки
+
+```
+wordpress/
+  docker-compose.yml        db (MariaDB 11.4) + wp (наш образ) + caddy (HTTPS); профиль dev — mailpit
+  .env.example              все настройки запуска
+  Dockerfile                FROM wordpress:7.1.5-php8.3-apache, ядро в /var/www/blik, wp-cli
+  docker/                   entrypoint.sh, wp-config.php, php.ini, apache-blik.conf, Caddyfile
+  vendor/wp-ru_RU-7.1.5.zip русский языковой пакет ядра (распаковывается при сборке образа)
+  scripts/                  backup.sh, restore.sh
+  tools/                    build-theme.mjs (+ package.json; node_modules не коммитим)
+  wp-content/
+    themes/pkb-blikplus/    тема (см. §3)
+    mu-plugins/pkb-blikplus.php   загрузчик плагина
+    mu-plugins/pkb-blikplus/      плагин (см. §4)
+```
+
+## 2. Docker и запуск
+
+- Образ `wp`: ядро WordPress лежит в образе в `/var/www/blik` (не в томе). Наш `wp-content` из репозитория кладётся в образ в `/opt/blik/wp-content`.
+- Том `wp_content` монтируется в `/var/www/blik/wp-content`: загрузки, сторонние плагины, их переводы. При **каждом** старте `entrypoint.sh` копирует из `/opt/blik/wp-content` в том: тему `themes/pkb-blikplus` (с удалением лишних файлов), `mu-plugins/pkb-blikplus*`, `languages/` (без удаления). Поэтому обновление сайта = пересобрать образ.
+- Том `db_data` — база.
+- Первый запуск (WordPress ещё не установлен): `wp core install` с данными из `.env`, язык `ru_RU`, тема `pkb-blikplus`, постоянные ссылки `/%postname%/`, затем `wp blik setup`. Каждый следующий старт: `wp core update-db`, `wp blik setup` (идемпотентно: создаёт недостающие страницы, ничего не перезаписывает), сброс правил ссылок.
+- Ключи и соли WordPress генерируются при первом запуске и хранятся в томе: `wp-content/blik-secrets.php` (доступ из веба закрыт).
+- Обновления ядра из админки выключены (ядро — в образе). Плагины из каталога ставить можно: они в томе.
+- Caddy получает сертификат Let's Encrypt для `DOMAIN` и проксирует на `wp:80`. Для `DOMAIN=localhost` — локальный сертификат.
+
+Переменные `.env` (имена фиксированы, их читают `docker-compose.yml`, `wp-config.php`, `entrypoint.sh`, плагин):
+
+| Переменная | Смысл |
+|---|---|
+| `DOMAIN` | домен сайта, например `pkb-blik.ru` |
+| `SITE_URL` | необязательно; по умолчанию `https://$DOMAIN` |
+| `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_ADMIN_EMAIL` | первый администратор (пустой пароль — сгенерируется и напечатается в лог один раз) |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | база |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_SECURE` (`ssl`/`tls`/пусто), `MAIL_FROM`, `MAIL_FROM_NAME` | почта; если `SMTP_HOST` задан, он важнее настроек в админке |
+| `LEADS_EMAIL` | куда слать заявки при первом запуске (дальше — в админке) |
+| `WP_DEBUG` | `1` — режим отладки |
+
+## 3. Тема `pkb-blikplus`
+
+```
+style.css, functions.php, front-page.php, page.php, single-blik_case.php, 404.php, index.php   — руками
+inc/*.php                       — руками: рендер, поля, ссылки, подключение ресурсов
+parts/dyn/*.php                 — руками: динамические блоки (список проектов, вакансии)
+views/<view>.php                — СГЕНЕРИРОВАНО: страница целиком, <!DOCTYPE> … </html>
+parts/{head,header,footer,cta}.php — СГЕНЕРИРОВАНО из site/partials
+fields/<view>.php               — СГЕНЕРИРОВАНО: схема текстовых полей страницы
+setup/pages.php                 — СГЕНЕРИРОВАНО: список страниц для wp blik setup
+setup/samples.php               — СГЕНЕРИРОВАНО: примеры проектов (из карточек cases.html)
+assets/                         — СКОПИРОВАНО из site/assets
+```
+
+### 3.1 Вид (view)
+
+Каждая статическая страница — вид с ключом:
+
+| Файл в `site/` | view | Адрес на WordPress |
+|---|---|---|
+| `index.html` | `index` | `/` (страница-главная) |
+| `about.html` и другие в корне | имя файла: `about`, `approach`, `partnership`, `cases`, `careers`, `contacts`, `privacy`, `industries`, `directions` | `/about/` … |
+| `directions/<x>.html` | `direction-<x>` | `/directions/<x>/` (дочерняя страница `directions`) |
+| `cases/example.html` | `case` | шаблон записи «Проект»: `/cases/<slug>/` |
+| `404.html` | `404` | страница 404 |
+| `partials/*.html` | `_global` | общие блоки: шапка, подвал, заявка, окно заявки |
+
+Страница WordPress знает свой вид из мета-поля `_blik_view` (строка). Его ставит `wp blik setup`; редактор его не меняет.
+
+### 3.2 Текстовые поля
+
+Генератор находит в вёрстке тексты (заголовки, абзацы, пункты, кнопки, подписи) и заменяет каждый на вызов `<?php blik_t('<key>'); ?>`. Исходный текст становится значением по умолчанию в схеме `fields/<view>.php`:
+
+```php
+<?php return [
+  'view'     => 'about',
+  'title'    => 'О компании',            // название страницы
+  'sections' => [
+    [
+      'id'     => 'hero',                 // id секции в вёрстке или s<N>
+      'label'  => 'Инженеры, которые доводят до запуска',  // заголовок секции, по нему редактор узнаёт блок
+      'fields' => [
+        [
+          'key'       => 'hero.h1-7f3a',  // уникален в пределах вида
+          'label'     => 'Заголовок',     // что это: Заголовок / Текст / Пункт / Кнопка / Подпись / Цифра / Ссылка
+          'multiline' => false,           // true — показывать многострочное поле
+          'default'   => 'Инженеры, которые доводят <em>до&nbsp;запуска</em>',  // HTML
+        ],
+      ],
+    ],
+  ],
+];
+```
+
+- Ключ = `<секция>.<тег>-<4 знака хеша исходного текста>` (+ `-2`, `-3` для одинаковых текстов). Если в `site/` поменяют исходный текст, ключ изменится, и старая правка редактора просто перестанет показываться — текст не уедет в чужое место.
+- Значения хранятся **только правки**, не копия умолчаний:
+  - страницы и записи «Проект» — мета-поле `_blik_fields` (массив `key => html`);
+  - `_global` — опция `blik_fields__global`;
+  - `404` — опция `blik_fields_404`.
+- Пустая строка или отсутствие ключа = показывается текст по умолчанию.
+- Разрешённый HTML в значениях: `em` (зелёный акцент), `b`, `strong`, `i`, `br`, `small`, `sup`, `sub`, `span[class|title]`, `a[href|class|target|rel]`. Сущности (`&nbsp;`) сохраняются. Сохранение проходит через `wp_kses` с этим списком и через типограф `blik_typograph()`.
+- Подстановки в текстах: `{phone}`, `{email}` → значения из настроек.
+- Заглушки в вёрстке — `<span class="ph" title="Заглушка: …">…</span>`. Пока в значении поля есть `class="ph"`, поле считается незаполненным (отчёт «Что заполнить»).
+
+Функции темы (плагин может их вызывать):
+
+| Функция | Что делает |
+|---|---|
+| `blik_schema(string $view): ?array` | схема вида из `fields/<view>.php` (кешируется) |
+| `blik_views(): array` | список всех видов из `setup/pages.php` + `case`, `404`, `_global` |
+| `blik_field(string $key, ?string $view = null, ?int $post_id = null): string` | значение поля (правка или умолчание), с подстановками |
+| `blik_t(string $key): void` | `echo blik_field($key)` для текущего вида и записи |
+| `blik_url(string $target): string` | адрес по виду: `blik_url('about')`, `blik_url('direction-mes')`, `blik_url('index')`; с якорем: `blik_url('index#formats')` |
+| `blik_asset(string $path): string` | URL файла темы с версией: `blik_asset('css/blik.css')` |
+| `blik_part(string $name, array $args = []): void` | подключает `parts/<name>.php` или `parts/dyn/<name>.php` |
+| `blik_current_view(): string` | вид текущего запроса |
+
+### 3.3 Метки в статическом сайте
+
+В `site/` можно ставить метки, которые браузер не видит, а генератор понимает:
+
+- `<!-- wp:part NAME -->…<!-- /wp:part -->` — содержимое заменяется на `<?php blik_part('NAME'); ?>` (файл `parts/dyn/NAME.php`). Внутри — статический пример для прототипа.
+- `data-proto` у элемента — элемент есть только в прототипе, в тему не попадает.
+- `data-wp-bind="title"` — в шаблоне записи текст элемента берётся из заголовка записи.
+- `data-wp-skip` — не делать тексты внутри элемента редактируемыми.
+
+Ссылки `tel:`/`mailto:` и атрибуты `data-copy` с телефоном и почтой генератор подставляет из настроек.
+
+## 4. Плагин `pkb-blikplus` (mu-plugin)
+
+Файлы в `mu-plugins/pkb-blikplus/`, загрузчик `mu-plugins/pkb-blikplus.php` подключает их по порядку. Префикс функций `blik_`, текстовый домен не нужен (интерфейс только на русском).
+
+### 4.1 Настройки — опция `blik_settings` (массив)
+
+| Ключ | Что |
+|---|---|
+| `phone` | телефон для показа: `+7 (962) 760‑01‑76` |
+| `email` | `pkb.blik@yandex.ru` |
+| `leads_emails` | адреса для заявок через запятую |
+| `tg_token`, `tg_chat` | Telegram-бот для уведомлений о заявках |
+| `webhook` | URL, куда POST-ом уходит заявка в JSON (CRM) |
+| `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_secure`, `mail_from`, `mail_from_name` | почта (переменные окружения важнее) |
+| `metrika` | номер счётчика Яндекс Метрики |
+| `head_code`, `body_code` | свой код в `<head>` и в начало `<body>` (только для администратора) |
+| `retention_months` | через сколько месяцев удалять заявки (0 — не удалять) |
+
+Функции плагина (тема может их вызывать; mu-plugin загружается раньше темы):
+
+| Функция | Что делает |
+|---|---|
+| `blik_opt(string $key, $default = '')` | значение настройки |
+| `blik_phone_href(): string` | `tel:+79627600176` из `phone` |
+| `blik_kses(string $html): string` | чистит HTML поля по списку §3.2 |
+| `blik_typograph(string $html): string` | неразрывные пробелы после коротких слов и перед тире; теги и атрибуты не трогает |
+| `blik_groups(): array` | `['g1' => 'Устройства и производство', 'g2' => 'Бизнес и разработка', 'g3' => 'Данные и ИИ', 'g4' => 'Инфраструктура и защита']`; цвет группы в вёрстке — `var(--c1)`…`var(--c4)` |
+| `blik_seo_head(): void` | см. §4.5 |
+
+### 4.2 Заявки
+
+- Тип записи `blik_lead` (не публичный). Мета: `name`, `company`, `phone`, `email`, `message`, `topic`, `form`, `page`, `vacancy`, `status` (`new`/`work`/`done`/`spam`), `ua`, `ip_hash`.
+- `POST /wp-json/blik/v1/lead`, тело JSON:
+  `{ "form": "modal|contacts", "topic": "task|complex|partner|other|career", "name", "company", "phone", "email", "message", "vacancy", "consent": true, "page": "/about/", "hp": "", "t": 5230 }`
+  - `hp` — ловушка для ботов, должна быть пустой; `t` — сколько миллисекунд форма была открыта (меньше 2500 — бот).
+  - Ответ `200 {"ok":true}`; `422 {"ok":false,"code":"invalid","fields":{"phone":"…"}}`; `429 {"ok":false,"code":"rate"}`. Подозрение на бота — тихо `{"ok":true}`, заявка сохраняется со статусом `spam`.
+  - Обязательные: `name`, `phone` (11 цифр), `consent`. Ограничение: 5 заявок за 10 минут с одного IP.
+- Уведомления: письмо на `leads_emails` (Reply-To — почта клиента), Telegram, webhook. Ошибка уведомления не теряет заявку.
+- В админке: меню «Заявки» с числом новых, колонки, фильтр по статусу, смена статуса, выгрузка CSV.
+
+### 4.3 Проекты и вакансии
+
+- `blik_case` — «Проекты», адрес `/cases/<slug>/`, архива нет (список — на странице `cases`). Мета `_blik_case`: `group` (`g1`…`g4`), `summary` (HTML), `tags` (массив строк), `cover` (тип обложки из `cases.js`), `seed`, `client` (HTML), `featured` (bool), `badge` (строка над обложкой, например «Пример формата»; пусто — без значка). Тексты страницы проекта — `_blik_fields` по схеме `case`.
+- `blik_vacancy` — «Вакансии», без своих страниц (показываются на `careers`). Мета `_blik_vacancy`: `group` (`g1`…`g4`/`all`), `format`, `employment`, `salary`, `summary`, `duties`, `requirements`, `conditions` (многострочные — по пункту в строке).
+- Порядок вывода — `menu_order`, затем дата.
+
+### 4.4 Редактирование текстов
+
+- На экране страницы с `_blik_view` блочный редактор выключен, вместо него — блок «Тексты страницы»: секции из схемы, у каждого поля подпись, исходный текст, кнопки «Акцент», «Жирный», «Перенос», «Вернуть исходный».
+- «ПКБ БЛИК+ → Общие блоки» — поля `_global` и `404`.
+- «ПКБ БЛИК+ → Что заполнить» — все поля, где осталась заглушка, со ссылкой на редактирование.
+
+### 4.5 SEO
+
+- Мета `_blik_seo` у страниц и проектов: `title`, `description`, `image` (ID вложения), `noindex`.
+- Умолчания — из `<title>` и `<meta name="description">` статической страницы (в `setup/pages.php`).
+- `blik_seo_head()` печатает `<title>`, description, canonical, robots, Open Graph, JSON-LD организации. Тема вызывает её в `<head>` вместо своего `<title>`.
+- Карта сайта — встроенная `wp-sitemap.xml` (только страницы и проекты), `robots.txt` со ссылкой на неё.
+
+### 4.6 Команда `wp blik setup`
+
+Читает `setup/pages.php` темы и создаёт недостающие страницы (по `_blik_view`), назначает главную, создаёт примеры проектов из `setup/samples.php` (только при первом запуске), заполняет `blik_settings` из переменных окружения, если настройки пустые. Повторный запуск ничего не перезаписывает.
+
+## 5. Форма на сайте
+
+Тема печатает перед `blik.js`:
+
+```html
+<script>window.BLIK_WP = { lead: "https://…/wp-json/blik/v1/lead", done: { title: "…", text: "…" }, fail: "…" };</script>
+```
+
+`blik.js`: если `window.BLIK_WP` есть, после проверки отправляет JSON (§4.2) и показывает «спасибо» из `done`; если нет — работает как прототип.

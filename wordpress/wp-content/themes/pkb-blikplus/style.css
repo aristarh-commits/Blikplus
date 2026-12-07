@@ -1,0 +1,11 @@
+/*
+Theme Name: ПКБ БЛИК+
+Theme URI: https://pkb-blik.ru/
+Description: Тема сайта ПКБ БЛИК+. Вёрстка, стили и анимации генерируются из статического сайта site/ (wordpress/tools/build-theme.mjs); тексты страниц редактируются в админке.
+Author: ПКБ БЛИК+
+Version: 1.0.0
+Requires at least: 7.0
+Requires PHP: 8.3
+Text Domain: pkb-blikplus
+*/
+/* Стили сайта подключаются из assets/css (см. parts/head.php), этот файл — только заголовок темы. */

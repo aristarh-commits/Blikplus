@@ -1,0 +1,143 @@
+/*
+ * Проекты: шапка с генератором световых обложек, фильтр и сетка примеров, «анатомия» кейса.
+ * Обложки и карточки проекта — в case.css (подключается раньше).
+ */
+
+/* ---------- Шапка ---------- */
+.cs-hero .phero__text { padding-bottom: 1.6rem; }
+.cs-hero .note { margin-top: 2.8rem; }
+.cs-hero .btns { margin-top: 3.2rem; }
+.gen { position: relative; height: 100%; min-height: 50rem; display: flex; flex-direction: column; gap: 1.6rem; margin: 0; }
+.gen::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 45%; width: 130%; height: 110%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--beam) / 16%), transparent 70%); transition: background 1.2s; pointer-events: none; }
+.gen__screen { position: relative; flex: 1; min-height: 36rem; border-radius: 2.8rem; overflow: hidden; background: #0a0d0b; isolation: isolate; box-shadow: 0 4rem 10rem rgb(0 0 0 / 50%), inset 0 0 0 1px var(--stroke); }
+.gen__screen::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--beam) / 18%); pointer-events: none; transition: box-shadow 1.2s; }
+.gen__screen > svg { position: absolute; inset: 0; transition: opacity 1.1s ease; }
+.gen__screen > svg.is-out { opacity: 0; }
+/* уголки «видоискателя» */
+.gen__screen::before { content: ""; position: absolute; inset: 1.6rem; z-index: 3; pointer-events: none;
+  background: linear-gradient(var(--stroke-2), var(--stroke-2)) 0 0 / 1.6rem 1px, linear-gradient(var(--stroke-2), var(--stroke-2)) 0 0 / 1px 1.6rem,
+    linear-gradient(var(--stroke-2), var(--stroke-2)) 100% 0 / 1.6rem 1px, linear-gradient(var(--stroke-2), var(--stroke-2)) 100% 0 / 1px 1.6rem,
+    linear-gradient(var(--stroke-2), var(--stroke-2)) 0 100% / 1.6rem 1px, linear-gradient(var(--stroke-2), var(--stroke-2)) 0 100% / 1px 1.6rem,
+    linear-gradient(var(--stroke-2), var(--stroke-2)) 100% 100% / 1.6rem 1px, linear-gradient(var(--stroke-2), var(--stroke-2)) 100% 100% / 1px 1.6rem; background-repeat: no-repeat; }
+.gen__hud { position: absolute; z-index: 4; top: 2.4rem; font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.gen__hud--tl { left: 2.8rem; display: inline-flex; align-items: center; gap: .8rem; }
+.gen__hud--tl::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); animation: breathe 2.4s ease-in-out infinite; }
+.gen__hud--tr { right: 2.8rem; font-variant-numeric: tabular-nums; color: var(--dim); }
+.gen__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: 0 .4rem; }
+.gen__cap b { font: 400 1.9rem/1.25 var(--display); letter-spacing: -.03em; text-align: right; }
+.gen__g { font-size: 1.25rem; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--beam)); white-space: nowrap; transition: color .8s; }
+.gen__dots { display: flex; gap: .4rem; padding: 0 .2rem; }
+.gen__dot { position: relative; flex: 1; height: 2.8rem; padding: 0; border: 0; background: none; }
+.gen__dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: rgb(var(--beam) / 22%); transition: background .4s, box-shadow .4s, transform .4s var(--ease); }
+.gen__dot:hover::before { background: rgb(var(--beam) / 60%); }
+.gen__dot[aria-pressed="true"]::before { background: rgb(var(--beam)); box-shadow: 0 0 1rem rgb(var(--beam)); transform: scaleY(2); }
+
+/* ---------- Фильтр ---------- */
+.flt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3.2rem; margin-bottom: 3.2rem; }
+.flt__chips .chip { height: 4.4rem; padding: 0 1.8rem; font-size: 1.5rem; }
+.flt__chips .chip .spark { width: 1rem; height: 1rem; transition: transform .5s var(--ease); }
+.flt__chips .chip:hover .spark { transform: rotate(90deg) scale(1.2); }
+.flt__chips .chip[aria-pressed="true"] { color: var(--bg); background: rgb(var(--beam)); border-color: rgb(var(--beam)); box-shadow: 0 0 2.4rem rgb(var(--beam) / 30%); }
+.chip__n { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .6rem; border-radius: 10rem; background: rgb(255 255 255 / 7%); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .chip__n { background: rgb(9 11 10 / 16%); }
+.flt__count { font-size: 1.4rem; color: var(--dim); letter-spacing: .04em; }
+
+/* ---------- Сетка: первая карточка крупная, пустоты заполняются ---------- */
+.pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.2rem; }
+.pcard--feat { grid-column: span 2; grid-row: span 2; }
+.pcard--feat .pcard__cover { aspect-ratio: auto; flex: 1; min-height: 40rem; }
+.pcard--feat .pcard__body { flex: none; padding: 3.2rem 4rem 3.6rem; gap: 1.6rem; }
+.pcard--feat .cv-t, .gen .cv-t { font-size: 7.5px; }
+.pcard--feat h3 { font-size: 4rem; line-height: 1.1; letter-spacing: -.04em; max-width: 20ch; }
+.pcard--feat .pcard__body > p:not([class]) { font-size: 1.8rem; max-width: 64rem; }
+/* появление карточек */
+.pgrid.is-js .pcard:not(.is-in) { opacity: 0; }
+.pcard.is-in { animation: pcIn 1.1s var(--ease) var(--d, 0ms) backwards; }
+.pgrid.is-filtered .pcard { animation: none; opacity: 1; }
+@keyframes pcIn { from { opacity: 0; transform: translateY(4rem); } }
+/* последняя карточка — приглашение */
+.pcard--ask { position: relative; border-radius: var(--r); border: 1px dashed rgb(180 240 106 / 32%); background: linear-gradient(180deg, rgb(97 178 57 / 7%), transparent 60%); }
+.pcard--ask .pcard__cover { background: transparent; }
+.pcard--ask .pcard__cover::before { box-shadow: none; }
+.pcard--ask .pcard__meta span:last-child { color: var(--lime); }
+.pcard__btn { margin-top: auto; padding-top: 1.2rem; }
+.ask-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ask-art__l { fill: none; stroke: rgb(180 240 106 / 30%); stroke-width: 1.2; stroke-dasharray: 3 6; }
+.ask-art__r { fill: none; stroke: rgb(180 240 106 / 50%); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: cvWave 3.2s ease-out infinite; }
+.ask-art__r--2 { animation-delay: -1.6s; }
+.ask-art__s { fill: #fff; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 14px var(--lime)); animation: twinkle 3s ease-in-out infinite; }
+
+/* ---------- Анатомия кейса ---------- */
+.anat { display: grid; grid-template-columns: 5fr 6fr; gap: 8rem; align-items: center; }
+.anat__sheet { position: relative; display: grid; gap: 1rem; padding: 1.6rem; border-radius: 2.8rem; background: rgb(255 255 255 / 3.5%); border: 1px solid var(--stroke); box-shadow: 0 4rem 10rem rgb(0 0 0 / 45%); }
+.anat__sheet.on { transform: perspective(140rem) rotateY(7deg) rotateX(3deg); transition: opacity 1s ease, transform 1.4s var(--ease); }
+.anat__top { display: grid; gap: .8rem; padding-bottom: .8rem; }
+.anat__cover { position: relative; aspect-ratio: 2.4 / 1; border-radius: 1.6rem; overflow: hidden; margin-bottom: .8rem; }
+.anat__cover svg { position: absolute; inset: 0; }
+.sk { display: block; height: .7rem; width: 72%; border-radius: 1rem; background: rgb(255 255 255 / 9%); }
+.sk--t { height: 1.4rem; width: 82%; background: rgb(255 255 255 / 16%); }
+.sk--m { width: 54%; }
+.sk--s { width: 46%; }
+.anat__blk { position: relative; display: grid; gap: .9rem; padding: 1.6rem 1.8rem; border-radius: 1.4rem; border: 1px solid var(--stroke); background: rgb(255 255 255 / 2%); transition: border-color .5s, background .5s, box-shadow .5s, transform .7s var(--ease); }
+.anat__blk small { font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); transition: color .5s; }
+.anat__blk.is-on { border-color: rgb(var(--beam) / 60%); background: rgb(var(--beam) / 7%); box-shadow: 0 0 4rem rgb(var(--beam) / 14%), inset 0 0 2rem rgb(var(--beam) / 6%); transform: translateX(2rem) scale(1.015); }
+.anat__blk.is-on small { color: rgb(var(--beam)); }
+.anat__ico { width: 100%; max-width: 24rem; height: 2.4rem; overflow: visible; }
+.anat__ico circle { fill: var(--bg); stroke: rgb(var(--beam) / 70%); stroke-width: 1.2; }
+.anat__w { fill: none; stroke: rgb(var(--beam) / 35%); stroke-width: 1.2; }
+.anat__gap { fill: none; stroke: rgb(255 255 255 / 25%); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.anat__xx { fill: none; stroke: #ff9a8e; stroke-width: 1.6; stroke-linecap: round; }
+.anat__ico .pulse { stroke-width: 2.4; }
+.anat__checks { display: flex; gap: .6rem; color: rgb(var(--beam)); }
+.anat__checks .ico { width: 2rem; height: 2rem; }
+.anat__nums { display: flex; gap: 2rem; }
+.anat__nums b { font: 200 3.2rem/1 var(--display); letter-spacing: -.05em; border-bottom: 2px dashed rgb(180 240 106 / 50%); background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 20%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.anat__steps { position: relative; border-top: 1px solid var(--stroke); }
+.anat__steps li { position: relative; display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); column-gap: 1.6rem; padding: 2.8rem 0; border-bottom: 1px solid var(--stroke); cursor: pointer; }
+.anat__steps li::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, var(--lime), transparent); box-shadow: 0 0 1rem var(--lime); transform: scaleX(0); transform-origin: 0 50%; }
+.anat__steps li.is-on::after { animation: anatBar 3.2s linear forwards; }
+.anat.is-manual .anat__steps li.is-on::after { animation: none; transform: none; }
+@keyframes anatBar { to { transform: none; } }
+.anat__n { grid-row: span 2; font: 300 1.4rem var(--display); color: var(--dim); padding-top: .9rem; transition: color .4s; }
+.anat__steps h3 button { padding: 0; border: 0; background: none; text-align: left; font: 400 3rem/1.2 var(--display); letter-spacing: -.035em; color: var(--muted); transition: color .4s, transform .6s var(--ease); }
+.anat__steps p { margin-top: .8rem; color: var(--dim); max-width: 52rem; transition: color .4s; }
+.anat__steps li.is-on .anat__n { color: var(--lime); }
+.anat__steps li.is-on h3 button { color: var(--text); transform: translateX(.8rem); }
+.anat__steps li.is-on p { color: var(--muted); }
+.anat__steps li:hover h3 button { color: var(--text); }
+.anat__more { margin-top: 4.8rem; text-align: right; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1023px) {
+  .gen { min-height: 42rem; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcard--feat { grid-column: span 2; grid-row: span 1; }
+  .pcard--feat .pcard__cover { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+  .pcard--feat h3 { font-size: 3.2rem; }
+  .anat { grid-template-columns: 1fr; gap: 4.8rem; }
+  .anat__sheet { max-width: 56rem; }
+  .anat__sheet.on { transform: none; }
+  .anat__more { text-align: left; }
+}
+@media (max-width: 640px) {
+  .gen { min-height: 0; } .gen__screen { min-height: 0; flex: none; aspect-ratio: 1 / .86; }
+  .gen__hud { top: 1.6rem; font-size: 1rem; } .gen__hud--tl { left: 2rem; } .gen__hud--tr { right: 2rem; }
+  .gen__cap { flex-direction: column; gap: .4rem; } .gen__cap b { text-align: left; font-size: 1.7rem; }
+  .flt__chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: .4rem var(--pad); scrollbar-width: none; }
+  .flt__chips::-webkit-scrollbar { display: none; }
+  .flt__chips .chip { flex: none; white-space: nowrap; }
+  .pgrid { grid-template-columns: 1fr; }
+  .pcard--feat { grid-column: auto; }
+  .pcard--feat .pcard__cover { aspect-ratio: 1 / .9; }
+  .pcard--feat .pcard__body { padding: 2.4rem 2rem 2.8rem; }
+  .pcard--feat h3 { font-size: 2.6rem; }
+  .pcard--feat .pcard__body > p:not([class]) { font-size: 1.6rem; }
+  .pcard__foot { flex-wrap: wrap; }
+  .anat__steps li { grid-template-columns: 4rem minmax(0, 1fr); padding: 2.4rem 0; }
+  .anat__steps h3 button { font-size: 2.4rem; }
+  .anat__blk.is-on { transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgrid.is-js .pcard:not(.is-in) { opacity: 1; }
+  .anat__steps li.is-on::after { animation: none; transform: none; }
+}

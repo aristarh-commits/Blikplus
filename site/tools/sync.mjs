@@ -51,7 +51,7 @@ for (const file of pages) {
       return target === rel && !/aria-current/.test(pre) ? `<a ${pre}href="${href}" aria-current="page"` : m;
     });
     // раздел главного меню
-    if (section) html = html.replace(new RegExp(`data-nav="${section}"(?! aria-current)`, 'g'), `data-nav="${section}" aria-current="page"`);
+    if (section) html = html.replace(/<(a|button)\b[^>]*>/g, (tag) => tag.includes('aria-current') ? tag : tag.replace(`data-nav="${section}"`, `data-nav="${section}" aria-current="page"`));
     return `<!-- @${name} -->\n${html}\n<!-- /@${name} -->`;
   });
 

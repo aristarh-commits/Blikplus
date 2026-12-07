@@ -1,0 +1,8 @@
+{
+  "name": "pkb-blikplus-theme-builder",
+  "private": true,
+  "type": "module",
+  "description": "Генератор темы WordPress из статического сайта site/",
+  "scripts": { "build": "node build-theme.mjs" },
+  "dependencies": { "parse5": "^7.2.1" }
+}

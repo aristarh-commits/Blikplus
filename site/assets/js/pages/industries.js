@@ -12,6 +12,7 @@
   const PH_IND = 'Заглушка: нужен список отраслей', PH_EX = 'Заглушка: пример, заменить реальными данными';
   const ph = (t, title) => `<span class="ph" title="${title}">${t}</span>`;
   const LV = ['', 'редко', 'иногда', 'часто'];
+  const url = B.url || ((p) => p + '.html'); // адрес страницы направления: прототип или WordPress
 
   /* ---------- панель ---------- */
   const renderInd = (r) => {
@@ -21,7 +22,7 @@
       <h3 class="mx__ttl">${ph(it.name, PH_IND)}</h3>
       <p class="mx__lead">${it.need}</p>
       <p class="mx__sub">Чаще всего</p>
-      <ul class="mx__list">${by(3).map((x) => `<li><a href="directions/${x.slug}.html" style="--beam: var(--c${x.g})"><i data-l="3"></i>${x.full}</a></li>`).join('')}</ul>
+      <ul class="mx__list">${by(3).map((x) => `<li><a href="${url('directions/' + x.slug)}" style="--beam: var(--c${x.g})"><i data-l="3"></i>${x.full}</a></li>`).join('')}</ul>
       <p class="mx__sub">Иногда</p>
       <p class="mx__also">${by(2).map((x) => x.short).join(', ') || '—'}</p>`;
   };
@@ -33,7 +34,7 @@
       <p class="mx__lead">${x.desc}</p>
       <p class="mx__sub">Где обычно нужно · ${ph('пример', PH_EX)}</p>
       <ul class="mx__list">${list.map(([it, l]) => `<li style="--beam: var(--c${x.g})"><i data-l="${l}"></i>${ph(it.name, PH_IND)}<small>${LV[l]}</small></li>`).join('')}</ul>
-      <a class="more" href="directions/${x.slug}.html"><span>О&nbsp;направлении</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+      <a class="more" href="${url('directions/' + x.slug)}"><span>О&nbsp;направлении</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
   };
   let shown = 'r0';
   const show = (t, i) => {
