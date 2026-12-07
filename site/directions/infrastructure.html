@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ИТ‑инфраструктура — ПКБ Блик+</title>
+<meta name="description" content="Сети, серверы, мониторинг и резервные копии. Соединяем площадки, следим за доступностью и проверяем, что из копий можно восстановить данные.">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0a">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/blik.css">
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/infrastructure.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c4)">
+<!-- @header -->
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+</svg>
+<header class="hdr">
+  <a class="logo" href="../index.html" aria-label="ПКБ Блик+ — на главную"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>Блик+</span></a>
+  <nav class="pill" aria-label="Основное меню">
+    <button type="button" data-mega-btn data-nav="directions" aria-current="page" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="../approach.html" data-nav="approach">Как работаем</a>
+    <a href="../partnership.html" data-nav="partnership">Партнёрство</a>
+    <a href="../cases.html" data-nav="cases">Проекты</a>
+    <a href="../about.html" data-nav="about">О компании</a>
+    <a href="../contacts.html" data-nav="contacts">Контакты</a>
+  </nav>
+  <div class="hdr__end">
+    <button class="btn btn--sm" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mega" id="mega">
+  <div class="mega__g" style="--beam: var(--c1)">
+    <h3><small>01</small>Устройства и&nbsp;производство</h3>
+    <a href="../directions/electronics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Электроника и встроенное ПО</a>
+    <a href="../directions/industrial-automation.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Промышленная автоматизация</a>
+    <a href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Производственные системы (MES)</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c2)">
+    <h3><small>02</small>Бизнес и&nbsp;разработка</h3>
+    <a href="../directions/consulting.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑консалтинг и стратегия</a>
+    <a href="../directions/business-apps.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Бизнес‑приложения (ERP, 1С)</a>
+    <a href="../directions/custom-development.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заказная разработка ПО</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c3)">
+    <h3><small>03</small>Данные и&nbsp;ИИ</h3>
+    <a href="../directions/analytics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обработка данных и сквозная аналитика</a>
+    <a href="../directions/ai.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Искусственный интеллект</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c4)">
+    <h3><small>04</small>Инфраструктура и&nbsp;защита</h3>
+    <a href="../directions/infrastructure.html" aria-current="page"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑инфраструктура</a>
+    <a href="../directions/security.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Информационная безопасность</a>
+  </div>
+  <div class="mega__cta">
+    <p>Не&nbsp;знаете, какое направление нужно? Опишите задачу&nbsp;— подскажем.</p>
+    <div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Описать задачу</button>
+      <p style="margin-top:2rem"><a class="more" href="../directions.html"><span>Все направления</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Разделы сайта">
+    <ul class="menu__main">
+      <li><a href="../directions.html"><small>01</small>Направления</a></li>
+      <li><a href="../approach.html"><small>02</small>Как работаем</a></li>
+      <li><a href="../partnership.html"><small>03</small>Партнёрство</a></li>
+      <li><a href="../cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="../industries.html"><small>05</small>Отрасли</a></li>
+      <li><a href="../about.html"><small>06</small>О компании</a></li>
+      <li><a href="../careers.html"><small>07</small>Карьера</a></li>
+      <li><a href="../contacts.html"><small>08</small>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="menu__side">
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника и встроенное ПО</a></li>
+        <li><a href="../directions/industrial-automation.html">Промышленная автоматизация</a></li>
+        <li><a href="../directions/mes.html">Производственные системы (MES)</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг и стратегия</a></li>
+        <li><a href="../directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка ПО</a></li>
+        <li><a href="../directions/analytics.html">Обработка данных и аналитика</a></li>
+        <li><a href="../directions/ai.html">Искусственный интеллект</a></li>
+        <li><a href="../directions/infrastructure.html" aria-current="page">ИТ‑инфраструктура</a></li>
+        <li><a href="../directions/security.html">Информационная безопасность</a></li>
+      </ul>
+    </div>
+    <div class="menu__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+    </div>
+    <div><button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button></div>
+  </div>
+</div>
+<!-- /@header -->
+<main id="main">
+
+<!-- ============ Первый экран: глобус площадок ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>ИТ‑инфраструктура</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>04</b><i></i>Инфраструктура и&nbsp;защита</a>
+      <h1 class="h1" data-split>ИТ‑инфра&shy;структура <em>и&nbsp;сети</em></h1>
+      <p class="lead" data-in>Сети, серверы, мониторинг и&nbsp;резервные копии. Соединяем площадки, следим за&nbsp;доступностью и&nbsp;проверяем, что из&nbsp;копий можно восстановить данные.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="ИТ‑инфраструктура: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal data-globe>
+<svg class="globe" viewBox="0 0 540 540" aria-hidden="true">
+<defs><radialGradient id="gbFill" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#dce4de" stop-opacity=".13"/><stop offset=".55" stop-color="#dce4de" stop-opacity=".03"/><stop offset="1" stop-color="#dce4de" stop-opacity="0"/></radialGradient><radialGradient id="gbHalo"><stop offset=".6" stop-color="#dce4de" stop-opacity="0"/><stop offset=".72" stop-color="#dce4de" stop-opacity=".1"/><stop offset="1" stop-color="#dce4de" stop-opacity="0"/></radialGradient><clipPath id="gbClip"><circle cx="270" cy="258" r="178"/></clipPath></defs>
+<circle class="gb-halo" cx="270" cy="258" r="253" fill="url(#gbHalo)"/>
+<circle class="gb-body" cx="270" cy="258" r="178" fill="url(#gbFill)"/>
+<g class="gb-par"><ellipse cx="270" cy="398.2" rx="102.1" ry="28.1"/><ellipse cx="270" cy="343.6" rx="154.2" ry="42.5"/><ellipse cx="270" cy="258" rx="178" ry="49.1"/><ellipse cx="270" cy="172.4" rx="154.2" ry="42.5"/><ellipse cx="270" cy="117.8" rx="102.1" ry="28.1"/></g>
+<g class="gb-mers" clip-path="url(#gbClip)"><ellipse class="gb-mer" style="--d:0s;--s:1.000" cx="270" cy="258" rx="178" ry="178"/><ellipse class="gb-mer" style="--d:-2s;--s:0.866" cx="270" cy="258" rx="178" ry="178"/><ellipse class="gb-mer" style="--d:-4s;--s:0.500" cx="270" cy="258" rx="178" ry="178"/><ellipse class="gb-mer" style="--d:-6s;--s:0.000" cx="270" cy="258" rx="178" ry="178"/><ellipse class="gb-mer" style="--d:-8s;--s:0.500" cx="270" cy="258" rx="178" ry="178"/><ellipse class="gb-mer" style="--d:-10s;--s:0.866" cx="270" cy="258" rx="178" ry="178"/></g>
+<path class="gb-rim draw" pathLength="1" d="M270 80a178 178 0 1 1 0 356a178 178 0 1 1 0 -356"/>
+<g class="gb-orbit" transform="rotate(-14 270 258)"><path class="gb-orb" d="M26 258a244 62 0 1 0 488 0a244 62 0 1 0 -488 0"/><path class="pulse pulse--w gb-sat" pathLength="100" d="M26 258a244 62 0 1 0 488 0a244 62 0 1 0 -488 0"/></g>
+<path class="gb-arc draw" pathLength="1" style="--i:0" d="M176 190Q237.8 122.9 322 150"/>
+<path class="gb-arc draw" pathLength="1" style="--i:1" d="M322 150Q394.2 171.2 404 236"/>
+<path class="gb-arc draw" pathLength="1" style="--i:2" d="M404 236Q409.4 291.2 346 330"/>
+<path class="gb-arc draw" pathLength="1" style="--i:3" d="M346 330Q266.6 377.9 190 326"/>
+<path class="gb-arc draw" pathLength="1" style="--i:4" d="M190 326Q139.3 258 176 190"/>
+<path class="gb-arc draw" pathLength="1" style="--i:5" d="M322 150Q389.9 224.3 346 330"/>
+<path class="gb-arc draw" pathLength="1" style="--i:6" d="M176 190Q193.2 197.7 262 246"/>
+<path class="gb-arc draw" pathLength="1" style="--i:7" d="M262 246Q377 229.1 404 236"/>
+<path class="pulse gb-p" pathLength="100" style="--d:0.0s" d="M176 190Q237.8 122.9 322 150"/>
+<path class="pulse gb-p pulse--w" pathLength="100" style="--d:-0.9s" d="M322 150Q394.2 171.2 404 236"/>
+<path class="pulse gb-p" pathLength="100" style="--d:-1.8s" d="M404 236Q409.4 291.2 346 330"/>
+<path class="pulse gb-p pulse--w" pathLength="100" style="--d:-2.7s" d="M346 330Q266.6 377.9 190 326"/>
+<path class="pulse gb-p" pathLength="100" style="--d:-3.6s" d="M190 326Q139.3 258 176 190"/>
+<path class="pulse gb-p" pathLength="100" style="--d:-4.5s" d="M322 150Q389.9 224.3 346 330"/>
+<path class="pulse gb-p pulse--w" pathLength="100" style="--d:-5.4s" d="M176 190Q193.2 197.7 262 246"/>
+<path class="pulse gb-p" pathLength="100" style="--d:-6.3s" d="M262 246Q377 229.1 404 236"/>
+<g class="gb-node" style="--d:0.00s"><circle class="gb-ring" cx="176" cy="190" r="7"/><circle class="gb-n" cx="176" cy="190" r="7"/><circle class="gb-c" cx="176" cy="190" r="2.6"/></g>
+<text class="svg-t svg-t--b gb-lab" x="162" y="194" text-anchor="end">ОФИС</text>
+<g class="gb-node" style="--d:1.10s"><circle class="gb-ring" cx="322" cy="150" r="7"/><circle class="gb-n" cx="322" cy="150" r="7"/><circle class="gb-c" cx="322" cy="150" r="2.6"/></g>
+<text class="svg-t svg-t--b gb-lab" x="336" y="154" text-anchor="start">ЦОД</text>
+<g class="gb-node" style="--d:2.20s"><circle class="gb-ring" cx="404" cy="236" r="7"/><circle class="gb-n" cx="404" cy="236" r="7"/><circle class="gb-c" cx="404" cy="236" r="2.6"/></g>
+<text class="svg-t svg-t--b gb-lab" x="418" y="240" text-anchor="start">РЕЗЕРВ</text>
+<g class="gb-node" style="--d:0.55s"><circle class="gb-ring" cx="346" cy="330" r="7"/><circle class="gb-n" cx="346" cy="330" r="7"/><circle class="gb-c" cx="346" cy="330" r="2.6"/></g>
+<text class="svg-t svg-t--b gb-lab" x="360" y="334" text-anchor="start">ЦЕХ</text>
+<g class="gb-node" style="--d:1.65s"><circle class="gb-ring" cx="190" cy="326" r="7"/><circle class="gb-n" cx="190" cy="326" r="7"/><circle class="gb-c" cx="190" cy="326" r="2.6"/></g>
+<text class="svg-t svg-t--b gb-lab" x="176" y="330" text-anchor="end">СКЛАД</text>
+<g class="gb-node gb-node--hub" style="--d:2.75s"><circle class="gb-ring" cx="262" cy="246" r="7"/><circle class="gb-n" cx="262" cy="246" r="5"/><circle class="gb-c" cx="262" cy="246" r="2"/></g>
+<g class="gb-stat">
+<path class="gb-div" d="M40 482H500"/>
+<text class="svg-t" x="40" y="512">МОНИТОРИНГ · ПРИМЕР</text>
+<path class="gb-ecg-b" d="M206 508h18l5-11 7 20 5-14 4 5h18l5-11 7 20 5-14 4 5h18"/><path class="gb-ecg" pathLength="100" d="M206 508h18l5-11 7 20 5-14 4 5h18l5-11 7 20 5-14 4 5h18"/>
+<g class="gb-ok"><circle cx="350" cy="508" r="4"/><text class="svg-t" x="500" y="512" text-anchor="end">ВСЕ УЗЛЫ НА СВЯЗИ</text></g>
+</g>
+</svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Инфраструктура и&nbsp;защита</div>
+    <div><b>Основа</b>сети · серверы · рабочие места</div>
+    <div><b>Надёжность</b>мониторинг и&nbsp;оповещения</div>
+    <div><b>Копии</b>с&nbsp;проверкой восстановления</div>
+  </div>
+</section>
+
+<!-- ============ Фирменная сцена: мониторинг и восстановление ============ -->
+<section class="sec wrap dscene beam-top" id="monitor" data-toc-title="Мониторинг и восстановление">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Мониторинг и&nbsp;восстановление</p><h2 class="h2" data-split>Сервер упал&nbsp;— данные <em>на&nbsp;месте</em></h2></div>
+    <p class="lead" data-in>Мониторинг замечает сбой и&nbsp;зовёт дежурного. Данные поднимаем из&nbsp;резервной копии, потом проверяем, что всё работает. Нажмите «Смоделировать сбой» и&nbsp;посмотрите по&nbsp;шагам.</p>
+  </div>
+  <div class="mon" data-mon data-s="0">
+    <div class="mon__board glass" data-in>
+      <div class="mon__top">
+        <div class="mon__id"><span class="mon__live"><i></i><span role="status" data-mon-st>Все узлы на&nbsp;связи</span></span><b>Схема сети · пример</b></div>
+        <div class="mon__clock"><small>Время условное</small><b data-mon-clock>14:02:00</b></div>
+        <button class="btn btn--sm mon__run" type="button" data-mon-run><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span data-mon-run-t>Смоделировать сбой</span></button>
+      </div>
+      <div class="mon__map" data-reveal>
+<svg class="mon__svg mon__svg--d" viewBox="0 0 760 430" aria-hidden="true">
+<g class="mn-site mn-site--off"><rect class="mn-site__r" x="24" y="112" width="176" height="124" rx="14"/><text class="svg-t mn-site__l" x="40" y="134">ОФИС</text></g>
+<g class="mn-site mn-site--shop"><rect class="mn-site__r" x="24" y="272" width="176" height="136" rx="14"/><text class="svg-t mn-site__l" x="40" y="294">ЦЕХ</text></g>
+<g class="mn-site mn-site--dc"><rect class="mn-site__r" x="264" y="112" width="226" height="296" rx="14"/><text class="svg-t mn-site__l" x="280" y="134">СЕРВЕРНАЯ</text></g>
+<g class="mn-site mn-site--bk"><rect class="mn-site__r" x="560" y="112" width="176" height="296" rx="14"/><text class="svg-t mn-site__l" x="576" y="134">РЕЗЕРВНАЯ ПЛОЩАДКА</text></g>
+<g class="mn-ws"><rect x="47" y="150" width="30" height="20" rx="3"/><path d="M62 170v6M55 176h14"/><rect x="97" y="150" width="30" height="20" rx="3"/><path d="M112 170v6M105 176h14"/><rect x="147" y="150" width="30" height="20" rx="3"/><path d="M162 170v6M155 176h14"/></g>
+<g class="mn-ws"><rect x="58" y="318" width="36" height="26" rx="4"/><rect class="mn-scr" x="64" y="323" width="24" height="10" rx="1.5"/><rect x="126" y="318" width="36" height="26" rx="4"/><rect class="mn-scr" x="132" y="323" width="24" height="10" rx="1.5"/></g>
+<g class="mn-lan"><path d="M62 176V188M112 176V188M162 176V188M62 188H200"/><path d="M76 344V372M144 344V372M76 372H200"/></g>
+<path class="mn-link mn-link--u draw" pathLength="1" style="--i:0" d="M200 188H290"/>
+<path class="mn-link mn-link--u draw" pathLength="1" style="--i:1" d="M200 372H272Q280 372 280 364V348"/>
+<path class="mn-link  draw" pathLength="1" style="--i:2" d="M280 188V348M280 268H290M280 348H290"/>
+<path class="mn-link  draw" pathLength="1" style="--i:3" d="M466 268H478M466 348H478M478 188V348"/>
+<path class="mn-link mn-link--bk draw" pathLength="1" style="--i:4" d="M466 188H632"/>
+<path class="mn-probe draw" pathLength="1" style="--i:0" d="M344 58V78Q344 86 336 86H120Q112 86 112 94V112"/>
+<path class="mn-probe mn-probe--dc draw" pathLength="1" style="--i:1" d="M380 58V112"/>
+<path class="mn-probe draw" pathLength="1" style="--i:2" d="M416 58V78Q416 86 424 86H640Q648 86 648 94V112"/>
+<g class="mn-mon"><rect class="mn-mon__r" x="316" y="14" width="128" height="44" rx="10"/><circle class="mn-mon__dot" cx="336" cy="36" r="4"/><text class="svg-t svg-t--b" x="350" y="40">МОНИТОРИНГ</text></g>
+<g class="mn-alert"><rect x="456" y="22" width="112" height="28" rx="14"/><text class="svg-t" x="512" y="40" text-anchor="middle">ОПОВЕЩЕНИЕ</text></g>
+<g class="mn-srv mn-srv--acc"><rect class="mn-ring" x="284" y="156" width="188" height="64" rx="12"/><rect class="mn-box" x="290" y="162" width="176" height="52" rx="8"/><circle class="mn-led" cx="306" cy="188" r="4"/><text class="svg-t svg-t--b mn-name" x="320" y="186">УЧЁТ</text><text class="svg-t mn-st" data-s="0" x="320" y="200">РАБОТАЕТ</text><text class="svg-t mn-st" data-s="1" x="320" y="200">НЕТ ОТВЕТА</text><text class="svg-t mn-st" data-s="2" x="320" y="200">ВОССТАНОВЛЕНИЕ</text><text class="svg-t mn-st" data-s="3" x="320" y="200">ПРОВЕРЕН</text><path class="mn-hb" pathLength="100" d="M408 188h10l4-9 5 16 4-11 3 4h18"/><path class="mn-flat" d="M408 188h44"/><text class="svg-t svg-t--b mn-pct" x="454" y="188" text-anchor="end"><tspan data-mon-pct>0</tspan>&#160;%</text><path class="mn-ok" d="M424 188l6 6 12-12"/><rect class="mn-track" x="300" y="207" width="156" height="2" rx="1"/><rect class="mn-prog" x="300" y="207" width="156" height="2" rx="1"/></g>
+<g class="mn-srv"><rect class="mn-box" x="290" y="242" width="176" height="52" rx="8"/><circle class="mn-led" cx="306" cy="268" r="4"/><text class="svg-t svg-t--b mn-name" x="320" y="266">ФАЙЛЫ</text><text class="svg-t mn-st0" x="320" y="280">РАБОТАЕТ</text><path class="mn-hb" pathLength="100" style="--d:-1.85s" d="M408 268h10l4-9 5 16 4-11 3 4h18"/></g>
+<g class="mn-srv"><rect class="mn-box" x="290" y="322" width="176" height="52" rx="8"/><circle class="mn-led" cx="306" cy="348" r="4"/><text class="svg-t svg-t--b mn-name" x="320" y="346">ПОЧТА</text><text class="svg-t mn-st0" x="320" y="360">РАБОТАЕТ</text><path class="mn-hb" pathLength="100" style="--d:-1.85s" d="M408 348h10l4-9 5 16 4-11 3 4h18"/></g>
+<g class="mn-stor"><path class="mn-stor__b" d="M632 166V212a40 7 0 0 0 80 0V166"/><path class="mn-stor__l" d="M632 181.333a40 7 0 0 0 80 0M632 196.667a40 7 0 0 0 80 0"/><ellipse class="mn-stor__t" cx="672" cy="166" rx="40" ry="7"/></g>
+<text class="svg-t mn-stor__n" x="672" y="240" text-anchor="middle">КОПИИ</text>
+<text class="svg-t mn-cap" x="576" y="268">КОПИЯ</text><text class="svg-t mn-cap" x="720" y="268" text-anchor="end">ПРОВЕРКА</text><g class="mn-copy mn-copy--src"><path class="mn-sep" d="M576 281H720"/><text class="svg-t mn-copy__n" x="576" y="302">НОЧНАЯ</text><path class="mn-chk" style="--i:0" d="M706 298l4 4 9-9"/></g><g class="mn-copy"><path class="mn-sep" d="M576 315H720"/><text class="svg-t mn-copy__n" x="576" y="336">НЕДЕЛЬНАЯ</text><path class="mn-chk" style="--i:1" d="M706 332l4 4 9-9"/></g><g class="mn-copy"><path class="mn-sep" d="M576 349H720"/><text class="svg-t mn-copy__n" x="576" y="370">МЕСЯЧНАЯ</text><path class="mn-chk" style="--i:2" d="M706 366l4 4 9-9"/></g>
+<g class="mn-ps"><path class="pulse mn-p mn-p--u" pathLength="100" style="--d:0s" d="M200 188H290"/><path class="pulse mn-p mn-p--u mn-p--slow" pathLength="100" style="--d:-1.7s" d="M290 188H200"/><path class="pulse mn-p mn-p--u" pathLength="100" style="--d:-2.4s" d="M200 372H272Q280 372 280 364V196Q280 188 288 188H290"/><path class="pulse mn-p mn-p--bk" pathLength="100" style="--d:-0.5s" d="M466 188H632"/><path class="pulse mn-p pulse--w mn-p--pr" pathLength="100" style="--d:0s" d="M344 58V78Q344 86 336 86H120Q112 86 112 94V112"/><path class="pulse mn-p pulse--w mn-p--pr mn-p--dc" pathLength="100" style="--d:-1.2s" d="M380 58V112"/><path class="pulse mn-p pulse--w mn-p--pr" pathLength="100" style="--d:-2.6s" d="M416 58V78Q416 86 424 86H640Q648 86 648 94V112"/><path class="pulse mn-p mn-p--al" pathLength="100" style="--d:0s" d="M380 112V58"/><path class="pulse mn-p mn-p--al" pathLength="100" style="--d:-0.55s" d="M380 112V58"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:0s" d="M632 188H466"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:-0.6s" d="M632 188H466"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:-1.2s" d="M632 188H466"/></g>
+</svg>
+<svg class="mon__svg mon__svg--m" viewBox="0 0 360 624" aria-hidden="true">
+<g class="mn-site mn-site--off"><rect class="mn-site__r" x="12" y="92" width="160" height="104" rx="14"/><text class="svg-t mn-site__l" x="26" y="114">ОФИС</text></g>
+<g class="mn-site mn-site--shop"><rect class="mn-site__r" x="188" y="92" width="160" height="104" rx="14"/><text class="svg-t mn-site__l" x="202" y="114">ЦЕХ</text></g>
+<g class="mn-site mn-site--dc"><rect class="mn-site__r" x="12" y="236" width="336" height="220" rx="14"/><text class="svg-t mn-site__l" x="26" y="258">СЕРВЕРНАЯ</text></g>
+<g class="mn-site mn-site--bk"><rect class="mn-site__r" x="12" y="492" width="336" height="120" rx="14"/><text class="svg-t mn-site__l" x="26" y="514">РЕЗЕРВНАЯ ПЛОЩАДКА</text></g>
+<g class="mn-ws"><rect x="31" y="128" width="30" height="20" rx="3"/><path d="M46 148v6M39 154h14"/><rect x="77" y="128" width="30" height="20" rx="3"/><path d="M92 148v6M85 154h14"/><rect x="123" y="128" width="30" height="20" rx="3"/><path d="M138 148v6M131 154h14"/></g>
+<g class="mn-ws"><rect x="218" y="128" width="36" height="26" rx="4"/><rect class="mn-scr" x="224" y="133" width="24" height="10" rx="1.5"/><rect x="282" y="128" width="36" height="26" rx="4"/><rect class="mn-scr" x="288" y="133" width="24" height="10" rx="1.5"/></g>
+<g class="mn-lan"><path d="M46 154V172M92 154V172M138 154V172M46 172H138"/><path d="M236 154V172M300 154V172M236 172H300"/></g>
+<path class="mn-link mn-link--u draw" pathLength="1" style="--i:0" d="M138 172V276"/>
+<path class="mn-link mn-link--u draw" pathLength="1" style="--i:1" d="M236 172V276"/>
+<path class="mn-link  draw" pathLength="1" style="--i:2" d="M312 360H330M312 420H330M330 300V420"/>
+<path class="mn-link mn-link--bk draw" pathLength="1" style="--i:3" d="M312 300H330V560H320"/>
+<path class="mn-probe draw" pathLength="1" style="--i:0" d="M150 52V62Q150 70 142 70H100Q92 70 92 78V92"/>
+<path class="mn-probe draw" pathLength="1" style="--i:1" d="M210 52V62Q210 70 218 70H260Q268 70 268 78V92"/>
+<path class="mn-probe mn-probe--dc draw" pathLength="1" style="--i:2" d="M180 52V236"/>
+<path class="mn-probe draw" pathLength="1" style="--i:3" d="M244 32H344Q354 32 354 42V520H348"/>
+<g class="mn-mon"><rect class="mn-mon__r" x="116" y="12" width="128" height="40" rx="10"/><circle class="mn-mon__dot" cx="136" cy="32" r="4"/><text class="svg-t svg-t--b" x="150" y="36">МОНИТОРИНГ</text></g>
+<g class="mn-alert"><rect x="8" y="18" width="100" height="28" rx="14"/><text class="svg-t" x="58" y="36" text-anchor="middle">ОПОВЕЩЕНИЕ</text></g>
+<g class="mn-srv mn-srv--acc"><rect class="mn-ring" x="34" y="270" width="284" height="60" rx="12"/><rect class="mn-box" x="40" y="276" width="272" height="48" rx="8"/><circle class="mn-led" cx="56" cy="300" r="4"/><text class="svg-t svg-t--b mn-name" x="70" y="298">УЧЁТ</text><text class="svg-t mn-st" data-s="0" x="70" y="312">РАБОТАЕТ</text><text class="svg-t mn-st" data-s="1" x="70" y="312">НЕТ ОТВЕТА</text><text class="svg-t mn-st" data-s="2" x="70" y="312">ВОССТАНОВЛЕНИЕ</text><text class="svg-t mn-st" data-s="3" x="70" y="312">ПРОВЕРЕН</text><path class="mn-hb" pathLength="100" d="M254 300h10l4-9 5 16 4-11 3 4h18"/><path class="mn-flat" d="M254 300h44"/><text class="svg-t svg-t--b mn-pct" x="300" y="300" text-anchor="end"><tspan data-mon-pct>0</tspan>&#160;%</text><path class="mn-ok" d="M270 300l6 6 12-12"/><rect class="mn-track" x="50" y="317" width="252" height="2" rx="1"/><rect class="mn-prog" x="50" y="317" width="252" height="2" rx="1"/></g>
+<g class="mn-srv"><rect class="mn-box" x="40" y="336" width="272" height="48" rx="8"/><circle class="mn-led" cx="56" cy="360" r="4"/><text class="svg-t svg-t--b mn-name" x="70" y="358">ФАЙЛЫ</text><text class="svg-t mn-st0" x="70" y="372">РАБОТАЕТ</text><path class="mn-hb" pathLength="100" style="--d:-1.85s" d="M254 360h10l4-9 5 16 4-11 3 4h18"/></g>
+<g class="mn-srv"><rect class="mn-box" x="40" y="396" width="272" height="48" rx="8"/><circle class="mn-led" cx="56" cy="420" r="4"/><text class="svg-t svg-t--b mn-name" x="70" y="418">ПОЧТА</text><text class="svg-t mn-st0" x="70" y="432">РАБОТАЕТ</text><path class="mn-hb" pathLength="100" style="--d:-1.85s" d="M254 420h10l4-9 5 16 4-11 3 4h18"/></g>
+<g class="mn-stor"><path class="mn-stor__b" d="M260 540V580a30 7 0 0 0 60 0V540"/><path class="mn-stor__l" d="M260 553.333a30 7 0 0 0 60 0M260 566.667a30 7 0 0 0 60 0"/><ellipse class="mn-stor__t" cx="290" cy="540" rx="30" ry="7"/></g>
+<text class="svg-t mn-stor__n" x="290" y="606" text-anchor="middle">КОПИИ</text>
+<text class="svg-t mn-cap" x="26" y="536">КОПИЯ</text><text class="svg-t mn-cap" x="234" y="536" text-anchor="end">ПРОВЕРКА</text><g class="mn-copy mn-copy--src"><path class="mn-sep" d="M26 544H234"/><text class="svg-t mn-copy__n" x="26" y="558">НОЧНАЯ</text><path class="mn-chk" style="--i:0" d="M220 554l4 4 9-9"/></g><g class="mn-copy"><path class="mn-sep" d="M26 566H234"/><text class="svg-t mn-copy__n" x="26" y="580">НЕДЕЛЬНАЯ</text><path class="mn-chk" style="--i:1" d="M220 576l4 4 9-9"/></g><g class="mn-copy"><path class="mn-sep" d="M26 588H234"/><text class="svg-t mn-copy__n" x="26" y="602">МЕСЯЧНАЯ</text><path class="mn-chk" style="--i:2" d="M220 598l4 4 9-9"/></g>
+<g class="mn-ps"><path class="pulse mn-p mn-p--u" pathLength="100" style="--d:0s" d="M138 172V276"/><path class="pulse mn-p mn-p--u mn-p--slow" pathLength="100" style="--d:-1.7s" d="M236 276V172"/><path class="pulse mn-p mn-p--bk" pathLength="100" style="--d:-0.5s" d="M312 300H330V560H320"/><path class="pulse mn-p pulse--w mn-p--pr" pathLength="100" style="--d:0s" d="M150 52V62Q150 70 142 70H100Q92 70 92 78V92"/><path class="pulse mn-p pulse--w mn-p--pr" pathLength="100" style="--d:-2s" d="M210 52V62Q210 70 218 70H260Q268 70 268 78V92"/><path class="pulse mn-p pulse--w mn-p--pr mn-p--dc" pathLength="100" style="--d:-1.2s" d="M180 52V236"/><path class="pulse mn-p pulse--w mn-p--pr" pathLength="100" style="--d:-3s" d="M244 32H344Q354 32 354 42V520H348"/><path class="pulse mn-p mn-p--al" pathLength="100" style="--d:0s" d="M180 236V52"/><path class="pulse mn-p mn-p--al" pathLength="100" style="--d:-0.55s" d="M180 236V52"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:0s" d="M320 560H330V300H312"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:-0.6s" d="M320 560H330V300H312"/><path class="pulse mn-p mn-p--rs" pathLength="100" style="--d:-1.2s" d="M320 560H330V300H312"/></g>
+</svg>
+      </div>
+      <div class="mon__logw">
+        <p class="mon__logh"><span>Журнал событий</span><span>пример</span></p>
+        <ol class="mon__log" data-mon-log aria-label="Журнал событий, пример"></ol>
+      </div>
+    </div>
+    <div class="mon__side" data-in="right">
+      <p class="mon__cap"><span>Шаги сценария</span><span>01–04</span></p>
+      <div class="mon__list" role="tablist" aria-label="Шаги сценария" aria-orientation="vertical">
+        <button class="mon__row" type="button" role="tab" id="mt-0" aria-controls="mp-0" aria-selected="true" data-k="0"><b>01</b><span>Мониторинг<small>проверки площадок и&nbsp;серверов</small></span><i class="mon__dot" aria-hidden="true"></i></button>
+        <button class="mon__row" type="button" role="tab" id="mt-1" aria-controls="mp-1" aria-selected="false" tabindex="-1" data-k="1"><b>02</b><span>Сбой и&nbsp;оповещение<small>дежурный узнаёт первым</small></span><i class="mon__dot" aria-hidden="true"></i></button>
+        <button class="mon__row" type="button" role="tab" id="mt-2" aria-controls="mp-2" aria-selected="false" tabindex="-1" data-k="2"><b>03</b><span>Восстановление<small>данные из&nbsp;резервной копии</small></span><i class="mon__dot" aria-hidden="true"></i></button>
+        <button class="mon__row" type="button" role="tab" id="mt-3" aria-controls="mp-3" aria-selected="false" tabindex="-1" data-k="3"><b>04</b><span>Проверка<small>база открывается, обмен идёт</small></span><i class="mon__dot" aria-hidden="true"></i></button>
+      </div>
+      <div class="mon__panel glass">
+        <div class="mon__bar" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+        <div role="tabpanel" id="mp-0" aria-labelledby="mt-0">
+          <h3>Видим сеть целиком</h3>
+          <dl class="mon__cols">
+            <div><dt>Делаем</dt><dd>Ставим проверки на&nbsp;площадки, каналы связи, серверы и&nbsp;сервисы. Каждое событие попадает в&nbsp;журнал.</dd></div>
+            <div><dt>На&nbsp;выходе</dt><dd>Карта сети и&nbsp;экран доступности для&nbsp;дежурных.</dd></div>
+          </dl>
+        </div>
+        <div role="tabpanel" id="mp-1" aria-labelledby="mt-1" hidden>
+          <h3>Дежурный узнаёт первым</h3>
+          <dl class="mon__cols">
+            <div><dt>Делаем</dt><dd>Узел не&nbsp;ответил на&nbsp;проверку&nbsp;— система сразу пишет дежурному инженеру и&nbsp;отмечает событие в&nbsp;журнале.</dd></div>
+            <div><dt>На&nbsp;выходе</dt><dd>Правила оповещений и&nbsp;порядок действий при&nbsp;сбое.</dd></div>
+          </dl>
+        </div>
+        <div role="tabpanel" id="mp-2" aria-labelledby="mt-2" hidden>
+          <h3>Поднимаем данные из&nbsp;копии</h3>
+          <dl class="mon__cols">
+            <div><dt>Делаем</dt><dd>Копии лежат на&nbsp;другой площадке. Сервер восстанавливаем из&nbsp;последней проверенной копии по&nbsp;готовой инструкции.</dd></div>
+            <div><dt>На&nbsp;выходе</dt><dd>Расписание копий и&nbsp;инструкция по&nbsp;восстановлению.</dd></div>
+          </dl>
+        </div>
+        <div role="tabpanel" id="mp-3" aria-labelledby="mt-3" hidden>
+          <h3>Убеждаемся, что всё работает</h3>
+          <dl class="mon__cols">
+            <div><dt>Делаем</dt><dd>Открываем базу, сверяем данные, проверяем обмен с&nbsp;другими системами. Пробное восстановление повторяем по&nbsp;графику.</dd></div>
+            <div><dt>На&nbsp;выходе</dt><dd>Протокол проверки восстановления.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dscene__legend" data-in><span><i></i>данные и&nbsp;резервные копии</span><span><i class="w"></i>проверки мониторинга</span><span><i class="warm"></i>сбой и&nbsp;оповещение</span></div>
+</section>
+
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>Сеть, серверы и&nbsp;копии&nbsp;— в&nbsp;одних руках</h2>
+          <p data-in>Можно взять всё сразу или начать с&nbsp;того, что болит: например, с&nbsp;мониторинга и&nbsp;резервных копий.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="net" aria-pressed="false">Сети и&nbsp;площадки</button>
+            <button class="chip" type="button" data-f="srv" aria-pressed="false">Серверы и&nbsp;рабочие места</button>
+            <button class="chip" type="button" data-f="mon" aria-pressed="false">Мониторинг</button>
+            <button class="chip" type="button" data-f="bk" aria-pressed="false">Резервное копирование</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="net"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Сети</span></div><h3>Сеть офиса и&nbsp;цеха</h3><p>Проектируем и&nbsp;строим сеть: кабель, коммутаторы, беспроводной доступ. Делим её&nbsp;на&nbsp;сегменты, чтобы сбой в&nbsp;одном не&nbsp;задевал другие.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="net"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Площадки</span></div><h3>Связь между площадками</h3><p>Соединяем офисы, цеха и&nbsp;склады защищёнными каналами. Если основной канал пропал, работа идёт по&nbsp;резервному.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="srv"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Серверы</span></div><h3>Серверы и&nbsp;виртуали&shy;зация</h3><p>Подбираем и&nbsp;настраиваем серверы, переносим сервисы на&nbsp;виртуальные машины&nbsp;— их&nbsp;проще обслуживать и&nbsp;восстанавливать.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="srv"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Рабочие места</span></div><h3>Рабочие места и&nbsp;доступы</h3><p>Единые настройки компьютеров, учётные записи и&nbsp;права. Новое рабочее место собирается по&nbsp;шаблону, а&nbsp;не&nbsp;вручную.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="srv net"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">Серверы</span></div><h3>Переезд сервисов</h3><p>Переносим почту, файлы и&nbsp;учётные системы на&nbsp;новые серверы по&nbsp;плану, согласованному с&nbsp;вами, в&nbsp;окна, когда это меньше мешает работе.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mon"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">Мониторинг</span></div><h3>Мониторинг доступности</h3><p>Следим за&nbsp;площадками, каналами, серверами и&nbsp;сервисами. Проблема видна дежурному до&nbsp;того, как о&nbsp;ней сообщат пользователи.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="mon"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">Мониторинг</span></div><h3>Оповещения и&nbsp;дежурство</h3><p>Настраиваем, кому и&nbsp;как приходят оповещения, и&nbsp;описываем порядок действий при&nbsp;сбое.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="bk"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Копии</span></div><h3>Резервные копии</h3><p>Настраиваем расписание копий и&nbsp;храним их&nbsp;на&nbsp;другой площадке, отдельно от&nbsp;рабочих серверов.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="bk mon"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Копии</span></div><h3>Проверка восстановления</h3><p>Делаем резервные копии и&nbsp;проверяем, что из&nbsp;них можно восстановить данные: пробное восстановление по&nbsp;графику и&nbsp;с&nbsp;протоколом.</p></article>
+        </div>
+      </section>
+
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Меняем сеть, не&nbsp;останавливая работу</h2>
+          <p data-in>Переключения планируем на&nbsp;окна, когда они меньше всего мешают людям.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Составляем схему сети, список серверов и&nbsp;сервисов, смотрим, как сейчас делаются копии.</p><span class="res">На&nbsp;выходе<b>схема и&nbsp;список рисков</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Описываем сеть, серверы, мониторинг и&nbsp;расписание копий. Договариваемся, что восстанавливать первым.</p><span class="res">На&nbsp;выходе<b>проект и&nbsp;план работ</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Стенд</h3><p>Проверяем на&nbsp;стенде переключение каналов, оповещения и&nbsp;восстановление из&nbsp;копии.</p><span class="res">На&nbsp;выходе<b>протокол испытаний</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Переключаем площадки по&nbsp;одной в&nbsp;согласованные окна, чтобы не&nbsp;мешать работе.</p><span class="res">На&nbsp;выходе<b>работающая инфраструктура</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Следим за&nbsp;мониторингом, обновляем системы, по&nbsp;графику проводим пробное восстановление.</p><span class="res">На&nbsp;выходе<b>отчёты о&nbsp;доступности и&nbsp;проверках</b></span></li>
+        </ol>
+      </section>
+
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Копии, которые <em>восста&shy;навливаются</em></h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: сколько площадок и серверов сопровождают инженеры команды">XX</span></b><p>площадок и&nbsp;серверов на&nbsp;сопровождении у&nbsp;инженеров команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: средний опыт инженеров в ИТ‑инфраструктуре, лет">XX</span></b><p>лет средний опыт в&nbsp;ИТ‑инфраструктуре</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Копию проверяем восстановлением</h3><p>Копия считается рабочей, только когда из&nbsp;неё восстановили данные. Пробное восстановление&nbsp;— часть сопровождения.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Схема и&nbsp;инструкции у&nbsp;вас</h3><p>Схему сети, настройки и&nbsp;инструкции по&nbsp;восстановлению передаём вам. Инфраструктура не&nbsp;держится на&nbsp;памяти одного инженера.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Вместе с&nbsp;защитой информации</h3><p>Сегменты сети, доступы и&nbsp;журналы настраиваем сразу с&nbsp;учётом требований безопасности, а&nbsp;не&nbsp;поверх готовой сети.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно нужно вместе с&nbsp;инфраструктурой</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="security.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>Информационная безопасность</h3><p>Доступы, сегменты сети и&nbsp;журналы событий по&nbsp;единым правилам.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="industrial-automation.html" data-spot data-in style="--beam: var(--c1)"><span class="drel__g"><i></i>Устройства и&nbsp;производство</span><h3>Промышленная автоматизация</h3><p>Сеть цеха, отделённая от&nbsp;офисной, и&nbsp;серверы для&nbsp;SCADA.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="business-apps.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Бизнес‑приложения (ERP,&nbsp;1С)</h3><p>Серверы для&nbsp;учётных баз и&nbsp;проверенные копии этих баз.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="consulting.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>ИТ‑консалтинг</h3><p>План развития инфраструктуры вместе со&nbsp;схемой всех систем.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">Возьмёте на&nbsp;сопровождение то, что уже работает?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. Начинаем с&nbsp;обследования: составляем схему, ставим мониторинг и&nbsp;проверяем копии. Переделываем только то, что мешает надёжной работе.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Где хранить резервные копии?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Отдельно от&nbsp;рабочих серверов: на&nbsp;другой площадке или в&nbsp;облаке. Где именно, решаем вместе, исходя из&nbsp;требований к&nbsp;данным.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Как часто проверять восстановление?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Зависит от&nbsp;того, насколько важны данные и&nbsp;как быстро их&nbsp;нужно вернуть. График пробных восстановлений согласуем в&nbsp;проекте и&nbsp;ведём протоколы.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Работаете с&nbsp;отечественным оборудованием и&nbsp;ПО?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Подбираем оборудование и&nbsp;системы под ваши требования, в&nbsp;том числе отечественные. Сравнение вариантов по&nbsp;стоимости и&nbsp;срокам&nbsp;— часть проекта.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="ИТ‑инфраструктура: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<section class="ask" id="ask" aria-labelledby="ask-t">
+  <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заявка</p>
+  <h2 id="ask-t" data-sweep>Расскажите, что хотите изменить</h2>
+  <p>Одной-двумя фразами. Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+  <form class="ask__form" data-ask>
+    <input aria-label="Опишите задачу" placeholder="Например: хотим видеть выпуск по сменам в 1С">
+    <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Продолжить</button>
+  </form>
+  <div class="ask__contacts"><a href="tel:+79627600176">+7 (962) 760‑01‑76</a><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></div>
+</section>
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="../index.html"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html">Электроника</a></li>
+        <li><a href="../directions/industrial-automation.html">Промавтоматизация</a></li>
+        <li><a href="../directions/mes.html">MES</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="../directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка</a></li>
+        <li><a href="../directions/analytics.html">Аналитика</a></li>
+        <li><a href="../directions/ai.html">ИИ</a></li>
+        <li><a href="../directions/infrastructure.html" aria-current="page">Инфраструктура</a></li>
+        <li><a href="../directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="../approach.html">Как работаем</a></li>
+        <li><a href="../partnership.html">Партнёрство</a></li>
+        <li><a href="../cases.html">Проекты</a></li>
+        <li><a href="../industries.html">Отрасли</a></li>
+        <li><a href="../about.html">О компании</a></li>
+        <li><a href="../careers.html">Карьера</a></li>
+        <li><a href="../contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="../privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="../privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/blik.js"></script>
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/infrastructure.js"></script>
+</body>
+</html>

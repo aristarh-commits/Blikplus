@@ -23,12 +23,13 @@
 @keyframes gbPing { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
 .gb-lab { font-size: 10px; letter-spacing: .12em; }
 .gb-div { stroke: var(--stroke); }
+.gb-ecg-b { stroke: rgb(180 240 106 / 22%); stroke-width: 1.2; stroke-linejoin: round; }
 .gb-ecg { stroke: var(--lime); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 34 66; animation: run 2.6s linear infinite; filter: drop-shadow(0 0 4px var(--lime)); }
 .gb-ok circle { fill: var(--lime); filter: drop-shadow(0 0 4px var(--lime)); transform-box: fill-box; transform-origin: center; animation: breathe 2.4s ease-in-out infinite; }
 /* появление: контур и дуги рисуются, затем узлы, подписи и импульсы */
 .globe > :not(.draw):not(defs) { opacity: 0; transition: opacity 1.2s var(--ease) 1.2s; }
 .globe > :is(.gb-node, .gb-lab) { transition-delay: 1.6s; }
-.globe > :is(.pulse, .gb-orbit) { transition-delay: 2.4s; }
+.globe > :is(.pulse, .gb-orbit, .gb-stat) { transition-delay: 2.4s; }
 .on > .globe > :not(defs) { opacity: 1; }
 
 /* ---------- сцена: схема сети ---------- */
@@ -47,6 +48,7 @@
 .mon__clock { display: grid; gap: .4rem; text-align: right; }
 .mon__clock small { font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .mon__clock b { font: 300 3.2rem/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.mon__run { min-width: 22.4rem; }
 .mon__run.is-running .spark { animation: spin 2.4s linear infinite; }
 
 .mon__map { position: relative; margin-top: 2.8rem; transition: opacity 1s var(--ease); }
@@ -86,6 +88,7 @@
 .mon[data-s="0"] .mn-st[data-s="0"], .mon[data-s="1"] .mn-st[data-s="1"], .mon[data-s="2"] .mn-st[data-s="2"], .mon[data-s="3"] .mn-st[data-s="3"] { opacity: 1; }
 
 /* резервная площадка */
+
 .mn-stor__b { fill: rgb(var(--beam) / 4%); stroke: rgb(var(--beam) / 50%); stroke-width: 1.2; }
 .mn-stor__l { stroke: rgb(var(--beam) / 26%); stroke-width: 1; }
 .mn-stor__t { fill: rgb(18 22 20); stroke: rgb(var(--beam) / 70%); stroke-width: 1.2; transition: fill .5s, filter .5s; }
@@ -93,6 +96,12 @@
 .mn-sep { stroke: var(--stroke); }
 .mn-copy__n { font-size: 10px; letter-spacing: .1em; transition: fill .4s; }
 .mn-chk { stroke: rgb(180 240 106 / 55%); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s, filter .4s; transition-delay: calc(var(--i) * .25s); }
+
+/* раскладка для телефона: подписи крупнее, схема мельче в пикселях */
+.mon__svg--m .mn-name { font-size: 13px; }
+.mon__svg--m :is(.mn-st, .mn-st0) { font-size: 10px; }
+.mon__svg--m :is(.mn-copy__n, .mn-site__l) { font-size: 11px; }
+.mon__svg--m :is(.mn-cap, .mn-stor__n) { font-size: 10px; }
 
 /* импульсы: данные — лайм, проверки — белые, тревога — тёплый белый */
 .mn-p { stroke-width: 2.6; animation-delay: var(--d, 0s); transition: opacity .5s; }
@@ -188,8 +197,12 @@
   .mon__side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
   .mon__cap { grid-column: 1 / -1; }
   .mon__panel { margin-top: 2.4rem; }
+  .mon__svg--d :is(.mn-st, .mn-st0, .mn-cap, .mn-stor__n) { font-size: 10px; }
+  .mon__svg--d .mn-copy__n { font-size: 11px; }
 }
 @media (max-width: 640px) {
+  .gb-lab { font-size: 15px; }
+  .gb-stat { display: none; }
   .mon__board { padding: 2.4rem 1.6rem 2.8rem; }
   .mon__top { gap: 1.6rem; }
   .mon__id { flex: 1 1 100%; }

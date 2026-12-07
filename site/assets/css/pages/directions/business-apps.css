@@ -129,9 +129,6 @@
 
 .dscene__legend i.m { background: repeating-linear-gradient(90deg, rgb(var(--warm)) 0 .5rem, transparent .5rem .9rem); box-shadow: none; }
 
-/* правка шаблона: кнопки первого экрана на телефоне не сжимаются в колонке */
-@media (max-width: 640px) { .dhero .btns .btn { flex: none; } }
-
 @media (max-width: 1023px) {
   .once__line { grid-template-columns: 1fr; gap: 1.2rem; }
   .once__col { flex-direction: row; align-items: center; gap: 2.4rem; }

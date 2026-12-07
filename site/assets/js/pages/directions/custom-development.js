@@ -49,20 +49,22 @@
     mods.forEach((mod) => {
       const m = mod.dataset.m;
       const M = R(mod.getBoundingClientRect());
+      // точка входа — ближайший к модулю блок, за который он отвечает (так линии не перекрещиваются)
+      const side = M.r <= D.l + 1 || M.l >= D.r - 1;
       const ts = targets(m).map((t) => R(t.getBoundingClientRect()));
-      const T = ts.length ? { cx: ts.reduce((s, x) => s + x.cx, 0) / ts.length, cy: ts.reduce((s, x) => s + x.cy, 0) / ts.length } : { cx: D.cx, cy: D.cy };
+      const T = ts.length ? ts.reduce((a, x) => (side ? Math.abs(x.cy - M.cy) < Math.abs(a.cy - M.cy) : Math.abs(x.cx - M.cx) < Math.abs(a.cx - M.cx)) ? x : a) : D;
       let p;
       if (M.r <= D.l + 1) { // модуль слева
-        const x1 = M.r, y1 = M.cy, x2 = D.l, y2 = clamp(T.cy, D.t + 24, D.b - 24), mx = (x1 + x2) / 2;
+        const x1 = M.r, y1 = M.cy, x2 = D.l, y2 = clamp(T.cy + (M.cy - T.cy) * .3, D.t + 24, D.b - 24), mx = (x1 + x2) / 2;
         p = [x1, y1, x2, y2, `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`];
       } else if (M.l >= D.r - 1) { // справа
-        const x1 = M.l, y1 = M.cy, x2 = D.r, y2 = clamp(T.cy, D.t + 24, D.b - 24), mx = (x1 + x2) / 2;
+        const x1 = M.l, y1 = M.cy, x2 = D.r, y2 = clamp(T.cy + (M.cy - T.cy) * .3, D.t + 24, D.b - 24), mx = (x1 + x2) / 2;
         p = [x1, y1, x2, y2, `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`];
       } else if (M.b <= D.t + 1) { // сверху
-        const x1 = M.cx, y1 = M.b, x2 = clamp(T.cx, D.l + 24, D.r - 24), y2 = D.t, my = (y1 + y2) / 2;
+        const x1 = M.cx, y1 = M.b, x2 = clamp(T.cx + (M.cx - T.cx) * .3, D.l + 24, D.r - 24), y2 = D.t, my = (y1 + y2) / 2;
         p = [x1, y1, x2, y2, `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`];
       } else { // снизу
-        const x1 = M.cx, y1 = M.t, x2 = clamp(T.cx, D.l + 24, D.r - 24), y2 = D.b, my = (y1 + y2) / 2;
+        const x1 = M.cx, y1 = M.t, x2 = clamp(T.cx + (M.cx - T.cx) * .3, D.l + 24, D.r - 24), y2 = D.b, my = (y1 + y2) / 2;
         p = [x1, y1, x2, y2, `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`];
       }
       const g = document.createElementNS(NS, 'g');

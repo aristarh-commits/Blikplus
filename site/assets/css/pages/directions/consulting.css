@@ -164,9 +164,6 @@
 
 .dscene__legend i.m { background: repeating-linear-gradient(90deg, rgb(var(--warm)) 0 .5rem, transparent .5rem .9rem); box-shadow: none; }
 
-/* общая правка шаблона: кнопки первого экрана на телефоне не должны сжиматься в колонке */
-@media (max-width: 640px) { .dhero .btns .btn { flex: none; } }
-
 @media (max-width: 1023px) {
   .smap__finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .smap__stats { gap: 3.2rem; }
