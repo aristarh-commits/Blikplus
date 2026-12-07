@@ -1,0 +1,159 @@
+/* Бизнес‑приложения (ERP, 1С): стопка документов на первом экране и сцена «ввод один раз» */
+
+/* тёплый белый — ручной перенос и расхождения; без красного */
+.dir { --warm: 255 226 186; }
+
+/* ---------- первый экран: заказ → счёт и накладная ---------- */
+.bastack { fill: none; }
+.ba-sheet { fill: rgb(14 17 16 / 94%); stroke: rgb(255 255 255 / 22%); stroke-width: 1.2; }
+.ba-sheet--f { fill: rgb(13 18 14 / 97%); stroke: rgb(var(--beam) / 65%); }
+.bastack .draw { transition-duration: 2.2s; }
+.ba-gloss { fill: url(#ba-sheen); }
+.ba-div { stroke: var(--stroke); }
+.ba-field { fill: rgb(255 255 255 / 2.5%); stroke: rgb(255 255 255 / 10%); transition: stroke .6s, fill .6s; }
+.ba-row .svg-t { transition: fill .6s; }
+.ba-row.is-on .svg-t { fill: var(--text); }
+.ba-row.is-on .ba-field { stroke: rgb(180 240 106 / 30%); fill: rgb(180 240 106 / 4%); }
+.ba-val { fill: url(#ba-val); transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0s, opacity .5s; filter: drop-shadow(0 0 4px rgb(180 240 106 / 45%)); }
+.ba-row.is-on .ba-val { transform: none; transition: transform .75s steps(7), opacity .5s; }
+.ba-caret { stroke: var(--lime); stroke-width: 1.6; opacity: 0; }
+.ba-row.is-typing .ba-caret { animation: baBlink .7s steps(1) infinite .75s; }
+@keyframes baBlink { 50% { opacity: 1; } }
+.ba-edge { stroke: rgb(255 255 255 / 12%); stroke-width: 2; stroke-linecap: round; }
+.ba-jump-b { stroke: rgb(255 255 255 / 9%); stroke-dasharray: 2 4; }
+.ba-jump { stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .22 1.3; stroke-dashoffset: .22; filter: drop-shadow(0 0 5px var(--lime)); }
+.ba-jump.is-on { animation: baJump .8s var(--ease-io) .4s both; }
+@keyframes baJump { from { stroke-dashoffset: .22; } to { stroke-dashoffset: -1.1; } }
+.ba-tick { stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--lime)); transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0s, opacity .5s; }
+.ba-tick.is-on { transform: none; transition: transform .5s var(--ease) .75s, opacity .5s; }
+.ba-done circle { fill: var(--lime); filter: drop-shadow(0 0 6px var(--lime)); }
+.ba-done path { stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ba-done .svg-t { fill: var(--lime); }
+.ba-done { opacity: 0; transition: opacity .5s; }
+.ba-done.is-on { opacity: 1; }
+.ba-done.is-on circle { transform-box: fill-box; transform-origin: center; animation: baPop .6s var(--ease); }
+@keyframes baPop { from { transform: scale(0); } }
+.bastack.is-reset :is(.ba-val, .ba-tick, .ba-done) { opacity: 0; }
+.ba-once { fill: rgb(180 240 106 / 80%); }
+.ba-once-l { stroke: rgb(180 240 106 / 45%); stroke-width: 1.4; }
+.bastack :is(text, .ba-field, .ba-edge, .ba-jump-b, .ba-div, .ba-gloss, .ba-once-l) { transition: opacity 1.2s ease .9s, fill .6s, stroke .6s; }
+.phero__art:not(.on) .bastack :is(text, .ba-field, .ba-edge, .ba-jump-b, .ba-div, .ba-gloss, .ba-once-l) { opacity: 0; }
+
+/* ---------- сцена «ввод один раз» ---------- */
+.once__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 1.6rem; margin-bottom: 4.8rem; }
+.once__seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: .6rem; border-radius: 10rem; background: var(--panel); border: 1px solid var(--stroke); }
+.once__seg button { position: relative; z-index: 1; height: 4.8rem; padding: 0 2.8rem; border: 0; border-radius: 10rem; background: none; font-size: 1.6rem; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .4s; }
+.once__seg button:hover { color: var(--text); }
+.once__seg button[aria-pressed="true"] { color: var(--bg); }
+.once__ind { position: absolute; z-index: 0; left: .6rem; top: .6rem; bottom: .6rem; width: calc(50% - .6rem); border-radius: 10rem; background: rgb(var(--warm)); box-shadow: 0 0 2.4rem rgb(var(--warm) / 25%); transition: transform .8s var(--ease), background .6s, box-shadow .6s; }
+.is-after .once__ind { transform: translateX(100%); background: var(--lime); box-shadow: 0 0 2.4rem var(--glow); }
+.once__run { height: 6rem; }
+.once__run .ico { color: rgb(var(--warm)); transition: color .6s; }
+.is-after .once__run .ico { color: var(--lime); }
+.once__stats { display: flex; gap: 4rem; margin-left: auto; }
+.once__stats div { display: grid; gap: .4rem; }
+.once__stats dt { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.once__stats dd { font: 300 3.2rem/1 var(--display); letter-spacing: -.04em; color: rgb(var(--warm)); transition: color .6s; }
+.is-after .once__stats dd { color: var(--lime); }
+.once__stats b { display: inline-block; font-weight: 300; }
+.once__stats b.is-flip { animation: onceFlip .8s var(--ease); }
+@keyframes onceFlip { from { opacity: 0; transform: translateY(-.6em); filter: blur(4px); } }
+
+.once__line { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.once__col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2.8rem; }
+
+/* рельс: база + заливка + бегущий документ */
+.once__rail { position: absolute; z-index: 1; pointer-events: none; }
+.once__rail::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: repeating-linear-gradient(90deg, rgb(var(--warm) / 55%) 0 .6rem, transparent .6rem 1.2rem); transition: opacity .6s; }
+.is-after .once__rail::before { background: rgb(255 255 255 / 12%); }
+.once__fill { position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: linear-gradient(90deg, var(--green), var(--lime)); box-shadow: 0 0 1.2rem var(--lime); transform-origin: left center; transform: scaleX(0); opacity: 0; transition: opacity .4s; }
+.is-after .once__fill { opacity: 1; }
+.once__rail.is-v::before { left: -1px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgb(var(--warm) / 55%) 0 .6rem, transparent .6rem 1.2rem); }
+.is-after .once__rail.is-v::before { background: rgb(255 255 255 / 12%); }
+.once__rail.is-v .once__fill { left: -1px; top: 0; width: 2px; height: 100%; transform-origin: center top; background: linear-gradient(180deg, var(--green), var(--lime)); }
+.once__dot { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: 3.6rem; height: 4.4rem; border-radius: .9rem; background: rgb(var(--warm)); color: var(--bg); box-shadow: 0 0 2.4rem rgb(var(--warm) / 45%); opacity: 0; transition: opacity .4s, background .5s, box-shadow .5s; }
+.once__dot svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.is-after .once__dot { background: var(--lime); box-shadow: 0 0 1.6rem var(--lime), 0 0 4rem rgb(180 240 106 / 40%); }
+.once:has(.is-sent) .once__dot { opacity: 1; }
+.once.is-end .once__dot { opacity: 0; }
+
+/* узлы */
+.once__node { position: relative; z-index: 2; display: grid; place-items: center; width: 6.4rem; height: 6.4rem; flex: none; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--stroke-2); color: var(--dim); transition: border-color .5s, color .5s, background .5s, box-shadow .5s; }
+.once__node > .ico { width: 2.6rem; height: 2.6rem; }
+.once__node::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid currentColor; opacity: 0; }
+.once__ok { position: absolute; right: -.4rem; top: -.4rem; width: 2.4rem; height: 2.4rem; padding: .4rem; border-radius: 50%; background: var(--lime); fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 0 1.2rem var(--lime); transform: scale(0); transition: transform .5s var(--ease); }
+.once__col--doc .once__node { color: var(--lime); border-color: rgb(180 240 106 / 60%); background: rgb(180 240 106 / 8%); box-shadow: 0 0 2.4rem rgb(180 240 106 / 15%); }
+.once__col--doc.is-sent .once__node::after { animation: onceRing 1s var(--ease); }
+@keyframes onceRing { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+.is-typing .once__node, .is-manual .once__node { color: rgb(var(--warm)); border-color: rgb(var(--warm) / 70%); background: rgb(var(--warm) / 7%); }
+.is-typing .once__node::after { animation: onceRing 1.1s var(--ease) infinite; }
+.is-done .once__node { color: var(--lime); border-color: var(--lime); background: rgb(180 240 106 / 10%); box-shadow: 0 0 2.4rem rgb(180 240 106 / 30%); }
+.is-done .once__node::after { animation: onceRing .9s var(--ease); }
+.is-done .once__ok { transform: none; }
+
+/* карточки */
+.once__card { position: relative; align-self: stretch; flex: 1; display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem; border-radius: 2rem; border: 1px solid var(--stroke); background: var(--panel); transition: border-color .6s, background .6s, opacity .6s; }
+.once__col[data-st] .once__card { opacity: .6; }
+.once__col.is-typing .once__card, .once__col.is-manual .once__card, .once__col.is-done .once__card { opacity: 1; }
+.is-typing .once__card, .is-manual .once__card { border-color: rgb(var(--warm) / 35%); background: rgb(var(--warm) / 3%); }
+.is-done .once__card { border-color: rgb(180 240 106 / 35%); background: rgb(180 240 106 / 4%); }
+.once__col--doc .once__card { border-color: rgb(var(--beam) / 30%); }
+.once__k { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.once__card h3 { font: 400 2rem/1.2 var(--display); letter-spacing: -.03em; }
+.once__fields { display: grid; gap: .6rem; font-size: 1.4rem; }
+.once__fields div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .6rem; border-bottom: 1px dashed var(--stroke); }
+.once__fields dt { color: var(--muted); }
+.once__fields dd { color: var(--text); }
+.once__val { display: grid; min-height: 2.6rem; font-size: 1.5rem; color: var(--muted); }
+.once__val > span { grid-area: 1 / 1; white-space: nowrap; clip-path: inset(0 100% 0 0); }
+.once__val b { font-weight: 500; color: var(--text); }
+.once__val s { text-decoration: none; margin-left: .4rem; padding: 0 .6rem; border-radius: .6rem; font-size: 1.25rem; color: var(--bg); background: rgb(var(--warm)); }
+.once__val .is-b { display: none; }
+.is-after .once__val .is-a { display: none; } .is-after .once__val .is-b { display: inline; }
+.is-typing .once__val > span { clip-path: inset(0 0 0 0); animation: onceType 1.3s steps(14) both; }
+.is-typing .once__val::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 2px; height: 1.8rem; margin-top: .3rem; background: rgb(var(--warm)); animation: baBlink .6s steps(1) infinite; }
+@keyframes onceType { from { clip-path: inset(0 100% 0 0); } }
+.is-manual .once__val > span, .is-done .once__val > span { clip-path: inset(0 0 0 0); transition: clip-path .7s var(--ease); }
+.is-manual .once__val b { color: rgb(var(--warm)); }
+.is-manual[data-err] .once__val b { border-bottom: 1px dashed rgb(var(--warm)); }
+.is-done .once__val b { color: var(--lime); }
+.once__st { display: grid; margin-top: auto; padding-top: 1.2rem; border-top: 1px dashed var(--stroke-2); font-size: 1.4rem; line-height: 1.45; color: var(--muted); }
+.once__st > span { grid-area: 1 / 1; transition: opacity .5s, visibility 0s; }
+.once__st .is-b, .is-after .once__st .is-a { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.is-after .once__st .is-b { opacity: 1; visibility: visible; transition: opacity .6s ease .2s, visibility 0s; }
+.is-manual .once__st { color: rgb(var(--warm) / 85%); }
+.is-done .once__st { color: var(--text); }
+
+.dscene__legend i.m { background: repeating-linear-gradient(90deg, rgb(var(--warm)) 0 .5rem, transparent .5rem .9rem); box-shadow: none; }
+
+/* правка шаблона: кнопки первого экрана на телефоне не сжимаются в колонке */
+@media (max-width: 640px) { .dhero .btns .btn { flex: none; } }
+
+@media (max-width: 1023px) {
+  .once__line { grid-template-columns: 1fr; gap: 1.2rem; }
+  .once__col { flex-direction: row; align-items: center; gap: 2.4rem; }
+  .once__card { flex: 1; }
+  .once__stats { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .dhero .h1 { font-size: 3.4rem; }
+  .once__bar { gap: 1.6rem; margin-bottom: 3.2rem; }
+  .once__seg { width: 100%; }
+  .once__seg button { padding: 0 1.2rem; font-size: 1.5rem; }
+  .once__run { width: 100%; }
+  .once__stats { width: 100%; gap: 3.2rem; }
+  .once__col { gap: 1.4rem; align-items: flex-start; }
+  .once__node { width: 4.8rem; height: 4.8rem; margin-top: 1.6rem; }
+  .once__node > .ico { width: 2rem; height: 2rem; }
+  .once__ok { width: 2rem; height: 2rem; right: -.6rem; top: -.6rem; }
+  .once__card { padding: 1.8rem; border-radius: 1.6rem; gap: 1rem; }
+  .once__card h3 { font-size: 1.8rem; }
+  .once__val { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ba-val, .ba-tick { transform: none; }
+  .ba-done { opacity: 1; }
+  .ba-jump { display: none; }
+  .phero__art:not(.on) .bastack :is(text, .ba-field, .ba-edge, .ba-jump-b, .ba-div, .ba-gloss, .ba-once-l) { opacity: 1; }
+  .once__dot { display: none; }
+}
