@@ -16,8 +16,10 @@
     const dots = [...tl.querySelectorAll('[data-tl-go]')];
     // тот же запрос, что и в CSS: на телефоне и при «меньше движения» остаётся вертикальный путь
     const mq = matchMedia('(min-width: 641px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-    const LEAD = .3, SPAN = N - 1 + LEAD * 2; // позиция ленты: от -LEAD до N-1+LEAD (в шагах между этапами)
-    let on = false, top = 0, dist = 1, gap = 1, len = 1, pos = -LEAD, raf = 0, lit = -1;
+    // позиция ленты в шагах между этапами: от -L0 (видно «Старт») до N-1+L1 (видно «Итог»)
+    const L0 = .2, endEl = tl.querySelector('.tl__edge--end');
+    let L1 = .6, SPAN = N - 1 + L0 + L1;
+    let on = false, top = 0, dist = 1, gap = 1, len = 1, pos = -L0, raf = 0, lit = -1, done = null;
 
     // замеры — только при изменении размеров, не во время прокрутки
     const measure = () => {
@@ -25,8 +27,12 @@
       dist = Math.max(1, tl.offsetHeight - innerHeight);
       gap = steps[1].offsetLeft - steps[0].offsetLeft || 1;
       len = line.offsetWidth || 1;
+      // конец ленты — у финальной искры: головка останавливается ровно на ней
+      const nr = steps[N - 1].querySelector('.tl__node').getBoundingClientRect();
+      L1 = clamp((endEl.getBoundingClientRect().left - (nr.left + nr.width / 2)) / gap, .3, 1.2);
+      SPAN = N - 1 + L0 + L1;
     };
-    const goal = () => -LEAD + clamp((scrollY - top) / dist, 0, 1) * SPAN;
+    const goal = () => -L0 + clamp((scrollY - top) / dist, 0, 1) * SPAN;
 
     const render = () => {
       const x = pos * gap;
@@ -34,6 +40,8 @@
       cursor.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       fill.style.transform = `translate3d(${(clamp(x, 0, len) - len).toFixed(1)}px,0,0)`;
       rail.style.transform = `scaleX(${clamp(pos / (N - 1), 0, 1).toFixed(4)})`;
+      const fin = pos > N - 1 + L1 - .04;
+      if (fin !== done) { done = fin; tl.classList.toggle('is-done', fin); }
       const n = clamp(Math.floor(pos + .04) + 1, 0, N); // сколько этапов уже зажглось
       if (n === lit) return;
       lit = n;
@@ -61,7 +69,7 @@
 
     const setMode = () => {
       on = mq.matches;
-      cancelAnimationFrame(raf); raf = 0; lit = -1;
+      cancelAnimationFrame(raf); raf = 0; lit = -1; done = null; tl.classList.remove('is-done');
       if (on) { measure(); pos = goal(); render(); return; }
       [track, cursor, fill, rail].forEach((el) => { el.style.transform = ''; });
       steps.forEach((s) => s.classList.remove('is-lit', 'is-cur'));
@@ -79,7 +87,7 @@
     dots.forEach((b, i) => b.addEventListener('click', () => {
       if (!on) { steps[i].scrollIntoView({ behavior: B.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
       measure();
-      scrollTo({ top: top + ((i + LEAD + .06) / SPAN) * dist, behavior: 'smooth' });
+      scrollTo({ top: top + ((i + L0 + .06) / SPAN) * dist, behavior: 'smooth' });
     }));
   }
 

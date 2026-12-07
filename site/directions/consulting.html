@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ИТ‑консалтинг и стратегия — ПКБ Блик+</title>
+<meta name="description" content="Обследуем процессы и системы, рисуем карту систем и данных, находим двойной ввод и ручные переносы. Составляем план изменений по шагам, подбираем платформы и оцениваем затраты.">
+<!-- @head -->
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/consulting.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c2)">
+<!-- @header -->
+<!-- /@header -->
+<main id="main">
+
+<!-- ============ Первый экран: созвездие систем под обзором ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>ИТ‑консалтинг и&nbsp;стратегия</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>02</b><i></i>Бизнес и&nbsp;разработка</a>
+      <h1 class="h1" data-split>ИТ‑консалтинг и&nbsp;<em>стратегия</em></h1>
+      <p class="lead" data-in>Разбираемся, как устроены процессы и&nbsp;системы, где теряется время и&nbsp;данные вводят дважды. Рисуем карту систем и&nbsp;план изменений по&nbsp;шагам&nbsp;— с&nbsp;выбором платформ и&nbsp;оценкой.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="ИТ‑консалтинг и стратегия: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal data-cons-art>
+      <svg class="cons" viewBox="0 0 540 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="cs-sweep" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="120" y2="0"><stop offset="0" stop-color="rgb(97 178 57)" stop-opacity=".34"/><stop offset="1" stop-color="rgb(97 178 57)" stop-opacity="0"/></linearGradient>
+          <radialGradient id="cs-core"><stop offset="0" stop-color="rgb(180 240 106)" stop-opacity=".35"/><stop offset="1" stop-color="rgb(180 240 106)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- сетка обзора -->
+        <g class="cs-grid">
+          <circle class="draw" pathLength="1" cx="270" cy="270" r="70"/>
+          <circle class="draw" pathLength="1" cx="270" cy="270" r="140" style="--i:1"/>
+          <circle class="draw" pathLength="1" cx="270" cy="270" r="210" style="--i:2"/>
+          <circle class="cs-outer" cx="270" cy="270" r="250"/>
+          <path class="cs-cross" d="M270 14V526M14 270H526"/>
+          <path class="cs-ticks" d="M270 20v10M520 270h-10M270 520v-10M20 270h10M446.8 93.2l-7 7M446.8 446.8l-7-7M93.2 446.8l7-7M93.2 93.2l7 7"/>
+        </g>
+        <!-- луч обзора -->
+        <g class="cs-sweep">
+          <path class="cs-wedge" d="M270 270L109.3 78.5A250 250 0 0 1 270 20Z"/>
+          <path class="cs-beam" d="M270 270V20"/>
+        </g>
+        <g class="cs-sky">
+          <!-- связи между системами: зелёные — обмен, тёплые пунктирные — ручной перенос -->
+          <path class="cs-l" d="M317.9 138.4L472.8 215.6"/>
+          <path class="cs-l" d="M472.8 215.6L384.7 350.3"/>
+          <path class="cs-l" d="M384.7 350.3L341.8 467.3"/>
+          <path class="cs-l" d="M317.9 138.4L339.7 276.1"/>
+          <path class="cs-l" d="M339.7 276.1L384.7 350.3"/>
+          <path class="cs-l" d="M229.8 327.3L72.7 341.8"/>
+          <path class="cs-l cs-l--m" d="M148.8 200L317.9 138.4"/>
+          <path class="cs-l cs-l--m" d="M148.8 200L181.3 79.7"/>
+          <path class="cs-l cs-l--m" d="M148.8 200L229.8 327.3"/>
+          <path class="cs-l cs-l--m" d="M384.7 350.3L229.8 327.3"/>
+          <path class="pulse cs-p" pathLength="100" d="M317.9 138.4L472.8 215.6L384.7 350.3L341.8 467.3" style="--d:.4s"/>
+          <path class="pulse pulse--w cs-p" pathLength="100" d="M317.9 138.4L339.7 276.1L384.7 350.3" style="--d:2.2s"/>
+          <!-- системы; --d — когда луч проходит над узлом -->
+          <g class="cn" style="--d:.44s"><circle class="cn__r" cx="317.9" cy="138.4" r="11"/><circle class="cn__c" cx="317.9" cy="138.4" r="4.5"/><text class="svg-t cn__t" x="333" y="128">ERP</text></g>
+          <g class="cn" style="--d:1.67s"><circle class="cn__r" cx="472.8" cy="215.6" r="11"/><circle class="cn__c" cx="472.8" cy="215.6" r="4.5"/><text class="svg-t cn__t" x="472.8" y="196" text-anchor="middle">CRM</text></g>
+          <g class="cn" style="--d:2.11s"><circle class="cn__r" cx="339.7" cy="276.1" r="9"/><circle class="cn__c" cx="339.7" cy="276.1" r="3.5"/><text class="svg-t cn__t" x="354" y="280">ЭДО</text></g>
+          <g class="cn" style="--d:2.78s"><circle class="cn__r" cx="384.7" cy="350.3" r="11"/><circle class="cn__c" cx="384.7" cy="350.3" r="4.5"/><text class="svg-t cn__t" x="400" y="354">СКЛАД</text></g>
+          <g class="cn" style="--d:3.56s"><circle class="cn__r" cx="341.8" cy="467.3" r="11"/><circle class="cn__c" cx="341.8" cy="467.3" r="4.5"/><text class="svg-t cn__t" x="357" y="482">MES</text></g>
+          <g class="cn" style="--d:4.78s"><circle class="cn__r" cx="229.8" cy="327.3" r="9"/><circle class="cn__c" cx="229.8" cy="327.3" r="3.5"/><text class="svg-t cn__t" x="229.8" y="352" text-anchor="middle">ОТЧЁТЫ</text></g>
+          <g class="cn" style="--d:5.56s"><circle class="cn__r" cx="72.7" cy="341.8" r="9"/><circle class="cn__c" cx="72.7" cy="341.8" r="3.5"/><text class="svg-t cn__t" x="72.7" y="366" text-anchor="middle">КАДРЫ</text></g>
+          <g class="cn cn--w" style="--d:6.67s"><circle class="cn__r" cx="148.8" cy="200" r="13"/><circle class="cn__c" cx="148.8" cy="200" r="4.5"/><text class="svg-t cn__t" x="132" y="204" text-anchor="end">EXCEL</text><circle class="cn__dup" cx="148.8" cy="200" r="20"/></g>
+          <g class="cn" style="--d:7.44s"><circle class="cn__r" cx="181.3" cy="79.7" r="9"/><circle class="cn__c" cx="181.3" cy="79.7" r="3.5"/><text class="svg-t cn__t" x="166" y="84" text-anchor="end">САЙТ</text></g>
+        </g>
+        <!-- центр: взгляд консультанта -->
+        <circle cx="270" cy="270" r="44" fill="url(#cs-core)"/>
+        <path class="cs-star" d="M270 252l3.6 12.4 12.4 3.6-12.4 3.6-3.6 12.4-3.6-12.4-12.4-3.6 12.4-3.6z"/>
+        <!-- подписи -->
+        <text class="svg-t" x="10" y="24">КАРТА СИСТЕМ · ПРИМЕР</text>
+        <g class="cs-status"><circle cx="420" cy="20" r="4"/><text class="svg-t" x="530" y="24" text-anchor="end">ОБСЛЕДОВАНИЕ</text></g>
+        <g class="cs-key"><path d="M10 524h22"/><path class="m" d="M120 524h22"/><text class="svg-t" x="40" y="528">обмен</text><text class="svg-t" x="150" y="528">ручной перенос</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Бизнес и&nbsp;разработка</div>
+    <div><b>На&nbsp;входе</b>процессы, системы и&nbsp;данные как есть</div>
+    <div><b>На&nbsp;выходе</b>карта систем и&nbsp;план по&nbsp;шагам</div>
+    <div><b>Выбор</b>платформы, которые можно купить и&nbsp;поддерживать</div>
+  </div>
+</section>
+
+<!-- ============ Фирменная сцена: карта систем «как сейчас / как будет» ============ -->
+<section class="sec wrap dscene beam-top" id="map" data-toc-title="Карта систем">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Карта систем</p><h2 class="h2" data-split>Сначала карта, потом <em>изменения</em></h2></div>
+    <p class="lead" data-in>Так выглядит карта, которую мы рисуем на&nbsp;обследовании. Отмечаем, где данные переносят руками, и&nbsp;показываем, как связать системы, чтобы каждое значение вводили один раз.</p>
+  </div>
+  <div class="smap" data-smap>
+    <div class="smap__bar" data-in>
+      <div class="smap__seg" role="group" aria-label="Состояние карты">
+        <i class="smap__ind" aria-hidden="true"></i>
+        <button type="button" data-state="before" aria-pressed="true">Как сейчас</button>
+        <button type="button" data-state="after" aria-pressed="false">Как будет</button>
+      </div>
+      <dl class="smap__stats" aria-label="На этой карте (пример)">
+        <div><dt>Ручной перенос</dt><dd><b data-a="7" data-b="0">7</b></dd></div>
+        <div><dt>Копий справочника</dt><dd><b data-a="3" data-b="1">3</b></dd></div>
+        <div><dt>Ввод заказа, раз</dt><dd><b data-a="2" data-b="1">2</b></dd></div>
+      </dl>
+    </div>
+    <div class="smap__stage" data-reveal>
+      <svg class="smap__svg" aria-hidden="true"></svg>
+      <span class="smap__tag" aria-hidden="true">Пример: условное предприятие</span>
+    </div>
+    <ol class="smap__finds" aria-label="Где теряется время">
+      <li><button class="smap__f" type="button" data-f="1" aria-pressed="true"><span class="smap__fn">01</span><span class="smap__ft">Заказ вводят дважды</span><span class="smap__fx"><span class="is-a">Заявку с&nbsp;сайта копируют в&nbsp;CRM, потом заказ ещё раз набирают в&nbsp;1С.</span><span class="is-b">Заказ создаётся один раз и&nbsp;сам приходит в&nbsp;учёт.</span></span></button></li>
+      <li><button class="smap__f" type="button" data-f="2" aria-pressed="false"><span class="smap__fn">02</span><span class="smap__ft">Остатки живут в&nbsp;таблице</span><span class="smap__fx"><span class="is-a">Склад выгружает остатки в&nbsp;Excel и&nbsp;рассылает продажам по&nbsp;почте.</span><span class="is-b">Продажи видят остатки склада прямо в&nbsp;CRM, без выгрузок.</span></span></button></li>
+      <li><button class="smap__f" type="button" data-f="3" aria-pressed="false"><span class="smap__fn">03</span><span class="smap__ft">Отчёт собирают руками</span><span class="smap__fx"><span class="is-a">Данные учёта и&nbsp;цеха сводят в&nbsp;Excel перед каждым совещанием.</span><span class="is-b">Отчёт собирается сам из&nbsp;учёта и&nbsp;производства.</span></span></button></li>
+      <li><button class="smap__f" type="button" data-f="4" aria-pressed="false"><span class="smap__fn">04</span><span class="smap__ft">Справочник в&nbsp;трёх копиях</span><span class="smap__fx"><span class="is-a">Товары заведены в&nbsp;CRM, 1С и&nbsp;на&nbsp;складе&nbsp;— каждый по‑своему.</span><span class="is-b">Один справочник, остальные системы получают его копию.</span></span></button></li>
+    </ol>
+    <p class="sr-only" aria-live="polite" data-smap-live></p>
+  </div>
+  <div class="dscene__legend" data-in><span><i></i>данные идут по&nbsp;обмену</span><span><i class="w"></i>план и&nbsp;команды</span><span><i class="m"></i>ручной перенос</span></div>
+</section>
+
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>От&nbsp;обследования до&nbsp;плана, который можно выполнить</h2>
+          <p data-in>Можно заказать только обследование или пройти весь путь до&nbsp;выбора платформы и&nbsp;оценки.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="audit" aria-pressed="false">Обследование</button>
+            <button class="chip" type="button" data-f="arch" aria-pressed="false">Архитектура и&nbsp;карта систем</button>
+            <button class="chip" type="button" data-f="plan" aria-pressed="false">План изменений</button>
+            <button class="chip" type="button" data-f="pick" aria-pressed="false">Выбор решений</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="audit"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Обследование</span></div><h3>Разбор процессов</h3><p>Проходим путь заказа, платежа или партии от&nbsp;начала до&nbsp;конца. Отмечаем, где ждут, переспрашивают и&nbsp;переносят данные руками.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="audit"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Обследование</span></div><h3>Опись систем и&nbsp;данных</h3><p>Составляем перечень систем, справочников и&nbsp;обменов: кто владелец, где хранятся данные, откуда они приходят.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="arch"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Архитектура</span></div><h3>Карта систем</h3><p>Рисуем, как системы связаны сейчас и&nbsp;как должны быть связаны. На&nbsp;карте видно дубли, ручные переносы и&nbsp;узкие места.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="arch"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Архитектура</span></div><h3>Целевая схема</h3><p>Решаем, где ведётся каждый справочник и&nbsp;какая система за&nbsp;что отвечает. Описываем обмены между ними.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="plan"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">План</span></div><h3>План по&nbsp;шагам</h3><p>Делим изменения на&nbsp;этапы, у&nbsp;каждого свой результат. Первый шаг выбираем так, чтобы польза была видна до&nbsp;больших вложений.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="plan"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">План</span></div><h3>Оценка затрат и&nbsp;рисков</h3><p>Для каждого шага считаем трудоёмкость, лицензии и&nbsp;нагрузку на&nbsp;ваших сотрудников. Отмечаем, что может пойти не&nbsp;так.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="plan"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">План</span></div><h3>Надзор за&nbsp;внедрением</h3><p>Принимаем этапы у&nbsp;подрядчиков и&nbsp;следим, чтобы изменения шли по&nbsp;согласованной схеме. Обновляем карту систем.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="pick"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Выбор решений</span></div><h3>Сравнение платформ</h3><p>Сравниваем решения по&nbsp;вашим требованиям: функции, стоимость владения, поддержка, доступность на&nbsp;рынке.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="pick"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Выбор решений</span></div><h3>Проверка на&nbsp;пилоте</h3><p>Прежде чем покупать, проверяем решение на&nbsp;ваших данных и&nbsp;одном процессе. Решение принимаете по&nbsp;результату.</p></article>
+        </div>
+      </section>
+
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Каждый этап заканчивается документом</h2>
+          <p data-in>После каждого этапа у&nbsp;вас остаётся результат, с&nbsp;которым можно работать дальше&nbsp;— с&nbsp;нами или без нас.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Беседуем с&nbsp;владельцами процессов, разбираем документы и&nbsp;выгрузки, смотрим работу на&nbsp;местах.</p><span class="res">На&nbsp;выходе<b>опись систем и&nbsp;процессов</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Рисуем карту «как есть» и&nbsp;«как будет», согласуем цели и&nbsp;ограничения.</p><span class="res">На&nbsp;выходе<b>карта систем и&nbsp;целевая схема</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Проверка</h3><p>Спорные решения проверяем на&nbsp;пилоте или стенде с&nbsp;вашими данными.</p><span class="res">На&nbsp;выходе<b>протокол проверки</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Утверждаем план, бюджет и&nbsp;команду, начинаем первый шаг изменений.</p><span class="res">На&nbsp;выходе<b>план по&nbsp;шагам с&nbsp;оценкой</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Следим, чтобы внедрение шло по&nbsp;плану, и&nbsp;обновляем карту после каждого шага.</p><span class="res">На&nbsp;выходе<b>актуальная карта систем</b></span></li>
+        </ol>
+      </section>
+
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Советуем то, что умеем <em>внедрять</em></h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: число обследований и ИТ‑стратегий у консультантов команды">XX</span></b><p>обследований и&nbsp;ИТ‑стратегий у&nbsp;консультантов команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: средний опыт консультантов в ИТ‑проектах, лет">XX</span></b><p>лет средний опыт в&nbsp;ИТ‑проектах</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>План проверяют те, кто будет его выполнять</h3><p>Рядом с&nbsp;консультантами работают инженеры по&nbsp;ERP, разработке и&nbsp;инфраструктуре. Каждый шаг плана проверяем на&nbsp;реализуемость.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Платформы, которые можно купить и&nbsp;поддерживать</h3><p>Сравниваем решения по&nbsp;доступности на&nbsp;рынке, поддержке и&nbsp;стоимости владения, а&nbsp;не&nbsp;по&nbsp;привычке.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Карта остаётся у&nbsp;вас</h3><p>Отдаём карту систем и&nbsp;план в&nbsp;формате, который ваша команда сможет обновлять сама.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно идёт после консалтинга</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="business-apps.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Бизнес‑приложения (ERP,&nbsp;1С)</h3><p>Внедряем учёт и&nbsp;настраиваем обмен по&nbsp;согласованной схеме.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="custom-development.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Заказная разработка&nbsp;ПО</h3><p>Пишем модули, которых нет в&nbsp;типовых системах.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="analytics.html" data-spot data-in style="--beam: var(--c3)"><span class="drel__g"><i></i>Данные и&nbsp;ИИ</span><h3>Сквозная аналитика</h3><p>Отчёты, которые собираются сами из&nbsp;всех систем на&nbsp;карте.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="infrastructure.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>ИТ‑инфраструктура</h3><p>Серверы, сети и&nbsp;резервные копии под новую схему систем.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">С&nbsp;чего начать, если систем много и&nbsp;всё переплетено?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>С&nbsp;одного сквозного процесса, например «от&nbsp;заказа до&nbsp;отгрузки». Его карта уже показывает большую часть проблем. Остальные процессы добавляем по&nbsp;тем&nbsp;же правилам.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Что мы получим на&nbsp;выходе?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Карту систем «как есть» и&nbsp;«как будет», список проблем с&nbsp;оценкой, план изменений по&nbsp;шагам с&nbsp;бюджетом и&nbsp;рисками. Если выбираем платформу&nbsp;— ещё таблицу сравнения и&nbsp;протокол пилота.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Обязательно потом внедрять с&nbsp;вами?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Нет. План описан так, чтобы по&nbsp;нему могла работать ваша команда или любой подрядчик. Можем подключиться к&nbsp;приёмке этапов, чтобы изменения шли по&nbsp;схеме.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Сколько времени это займёт у&nbsp;наших сотрудников?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Нужны встречи с&nbsp;владельцами процессов и&nbsp;доступ к&nbsp;документам и&nbsp;выгрузкам. График встреч согласуем заранее, чтобы не&nbsp;мешать работе. Остальное делаем сами.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="ИТ‑консалтинг и стратегия: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/consulting.js"></script>
+</body>
+</html>

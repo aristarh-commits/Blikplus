@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Обработка данных и сквозная аналитика — ПКБ Блик+</title>
+<meta name="description" content="Связываем данные производства, продаж и финансов в одну картину. Каждая цифра в отчёте раскрывается до первичной записи.">
+<!-- @head -->
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/analytics.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c3)">
+<!-- @header -->
+<!-- /@header -->
+<main id="main">
+<!-- ============ Первый экран: три потока сходятся в отчёт ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Обработка данных и&nbsp;сквозная аналитика</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>03</b><i></i>Данные и&nbsp;ИИ</a>
+      <h1 class="h1 an-h1" data-split>Обработка данных и&nbsp;<em>сквозная аналитика</em></h1>
+      <p class="lead" data-in>Связываем данные производства, продаж и&nbsp;финансов в&nbsp;одну картину. Каждая цифра в&nbsp;отчёте раскрывается до&nbsp;первичной записи.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="Сквозная аналитика: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal>
+      <svg class="ahero" viewBox="0 0 540 540" aria-hidden="true">
+        <!-- источники -->
+        <g class="ah-src" style="--c: 180 240 106; --i: 0">
+          <circle class="ah-ring" cx="70" cy="130" r="44"/>
+          <circle class="ah-node" cx="70" cy="130" r="34"/>
+          <path class="ah-ico" d="M55 142V128l9 6V128l9 6V118h6v24Z"/>
+          <text class="svg-t" x="70" y="192" text-anchor="middle">ПРОИЗВОДСТВО</text>
+        </g>
+        <g class="ah-src" style="--c: 120 230 200; --i: 1">
+          <circle class="ah-ring" cx="70" cy="270" r="44"/>
+          <circle class="ah-node" cx="70" cy="270" r="34"/>
+          <path class="ah-ico" d="M57 264L70 257L83 264V278L70 285L57 278ZM57 264L70 271L83 264M70 271V285"/>
+          <text class="svg-t" x="70" y="332" text-anchor="middle">ПРОДАЖИ</text>
+        </g>
+        <g class="ah-src" style="--c: 220 228 222; --i: 2">
+          <circle class="ah-ring" cx="70" cy="410" r="44"/>
+          <circle class="ah-node" cx="70" cy="410" r="34"/>
+          <path class="ah-ico" d="M58 401a12 4 0 1 0 24 0a12 4 0 1 0-24 0M58 401v6a12 4 0 0 0 24 0v-6M58 407v6a12 4 0 0 0 24 0v-6M58 413v6a12 4 0 0 0 24 0v-6"/>
+          <text class="svg-t" x="70" y="472" text-anchor="middle">ФИНАНСЫ</text>
+        </g>
+        <!-- потоки -->
+        <g class="ah-flow" style="--c: 180 240 106">
+          <path class="ah-s draw" pathLength="1" d="M104 130C182 130 186 270 246 270"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 130C182 130 186 270 246 270" style="--d: .4s"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 130C182 130 186 270 246 270" style="--d: 2.2s"/>
+        </g>
+        <g class="ah-flow" style="--c: 120 230 200">
+          <path class="ah-s draw" pathLength="1" d="M104 270H246"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 270H246" style="--d: 1.1s"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 270H246" style="--d: 2.9s"/>
+        </g>
+        <g class="ah-flow" style="--c: 220 228 222">
+          <path class="ah-s draw" pathLength="1" d="M104 410C182 410 186 270 246 270"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 410C182 410 186 270 246 270" style="--d: 1.7s"/>
+          <path class="pulse ah-p" pathLength="100" d="M104 410C182 410 186 270 246 270" style="--d: 3.4s"/>
+        </g>
+        <!-- сверка -->
+        <g class="ah-chk">
+          <circle class="ah-chk__halo" cx="262" cy="270" r="16"/>
+          <circle class="ah-chk__c" cx="262" cy="270" r="16"/>
+          <path class="ah-chk__v" d="M255 270.5l4.8 4.8 9-9.6"/>
+          <text class="svg-t" x="262" y="236" text-anchor="middle">сверка</text>
+        </g>
+        <path class="ah-out" d="M278 270H316"/>
+        <path class="pulse ah-p ah-p--out" pathLength="100" d="M278 270H316"/>
+        <!-- единый отчёт -->
+        <rect class="ah-panel draw" pathLength="1" x="316" y="96" width="208" height="348" rx="20"/>
+        <g class="ah-in">
+          <text class="svg-t" x="336" y="128">ЕДИНЫЙ ОТЧЁТ</text>
+          <circle class="ah-live" cx="502" cy="124" r="3.5"/>
+          <path class="ah-div" d="M316 146H524"/>
+          <path class="ah-grid" d="M332 204H508M332 254H508M332 304H508M332 354H508"/>
+          <path class="ah-base" d="M332 404H508"/>
+        </g>
+        <g class="ah-bars">
+          <g class="ah-bar" style="--i: 0"><rect class="b1" x="340" y="350" width="20" height="54"/><rect class="b2" x="340" y="310" width="20" height="40"/><rect class="b3" x="340" y="290" width="20" height="20"/><path class="cap" d="M340 290h20"/></g>
+          <g class="ah-bar" style="--i: 1"><rect class="b1" x="374" y="336" width="20" height="68"/><rect class="b2" x="374" y="286" width="20" height="50"/><rect class="b3" x="374" y="262" width="20" height="24"/><path class="cap" d="M374 262h20"/></g>
+          <g class="ah-bar" style="--i: 2"><rect class="b1" x="408" y="344" width="20" height="60"/><rect class="b2" x="408" y="300" width="20" height="44"/><rect class="b3" x="408" y="278" width="20" height="22"/><path class="cap" d="M408 278h20"/></g>
+          <g class="ah-bar" style="--i: 3"><rect class="b1" x="442" y="322" width="20" height="82"/><rect class="b2" x="442" y="262" width="20" height="60"/><rect class="b3" x="442" y="234" width="20" height="28"/><path class="cap" d="M442 234h20"/></g>
+          <g class="ah-bar ah-bar--now" style="--i: 4"><rect class="b1" x="476" y="312" width="20" height="92"/><rect class="b2" x="476" y="244" width="20" height="68"/><rect class="b3" x="476" y="212" width="20" height="32"/><path class="cap" d="M476 212h20"/></g>
+        </g>
+        <path class="ah-trend draw" pathLength="1" d="M350 276L384 248L418 264L452 220L486 198"/>
+        <g class="ah-dots"><circle cx="350" cy="276" r="3"/><circle cx="384" cy="248" r="3"/><circle cx="418" cy="264" r="3"/><circle cx="452" cy="220" r="3"/><circle class="now" cx="486" cy="198" r="4.5"/></g>
+        <g class="ah-in">
+          <text class="svg-t" x="350" y="424" text-anchor="middle">I</text><text class="svg-t" x="384" y="424" text-anchor="middle">II</text><text class="svg-t" x="418" y="424" text-anchor="middle">III</text><text class="svg-t" x="452" y="424" text-anchor="middle">IV</text><text class="svg-t svg-t--b" x="486" y="424" text-anchor="middle">V</text>
+        </g>
+        <path class="ah-spark" d="M486 168l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Данные и&nbsp;ИИ</div>
+    <div><b>Источники</b>производство · продажи · финансы</div>
+    <div><b>Результат</b>одна цифра для всех отделов</div>
+    <div><b>Проверка</b>отчёт открывается до&nbsp;первичной записи</div>
+  </div>
+</section>
+<!-- ============ Фирменная сцена: от цифры к источнику ============ -->
+<section class="sec wrap dscene beam-top" id="drill" data-toc-title="От цифры к источнику">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>От цифры к&nbsp;источнику</p><h2 class="h2" data-split>Каждая цифра <em>раскрывается</em> до&nbsp;записи</h2></div>
+    <p class="lead" data-in>Выберите месяц: покажем, из&nbsp;каких партий, отгрузок и&nbsp;расходов сложилась маржа. Отчёт сверяют за&nbsp;минуты, без выгрузок и&nbsp;пересчёта вручную.</p>
+  </div>
+  <div class="drill" data-drill>
+    <div class="drill__board glass" data-reveal>
+      <svg class="drill__wires" aria-hidden="true"></svg>
+      <div class="drill__head">
+        <div><h3 class="drill__k">Маржа по&nbsp;месяцам</h3><p class="drill__sub">Пример · условные единицы</p></div>
+        <p class="drill__hint">Нажмите на&nbsp;столбец</p>
+      </div>
+      <div class="drill__chart" role="group" aria-label="Месяцы: выберите, чтобы раскрыть цифру"></div>
+      <div class="drill__lanes">
+        <div class="drill__lane" data-lane="s" style="--c: var(--ss)">
+          <p class="drill__lh"><i></i><b>Продажи</b><small>отгрузки · выручка</small></p>
+          <ul></ul>
+          <p class="drill__sum"><span>Итого</span><b></b></p>
+        </div>
+        <div class="drill__lane" data-lane="p" style="--c: var(--sp)">
+          <p class="drill__lh"><i></i><b>Производство</b><small>партии · себестоимость</small></p>
+          <ul></ul>
+          <p class="drill__sum"><span>Итого</span><b></b></p>
+        </div>
+        <div class="drill__lane" data-lane="f" style="--c: var(--sf)">
+          <p class="drill__lh"><i></i><b>Финансы</b><small>расходы периода</small></p>
+          <ul></ul>
+          <p class="drill__sum"><span>Итого</span><b></b></p>
+        </div>
+      </div>
+    </div>
+    <div class="drill__info glass" data-spot data-in="right">
+      <div class="drill__bar" aria-hidden="true"></div>
+      <div aria-live="polite">
+        <p class="drill__ik"><span data-drill-n>06 / 06</span><b data-drill-m>Октябрь</b></p>
+        <p class="drill__big"><b data-drill-total>12,8</b><span>маржа, усл.&nbsp;ед.</span></p>
+        <dl class="drill__f">
+          <div style="--c: var(--ss)"><dt><i></i>Выручка<small>продажи</small></dt><dd data-drill-s></dd></div>
+          <div style="--c: var(--sp)"><dt><i></i>Себестоимость<small>производство</small></dt><dd data-drill-p></dd></div>
+          <div style="--c: var(--sf)"><dt><i></i>Расходы<small>финансы</small></dt><dd data-drill-f></dd></div>
+        </dl>
+        <p class="drill__st" data-drill-st></p>
+      </div>
+      <div class="drill__nav">
+        <button class="arrow" type="button" data-drill-step="-1" aria-label="Предыдущий месяц"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="arrow" type="button" data-drill-step="1" aria-label="Следующий месяц"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="dscene__legend drill__legend" data-in>
+    <span style="--c: var(--ss)"><i></i>продажи</span><span style="--c: var(--sp)"><i></i>производство</span><span style="--c: var(--sf)"><i></i>финансы</span><span class="warn"><i></i>расхождение между системами</span>
+  </div>
+</section>
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>От&nbsp;источника до&nbsp;дашборда</h2>
+          <p data-in>Начинаем с&nbsp;показателя, о&nbsp;котором чаще всего спорят. Доводим его до&nbsp;одной цифры, остальные подключаем по&nbsp;тем&nbsp;же правилам.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="col" aria-pressed="false">Сбор и&nbsp;очистка</button>
+            <button class="chip" type="button" data-f="dwh" aria-pressed="false">Хранилище</button>
+            <button class="chip" type="button" data-f="rep" aria-pressed="false">Отчёты и&nbsp;дашборды</button>
+            <button class="chip" type="button" data-f="chk" aria-pressed="false">Сверка источников</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="col"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Сбор</span></div><h3>Подключение источников</h3><p>Забираем данные из&nbsp;1С, ERP, MES, CRM и&nbsp;таблиц по&nbsp;расписанию или сразу после изменения. Системы менять не&nbsp;нужно.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="col"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Очистка</span></div><h3>Справочники без&nbsp;дублей</h3><p>Сводим разные названия одного товара, клиента или линии к&nbsp;одной записи. Отчёт перестаёт делить одно на&nbsp;два.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="dwh"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Хранилище</span></div><h3>Хранилище данных</h3><p>Собираем производство, продажи и&nbsp;финансы в&nbsp;одном месте с&nbsp;историей. Можно посмотреть, какой отчёт был на&nbsp;любую дату.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="dwh"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Хранилище</span></div><h3>Каталог показателей</h3><p>Договариваемся, как считается каждый показатель, и&nbsp;записываем формулу. Маржа одна для&nbsp;финансов, продаж и&nbsp;цеха.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="rep"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">Дашборды</span></div><h3>Дашборд руководителя</h3><p>Главные показатели на&nbsp;одном экране. Из&nbsp;любой цифры можно провалиться до&nbsp;партии, отгрузки или проводки.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="rep"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">Отчёты</span></div><h3>Регламентные отчёты</h3><p>Отчёты, которые сейчас собирают вручную в&nbsp;таблицах, считаются сами и&nbsp;приходят к&nbsp;сроку.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="rep"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">Отчёты</span></div><h3>Свои срезы без&nbsp;заявок</h3><p>Сотрудники строят разрезы на&nbsp;готовых данных сами. Права на&nbsp;данные&nbsp;— по&nbsp;ролям.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="chk"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Сверка</span></div><h3>Сверка систем</h3><p>Сравниваем данные систем между собой: выпуск с&nbsp;учётом, отгрузки с&nbsp;оплатами. Расхождения приходят списком с&nbsp;адресом записи.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="chk"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Сверка</span></div><h3>Контроль качества данных</h3><p>При каждой загрузке проверяем пропуски, дубли и&nbsp;выбросы. Ошибку видно до&nbsp;того, как она попадёт в&nbsp;отчёт.</p></article>
+        </div>
+      </section>
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Сначала сверка, потом запуск</h2>
+          <p data-in>Новый отчёт запускаем только после того, как его цифры сошлись с&nbsp;системами за&nbsp;прошлые периоды.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Находим, где живут данные, кто и&nbsp;как сейчас собирает отчёты, где цифры расходятся.</p><span class="res">На&nbsp;выходе<b>карта источников</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Описываем показатели и&nbsp;формулы, модель хранилища, частоту обновления и&nbsp;права.</p><span class="res">На&nbsp;выходе<b>каталог показателей</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Сверка</h3><p>Считаем отчёт на&nbsp;данных прошлых периодов и&nbsp;сверяем с&nbsp;системами до&nbsp;записи.</p><span class="res">На&nbsp;выходе<b>протокол сверки</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Переводим отчёты на&nbsp;новые данные, показываем пользователям, как провалиться до&nbsp;источника.</p><span class="res">На&nbsp;выходе<b>работающие дашборды</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Следим за&nbsp;загрузками, добавляем источники и&nbsp;показатели или передаём всё вашей команде.</p><span class="res">На&nbsp;выходе<b>регламент и&nbsp;поддержка</b></span></li>
+        </ol>
+      </section>
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Отчёт, которому <em>верят</em> все отделы</h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: сколько систем-источников подключали инженеры команды">XX</span></b><p>систем-источников подключали инженеры команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: сколько отчётов перевели с ручного сбора на автоматический расчёт">XX</span></b><p>отчётов перевели с&nbsp;ручного сбора на&nbsp;автоматический расчёт</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Знаем, откуда берутся данные</h3><p>MES, 1С и&nbsp;автоматизацию линий делают наши&nbsp;же инженеры. Понимаем, что значит каждое поле и&nbsp;где оно может врать.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Цифру можно проверить</h3><p>Любой показатель раскрывается до&nbsp;партии, отгрузки или проводки. Спор о&nbsp;цифрах заканчивается одним кликом.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Инструменты, которые можно поддерживать</h3><p>Подбираем платформы хранения и&nbsp;отчётности под&nbsp;ваши требования и&nbsp;бюджет, в&nbsp;том числе отечественные.</p></div></li>
+          </ul>
+        </div>
+      </section>
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно нужно вместе с&nbsp;аналитикой</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="ai.html" data-spot data-in style="--beam: var(--c3)"><span class="drel__g"><i></i>Данные и&nbsp;ИИ</span><h3>Искусственный интеллект</h3><p>Прогнозы спроса и&nbsp;выпуска на&nbsp;тех&nbsp;же чистых данных.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="business-apps.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Бизнес‑приложения (ERP,&nbsp;1С)</h3><p>Точный отчёт начинается с&nbsp;аккуратного учёта.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="mes.html" data-spot data-in style="--beam: var(--c1)"><span class="drel__g"><i></i>Устройства и&nbsp;производство</span><h3>Производственные системы (MES)</h3><p>Выпуск по&nbsp;партиям и&nbsp;простои&nbsp;— из&nbsp;первых рук, а&nbsp;не&nbsp;из&nbsp;таблиц.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="infrastructure.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>ИТ‑инфраструктура</h3><p>Серверы для хранилища, резервные копии и&nbsp;мониторинг загрузок.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">С&nbsp;чего начать, если данные в&nbsp;разных системах и&nbsp;таблицах?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>С&nbsp;одного показателя, о&nbsp;котором чаще всего спорят: маржа, выпуск, остатки. Находим его источники, договариваемся о&nbsp;формуле и&nbsp;доводим до&nbsp;одной цифры. Дальше подключаем остальное по&nbsp;тем&nbsp;же правилам.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Придётся менять 1С, MES или другие системы?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Нет. Подключаемся к&nbsp;тем системам, что уже работают, и&nbsp;забираем данные без вмешательства в&nbsp;их работу. Если в&nbsp;учёте не&nbsp;хватает поля, подскажем, где его завести.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Как понять, что отчёту можно верить?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Перед запуском считаем отчёт на&nbsp;прошлых периодах и&nbsp;сверяем с&nbsp;системами до&nbsp;записи. После запуска любая цифра раскрывается до&nbsp;первичного документа, а&nbsp;расхождения между системами приходят списком.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Кто будет вести хранилище после запуска?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Договариваемся заранее. Можем сопровождать сами или передать вашей команде описание показателей, загрузок и&nbsp;проверок. Серверы и&nbsp;резервные копии берёт на&nbsp;себя направление ИТ‑инфраструктуры.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="Сквозная аналитика: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/analytics.js"></script>
+</body>
+</html>

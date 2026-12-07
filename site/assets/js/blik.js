@@ -60,11 +60,11 @@
     let wi = 0;
     const walk = (node) => [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
-        const parts = n.textContent.split(/(\s+)/);
+        const parts = n.textContent.split(/([ \t\n\r]+)/); // неразрывный пробел оставляем внутри слова
         const frag = d.createDocumentFragment();
         parts.forEach((p) => {
           if (!p) return;
-          if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
+          if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
           const w = d.createElement('span'); w.className = 'w';
           const s = d.createElement('span'); s.textContent = p; s.style.setProperty('--wi', wi++);
           w.appendChild(s); frag.appendChild(w);
@@ -190,12 +190,13 @@
   });
 
   /* ---------- аккордеон ---------- */
+  const accSync = (it) => { const open = it.classList.contains('is-open'); $('.acc__q', it).setAttribute('aria-expanded', open); const a = $('.acc__a', it); if (a) a.inert = !open; };
   $$('[data-acc]').forEach((acc) => $$('.acc__item', acc).forEach((it) => {
-    const q = $('.acc__q', it); q.setAttribute('aria-expanded', it.classList.contains('is-open'));
+    const q = $('.acc__q', it); accSync(it);
     q.addEventListener('click', () => {
       const open = !it.classList.contains('is-open');
-      if (acc.dataset.acc === 'single') $$('.acc__item', acc).forEach((x) => { x.classList.remove('is-open'); $('.acc__q', x).setAttribute('aria-expanded', false); });
-      it.classList.toggle('is-open', open); q.setAttribute('aria-expanded', open);
+      if (acc.dataset.acc === 'single') $$('.acc__item', acc).forEach((x) => { x.classList.remove('is-open'); accSync(x); });
+      it.classList.toggle('is-open', open); accSync(it);
     });
   }));
 
@@ -258,13 +259,19 @@
         const wrap = i.closest('.field, .check'); let bad = i.type === 'checkbox' ? !i.checked : !i.value.trim();
         if (!bad && i.type === 'email') bad = !/^\S+@\S+\.\S+$/.test(i.value);
         if (!bad && i.type === 'tel') bad = i.value.replace(/\D/g, '').length < 11;
-        wrap?.classList.toggle('is-error', bad); if (bad) ok = false;
+        wrap?.classList.toggle('is-error', bad); i.setAttribute('aria-invalid', bad); if (bad) ok = false;
+      });
+      // необязательные поля проверяем, только если они заполнены
+      $$('input[type=email]:not([required])', f).forEach((i) => {
+        const bad = !!i.value.trim() && !/^\S+@\S+\.\S+$/.test(i.value);
+        i.closest('.field')?.classList.toggle('is-error', bad); i.setAttribute('aria-invalid', bad); if (bad) ok = false;
       });
       if (!ok) { $('.is-error input, .is-error textarea', f)?.focus(); return; }
-      const box = f.closest('.modal__box') || f.parentElement;
+      const box = f.closest('.modal__box, [data-form-box]') || f.parentElement;
       box.innerHTML = `<div class="done"><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><h2 class="h3">Спасибо! Заявка у&nbsp;нас</h2><p>Это прототип: данные никуда не&nbsp;отправлены.<br>На&nbsp;рабочем сайте здесь будет подтверждение и&nbsp;срок ответа.</p></div>`;
+      const done = $('.done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
     });
-    $$('input, textarea', f).forEach((i) => i.addEventListener('input', () => i.closest('.is-error')?.classList.remove('is-error')));
+    $$('input, textarea', f).forEach((i) => i.addEventListener('input', () => { i.closest('.is-error')?.classList.remove('is-error'); i.removeAttribute('aria-invalid'); }));
   });
 
   /* ---------- подвал ---------- */

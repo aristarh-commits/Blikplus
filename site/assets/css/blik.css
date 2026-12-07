@@ -368,8 +368,9 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .form__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; }
 .form__note { font-size: 1.3rem; color: var(--dim); }
 .done { position: relative; text-align: center; padding: 4rem 0; }
-.done .burst { width: 12rem; height: 12rem; margin: 0 auto 3.2rem; color: #fff; filter: drop-shadow(0 0 2rem var(--lime)); animation: twinkle 2.4s ease-in-out infinite; }
+.done .burst { width: 12rem; height: 12rem; margin: 0 auto 3.2rem; color: #fff; fill: currentColor; filter: drop-shadow(0 0 2rem var(--lime)); animation: twinkle 2.4s ease-in-out infinite; }
 .done h2 { margin-inline: auto; }
+.done:focus { outline: none; }
 .done p { margin-top: 1.6rem; color: var(--muted); }
 /* всплывающее сообщение */
 .toast { position: fixed; left: 50%; bottom: 3.2rem; z-index: 160; display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 2.4rem; border-radius: 10rem; background: var(--bg-3); border: 1px solid rgb(180 240 106 / 30%); box-shadow: 0 0 4rem rgb(140 230 80 / 15%); font-size: 1.5rem; transform: translate(-50%, 12rem); transition: transform .6s var(--ease); }

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пример кейса: план и факт смены на одном экране — ПКБ Блик+</title>
+<meta name="description" content="Шаблон страницы проекта на вымышленном примере: задача, что сделали, схема решения до и после, как проверили, результат и отзыв.">
+<!-- @head -->
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/case.css">
+</head>
+<body data-page="cases" style="--beam: var(--c1)">
+<!-- @header -->
+<!-- /@header -->
+<main id="main">
+  <!-- Шапка кейса -->
+  <section class="phero ex-hero" aria-labelledby="ex-t">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../cases.html">Проекты</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Пример</span></nav>
+    <h1 class="h1" id="ex-t" data-split>Пример: план и&nbsp;факт смены <em>на&nbsp;одном экране</em></h1>
+    <div class="ex-hero__row">
+      <p class="lead" data-in>Шаблон страницы проекта на&nbsp;вымышленной задаче: как связать линию, MES и&nbsp;1С, чтобы выпуск за&nbsp;смену больше не&nbsp;переписывали вручную.</p>
+      <div class="btns" data-in style="--i:2"><button class="btn" type="button" data-modal-open="contact" data-topic="complex" data-message="Хотим видеть план и факт смены без ручного ввода" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить похожую задачу</button></div>
+    </div>
+    <p class="note" data-in style="--i:3"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><b>Пример формата.</b> Реальные проекты появятся после согласования с&nbsp;заказчиками. Задача вымышленная, заказчик, сроки и&nbsp;цифры&nbsp;— заглушки.</span></p>
+    <figure class="ex-cover" data-in="scale">
+      <div class="ex-cover__box" data-tilt="2">
+        <svg data-cover="mes" data-seed="plan-fact-shift"></svg>
+        <span class="ex-cover__hud ex-cover__hud--tl" aria-hidden="true"><i></i>MES · план и&nbsp;факт</span>
+        <span class="ex-cover__hud ex-cover__hud--br" aria-hidden="true">Пример формата</span>
+      </div>
+    </figure>
+    <dl class="pass" data-stagger>
+      <div data-in><dt>Отрасль</dt><dd><span class="ph" title="Заглушка: отрасль заказчика">Отрасль заказчика</span></dd></div>
+      <div data-in><dt>Срок</dt><dd><span class="ph" title="Заглушка: срок проекта">X месяцев</span></dd></div>
+      <div data-in><dt>Направления</dt><dd><a href="../directions/mes.html">MES</a>, <a href="../directions/industrial-automation.html">Промышленная автоматизация</a>, <a href="../directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></dd></div>
+      <div data-in><dt>Формат работы</dt><dd>Комплексный проект: свяжем системы и&nbsp;данные</dd></div>
+    </dl>
+  </section>
+
+  <!-- Тело кейса с содержанием -->
+  <section class="sec wrap ex-body" aria-label="Описание проекта">
+    <div class="inner">
+      <div>
+        <!-- Задача -->
+        <section class="ex-sec" id="task" data-toc-title="Задача" aria-labelledby="task-t">
+          <div class="ex-sec__h"><small>01</small><h2 id="task-t">Задача</h2></div>
+          <p class="ex-text" data-in>План смены живёт в&nbsp;1С, а&nbsp;факт&nbsp;— в&nbsp;журнале мастера. В&nbsp;конце смены выпуск переписывают в&nbsp;Excel, оттуда&nbsp;— в&nbsp;учёт. Отставание от&nbsp;плана видно только на&nbsp;следующий день.</p>
+          <div class="ex-pains" data-stagger>
+            <div class="ex-pain" data-in>
+              <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M2 12H88M112 12H198"/><path class="p" pathLength="100" d="M2 12H88"/><path class="x" d="M95 5l10 14M105 5l-10 14"/></svg>
+              <h3>Ручной перенос</h3><p>Каждая сводка&nbsp;— три переписывания и&nbsp;шанс ошибиться.</p>
+            </div>
+            <div class="ex-pain" data-in>
+              <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M2 12H128M152 12H198"/><path class="p" pathLength="100" d="M2 12H128" style="animation-delay:-1s"/><path class="x" d="M135 5l10 14M145 5l-10 14" style="animation-delay:-1s"/></svg>
+              <h3>Факт с&nbsp;опозданием</h3><p>Мастер узнаёт об&nbsp;отставании, когда смену уже не&nbsp;догнать.</p>
+            </div>
+            <div class="ex-pain" data-in>
+              <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M2 12H48M72 12H198"/><path class="p" pathLength="100" d="M2 12H48" style="animation-delay:-2s"/><path class="x" d="M55 5l10 14M65 5l-10 14" style="animation-delay:-2s"/></svg>
+              <h3>Простои без причин</h3><p>Остановки линии не&nbsp;связаны с&nbsp;партиями и&nbsp;сменными заданиями.</p>
+            </div>
+          </div>
+          <p class="ex-goal" data-in><small>Что нужно</small>Видеть план и&nbsp;факт по&nbsp;линии в&nbsp;течение смены и&nbsp;передавать выпуск в&nbsp;1С без ручного ввода.</p>
+        </section>
+
+        <!-- Что сделали -->
+        <section class="ex-sec" id="done" data-toc-title="Что сделали" aria-labelledby="done-t">
+          <div class="ex-sec__h"><small>02</small><h2 id="done-t">Что сделали</h2></div>
+          <ol class="ex-steps" data-stagger>
+            <li data-in><b>01</b><div><h3>Обследовали линию</h3><p>Описали оборудование, контроллеры и&nbsp;путь, которым выпуск сейчас попадает в&nbsp;учёт.</p></div><a class="chip" href="../approach.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обследование</a></li>
+            <li data-in><b>02</b><div><h3>Подключили сигналы</h3><p>Сняли счётчики выпуска и&nbsp;состояние линии с&nbsp;контроллеров, добавили датчики там, где их&nbsp;не&nbsp;хватало.</p></div><a class="chip" href="../directions/industrial-automation.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Автоматизация</a></li>
+            <li data-in><b>03</b><div><h3>Настроили MES</h3><p>Сменное задание приходит из&nbsp;1С, выпуск и&nbsp;простои считаются по&nbsp;сигналам линии.</p></div><a class="chip" href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>MES</a></li>
+            <li data-in><b>04</b><div><h3>Связали с&nbsp;1С</h3><p>Факт за&nbsp;смену уходит в&nbsp;учёт по&nbsp;партиям, без Excel и&nbsp;повторного ввода.</p></div><a class="chip" href="../directions/business-apps.html" style="--beam: var(--c2)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ERP и&nbsp;1С</a></li>
+            <li data-in><b>05</b><div><h3>Вывели экран смены</h3><p>План и&nbsp;факт по&nbsp;часам&nbsp;— на&nbsp;экране у&nbsp;линии и&nbsp;в&nbsp;кабинете мастера.</p></div><a class="chip" href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>MES</a></li>
+          </ol>
+        </section>
+
+        <!-- Схема решения: было / стало -->
+        <section class="ex-sec" id="scheme" data-toc-title="Схема решения" aria-labelledby="scheme-t">
+          <div class="ex-sec__h"><small>03</small><h2 id="scheme-t">Схема решения</h2></div>
+          <div class="sc" data-scheme data-view="before">
+            <div class="sc__bar">
+              <p class="sc__state"><span data-s="before">Было: <em>данные переносят вручную</em></span><span data-s="after">Стало: <em>без ручного ввода</em></span></p>
+              <div class="seg" role="group" aria-label="Показать схему">
+                <button type="button" data-state="before" aria-pressed="true">Было</button>
+                <button type="button" data-state="after" aria-pressed="false">Стало</button>
+              </div>
+            </div>
+            <div class="sc__stage" data-scheme-stage role="img" aria-label="Схема: было — линия, журнал мастера, Excel и 1С связаны ручным переносом с разрывами; стало — датчики и контроллеры передают выпуск в MES, MES — в 1С, сменное задание идёт обратно, план и факт выводятся на экран смены"></div>
+            <div class="sc__legend" aria-hidden="true"><span><i></i>Данные</span><span class="lg-w"><i></i>Команды и&nbsp;план</span><span class="lg-m"><i></i>Ручной перенос</span><span class="lg-x"><i></i>Разрыв</span></div>
+          </div>
+          <ul class="sc-notes" data-note="before" aria-live="polite">
+            <li><b>Три переписывания</b>Журнал → Excel → 1С. Каждый шаг&nbsp;— вручную, в&nbsp;конце смены.</li>
+            <li><b>Разрывы</b>Ошибку в&nbsp;сводке видно только при сверке остатков.</li>
+            <li><b>План на&nbsp;бумаге</b>Сменное задание печатают и&nbsp;отдают мастеру.</li>
+          </ul>
+          <ul class="sc-notes" data-note="after" hidden aria-live="polite">
+            <li><b>Сигналы линии</b>Счётчики и&nbsp;состояние снимает АСУ&nbsp;ТП, без журнала.</li>
+            <li><b>MES считает факт</b>Выпуск и&nbsp;простои по&nbsp;партиям уходят в&nbsp;1С сами.</li>
+            <li><b>План&nbsp;— обратно</b>Сменное задание из&nbsp;1С приходит на&nbsp;экран смены и&nbsp;в&nbsp;контроллеры.</li>
+          </ul>
+        </section>
+
+        <!-- Как проверили -->
+        <section class="ex-sec" id="check" data-toc-title="Как проверили" aria-labelledby="check-t">
+          <div class="ex-sec__h"><small>04</small><h2 id="check-t">Как проверили</h2></div>
+          <ul class="ex-checks" data-stagger>
+            <li data-in><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="26"/><path class="arc draw" pathLength="1" d="M28 2a26 26 0 1 1 0 52a26 26 0 1 1 0-52"/><path class="tick draw" pathLength="1" d="m18 29 7 7 13-15"/></svg><div><small>Стенд</small><h3>Испытания до&nbsp;выезда</h3><p>Собрали на&nbsp;стенде контроллер, MES и&nbsp;тестовую базу 1С. Прогнали запись смены и&nbsp;проверили каждый сигнал.</p></div></li>
+            <li data-in><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="26"/><path class="arc draw" pathLength="1" d="M28 2a26 26 0 1 1 0 52a26 26 0 1 1 0-52"/><path class="tick draw" pathLength="1" d="m18 29 7 7 13-15"/></svg><div><small>Сверка</small><h3>Отчёт против журнала</h3><p>Сравнили отчёт MES с&nbsp;журналом мастера за&nbsp;<span class="ph" title="Заглушка: сколько смен шла параллельная проверка">N</span> смен параллельной работы.</p></div></li>
+            <li data-in><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="26"/><path class="arc draw" pathLength="1" d="M28 2a26 26 0 1 1 0 52a26 26 0 1 1 0-52"/><path class="tick draw" pathLength="1" d="m18 29 7 7 13-15"/></svg><div><small>Первичные записи</small><h3>Отчёт открывается до&nbsp;события</h3><p>Из&nbsp;итога смены можно открыть партии и&nbsp;события линии, которые его дали.</p></div></li>
+            <li data-in><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="26"/><path class="arc draw" pathLength="1" d="M28 2a26 26 0 1 1 0 52a26 26 0 1 1 0-52"/><path class="tick draw" pathLength="1" d="m18 29 7 7 13-15"/></svg><div><small>Обрыв связи</small><h3>Данные не&nbsp;теряются</h3><p>Отключали сеть: показания копятся на&nbsp;контроллере и&nbsp;досылаются, когда связь вернётся.</p></div></li>
+          </ul>
+        </section>
+
+        <!-- Результат -->
+        <section class="ex-sec ex-res" id="result" data-toc-title="Результат" aria-labelledby="result-t">
+          <div class="ex-sec__h"><small>05</small><h2 id="result-t">Результат</h2></div>
+          <div class="nums" data-stagger>
+            <div class="num" data-in><b><span class="ph" title="Заглушка: время на сводку смены после внедрения — подтверждает заказчик">XX</span></b><p>минут на&nbsp;сводку смены вместо <span class="ph" title="Заглушка: время до внедрения">XX</span></p></div>
+            <div class="num" data-in><b><span class="ph" title="Заглушка: доля смен без ручных правок — подтверждает заказчик">XX%</span></b><p>смен закрыто без ручных правок</p></div>
+            <div class="num" data-in><b><span class="ph" title="Заглушка: сколько ручных переносов осталось">X</span></b><p>ручных переносов между системами</p></div>
+          </div>
+          <ul class="ex-res__list" data-stagger>
+            <li data-in><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>План и&nbsp;факт видны в&nbsp;течение смены</li>
+            <li data-in><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Выпуск попадает в&nbsp;1С без Excel</li>
+            <li data-in><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Простои связаны с&nbsp;партиями</li>
+          </ul>
+        </section>
+
+        <!-- Отзыв -->
+        <section class="ex-sec" id="review" data-toc-title="Отзыв" aria-labelledby="review-t">
+          <div class="ex-sec__h"><small>06</small><h2 id="review-t">Отзыв</h2></div>
+          <figure class="ex-quote" data-in>
+            <svg class="ex-quote__mark" viewBox="0 0 72 56" aria-hidden="true"><path class="draw" pathLength="1" d="M28 4C12 10 4 22 4 36c0 9 5 16 13 16 7 0 12-5 12-12s-5-11-11-11c-2 0-3 0-4 1 2-9 8-16 16-20"/><path class="draw" pathLength="1" d="M66 4C50 10 42 22 42 36c0 9 5 16 13 16 7 0 12-5 12-12s-5-11-11-11c-2 0-3 0-4 1 2-9 8-16 16-20" style="--i:2"/></svg>
+            <blockquote><p><span class="ph" title="Заглушка: текст отзыва — после согласования с заказчиком">Здесь будет отзыв заказчика: что изменилось в&nbsp;работе смены. Текст и&nbsp;подпись&nbsp;— после согласования.</span></p></blockquote>
+            <figcaption><i aria-hidden="true"></i><span><b><span class="ph" title="Заглушка: имя и фамилия">Имя Фамилия</span></b><span class="ph" title="Заглушка: должность и компания">Должность, компания</span></span></figcaption>
+          </figure>
+        </section>
+      </div>
+
+      <aside class="toc" data-toc>
+        <h4>Содержание</h4>
+        <div data-toc-links></div>
+        <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="complex"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Похожая задача</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Другие проекты -->
+  <section class="sec sec--alt wrap" aria-labelledby="more-t">
+    <div class="shead">
+      <div>
+        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Другие проекты</p>
+        <h2 class="h2" id="more-t" data-split>Ещё примеры формата</h2>
+      </div>
+      <p class="lead" data-in><a class="more" href="../cases.html"><span>Все проекты</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <div class="cards ex-more" data-stagger>
+      <a class="pcard glass" href="example.html" data-spot data-in style="--beam: var(--c2)">
+        <div class="pcard__cover" data-tilt="4"><svg data-cover="business-apps" data-seed="release-1c"></svg><span class="pcard__badge">Пример формата</span></div>
+        <div class="pcard__body">
+          <p class="pcard__meta"><span class="num-label">02</span><span>Бизнес и разработка</span></p>
+          <h3>Пример: связать учёт выпуска с&nbsp;1С</h3>
+          <ul class="pcard__tags"><li>ERP и&nbsp;1С</li><li>MES</li></ul>
+          <p class="pcard__foot"><span>Заказчик: <span class="ph" title="Заглушка: название заказчика — после согласования публикации">по&nbsp;согласованию</span></span><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></p>
+        </div>
+      </a>
+      <a class="pcard glass" href="example.html" data-spot data-in style="--beam: var(--c3)">
+        <div class="pcard__cover" data-tilt="4"><svg data-cover="analytics" data-seed="order-to-ship"></svg><span class="pcard__badge">Пример формата</span></div>
+        <div class="pcard__body">
+          <p class="pcard__meta"><span class="num-label">04</span><span>Данные и ИИ</span></p>
+          <h3>Пример: сквозной отчёт от&nbsp;заказа до&nbsp;отгрузки</h3>
+          <ul class="pcard__tags"><li>Аналитика</li><li>ERP и&nbsp;1С</li></ul>
+          <p class="pcard__foot"><span>Заказчик: <span class="ph" title="Заглушка: название заказчика — после согласования публикации">по&nbsp;согласованию</span></span><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></p>
+        </div>
+      </a>
+      <a class="pcard glass" href="example.html" data-spot data-in style="--beam: var(--c4)">
+        <div class="pcard__cover" data-tilt="4"><svg data-cover="infrastructure" data-seed="remote-site"></svg><span class="pcard__badge">Пример формата</span></div>
+        <div class="pcard__body">
+          <p class="pcard__meta"><span class="num-label">07</span><span>Инфраструктура и защита</span></p>
+          <h3>Пример: сеть и&nbsp;мониторинг для удалённой площадки</h3>
+          <ul class="pcard__tags"><li>ИТ‑инфраструктура</li><li>Мониторинг</li></ul>
+          <p class="pcard__foot"><span>Заказчик: <span class="ph" title="Заглушка: название заказчика — после согласования публикации">по&nbsp;согласованию</span></span><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+<!-- @cta -->
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<!-- /@footer -->
+<script src="../assets/js/pages/case.js"></script>
+</body>
+</html>

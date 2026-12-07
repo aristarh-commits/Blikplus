@@ -1,0 +1,274 @@
+/*
+ * Кейсы — общие части и страница проекта.
+ * Подключается на cases.html и cases/example.html.
+ *  1. Световая обложка .cv (рисует case.js)
+ *  2. Плашка «пример формата» .note
+ *  3. Карточка проекта .pcard
+ *  4. Страница кейса: шапка, паспорт, секции, схема «было / стало», проверки, результат, отзыв
+ */
+
+/* ============ 1. Световая обложка ============ */
+.cv { display: block; width: 100%; height: 100%; overflow: hidden; }
+.cv-bg { fill: #0a0d0b; }
+.cv-dot { fill: rgb(255 255 255 / 7%); }
+.cv-stop { stop-color: rgb(var(--beam)); }
+.cv-halo { opacity: .55; transition: opacity 1.2s ease; }
+.cv-b, .cv-l, .cv-w, .cv-p, .cv-beam, .cv-orbit, .cv-wave { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cv-b { stroke: rgb(var(--beam) / 26%); stroke-width: 1.1; }
+.cv-faint { stroke-opacity: .5; }
+.cv-grid { stroke: rgb(255 255 255 / 6%); }
+.cv-dash { stroke-dasharray: 3 5; }
+.cv-pin { stroke-width: 1.6; }
+.cv-code { stroke-width: 3.2; }
+.cv-w { stroke: rgb(255 255 255 / 50%); stroke-width: 1.2; }
+.cv-f { fill: rgb(var(--beam) / 9%); stroke: rgb(var(--beam) / 42%); stroke-width: 1; }
+/* светящиеся линии рисуются, когда обложка появилась (класс .on) */
+.cv-l { stroke: rgb(var(--beam)); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(var(--beam) / 80%)); }
+.cv-l.cv-code { stroke-width: 3.2; }
+.cv.on .cv-l { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s var(--ease) calc(var(--i, 0) * 90ms + 150ms); }
+/* импульсы по линиям */
+.cv-p { stroke: color-mix(in srgb, rgb(var(--beam)) 55%, #fff); stroke-width: 2.6; stroke-dasharray: 4 96; stroke-dashoffset: 100; opacity: 0; filter: drop-shadow(0 0 4px rgb(var(--beam))); animation: run var(--d, 5s) linear var(--dl, 0s) infinite; transition: opacity 1s ease 1.2s; }
+.cv-p--w { stroke: #fff; filter: drop-shadow(0 0 4px #fff); animation-direction: normal; }
+.cv.on .cv-p { opacity: 1; }
+/* узлы, искры, подписи */
+.cv-n { fill: #0a0d0b; stroke: rgb(var(--beam) / 65%); stroke-width: 1.1; }
+.cv-n--on { fill: #fff; stroke: none; filter: drop-shadow(0 0 3px rgb(var(--beam))) drop-shadow(0 0 9px rgb(var(--beam))); transform-box: fill-box; transform-origin: center; animation: breathe 3.2s ease-in-out var(--dl, 0s) infinite; }
+.cv-s { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px rgb(var(--beam))) drop-shadow(0 0 10px rgb(var(--beam))); transition: opacity .8s ease 1.4s; animation: twinkle 3s ease-in-out var(--dl, 0s) infinite; }
+.cv.on .cv-s { opacity: 1; }
+.cv-t { font: 500 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: rgb(var(--beam) / 55%); }
+.cv-t--on { fill: rgb(var(--beam)); }
+.cv-t--big { font: 400 15px var(--display); letter-spacing: -.02em; text-transform: none; fill: rgb(var(--beam)); }
+.cv-beam { stroke: rgb(var(--beam) / 55%); stroke-width: 1; stroke-dasharray: 2 4; animation: cvDash 1.4s linear infinite; }
+.cv-wave { stroke: rgb(var(--beam) / 50%); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: cvWave 2.8s ease-out var(--dl, 0s) infinite; }
+.cv-orbit { stroke: rgb(var(--beam) / 40%); stroke-width: 1.2; stroke-dasharray: 2 9; animation: cvDash 6s linear infinite; }
+.cv-caret { fill: rgb(var(--beam)); animation: cvBlink 1.1s steps(1) infinite; }
+@keyframes cvDash { to { stroke-dashoffset: -66; } }
+@keyframes cvWave { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes cvBlink { 50% { opacity: 0; } }
+/* блик при наведении на карточку */
+.cv-glint { transform-box: fill-box; transform: translateX(0) skewX(-18deg); mix-blend-mode: screen; pointer-events: none; }
+a:hover .cv-glint, .cv:hover .cv-glint { transform: translateX(200%) skewX(-18deg); transition: transform 1.3s var(--ease-io); }
+a:hover .cv-halo { opacity: .9; }
+
+/* ============ 2. Плашка «пример формата» ============ */
+.note { display: inline-flex; align-items: flex-start; gap: 1.2rem; max-width: 62rem; margin-top: 3.2rem; padding: 1.4rem 2.2rem 1.4rem 1.8rem; border-radius: 1.6rem; background: rgb(180 240 106 / 6%); border: 1px dashed rgb(180 240 106 / 42%); font-size: 1.5rem; line-height: 1.45; color: var(--muted); }
+.note .spark { width: 1.4rem; height: 1.4rem; margin-top: .35rem; color: var(--lime); animation: twinkle 3s ease-in-out infinite; }
+.note b { color: var(--text); font-weight: 500; }
+
+/* ============ 3. Карточка проекта ============ */
+.pcard { padding: 0; display: flex; flex-direction: column; min-width: 0; }
+.pcard[hidden] { display: none !important; }
+.pcard__cover { position: relative; aspect-ratio: 16 / 10; margin: .8rem .8rem 0; border-radius: calc(var(--r) - .8rem); overflow: hidden; background: #0a0d0b; isolation: isolate;
+  transform: perspective(100rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .8s var(--ease); }
+.pcard__cover::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--beam) / 12%); pointer-events: none; }
+.pcard__cover::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(28rem circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 9%), transparent 60%); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.pcard:hover .pcard__cover::after { opacity: 1; }
+.pcard__cover > svg { position: absolute; inset: 0; }
+.pcard__badge { position: absolute; left: 1.2rem; top: 1.2rem; z-index: 3; display: inline-flex; align-items: center; gap: .7rem; height: 2.8rem; padding: 0 1.2rem; border-radius: 10rem; background: rgb(9 11 10 / 62%); border: 1px solid var(--stroke-2); backdrop-filter: blur(.8rem); -webkit-backdrop-filter: blur(.8rem); font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.pcard__badge::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); }
+.pcard__body { flex: 1; display: flex; flex-direction: column; gap: 1.2rem; padding: 2.4rem 2.8rem 2.8rem; }
+.pcard__meta { display: flex; align-items: baseline; justify-content: space-between; gap: 1.6rem; font-size: 1.25rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.pcard h3 { font: 400 2.3rem/1.22 var(--display); letter-spacing: -.03em; transition: color .4s; }
+.pcard:hover h3 { color: #fff; }
+.pcard__body > p:not([class]) { color: var(--muted); font-size: 1.6rem; }
+.pcard__tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .8rem; }
+.pcard__tags li { padding: .5rem 1.1rem; border-radius: 10rem; border: 1px solid var(--stroke-2); font-size: 1.25rem; line-height: 1.3; color: var(--muted); }
+.pcard__tags li:first-child { border-color: rgb(var(--beam) / 40%); color: rgb(var(--beam)); }
+.pcard__foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--stroke); font-size: 1.35rem; color: var(--dim); }
+.pcard__go { display: inline-flex; align-items: center; gap: 1.2rem; color: var(--text); font-weight: 500; }
+.pcard .arrow { width: 4.4rem; height: 4.4rem; }
+
+/* ============ 4. Страница кейса ============ */
+body[data-page="cases"] .ex-hero { padding-bottom: 4rem; }
+.ex-hero .note { margin-top: 3.2rem; }
+.ex-hero .h1 { max-width: 19ch; margin-top: 2.4rem; }
+.ex-hero__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-top: 3.2rem; }
+.ex-hero__row .lead { grid-column: 1 / 8; margin-top: 0; }
+.ex-hero__row .btns { grid-column: 8 / 13; justify-content: flex-end; margin-top: 0; }
+/* большая обложка */
+.ex-cover { position: relative; margin-top: 5.6rem; }
+.ex-cover__box { position: relative; aspect-ratio: 2.4 / 1; border-radius: 3.2rem; overflow: hidden; background: #0a0d0b; isolation: isolate; box-shadow: 0 4rem 12rem rgb(0 0 0 / 55%), 0 0 0 1px rgb(var(--beam) / 14%);
+  transform: perspective(160rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s var(--ease); }
+.ex-cover__box > svg { position: absolute; inset: 0; }
+.ex-cover__box::after { content: ""; position: absolute; inset: 0; background: radial-gradient(50rem circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 7%), transparent 60%); pointer-events: none; }
+.ex-cover__hud { position: absolute; z-index: 2; display: flex; align-items: center; gap: .8rem; padding: .6rem 1.2rem; border-radius: 10rem; background: rgb(9 11 10 / 60%); border: 1px solid var(--stroke); backdrop-filter: blur(.8rem); -webkit-backdrop-filter: blur(.8rem); font-size: 1.2rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ex-cover__hud--tl { left: 2rem; top: 2rem; } .ex-cover__hud--br { right: 2rem; bottom: 2rem; }
+.ex-cover__hud i { width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); }
+/* паспорт проекта */
+.pass { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 4rem; padding-top: 3.2rem; border-top: 1px solid var(--stroke); }
+.pass dt { margin-bottom: 1rem; font: 300 1.3rem var(--display); letter-spacing: .02em; color: rgb(var(--beam)); }
+.pass dd { color: var(--muted); font-size: 1.6rem; line-height: 1.45; }
+.pass dd a { color: var(--text); border-bottom: 1px solid rgb(var(--beam) / 35%); transition: color .3s, border-color .3s; }
+.pass dd a:hover { color: rgb(var(--beam)); border-color: rgb(var(--beam)); }
+
+/* секции кейса */
+.ex-body { padding-top: 4rem; }
+.ex-sec + .ex-sec { margin-top: 12rem; }
+.ex-sec__h { display: flex; align-items: baseline; gap: 2rem; margin-bottom: 4rem; }
+.ex-sec__h small { font: 300 1.4rem var(--display); color: rgb(var(--beam)); letter-spacing: .02em; }
+.ex-sec__h h2 { font: 300 4.4rem/1.1 var(--display); letter-spacing: -.04em; }
+.ex-text { max-width: 76rem; font-size: 2.2rem; line-height: 1.5; color: var(--text); }
+.ex-text + .ex-text { margin-top: 2rem; }
+.ex-text--m { font-size: 1.8rem; color: var(--muted); }
+
+/* задача: три разрыва */
+.ex-pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 4.8rem; }
+.ex-pain { padding: 2.4rem; border-radius: 2rem; border: 1px solid var(--stroke); background: var(--panel); }
+.ex-pain svg { width: 100%; height: 2.4rem; margin-bottom: 2.4rem; overflow: visible; }
+.ex-pain .w { fill: none; stroke: rgb(255 255 255 / 22%); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.ex-pain .x { fill: none; stroke: #ff9a8e; stroke-width: 1.4; stroke-linecap: round; animation: flick 3.2s steps(1) infinite; }
+.ex-pain .p { fill: none; stroke: rgb(255 255 255 / 70%); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 200; animation: stall 3.2s linear infinite; }
+.ex-pain h3 { font-weight: 500; font-size: 1.9rem; line-height: 1.3; }
+.ex-pain p { margin-top: .8rem; color: var(--muted); font-size: 1.6rem; }
+@keyframes stall { 0% { stroke-dashoffset: 6; opacity: 0; } 8% { opacity: 1; } 62% { stroke-dashoffset: -40; opacity: 1; } 75%, 100% { stroke-dashoffset: -40; opacity: 0; } }
+@keyframes flick { 0%, 60% { opacity: .45; } 64% { opacity: 1; } 68% { opacity: .3; } 72% { opacity: 1; } 84%, 100% { opacity: .45; } }
+.ex-goal { position: relative; margin-top: 2.4rem; padding: 3.2rem 3.2rem 3.2rem 4.8rem; border-radius: 2rem; background: linear-gradient(100deg, rgb(var(--beam) / 12%), rgb(var(--beam) / 2%) 70%); border: 1px solid rgb(var(--beam) / 22%); font: 300 2.4rem/1.35 var(--display); letter-spacing: -.03em; }
+.ex-goal::before { content: ""; position: absolute; left: 2.4rem; top: 3.2rem; bottom: 3.2rem; width: 2px; border-radius: 2px; background: rgb(var(--beam)); box-shadow: 0 0 1.2rem rgb(var(--beam)); }
+.ex-goal small { display: block; margin-bottom: 1.2rem; font: 400 1.25rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--beam)); }
+
+/* что сделали: строки-шаги */
+.ex-steps { border-top: 1px solid var(--stroke); counter-reset: st; }
+.ex-steps li { position: relative; display: grid; grid-template-columns: 9.6rem minmax(0, 1fr) auto; gap: 2.4rem; align-items: start; padding: 3.2rem 0; border-bottom: 1px solid var(--stroke); }
+.ex-steps li::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, rgb(var(--beam)), transparent 70%); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease) calc(var(--i, 0) * 120ms + .2s); }
+.ex-steps li.on::before { transform: none; }
+.ex-steps b { font: 200 4.8rem/1 var(--display); letter-spacing: -.05em; background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 10%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ex-steps h3 { font: 400 2.4rem/1.2 var(--display); letter-spacing: -.03em; }
+.ex-steps p { margin-top: .8rem; color: var(--muted); max-width: 56rem; }
+.ex-steps .chip { height: 3.2rem; font-size: 1.3rem; white-space: nowrap; }
+.ex-steps a.chip:hover { color: rgb(var(--beam)); border-color: rgb(var(--beam) / 50%); }
+
+/* схема решения «было / стало» */
+.sc { position: relative; padding: 2.4rem; border-radius: 2.8rem; background: var(--panel); border: 1px solid var(--stroke); }
+.sc__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 2.4rem; padding: .8rem .8rem 2.4rem; }
+.sc__state { font: 300 2.2rem/1.2 var(--display); letter-spacing: -.03em; }
+.sc__state span { display: none; }
+.sc[data-view="before"] .sc__state [data-s="before"], .sc[data-view="after"] .sc__state [data-s="after"] { display: inline; }
+.sc__state em { font-style: normal; color: var(--muted); }
+.sc[data-view="after"] .sc__state em { color: var(--lime); }
+.seg { position: relative; display: inline-flex; padding: .5rem; border-radius: 10rem; background: rgb(255 255 255 / 4%); border: 1px solid var(--stroke); }
+.seg button { position: relative; z-index: 1; height: 4.4rem; padding: 0 2.4rem; border: 0; border-radius: 10rem; background: none; font-size: 1.5rem; font-weight: 500; color: var(--muted); transition: color .4s; }
+.seg button[aria-pressed="true"] { color: var(--bg); }
+.seg::before { content: ""; position: absolute; z-index: 0; top: .5rem; left: 0; height: 4.4rem; width: var(--sw, 0); border-radius: 10rem; background: #fff; transform: translateX(var(--sx, 0)); transition: transform .6s var(--ease), width .6s var(--ease), background .6s, box-shadow .6s; }
+.sc[data-view="after"] .seg::before { background: var(--lime); box-shadow: 0 0 2.4rem var(--glow); }
+.sc__stage { position: relative; border-radius: 2rem; background: rgb(0 0 0 / 28%); border: 1px solid var(--stroke); overflow: hidden; }
+.sc-svg { width: 100%; height: auto; }
+/* слои: «было» гаснет, «стало» рисуется */
+.sc-before, .sc-after { transition: opacity .8s ease; }
+.sc[data-view="after"] .sc-before { opacity: 0; transition-duration: .5s; }
+.sc[data-view="before"] .sc-after { opacity: 0; }
+.sc-node rect { fill: #0f1311; stroke: var(--stroke-2); stroke-width: 1.2; }
+.sc-node--man rect { stroke-dasharray: 5 5; stroke: rgb(255 255 255 / 22%); }
+.sc-dot { fill: var(--dim); }
+.sc-after .sc-node rect { stroke: rgb(180 240 106 / 45%); }
+.sc-after .sc-dot { fill: var(--lime); filter: drop-shadow(0 0 4px var(--lime)); }
+.sc-t { font: 400 17px var(--display); letter-spacing: -.02em; fill: var(--text); }
+.sc-s { font: 400 12.5px var(--sans); fill: var(--muted); }
+.sc-node--man .sc-t { fill: #c7ccc8; }
+.sc-l { font: 500 11.5px var(--sans); letter-spacing: .02em; fill: var(--muted); }
+.sc-l--g { fill: var(--lime); }
+.sc-l--w { fill: #cfd4d0; }
+.sc-after .sc-node { transform-box: fill-box; transform-origin: center; transition: opacity .7s ease, transform .9s var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.sc[data-view="before"] .sc-after .sc-node { opacity: 0; transform: scale(.92); transition-delay: 0s; }
+.sc-man, .sc-paper, .sc-wire, .sc-lit, .sc-p, .sc-stall, .sc-slow, .sc-x path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-man { stroke: rgb(255 255 255 / 30%); stroke-width: 1.4; stroke-dasharray: 5 6; }
+.sc-paper { stroke: rgb(255 255 255 / 22%); stroke-width: 1.2; stroke-dasharray: 2 6; }
+.sc-slow { stroke: rgb(255 255 255 / 60%); stroke-width: 2.4; stroke-dasharray: 3 97; animation: run 7s linear var(--dl, 0s) infinite; }
+.sc-stall { stroke: #fff; stroke-width: 2.6; stroke-dasharray: 8 300; stroke-dashoffset: 8; filter: drop-shadow(0 0 4px #fff); animation: scStall 3.4s linear var(--dl, 0s) infinite; }
+.sc-x path { stroke: #ff9a8e; stroke-width: 2; filter: drop-shadow(0 0 4px rgb(255 122 107 / 80%)); }
+.sc-x { transform-box: fill-box; transform-origin: center; animation: scZap 3.4s linear var(--dl, 0s) infinite; }
+@keyframes scStall { 0% { stroke-dashoffset: 8; opacity: 0; } 6% { opacity: 1; } 62% { stroke-dashoffset: -92; opacity: 1; } 70%, 100% { stroke-dashoffset: -92; opacity: 0; } }
+@keyframes scZap { 0%, 58% { opacity: .55; transform: scale(1); } 63% { opacity: 1; transform: scale(1.5); } 70% { opacity: .35; transform: scale(1); } 74% { opacity: 1; } 82%, 100% { opacity: .55; } }
+.sc-wire { stroke: rgb(180 240 106 / 18%); stroke-width: 1.2; }
+.sc-wire.sc-cmd { stroke: rgb(255 255 255 / 14%); }
+.sc-lit { stroke: var(--lime); stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px var(--lime)); }
+.sc-lit.sc-cmd { stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgb(255 255 255 / 70%)); }
+.sc[data-view="after"] .sc-lit { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease) calc(var(--i) * 220ms + 150ms); }
+.sc-p { stroke: #eaffcf; stroke-width: 3; stroke-dasharray: 1.6 23.4; filter: drop-shadow(0 0 5px var(--lime)); opacity: 0; animation: run var(--d, 8s) linear infinite; transition: opacity .6s; }
+.sc-p.sc-cmd { stroke: #fff; filter: drop-shadow(0 0 5px #fff); }
+.sc[data-view="after"] .sc-p { opacity: 1; transition-delay: 1.2s; }
+.sc__legend { display: flex; flex-wrap: wrap; gap: 1.2rem 3.2rem; padding: 2.4rem .8rem .4rem; font-size: 1.4rem; color: var(--muted); }
+.sc__legend span { display: inline-flex; align-items: center; gap: 1rem; }
+.sc__legend i { width: 3.2rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
+.sc__legend .lg-w i { background: #fff; box-shadow: 0 0 .6rem #fff; }
+.sc__legend .lg-m i { height: 0; border-top: 2px dashed rgb(255 255 255 / 35%); background: none; box-shadow: none; }
+.sc__legend .lg-x i { width: 1.2rem; height: 1.2rem; background: none; box-shadow: none; position: relative; }
+.sc__legend .lg-x i::before, .sc__legend .lg-x i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.4rem; height: 2px; margin: -1px 0 0 -.7rem; background: #ff9a8e; transform: rotate(45deg); }
+.sc__legend .lg-x i::after { transform: rotate(-45deg); }
+.sc-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
+.sc-notes[hidden] { display: none; }
+.sc-notes li { padding: 2rem 2.4rem; border-radius: 1.6rem; background: var(--panel); border: 1px solid var(--stroke); font-size: 1.6rem; color: var(--muted); animation: panelIn .7s var(--ease) both; }
+.sc-notes li:nth-child(2) { animation-delay: .08s; } .sc-notes li:nth-child(3) { animation-delay: .16s; }
+.sc-notes b { display: block; margin-bottom: .4rem; font-weight: 500; color: var(--text); }
+.sc-notes[data-note="after"] b { color: var(--lime); }
+
+/* как проверили: чек-лист со световыми галочками */
+.ex-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 4.8rem; }
+.ex-checks li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 2rem; }
+.ex-checks svg { width: 5.6rem; height: 5.6rem; overflow: visible; }
+.ex-checks .ring { fill: none; stroke: rgb(var(--beam) / 30%); stroke-width: 1.2; }
+.ex-checks .tick { fill: none; stroke: rgb(var(--beam)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgb(var(--beam))); }
+.ex-checks .arc { fill: none; stroke: rgb(var(--beam)); stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 4px rgb(var(--beam))); }
+.ex-checks li .draw { transition-delay: calc(var(--i, 0) * 160ms + .2s); }
+.ex-checks li .tick.draw { transition-delay: calc(var(--i, 0) * 160ms + 1.1s); }
+.ex-checks small { display: block; margin-bottom: .6rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--beam)); }
+.ex-checks h3 { font: 400 2.2rem/1.25 var(--display); letter-spacing: -.03em; }
+.ex-checks p { margin-top: .8rem; color: var(--muted); }
+
+/* результат */
+.ex-res .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ex-res .num b { font-size: 10.4rem; }
+.ex-res .num p { max-width: 24rem; }
+.ex-res__list { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 5.6rem; }
+.ex-res__list li { display: inline-flex; align-items: center; gap: 1rem; padding: 1.2rem 2rem 1.2rem 1.6rem; border-radius: 10rem; background: rgb(var(--beam) / 7%); border: 1px solid rgb(var(--beam) / 22%); font-size: 1.55rem; }
+.ex-res__list .ico { width: 1.8rem; height: 1.8rem; color: rgb(var(--beam)); }
+
+/* отзыв */
+.ex-quote { position: relative; padding: 5.6rem 5.6rem 4.8rem; border-radius: 2.8rem; background: var(--panel); border: 1px solid var(--stroke); overflow: hidden; isolation: isolate; }
+.ex-quote::before { content: ""; position: absolute; z-index: -1; left: -10rem; top: -16rem; width: 60rem; height: 40rem; background: radial-gradient(closest-side, rgb(var(--beam) / 12%), transparent); }
+.ex-quote__mark { width: 7.2rem; height: 5.6rem; margin-bottom: 3.2rem; overflow: visible; }
+.ex-quote__mark path { fill: none; stroke: rgb(var(--beam)); stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 5px rgb(var(--beam))); }
+.ex-quote blockquote p { font: 300 3rem/1.3 var(--display); letter-spacing: -.035em; max-width: 30ch; }
+.ex-quote figcaption { display: flex; align-items: center; gap: 1.6rem; margin-top: 4rem; color: var(--muted); font-size: 1.5rem; }
+.ex-quote figcaption i { width: 4.8rem; height: 4.8rem; border-radius: 50%; border: 1px dashed rgb(var(--beam) / 50%); background: rgb(var(--beam) / 6%); flex: none; }
+.ex-quote figcaption b { display: block; color: var(--text); font-weight: 500; }
+
+/* ============ Адаптив ============ */
+@media (max-width: 1023px) {
+  .ex-hero__row { grid-template-columns: 1fr; row-gap: 3.2rem; } .ex-hero__row .lead, .ex-hero__row .btns { grid-column: 1 / -1; justify-content: flex-start; }
+  .ex-cover__box { aspect-ratio: 16 / 9; border-radius: 2.4rem; }
+  .pass { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3.2rem; }
+  .ex-sec + .ex-sec { margin-top: 9.6rem; }
+  .ex-sec__h h2 { font-size: 3.8rem; }
+  .ex-pains { grid-template-columns: 1fr; }
+  .sc-notes { grid-template-columns: 1fr; }
+  .ex-checks { gap: 3.2rem; }
+}
+@media (max-width: 640px) {
+  .note { font-size: 1.4rem; padding: 1.4rem 1.6rem; }
+  .pcard__body { padding: 2rem 2rem 2.4rem; }
+  .pcard h3 { font-size: 2.1rem; }
+  .ex-cover { margin-top: 4rem; }
+  .ex-cover__box { aspect-ratio: 4 / 3.4; border-radius: 2rem; }
+  .ex-cover__hud { font-size: 1rem; } .ex-cover__hud--tl { left: 1.2rem; top: 1.2rem; } .ex-cover__hud--br { right: 1.2rem; bottom: 1.2rem; }
+  .pass { grid-template-columns: 1fr; row-gap: 2.4rem; }
+  .ex-sec__h { flex-direction: column; gap: .8rem; margin-bottom: 2.8rem; } .ex-sec__h h2 { font-size: 3rem; }
+  .ex-text { font-size: 1.9rem; }
+  .ex-goal { padding: 2.4rem 2.4rem 2.4rem 4rem; font-size: 2rem; } .ex-goal::before { left: 2rem; top: 2.4rem; bottom: 2.4rem; }
+  .ex-steps li { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1.6rem; padding: 2.4rem 0; }
+  .ex-steps b { font-size: 3.6rem; } .ex-steps h3 { font-size: 2rem; }
+  .ex-steps .chip { grid-column: 2; justify-self: start; }
+  .sc { padding: 1.2rem; border-radius: 2rem; } .sc__bar { padding: .8rem .4rem 1.6rem; } .sc__state { font-size: 1.9rem; }
+  .seg { width: 100%; } .seg button { flex: 1; padding: 0 1.2rem; }
+  .sc__legend { gap: 1rem 2rem; font-size: 1.3rem; padding: 1.6rem .4rem .4rem; }
+  .ex-checks { grid-template-columns: 1fr; } .ex-checks li { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1.6rem; } .ex-checks svg { width: 4.4rem; height: 4.4rem; }
+  .ex-checks h3 { font-size: 1.9rem; }
+  .ex-res .nums { grid-template-columns: 1fr; row-gap: 4rem; } .ex-res .num { padding-left: 0; border: 0; border-image: none; } .ex-res .num b { font-size: 7.2rem; }
+  .ex-quote { padding: 3.2rem 2.4rem; } .ex-quote blockquote p { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-l, .sc-lit { stroke-dashoffset: 0; }
+  .cv-p, .sc-slow, .sc-stall, .ex-pain .p { display: none; }
+  .cv-s { opacity: 1; }
+  .sc[data-view="after"] .sc-p { opacity: 0; }
+  .ex-steps li::before { transform: none; }
+}

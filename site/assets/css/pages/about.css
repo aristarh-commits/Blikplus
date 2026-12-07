@@ -115,10 +115,11 @@
 .rb-pluswrap { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-120deg); transition: opacity .5s ease, transform 1s var(--ease); }
 .rb-plus { fill: #fff; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--lime)); }
 .rb__stage[data-phase="3"] .rb-pluswrap { opacity: 1; transform: none; transition-delay: .35s; }
-.rb__stage[data-phase="3"] .rb-plus { animation: twinkle 3.2s ease-in-out 1.6s infinite; }
+.rb__stage[data-phase="3"] .rb-plus { animation: abTw 3.2s ease-in-out 1.6s infinite; }
+@keyframes abTw { 50% { transform: scale(.82) rotate(45deg); } }
 .rb__stage[data-phase="3"] .rb-flash { animation: abFlash 1.8s ease .3s forwards; }
 .rb__stage[data-phase="3"] .rb-ring { animation: abRing 1.6s var(--ease) .4s forwards; }
-@keyframes abFlash { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: .4; transform: scale(.85); } }
+@keyframes abFlash { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: .6; transform: scale(.85); } }
 @keyframes abRing { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(4); } }
 
 /* подписи‑выноски */
@@ -135,13 +136,13 @@
 .co b { font: 400 1.7rem/1.25 var(--display); letter-spacing: -.025em; }
 .co small { font-size: 1.3rem; color: var(--muted); }
 /* поводок к ленте и бегущий по нему пакет */
-.co::before { content: ""; position: absolute; top: 50%; width: 6.4rem; height: 1px; background: linear-gradient(90deg, transparent, var(--lime) 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(180 240 106 / 30%);
+.co::before { content: ""; position: absolute; top: 50%; width: 10rem; height: 1px; background: linear-gradient(90deg, transparent, var(--lime) 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(180 240 106 / 30%);
   transform: scaleX(0); transition: transform .9s var(--ease) .2s; animation: abPacket 1.8s linear infinite; }
 .co::after { content: ""; position: absolute; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 1rem var(--lime); opacity: 0; transition: opacity .5s ease .5s; }
 .rb__list--g .co::before { left: 100%; transform-origin: 0 50%; }
-.rb__list--g .co::after { left: calc(100% + 6rem); }
+.rb__list--g .co::after { left: calc(100% + 9.6rem); }
 .rb__list--d .co::before { right: 100%; transform-origin: 100% 50%; background: linear-gradient(90deg, transparent, #fff 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(255 255 255 / 22%); animation-direction: reverse; }
-.rb__list--d .co::after { right: calc(100% + 6rem); background: #fff; box-shadow: 0 0 1rem #fff; }
+.rb__list--d .co::after { right: calc(100% + 9.6rem); background: #fff; box-shadow: 0 0 1rem #fff; }
 @keyframes abPacket { from { background-position: -100% 0, 0 0; } to { background-position: 200% 0, 0 0; } }
 .co.on { opacity: 1; transform: none; }
 .co.on::before { transform: scaleX(1); } .co.on::after { opacity: 1; }
@@ -257,6 +258,7 @@
   .rb__list--g, .rb__list--d { justify-items: stretch; text-align: left; transform: none; }
   .co { width: 100%; padding: 1rem 1.4rem; transform: translateY(1.2rem); }
   .rb__list--d .co { transform: translateY(1.2rem); }
+  .rb__list .co.on { transform: none; }
   .co::before, .co::after { display: none; }
   .co b { font-size: 1.5rem; }
   .rb__lh { margin-bottom: .4rem; font-size: 1.1rem; }
@@ -284,6 +286,8 @@
   .next__st b { font-size: 3rem; }
 }
 @media (max-width: 640px) {
+  .ab-hero .btns .btn { flex: 1 1 100%; }
+  .ab-anchors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
   .stamp__in { padding: 2.4rem 2rem; }
   .stamp__name { font-size: 3.6rem; }
   .stamp__head span:last-child { display: none; }
@@ -336,7 +340,7 @@
   .rib__line { stroke-dashoffset: 0; }
   .co, .rb__stage[data-phase="3"] .co.on { opacity: 1; transform: none; }
   .co::before { transform: scaleX(1); } .co::after { opacity: 1; }
-  .rb-pluswrap { opacity: 1; transform: none; } .rb-flash { opacity: .4; }
+  .rb-pluswrap { opacity: 1; transform: none; } .rb-flash { opacity: .6; }
   .stamp__corner, .cell { opacity: 1; transform: none; }
   .stamp__scan { display: none; }
   .vow__p { opacity: 1; transform: none; } .vow__t { background-position: 0 0; } .vow::after { transform: scaleX(1); }

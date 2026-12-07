@@ -168,10 +168,10 @@
 .ct-map__note { position: absolute; right: 2.4rem; bottom: 2rem; z-index: 2; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 
 .ct-info { grid-column: 9 / 13; display: flex; flex-direction: column; border-top: 1px solid var(--stroke); }
-.ct-info__row { flex: 1; display: grid; grid-template-columns: 2.4rem 1fr; gap: .6rem 1.6rem; align-content: center; padding: 2.4rem 0; border-bottom: 1px solid var(--stroke); }
-.ct-info__row .ico { grid-row: 1 / 3; width: 2.2rem; height: 2.2rem; color: var(--lime); margin-top: .1rem; }
-.ct-info dt { font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
-.ct-info dd { margin: 0; font: 300 2rem/1.35 var(--display); letter-spacing: -.03em; }
+.ct-info__row { flex: 1; display: grid; gap: .6rem; align-content: center; padding: 2.4rem 0; border-bottom: 1px solid var(--stroke); }
+.ct-info dt { display: flex; align-items: center; gap: 1.6rem; font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.ct-info dt .ico { width: 2.2rem; height: 2.2rem; color: var(--lime); }
+.ct-info dd { margin: 0; padding-left: 3.8rem; font: 300 2rem/1.35 var(--display); letter-spacing: -.03em; }
 .ct-info dd a { transition: color .3s; } .ct-info dd a:hover { color: var(--lime); }
 
 /* ---------- Реквизиты ---------- */
@@ -210,7 +210,7 @@
 @media (max-width: 640px) {
   .ct-hero { padding-bottom: 5.6rem; }
   .ct-hero .phero__art { margin-top: 4rem; }
-  .ct-hero .btns { flex-direction: column; } .ct-hero .btns .btn { width: 100%; }
+  .ct-hero .btns { flex-direction: column; } .ct-hero .btns .btn { flex: none; width: 100%; }
   .ct-console { padding: 2.4rem 2rem; border-radius: 2.4rem; }
   .ct-console__top { flex-wrap: wrap; }
   .ct-copy { font-size: 2.4rem; gap: 1rem; } .ct-copy .ico { width: 1.8rem; height: 1.8rem; }
