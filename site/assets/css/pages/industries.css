@@ -1,7 +1,5 @@
 /* Отрасли: шапка с мини-матрицей, светящаяся матрица «отрасль × направление», типовые задачи, «нет в списке» */
 
-.nw { white-space: nowrap; }
-
 /* ---------- Шапка ---------- */
 .ihero::before { background: radial-gradient(closest-side, rgb(var(--c3) / 12%), transparent 70%); }
 .inote { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 2.8rem; font-size: 1.4rem; color: var(--muted); }

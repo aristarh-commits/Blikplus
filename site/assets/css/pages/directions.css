@@ -6,7 +6,6 @@
 .dhero__head { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
 .dhero__head > :first-child { grid-column: 1 / 8; }
 .dhero__side { grid-column: 8 / 13; padding-bottom: .8rem; }
-.nw { white-space: nowrap; }
 .phero .dhero__side .lead { margin-top: 0; font-size: 1.8rem; }
 .phero .dhero__side .btns { margin-top: 3.2rem; }
 

@@ -79,7 +79,7 @@ a:hover .cv-halo { opacity: .9; }
 .pcard .arrow { width: 4.4rem; height: 4.4rem; }
 
 /* ============ 4. Страница кейса ============ */
-body[data-page="cases"] .ex-hero { padding-bottom: 4rem; }
+.ex-hero { padding-bottom: 4rem; }
 .ex-hero .note { margin-top: 3.2rem; }
 .ex-hero .h1 { max-width: 19ch; margin-top: 2.4rem; }
 .ex-hero__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-top: 3.2rem; }

@@ -193,7 +193,7 @@
       const m = I(3, 5), hx = W * R(.5, .56), hy = H * R(.45, .55), dw = 30, dh = 38, docs = [];
       c.halo = [hx, hy, W * .42, H * .5];
       for (let j = 0; j < m; j++) {
-        const dx = W * .07 + R(0, W * .06), dy = H * (.12 + .66 * j / (m - 1)) + R(-6, 6);
+        const dx = W * .07 + R(0, W * .06), dy = H * (.2 + .6 * j / (m - 1)) + R(-6, 6);
         docs.push([dx, dy]);
         const f = `M${n(dx)} ${n(dy)}H${n(dx + dw - 9)}L${n(dx + dw)} ${n(dy + 9)}V${n(dy + dh)}H${n(dx)}Z`;
         c.raw(`<path class="cv-f" d="${f}"/>`); c.base(`M${n(dx + dw - 9)} ${n(dy)}V${n(dy + 9)}H${n(dx + dw)}`);
@@ -232,7 +232,7 @@
         lastEnd = [x + len, y];
       }
       c.raw(`<rect class="cv-caret" x="${n(lastEnd[0] + 6)}" y="${n(lastEnd[1] - 6)}" width="2" height="12"/>`);
-      const mx = W * R(.76, .8), mw = W * .16, names = ['API', 'база', 'приложение'];
+      const mx = W * R(.76, .79), mw = W * .18, names = ['API', 'база', 'телефон'];
       names.forEach((t, k) => {
         const my = H * (.22 + .28 * k), y0 = fy + fh * (.28 + .22 * k), xm = fx + fw + (mx - mw / 2 - fx - fw) * R(.35, .65);
         const p = P([[fx + fw, y0], [xm, y0], [xm, my], [mx - mw / 2, my]]);
