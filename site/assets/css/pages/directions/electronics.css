@@ -1,0 +1,172 @@
+/* Электроника и встроенное ПО: трассировка платы на первом экране и сцена «плата по слоям» */
+
+/* ---------- первый экран: плата, дорожки рисуются светом ---------- */
+.eboard { fill: none; }
+.eb-board { fill: rgb(255 255 255 / 2.5%); stroke: rgb(255 255 255 / 24%); stroke-width: 1.2; }
+.eb-silk { stroke: rgb(255 255 255 / 8%); stroke-dasharray: 3 5; }
+.eb-holes circle { fill: var(--bg); stroke: rgb(255 255 255 / 32%); stroke-width: 1.2; }
+.eb-tr { stroke: rgb(180 240 106 / 40%); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.eb-tr--pwr { stroke: rgb(180 240 106 / 22%); stroke-width: 7; }
+.eboard .draw { transition-duration: 1.8s; transition-delay: calc(.5s + var(--i, 0) * 140ms); }
+.eboard .eb-board.draw { transition-delay: 0s; transition-duration: 2.2s; }
+.eb-vias circle { fill: var(--bg); stroke: var(--lime); stroke-width: 1.4; }
+.eb-part rect, .eb-part circle, .eb-part path { fill: rgb(255 255 255 / 2.5%); stroke: rgb(255 255 255 / 36%); stroke-width: 1.2; }
+.eb-part .eb-pad { fill: rgb(180 240 106 / 16%); stroke: rgb(180 240 106 / 55%); }
+.eb-part .eb-sens { fill: var(--lime); stroke: none; filter: drop-shadow(0 0 5px var(--lime)); animation: breathe 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.eb-tp circle { fill: var(--bg); stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgb(255 255 255 / 60%)); }
+.eb-pins { stroke: rgb(255 255 255 / 42%); stroke-width: 3.2; }
+.eb-chip { fill: #0c0f0e; stroke: rgb(255 255 255 / 52%); stroke-width: 1.4; }
+.eb-glow { transform-box: fill-box; transform-origin: center; animation: ebFlick 5s ease-in-out infinite; }
+@keyframes ebFlick { 0%, 100% { opacity: .75; transform: scale(1); } 18% { opacity: 1; } 22% { opacity: .55; } 26% { opacity: .95; } 60% { opacity: .7; transform: scale(1.06); } }
+.eb-die { fill: rgb(180 240 106 / 4%); stroke: rgb(180 240 106 / 55%); stroke-width: 1; }
+.eb-dgrid { stroke: rgb(180 240 106 / 16%); }
+.eb-cells rect { fill: var(--lime); opacity: .12; animation: ebCell 3.4s steps(1) infinite; animation-delay: var(--d, 0s); }
+@keyframes ebCell { 0%, 100% { opacity: .12; } 30% { opacity: .9; } 45% { opacity: .3; } 62% { opacity: .75; } }
+.eb-mcu { font: 300 15px var(--display); fill: var(--text); letter-spacing: .06em; }
+.eb-pin1 { fill: var(--lime); }
+.eb-led { transform-box: fill-box; transform-origin: center; animation: ebLed 2.6s ease-in-out infinite; }
+@keyframes ebLed { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.05); } }
+.eb-p { stroke-width: 3; animation-duration: 3.4s; animation-delay: var(--d, 0s); }
+.eb-p--long { stroke-dasharray: 1.6 98.4; animation-duration: 5.2s; }
+.eb-spot { opacity: 0; transition: opacity .6s; }
+[data-eboard].is-lit .eb-spot { opacity: 1; }
+.eb-glint { transform-box: fill-box; transform-origin: center; transform: translateX(0) skewX(-18deg); animation: ebGlint 9s var(--ease-io) 4s infinite; }
+@keyframes ebGlint { 0% { transform: translateX(0) skewX(-18deg); } 26%, 100% { transform: translateX(800px) skewX(-18deg); } }
+/* появление: сначала контур и дорожки, затем компоненты и импульсы */
+.eboard > :not(.draw):not(defs) { opacity: 0; transition: opacity 1.2s var(--ease) 1.4s; }
+.eboard > :is(.eb-part, .eb-holes, .eb-vias, .eb-tp, .eb-pins, text) { transition-delay: 1.1s; }
+.eboard > :is(.pulse, .eb-led, .eb-cells, .eb-glow) { transition-delay: 2.4s; }
+.on > .eboard > :not(defs) { opacity: 1; }
+
+/* ---------- сцена «плата по слоям» ---------- */
+.pcb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+.pcb__scene { grid-column: 1 / 9; position: relative; aspect-ratio: 680 / 660; transition: opacity 1s var(--ease); }
+.pcb__scene:not(.on) { opacity: 0; }
+.pcb__scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+
+/* слой: в собранном виде — стопка, при появлении сцены раскладывается */
+.ly { transition: transform 1.6s var(--ease); transition-delay: calc(.7s + var(--i) * .09s); }
+.pcb__scene:not(.on) .ly, .pcb.is-packed .ly { transform: translateY(var(--pk)); }
+.pcb.is-packed .ly { transition-delay: calc((4 - var(--i)) * .05s); }
+.ly__top { fill: rgb(15 19 17 / 90%); stroke: rgb(255 255 255 / 18%); stroke-width: 1; cursor: pointer; transition: fill .6s, stroke .6s, filter .6s; }
+.ly__side { fill: rgb(32 39 35 / 96%); stroke: rgb(255 255 255 / 10%); stroke-width: 1; transition: fill .6s; }
+.ly.is-hover .ly__top { stroke: rgb(var(--beam) / 50%); }
+.ly__ink { stroke: rgb(255 255 255 / 26%); stroke-width: 1; pointer-events: none; transition: stroke .6s, opacity .6s; }
+.ly__ink .ly__grid { stroke: rgb(255 255 255 / 5%); }
+.ly__ink .ink-d { stroke: rgb(255 255 255 / 14%); transition: stroke .6s; }
+.ly__ink .ink-s { transition: stroke .6s; }
+.ly__ink .ink-dot { fill: rgb(255 255 255 / 45%); stroke: none; }
+.ly__ink .tr { stroke: rgb(180 240 106 / 32%); stroke-width: 1.6; stroke-linejoin: round; transition: stroke .6s; }
+.ly__ink .via { fill: var(--bg); stroke: rgb(180 240 106 / 55%); }
+.ly__ink .pour { fill: rgb(180 240 106 / 7%); stroke: rgb(180 240 106 / 26%); }
+.ly__ink .code { stroke-width: 2.2; stroke-linecap: round; }
+.ly__ink .state { fill: rgb(180 240 106 / 40%); stroke: none; transition: fill .6s; }
+.ly__ink .led { fill: rgb(180 240 106 / 50%); stroke: none; }
+.tr-p { stroke-width: 2.6; animation-duration: 3.2s; }
+.ly__scan { stroke: rgb(var(--beam)); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px rgb(var(--beam))); }
+.ly.is-on .ly__scan { animation: lyScan 3s var(--ease-io) infinite; }
+@keyframes lyScan { 0% { opacity: 0; transform: translateX(0); } 12%, 82% { opacity: .9; } 100% { opacity: 0; transform: translateX(98px); } }
+/* объёмные компоненты */
+.bx__t { fill: rgb(40 48 43); stroke: rgb(255 255 255 / 30%); stroke-width: 1; transition: stroke .6s, fill .6s; }
+.bx__l { fill: rgb(25 30 27); stroke: rgb(255 255 255 / 12%); stroke-width: 1; }
+.bx__r { fill: rgb(18 22 20); stroke: rgb(255 255 255 / 12%); stroke-width: 1; }
+.bx--chip .bx__t { fill: rgb(22 27 24); stroke: rgb(255 255 255 / 46%); }
+.bx--sens .bx__t { fill: rgb(180 240 106 / 16%); }
+.chip-glow { fill: var(--lime); opacity: 0; filter: blur(8px); transition: opacity .8s; }
+/* активный слой */
+.pcb__scene.on .ly:not(.is-on) .ly__ink { opacity: .5; }
+.ly.is-on .ly__top { fill: rgb(22 30 19 / 94%); stroke: rgb(var(--beam) / 85%); filter: drop-shadow(0 0 14px rgb(var(--beam) / 26%)); }
+.ly.is-on .ly__side { fill: rgb(56 74 40 / 96%); }
+.ly.is-on .ly__ink { stroke: rgb(255 255 255 / 62%); }
+.ly.is-on .ink-s { stroke: rgb(var(--beam)); }
+.ly.is-on .ink-d { stroke: rgb(var(--beam) / 45%); }
+.ly.is-on .tr { stroke: rgb(var(--beam) / 85%); }
+.ly.is-on .state { fill: var(--lime); }
+.ly.is-on .bx__t { stroke: rgb(var(--beam) / 80%); }
+.ly.is-on .chip-glow { opacity: .45; }
+/* переходные отверстия, номера слоёв */
+.ly__ports ellipse { fill: var(--bg); stroke: var(--lime); stroke-width: 1.2; transition: fill .5s, filter .5s, opacity .5s; }
+.ly__ports ellipse.w { stroke: #fff; }
+.ly.is-on .ly__ports ellipse { fill: var(--lime); filter: drop-shadow(0 0 6px var(--lime)); }
+.ly.is-on .ly__ports ellipse.w { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
+.ly__lead { stroke: rgb(255 255 255 / 22%); stroke-dasharray: 2 3; transition: stroke .5s, opacity .5s; }
+.ly__n { font: 300 13px var(--display); fill: var(--dim); letter-spacing: .04em; transition: fill .5s, opacity .5s; }
+.ly.is-on .ly__lead { stroke: rgb(var(--beam)); stroke-dasharray: none; }
+.ly.is-on .ly__n { fill: rgb(var(--beam)); }
+/* стояки: данные наверх, команды вниз; направляющие разнесённого вида */
+.pcb__guide { stroke: rgb(255 255 255 / 10%); stroke-dasharray: 3 6; }
+.pcb__riser { stroke: rgb(180 240 106 / 28%); stroke-width: 1.4; }
+.pcb__riser--w { stroke: rgb(255 255 255 / 22%); }
+.pcb__p { stroke: var(--lime); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2.5 22.5; animation: run 4.4s linear infinite; filter: drop-shadow(0 0 6px var(--lime)); }
+.pcb__p--w { stroke: #fff; filter: drop-shadow(0 0 6px #fff); animation-duration: 5s; }
+.pcb__ends .spark-p { fill: var(--lime); filter: drop-shadow(0 0 6px var(--lime)); animation: twinkle 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pcb__ends circle { fill: #fff; filter: drop-shadow(0 0 5px #fff); }
+.pcb__scene > svg > :is(.pcb__guide, .pcb__riser, .pcb__p, .pcb__ends) { transition: opacity 1s var(--ease) 1.6s; }
+.pcb__scene:not(.on) > svg > :is(.pcb__guide, .pcb__riser, .pcb__p, .pcb__ends),
+.pcb.is-packed .pcb__scene > svg > :is(.pcb__guide, .pcb__riser, .pcb__p, .pcb__ends) { opacity: 0; transition-delay: 0s; transition-duration: .4s; }
+/* собранная плата: видны торцы слоёв и крышка */
+.pcb.is-packed .ly:not(.ly--4) :is(.ly__ink, .ly__ports, .chip-glow), .pcb.is-packed :is(.ly__n, .ly__lead) { opacity: 0; }
+
+/* панель слоёв справа — как палитра слоёв в САПР */
+.pcb__side { grid-column: 9 / 13; }
+.pcb__cap { display: flex; justify-content: space-between; gap: 1.6rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--stroke); font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.pcb__list { display: grid; }
+.pcb__row { position: relative; display: grid; grid-template-columns: 2.6rem 3rem minmax(0, 1fr); align-items: center; gap: 1.4rem; width: 100%; padding: 1.8rem 1.6rem; border: 0; border-bottom: 1px solid var(--stroke); background: none; text-align: left; color: var(--muted); transition: color .4s, background .4s; }
+.pcb__row::before { content: ""; position: absolute; left: 0; top: 1.4rem; bottom: 1.4rem; width: 2px; border-radius: 2px; background: rgb(var(--beam)); box-shadow: 0 0 1rem rgb(var(--beam)); transform: scaleY(0); transition: transform .5s var(--ease); }
+.pcb__row b { font: 300 1.3rem var(--display); color: var(--dim); letter-spacing: .04em; transition: color .4s; }
+.pcb__row span { display: grid; gap: .4rem; font: 400 1.8rem/1.2 var(--display); letter-spacing: -.02em; }
+.pcb__row small { font: 400 1.3rem/1.3 var(--sans); letter-spacing: 0; color: var(--dim); }
+.pcb__sw { width: 2.6rem; height: 1.4rem; fill: none; stroke: var(--dim); stroke-width: 1.2; overflow: visible; transition: fill .4s, stroke .4s, filter .4s; }
+.pcb__row:hover { color: var(--text); }
+.pcb__row:hover .pcb__sw { stroke: var(--muted); }
+.pcb__row[aria-selected="true"] { color: var(--text); background: linear-gradient(90deg, rgb(var(--beam) / 8%), transparent 80%); }
+.pcb__row[aria-selected="true"]::before { transform: none; }
+.pcb__row[aria-selected="true"] b { color: rgb(var(--beam)); }
+.pcb__row[aria-selected="true"] .pcb__sw { fill: rgb(var(--beam) / 30%); stroke: rgb(var(--beam)); filter: drop-shadow(0 0 .6rem rgb(var(--beam))); }
+.pcb__pack { margin-top: 2.4rem; }
+.pcb__pack .ico path { transition: transform .6s var(--ease); }
+.pcb__pack[aria-pressed="true"] .pk-a { transform: translateY(2px); }
+.pcb__pack[aria-pressed="true"] .pk-b { transform: translateY(-2px); }
+
+/* описание слоя */
+.pcb__panel { margin-top: 4.8rem; padding: 4rem; }
+.pcb__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-bottom: 3.6rem; }
+.pcb__bar i { height: 2px; border-radius: 2px; background: var(--stroke-2); transition: background .5s, box-shadow .5s; }
+.pcb__bar i.is-on { background: rgb(var(--beam)); box-shadow: 0 0 .8rem rgb(var(--beam)); }
+.pcb__panel [role="tabpanel"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; align-items: start; }
+.pcb__k { display: flex; align-items: center; gap: 1.2rem; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pcb__k span { font: 300 1.3rem var(--display); letter-spacing: .04em; color: rgb(var(--beam)); }
+.pcb__head h3 { margin-top: 1.6rem; font: 300 4rem/1.1 var(--display); letter-spacing: -.04em; hyphens: manual; }
+.pcb__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; }
+.pcb__cols > div { padding-top: 1.6rem; border-top: 1px solid var(--stroke-2); }
+.pcb__cols dt { display: flex; align-items: center; gap: 1rem; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pcb__cols dt::before { content: ""; width: 2.4rem; height: 2px; border-radius: 2px; background: #fff; box-shadow: 0 0 .8rem #fff; }
+.pcb__cols > div:nth-child(2) dt::before { background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
+.pcb__cols > div:nth-child(3) dt::before { width: .8rem; height: .8rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
+.pcb__cols dd { margin-top: 1.2rem; font-size: 1.6rem; line-height: 1.5; color: var(--muted); }
+.pcb__cols > div:nth-child(2) dd { color: var(--text); }
+
+@media (max-width: 1023px) {
+  .pcb { grid-template-columns: 1fr; row-gap: 3.2rem; }
+  .pcb__scene, .pcb__side { grid-column: 1; }
+  .pcb__scene { width: 100%; max-width: 64rem; justify-self: center; }
+  .pcb__panel [role="tabpanel"]:not([hidden]) { grid-template-columns: 1fr; gap: 3.2rem; }
+}
+@media (max-width: 640px) {
+  .pcb__ends text { display: none; }
+  .pcb__row { gap: 1.2rem; padding: 1.4rem 1.2rem; grid-template-columns: 2.2rem 2.6rem minmax(0, 1fr); }
+  .pcb__row span { font-size: 1.6rem; }
+  .pcb__pack { width: 100%; }
+  .pcb__panel { margin-top: 3.2rem; padding: 2.8rem 2.4rem; }
+  .pcb__head h3 { font-size: 3rem; }
+  .pcb__cols { grid-template-columns: 1fr; gap: 2rem; }
+  /* шаблон направлений: кнопки первого экрана в колонку не должны сжиматься (flex: 1 из blik.css) */
+  .dhero .btns .btn { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eboard > :not(defs) { opacity: 1; }
+  .pcb__scene:not(.on) { opacity: 1; }
+  .pcb__scene:not(.on) .ly { transform: none; }
+  .pcb__scene:not(.on) > svg > * { opacity: 1; }
+  .eb-p, .tr-p, .pcb__p, .eb-glint, .ly__scan { display: none; }
+}

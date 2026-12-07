@@ -1,0 +1,85 @@
+/*
+ * 404 «Сигнал потерян»: огромные «404» из неоновых трубок, сигнал бежит по линии и обрывается
+ * на разрыве внутри нуля, искры; луч пытается дотянуться до второго конца (404.js).
+ */
+.e404 { position: relative; min-height: max(100vh, 76rem); padding: 11rem var(--pad) 8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; isolation: isolate; }
+.e404::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 38%; width: 130rem; height: 80rem; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(97 178 57 / 11%), transparent 70%); pointer-events: none; }
+.e404::after { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(rgb(255 255 255 / 6%) 1px, transparent 1.2px) 0 0 / 2.4rem 2.4rem; -webkit-mask: radial-gradient(60% 50% at 50% 40%, #000, transparent); mask: radial-gradient(60% 50% at 50% 40%, #000, transparent); pointer-events: none; }
+.e404__scene { width: min(100%, 132rem); }
+.e404__svg { display: block; width: 100%; height: auto; max-height: 46vh; overflow: visible; margin-inline: auto; }
+.e404__text { display: flex; flex-direction: column; align-items: center; margin-top: 1.6rem; max-width: 80rem; }
+.e404 .h1 { margin-top: 2.4rem; }
+.e404 .lead { margin-top: 2.4rem; max-width: 58rem; }
+.e404 .btns { margin-top: 4rem; justify-content: center; }
+.e404__alt { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.2rem; margin-top: 3.2rem; color: var(--muted); font-size: 1.6rem; }
+
+/* ---------- сцена ---------- */
+.e404-glow, .e404-tube, .e404-core, .e404-wire, .e404-wave, .e404-pulse, .e404-fray, .e404-beam { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.e404-halo { opacity: 0; transition: opacity 2s ease 1.2s; }
+.e404.on .e404-halo { opacity: 1; animation: breathe 5s ease-in-out 3s infinite; transform-box: fill-box; transform-origin: center; }
+/* неоновая трубка: широкая светлая линия, внутри — тёмная; остаются два тонких контура */
+.e404-glow { stroke: var(--lime); stroke-width: 26; opacity: .14; filter: url(#e404glow); }
+.e404-tube { stroke: #e3ffc4; stroke-width: 12; filter: drop-shadow(0 0 5px rgb(180 240 106 / 75%)); }
+.e404-core { stroke: #0c110b; stroke-width: 9.4; }
+.e404-glow, .e404-tube, .e404-core { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.e404.on .e404-digit path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s var(--ease-io) calc(var(--i) * 280ms + 200ms); }
+/* ноль — свет слабее, последняя четвёрка без сигнала мигает */
+.e404-digit--half .e404-tube { stroke: #c9e8a8; filter: drop-shadow(0 0 4px rgb(180 240 106 / 50%)); }
+.e404-digit--half .e404-glow { opacity: .08; }
+.e404-digit--dead .e404-tube { stroke: rgb(255 255 255 / 34%); filter: none; transition: stroke .4s, filter .4s; }
+.e404-digit--dead .e404-glow { stroke: #fff; opacity: 0; transition: opacity .4s; }
+.e404.on .e404-digit--dead { animation: e404flicker 5.2s steps(1) 3s infinite; }
+@keyframes e404flicker { 0%, 100% { opacity: .55; } 4% { opacity: .9; } 5% { opacity: .3; } 7% { opacity: .8; } 9%, 46% { opacity: .5; } 48% { opacity: .85; } 49% { opacity: .35; } 70% { opacity: .6; } 72% { opacity: .25; } 74% { opacity: .55; } }
+/* линия сигнала */
+.e404-wire { stroke: rgb(255 255 255 / 13%); stroke-width: 1.4; }
+.e404-wire--r { stroke-dasharray: 3 9; transition: stroke .4s; }
+.e404-wave { stroke: var(--lime); stroke-width: 1.8; opacity: .75; filter: drop-shadow(0 0 4px var(--lime)); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.e404.on .e404-wave { stroke-dashoffset: 0; transition: stroke-dashoffset 2s var(--ease) .4s; }
+.e404-pulse { stroke: #fff; stroke-width: 4.5; stroke-dasharray: 6 200; stroke-dashoffset: 6; opacity: 0; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px var(--lime)); }
+.e404.on .e404-pulse:not(.e404-pulse--r) { animation: e404run 3.2s linear 2s infinite; }
+@keyframes e404run { 0% { stroke-dashoffset: 6; opacity: 1; } 80% { stroke-dashoffset: -94; opacity: 1; } 81%, 100% { stroke-dashoffset: -94; opacity: 0; } }
+.e404-pulse--r { stroke-dasharray: 1.4 18.6; animation: run 3.2s linear infinite; transition: opacity .3s; }
+.e404-fray { stroke: var(--lime); stroke-width: 1.6; filter: drop-shadow(0 0 4px var(--lime)); }
+.e404-fray--r { stroke: rgb(255 255 255 / 40%); filter: none; }
+.e404-end { fill: #fff; filter: drop-shadow(0 0 5px var(--lime)) drop-shadow(0 0 12px var(--lime)); }
+.e404-end--r { fill: var(--bg); stroke: rgb(255 255 255 / 45%); stroke-width: 1.4; filter: none; transition: fill .3s, filter .3s; }
+/* вспышка искры, когда импульс доходит до обрыва (в такт с e404run) */
+.e404-star { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 16px var(--lime)); }
+.e404.on .e404-star { animation: e404zap 3.2s ease-out 2s infinite; }
+@keyframes e404zap { 0%, 77% { opacity: 0; transform: scale(.2) rotate(0); } 81% { opacity: 1; transform: scale(1.25) rotate(45deg); } 92%, 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+.e404-beam { stroke: #f4ffe6; stroke-width: 1.6; opacity: 0; filter: drop-shadow(0 0 3px var(--lime)) drop-shadow(0 0 8px var(--lime)); }
+.e404-p { fill: #f2ffdc; filter: drop-shadow(0 0 3px var(--lime)); }
+.e404-cap { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--lime); opacity: 0; transition: opacity 1s ease 2.6s, fill .3s; }
+.e404-cap--r { fill: var(--dim); }
+.e404.on .e404-cap { opacity: .85; }
+/* связь восстановлена (луч дотянулся) */
+.e404.is-linked .e404-digit--dead { animation: none; opacity: 1; }
+.e404.is-linked .e404-digit--dead .e404-tube { stroke: #e3ffc4; filter: drop-shadow(0 0 5px rgb(180 240 106 / 75%)); }
+.e404.is-linked .e404-digit--dead .e404-glow { stroke: var(--lime); opacity: .14; }
+.e404.is-linked .e404-wire--r { stroke: rgb(180 240 106 / 55%); stroke-dasharray: none; }
+.e404.is-linked .e404-pulse--r { opacity: 1; }
+.e404.is-linked .e404-end--r { fill: #fff; stroke: none; filter: drop-shadow(0 0 5px var(--lime)); }
+.e404.is-linked .e404-fray--r { stroke: var(--lime); }
+.e404.is-linked .e404-cap--r { fill: var(--lime); }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1023px) {
+  .e404 { min-height: 0; padding-top: 14rem; }
+  .e404-tube { stroke-width: 15; } .e404-core { stroke-width: 10; } .e404-glow { stroke-width: 34; }
+  .e404-wire { stroke-width: 2.4; } .e404-wave { stroke-width: 3; } .e404-pulse { stroke-width: 7; } .e404-fray { stroke-width: 2.6; } .e404-beam { stroke-width: 2.6; }
+}
+@media (max-width: 640px) {
+  .e404 { padding: 12rem var(--pad) 7.2rem; }
+  .e404__text { margin-top: 1.6rem; }
+  .e404 .btns { width: 100%; flex-direction: column; } .e404 .btns .btn { width: 100%; }
+  .e404__svg { max-height: none; }
+  .e404-tube { stroke-width: 20; } .e404-core { stroke-width: 11; } .e404-glow { stroke-width: 44; opacity: .2; }
+  .e404-wire { stroke-width: 3.6; } .e404-wave { stroke-width: 4.4; } .e404-pulse { stroke-width: 11; } .e404-fray { stroke-width: 4; } .e404-end { r: 7; } .e404-beam { stroke-width: 4; }
+  .e404-cap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e404-glow, .e404-tube, .e404-core, .e404-wave { stroke-dashoffset: 0; }
+  .e404-halo, .e404-cap { opacity: 1; }
+  .e404-pulse, .e404-star, .e404-beam { display: none; }
+  .e404-digit--dead { opacity: .5; }
+}

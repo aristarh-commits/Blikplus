@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Электроника и встроенное ПО — ПКБ Блик+</title>
+<meta name="description" content="Проектируем схемы и платы, пишем прошивку. Умные устройства, которые измеряют, управляют и передают данные в системы предприятия.">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0a">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/blik.css">
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/pages/direction.css">
+<link rel="stylesheet" href="../assets/css/pages/directions/electronics.css">
+</head>
+<body data-page="directions" class="dir" style="--beam: var(--c1)">
+<!-- @header -->
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+</svg>
+<header class="hdr">
+  <a class="logo" href="../index.html" aria-label="ПКБ Блик+ — на главную"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>Блик+</span></a>
+  <nav class="pill" aria-label="Основное меню">
+    <button type="button" data-mega-btn data-nav="directions" aria-current="page" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="../approach.html" data-nav="approach">Как работаем</a>
+    <a href="../partnership.html" data-nav="partnership">Партнёрство</a>
+    <a href="../cases.html" data-nav="cases">Проекты</a>
+    <a href="../about.html" data-nav="about">О компании</a>
+    <a href="../contacts.html" data-nav="contacts">Контакты</a>
+  </nav>
+  <div class="hdr__end">
+    <button class="btn btn--sm" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mega" id="mega">
+  <div class="mega__g" style="--beam: var(--c1)">
+    <h3><small>01</small>Устройства и&nbsp;производство</h3>
+    <a href="../directions/electronics.html" aria-current="page"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Электроника и встроенное ПО</a>
+    <a href="../directions/industrial-automation.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Промышленная автоматизация</a>
+    <a href="../directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Производственные системы (MES)</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c2)">
+    <h3><small>02</small>Бизнес и&nbsp;разработка</h3>
+    <a href="../directions/consulting.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑консалтинг и стратегия</a>
+    <a href="../directions/business-apps.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Бизнес‑приложения (ERP, 1С)</a>
+    <a href="../directions/custom-development.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заказная разработка ПО</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c3)">
+    <h3><small>03</small>Данные и&nbsp;ИИ</h3>
+    <a href="../directions/analytics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обработка данных и сквозная аналитика</a>
+    <a href="../directions/ai.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Искусственный интеллект</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c4)">
+    <h3><small>04</small>Инфраструктура и&nbsp;защита</h3>
+    <a href="../directions/infrastructure.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑инфраструктура</a>
+    <a href="../directions/security.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Информационная безопасность</a>
+  </div>
+  <div class="mega__cta">
+    <p>Не&nbsp;знаете, какое направление нужно? Опишите задачу&nbsp;— подскажем.</p>
+    <div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Описать задачу</button>
+      <p style="margin-top:2rem"><a class="more" href="../directions.html"><span>Все направления</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Разделы сайта">
+    <ul class="menu__main">
+      <li><a href="../directions.html"><small>01</small>Направления</a></li>
+      <li><a href="../approach.html"><small>02</small>Как работаем</a></li>
+      <li><a href="../partnership.html"><small>03</small>Партнёрство</a></li>
+      <li><a href="../cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="../industries.html"><small>05</small>Отрасли</a></li>
+      <li><a href="../about.html"><small>06</small>О компании</a></li>
+      <li><a href="../careers.html"><small>07</small>Карьера</a></li>
+      <li><a href="../contacts.html"><small>08</small>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="menu__side">
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html" aria-current="page">Электроника и встроенное ПО</a></li>
+        <li><a href="../directions/industrial-automation.html">Промышленная автоматизация</a></li>
+        <li><a href="../directions/mes.html">Производственные системы (MES)</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг и стратегия</a></li>
+        <li><a href="../directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка ПО</a></li>
+        <li><a href="../directions/analytics.html">Обработка данных и аналитика</a></li>
+        <li><a href="../directions/ai.html">Искусственный интеллект</a></li>
+        <li><a href="../directions/infrastructure.html">ИТ‑инфраструктура</a></li>
+        <li><a href="../directions/security.html">Информационная безопасность</a></li>
+      </ul>
+    </div>
+    <div class="menu__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+    </div>
+    <div><button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button></div>
+  </div>
+</div>
+<!-- /@header -->
+<main id="main">
+
+<!-- ============ Первый экран: трассировка платы светом ============ -->
+<section class="phero dhero">
+  <div class="phero__grid">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><a href="../directions.html">Направления</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Электроника и&nbsp;встроенное ПО</span></nav>
+      <a class="dhero__grp" href="../directions.html"><b>01</b><i></i>Устройства и&nbsp;производство</a>
+      <h1 class="h1" data-split>Электроника и&nbsp;<em>встроенное&nbsp;ПО</em></h1>
+      <p class="lead" data-in>Проектируем схемы и&nbsp;платы, пишем прошивку. Делаем умные устройства, которые измеряют, управляют и&nbsp;передают данные в&nbsp;ваши системы.</p>
+      <div class="btns" data-in><button class="btn" type="button" data-modal-open="contact" data-topic="task" data-message="Электроника и встроенное ПО: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить проект</button><a class="btn btn--glass" href="#services">Что делаем</a></div>
+    </div>
+    <div class="phero__art" data-reveal data-eboard>
+      <svg class="eboard" viewBox="0 0 540 540" aria-hidden="true">
+        <defs>
+          <radialGradient id="ebDie"><stop offset="0" stop-color="#b4f06a" stop-opacity=".5"/><stop offset=".55" stop-color="#61b239" stop-opacity=".12"/><stop offset="1" stop-color="#61b239" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ebSpot"><stop offset="0" stop-color="#b4f06a" stop-opacity=".18"/><stop offset="1" stop-color="#b4f06a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ebLed"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#b4f06a" stop-opacity=".5"/><stop offset="1" stop-color="#b4f06a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ebGl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="ebClip"><rect x="34" y="54" width="472" height="432" rx="26"/></clipPath>
+        </defs>
+        <!-- плата -->
+        <rect class="eb-board draw" pathLength="1" x="34" y="54" width="472" height="432" rx="26"/>
+        <g class="eb-fx" clip-path="url(#ebClip)"><circle class="eb-spot" cx="270" cy="270" r="160" fill="url(#ebSpot)"/><rect class="eb-glint" x="-150" y="30" width="110" height="480" fill="url(#ebGl)"/></g>
+        <rect class="eb-silk" x="50" y="70" width="440" height="400" rx="16"/>
+        <g class="eb-holes"><circle cx="62" cy="82" r="7"/><circle cx="478" cy="82" r="7"/><circle cx="62" cy="458" r="7"/><circle cx="478" cy="458" r="7"/></g>
+        <text class="svg-t" x="86" y="92">ПЛАТА УПРАВЛЕНИЯ</text><text class="svg-t" x="454" y="458" text-anchor="end">REV A</text>
+        <!-- дорожки: рисуются от микросхемы наружу -->
+        <path class="eb-tr draw" pathLength="1" style="--i:1" d="M190 235H120L111 226H88"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:2" d="M190 255H120L111 246H88"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:3" d="M190 275H120L111 266H88"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:4" d="M190 295H120L111 286H88"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:5" d="M190 315H120L111 306H88"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:2" d="M235 190V150L215 130H164"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:1" d="M285 190V154"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:3" d="M315 190V160L345 130H396H408V98H424V130H440V98H456V130H472V98"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:2" d="M350 245H446"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:4" d="M350 285H390L430 325V360"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:5" d="M350 305H380L410 335V360"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:3" d="M275 350V420"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:4" d="M235 350V376L205 406H142"/>
+        <path class="eb-tr draw" pathLength="1" style="--i:5" d="M315 350V376L339 400H396"/>
+        <path class="eb-tr eb-tr--pwr draw" pathLength="1" style="--i:6" d="M88 388V322"/>
+        <g class="eb-vias"><circle cx="111" cy="226" r="4"/><circle cx="215" cy="130" r="4"/><circle cx="345" cy="130" r="4"/><circle cx="430" cy="325" r="4"/><circle cx="205" cy="406" r="4"/><circle cx="339" cy="400" r="4"/></g>
+        <!-- компоненты -->
+        <g class="eb-part"><rect x="62" y="212" width="34" height="110" rx="4"/><rect class="eb-pad" x="70" y="220" width="18" height="12" rx="2"/><rect class="eb-pad" x="70" y="240" width="18" height="12" rx="2"/><rect class="eb-pad" x="70" y="260" width="18" height="12" rx="2"/><rect class="eb-pad" x="70" y="280" width="18" height="12" rx="2"/><rect class="eb-pad" x="70" y="300" width="18" height="12" rx="2"/></g>
+        <text class="svg-t svg-t--b" x="79" y="200" text-anchor="middle">J1</text>
+        <g class="eb-part"><rect x="120" y="120" width="44" height="20" rx="10"/></g><text class="svg-t svg-t--b" x="142" y="162" text-anchor="middle">Y1</text>
+        <g class="eb-part"><rect x="276" y="128" width="18" height="26" rx="3"/><rect class="eb-pad" x="279" y="131" width="12" height="7" rx="1"/><rect class="eb-pad" x="279" y="144" width="12" height="7" rx="1"/></g><text class="svg-t svg-t--b" x="285" y="118" text-anchor="middle">C1</text>
+        <text class="svg-t svg-t--b" x="434" y="152" text-anchor="middle">ANT</text>
+        <g class="eb-tp"><circle cx="452" cy="245" r="6"/></g><text class="svg-t" x="452" y="270" text-anchor="middle">TP1</text>
+        <g class="eb-part"><rect x="396" y="360" width="76" height="58" rx="8"/><circle cx="434" cy="389" r="14"/><circle class="eb-sens" cx="434" cy="389" r="5"/></g><text class="svg-t svg-t--b" x="434" y="440" text-anchor="middle">U3 · ДАТЧИК</text>
+        <g class="eb-part"><rect x="70" y="388" width="72" height="42" rx="6"/><path d="M82 401h48M82 409h36M82 417h42"/></g><text class="svg-t svg-t--b" x="106" y="450" text-anchor="middle">U2 · ПИТАНИЕ</text>
+        <circle class="eb-led" cx="275" cy="426" r="18" fill="url(#ebLed)"/>
+        <g class="eb-part"><rect x="265" y="420" width="20" height="12" rx="2"/></g><text class="svg-t svg-t--b" x="296" y="430">D1</text>
+        <!-- микроконтроллер -->
+        <path class="eb-pins" d="M215 190v10M225 190v10M235 190v10M245 190v10M255 190v10M265 190v10M275 190v10M285 190v10M295 190v10M305 190v10M315 190v10M325 190v10M215 340v10M225 340v10M235 340v10M245 340v10M255 340v10M265 340v10M275 340v10M285 340v10M295 340v10M305 340v10M315 340v10M325 340v10M190 215h10M190 225h10M190 235h10M190 245h10M190 255h10M190 265h10M190 275h10M190 285h10M190 295h10M190 305h10M190 315h10M190 325h10M340 215h10M340 225h10M340 235h10M340 245h10M340 255h10M340 265h10M340 275h10M340 285h10M340 295h10M340 305h10M340 315h10M340 325h10"/>
+        <rect class="eb-chip draw" pathLength="1" x="200" y="200" width="140" height="140" rx="10"/>
+        <circle class="eb-glow" cx="270" cy="270" r="86" fill="url(#ebDie)"/>
+        <rect class="eb-die" x="228" y="228" width="84" height="84" rx="6"/>
+        <path class="eb-dgrid" d="M228 256H312M228 284H312M256 228V312M284 228V312"/>
+        <g class="eb-cells"><rect x="238" y="238" width="8" height="8" style="--d:.2s"/><rect x="266" y="238" width="8" height="8" style="--d:1.3s"/><rect x="294" y="238" width="8" height="8" style="--d:.7s"/><rect x="238" y="266" width="8" height="8" style="--d:2.1s"/><rect x="294" y="266" width="8" height="8" style="--d:1.7s"/><rect x="238" y="294" width="8" height="8" style="--d:.9s"/><rect x="266" y="294" width="8" height="8" style="--d:2.6s"/><rect x="294" y="294" width="8" height="8" style="--d:.4s"/></g>
+        <text class="eb-mcu" x="270" y="275" text-anchor="middle">MCU</text>
+        <circle class="eb-pin1" cx="213" cy="213" r="3"/>
+        <text class="svg-t svg-t--b" x="200" y="366">U1</text>
+        <!-- импульсы: данные от датчика и в эфир (зелёные), команды и прошивка (белые) -->
+        <path class="pulse eb-p" pathLength="100" style="--d:.4s" d="M430 360V325L390 285H350"/>
+        <path class="pulse eb-p" pathLength="100" style="--d:2.2s" d="M410 360V335L380 305H350"/>
+        <path class="pulse eb-p eb-p--long" pathLength="100" style="--d:1.2s" d="M315 190V160L345 130H396H408V98H424V130H440V98H456V130H472V98"/>
+        <path class="pulse pulse--w eb-p" pathLength="100" style="--d:.9s" d="M88 266H111L120 275H190"/>
+        <path class="pulse pulse--w eb-p" pathLength="100" style="--d:3s" d="M88 226H111L120 235H190"/>
+        <path class="pulse pulse--w eb-p" pathLength="100" style="--d:1.8s" d="M275 350V420"/>
+      </svg>
+    </div>
+  </div>
+  <div class="phero__foot" data-in>
+    <div><b>Группа</b>Устройства и&nbsp;производство</div>
+    <div><b>Слои</b>схема · плата · прошивка · корпус</div>
+    <div><b>Проверка</b>макет и&nbsp;стенд до&nbsp;серии</div>
+    <div><b>Связь</b>с&nbsp;АСУ&nbsp;ТП, MES и&nbsp;аналитикой</div>
+  </div>
+</section>
+
+<!-- ============ Фирменная сцена: плата по слоям ============ -->
+<section class="sec wrap dscene beam-top" id="layers" data-toc-title="Плата по слоям">
+  <div class="shead">
+    <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Из&nbsp;чего состоит устройство</p><h2 class="h2" data-split>Плата по&nbsp;<em>слоям</em></h2></div>
+    <p class="lead" data-in>Устройство собираем снизу вверх: от&nbsp;схемы до&nbsp;корпуса. Выберите слой&nbsp;— покажем, что на&nbsp;нём делаем и&nbsp;как проверяем.</p>
+  </div>
+  <div class="pcb" data-pcb>
+    <div class="pcb__scene" data-reveal>
+<svg viewBox="0 0 680 660" aria-hidden="true">
+<path class="pcb__guide" d="M145 180V540M306 260.5V620.5M536 145.5V505.5"/><path class="pcb__riser" d="M326.7 529.6V52"/><path class="pcb__riser pcb__riser--w" d="M354.3 52V515.9"/><path class="pcb__p" pathLength="100" d="M326.7 529.6V52"/><path class="pcb__p pcb__p--w" pathLength="100" d="M354.3 52V515.9"/>
+<g class="ly ly--0" data-i="0" style="--i:0;--pk:-164px"><path class="ly__side" d="M145 540L306 620.5L536 505.5L536 507.5L306 622.5L145 542Z"/><path class="ly__top" d="M145 540L375 425L536 505.5L306 620.5Z"/><g class="ly__ink" transform="matrix(2.3 -1.15 2.3 1.15 145 540)"><path class="ly__grid" d="M10 0V70M20 0V70M30 0V70M40 0V70M50 0V70M60 0V70M70 0V70M80 0V70M90 0V70M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M4 4H96V66H4Z" vector-effect="non-scaling-stroke"/><path d="M70 56H96M70 61H96M82 56V66" vector-effect="non-scaling-stroke"/><rect x="40" y="22" width="22" height="26" rx="1.5" vector-effect="non-scaling-stroke"/><path d="M40 27h-5M40 33h-5M40 39h-5M40 45h-5M62 27h5M62 33h5M62 39h5M62 45h5M46 22v-5M51 22v-5M56 22v-5" vector-effect="non-scaling-stroke"/><path class="ink-s" d="M8 27h6l1.5-2.5 2.5 5 2.5-5 2.5 5 1.5-2.5h11" vector-effect="non-scaling-stroke"/><path d="M8 39h12M20 35v8M23 35v8M23 39h12" vector-effect="non-scaling-stroke"/><path d="M14 39v10M10 49h8M11.5 51.5h5M13 54h2" vector-effect="non-scaling-stroke"/><path class="ink-s" d="M74 20v14l12-7zM67 27h7M86 27h6V40M67 33h7" vector-effect="non-scaling-stroke"/><path d="M51 48v8H30v6M56 48v12h20" vector-effect="non-scaling-stroke"/><circle class="ink-dot" cx="35" cy="27" r="1.2" vector-effect="non-scaling-stroke"/><circle class="ink-dot" cx="35" cy="39" r="1.2" vector-effect="non-scaling-stroke"/><circle class="ink-dot" cx="67" cy="27" r="1.2" vector-effect="non-scaling-stroke"/><path class="ly__scan" d="M0 0V70" vector-effect="non-scaling-stroke"/></g><g class="ly__ports"><ellipse cx="326.7" cy="529.6" rx="7" ry="3.5"/><ellipse class="w" cx="354.3" cy="515.9" rx="7" ry="3.5"/></g><path class="ly__lead" d="M544 505.5H566"/><text class="ly__n" x="572" y="509.5">01</text></g>
+<g class="ly ly--1" data-i="1" style="--i:1;--pk:-82px"><path class="ly__side" d="M145 450L306 530.5L536 415.5L536 423.5L306 538.5L145 458Z"/><path class="ly__top" d="M145 450L375 335L536 415.5L306 530.5Z"/><g class="ly__ink" transform="matrix(2.3 -1.15 2.3 1.15 145 450)"><path class="ly__grid" d="M10 0V70M20 0V70M30 0V70M40 0V70M50 0V70M60 0V70M70 0V70M80 0V70M90 0V70M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100" vector-effect="non-scaling-stroke"/><rect x="40" y="25" width="20" height="20" rx="1.5" vector-effect="non-scaling-stroke"/><path class="tr" d="M40 29H28L23 24H7" vector-effect="non-scaling-stroke"/><path class="tr" d="M40 34H26L21 39H7" vector-effect="non-scaling-stroke"/><path class="tr" d="M40 40H31L26 45V62" vector-effect="non-scaling-stroke"/><path class="tr" d="M60 29H71L77 23V7" vector-effect="non-scaling-stroke"/><path class="tr" d="M60 34H90" vector-effect="non-scaling-stroke"/><path class="tr" d="M60 40H69L75 46H92" vector-effect="non-scaling-stroke"/><path class="tr" d="M45 25V14L50 9H62" vector-effect="non-scaling-stroke"/><path class="tr" d="M55 45V55L61 61H82" vector-effect="non-scaling-stroke"/><circle class="via" cx="7" cy="24" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="7" cy="39" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="26" cy="62" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="77" cy="7" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="90" cy="34" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="92" cy="46" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="62" cy="9" r="1.8" vector-effect="non-scaling-stroke"/><circle class="via" cx="82" cy="61" r="1.8" vector-effect="non-scaling-stroke"/><path class="pour" d="M4 52h10v14H4z" vector-effect="non-scaling-stroke"/><path class="pulse tr-p" pathLength="100" d="M92 46H75L69 40H60" vector-effect="non-scaling-stroke"/><path class="pulse tr-p" pathLength="100" d="M60 29H71L77 23V7" vector-effect="non-scaling-stroke" style="animation-delay:-1.6s"/><path class="pulse pulse--w tr-p" pathLength="100" d="M7 39H21L26 34H40" vector-effect="non-scaling-stroke" style="animation-delay:-.8s"/><path class="ly__scan" d="M0 0V70" vector-effect="non-scaling-stroke"/></g><g class="ly__ports"><ellipse cx="326.7" cy="439.6" rx="7" ry="3.5"/><ellipse class="w" cx="354.3" cy="425.9" rx="7" ry="3.5"/></g><path class="ly__lead" d="M544 415.5H566"/><text class="ly__n" x="572" y="419.5">02</text></g>
+<g class="ly ly--2" data-i="2" style="--i:2;--pk:0px"><path class="ly__side" d="M145 360L306 440.5L536 325.5L536 333.5L306 448.5L145 368Z"/><path class="ly__top" d="M145 360L375 245L536 325.5L306 440.5Z"/><g class="ly__ink" transform="matrix(2.3 -1.15 2.3 1.15 145 360)"><path class="ly__grid" d="M10 0V70M20 0V70M30 0V70M40 0V70M50 0V70M60 0V70M70 0V70M80 0V70M90 0V70M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M40 25h20v20H40z" vector-effect="non-scaling-stroke"/><path class="ly__scan" d="M0 0V70" vector-effect="non-scaling-stroke"/></g><g class="bx bx--conn"><path class="bx__l" d="M200.2 373.8L264.6 406L264.6 397L200.2 364.8Z"/><path class="bx__r" d="M264.6 406L280.7 397.9L280.7 388.9L264.6 397Z"/><path class="bx__t" d="M200.2 364.8L216.3 356.8L280.7 388.9L264.6 397Z"/></g><g class="bx"><path class="bx__l" d="M209.4 346.2L220.9 351.9L220.9 345.9L209.4 340.2Z"/><path class="bx__r" d="M220.9 351.9L243.9 340.4L243.9 334.4L220.9 345.9Z"/><path class="bx__t" d="M209.4 340.2L232.4 328.7L243.9 334.4L220.9 345.9Z"/></g><g class="bx bx--sens"><path class="bx__l" d="M421 327.8L453.2 343.9L453.2 336.9L421 320.8Z"/><path class="bx__r" d="M453.2 343.9L490 325.5L490 318.5L453.2 336.9Z"/><path class="bx__t" d="M421 320.8L457.8 302.4L490 318.5L453.2 336.9Z"/></g><g class="bx"><path class="bx__l" d="M329 295.6L338.2 300.2L338.2 296.2L329 291.6Z"/><path class="bx__r" d="M338.2 300.2L352 293.3L352 289.3L338.2 296.2Z"/><path class="bx__t" d="M329 291.6L342.8 284.7L352 289.3L338.2 296.2Z"/></g><g class="bx"><path class="bx__l" d="M333.6 385.3L342.8 389.9L342.8 385.9L333.6 381.3Z"/><path class="bx__r" d="M342.8 389.9L356.6 383L356.6 379L342.8 385.9Z"/><path class="bx__t" d="M333.6 381.3L347.4 374.4L356.6 379L342.8 385.9Z"/></g><g class="bx bx--chip"><path class="bx__l" d="M294.5 342.8L340.5 365.8L340.5 354.8L294.5 331.8Z"/><path class="bx__r" d="M340.5 365.8L386.5 342.8L386.5 331.8L340.5 354.8Z"/><path class="bx__t" d="M294.5 331.8L340.5 308.8L386.5 331.8L340.5 354.8Z"/></g><circle class="chip-glow" cx="340.5" cy="331.8" r="16"/><g class="ly__ports"><ellipse cx="326.7" cy="349.6" rx="7" ry="3.5"/><ellipse class="w" cx="354.3" cy="335.9" rx="7" ry="3.5"/></g><path class="ly__lead" d="M544 325.5H566"/><text class="ly__n" x="572" y="329.5">03</text></g>
+<g class="ly ly--3" data-i="3" style="--i:3;--pk:82px"><path class="ly__side" d="M145 270L306 350.5L536 235.5L536 237.5L306 352.5L145 272Z"/><path class="ly__top" d="M145 270L375 155L536 235.5L306 350.5Z"/><g class="ly__ink" transform="matrix(2.3 -1.15 2.3 1.15 145 270)"><path class="ly__grid" d="M10 0V70M20 0V70M30 0V70M40 0V70M50 0V70M60 0V70M70 0V70M80 0V70M90 0V70M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100" vector-effect="non-scaling-stroke"/><path class="code" d="M8 8.0h22M12 18.4h10M16 28.8h14M12 34.0h8M8 39.2h4M12 49.6h16M12 54.8h22M8 60.0h4" vector-effect="non-scaling-stroke"/><path class="ink-s code" d="M12 13.2h18M16 23.6h20M8 44.4h26" vector-effect="non-scaling-stroke"/><path d="M66 14a5 5 0 1 0 .1 0M84 26a5 5 0 1 0 .1 0M66 44a5 5 0 1 0 .1 0M84 56a5 5 0 1 0 .1 0" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M70 22l10 4M84 36l-14 6M70 52l10 4M66 34v5" vector-effect="non-scaling-stroke"/><circle class="state" cx="84" cy="31" r="3" vector-effect="non-scaling-stroke"/><path class="ly__scan" d="M0 0V70" vector-effect="non-scaling-stroke"/></g><g class="ly__ports"><ellipse cx="326.7" cy="259.6" rx="7" ry="3.5"/><ellipse class="w" cx="354.3" cy="245.9" rx="7" ry="3.5"/></g><path class="ly__lead" d="M544 235.5H566"/><text class="ly__n" x="572" y="239.5">04</text></g>
+<g class="ly ly--4" data-i="4" style="--i:4;--pk:164px"><path class="ly__side" d="M145 180L306 260.5L536 145.5L536 153.5L306 268.5L145 188Z"/><path class="ly__top" d="M145 180L375 65L536 145.5L306 260.5Z"/><g class="ly__ink" transform="matrix(2.3 -1.15 2.3 1.15 145 180)"><rect x="6" y="6" width="88" height="58" rx="6" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M70 14H88M70 18H88M70 22H88M70 26H88M70 30H88" vector-effect="non-scaling-stroke"/><rect x="14" y="14" width="34" height="22" rx="2" vector-effect="non-scaling-stroke"/><path class="ink-s wave" d="M16 27h5l3-8 4 14 3-10 3 6h4l2-3h6" vector-effect="non-scaling-stroke"/><path class="ink-s chk" d="M14 50l4 4 8-8" vector-effect="non-scaling-stroke"/><path class="ink-d" d="M32 48H60M32 54H52" vector-effect="non-scaling-stroke"/><circle class="led" cx="86" cy="56" r="2.2" vector-effect="non-scaling-stroke"/><path class="ly__scan" d="M0 0V70" vector-effect="non-scaling-stroke"/></g><g class="ly__ports"><ellipse cx="326.7" cy="169.7" rx="7" ry="3.5"/><ellipse class="w" cx="354.3" cy="155.9" rx="7" ry="3.5"/></g><path class="ly__lead" d="M544 145.5H566"/><text class="ly__n" x="572" y="149.5">05</text></g>
+<g class="pcb__ends"><path class="spark-p" d="M326.7 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle class="w" cx="354.3" cy="42" r="4"/><text class="svg-t" x="310.7" y="46" text-anchor="end">данные — в&#160;систему</text><text class="svg-t" x="368.3" y="46">команды и&#160;обновления</text></g>
+</svg>
+    </div>
+    <div class="pcb__side" data-in="right">
+      <p class="pcb__cap"><span>Слои устройства</span><span>сверху вниз</span></p>
+      <div class="pcb__list" role="tablist" aria-label="Слои устройства" aria-orientation="vertical">
+        <button class="pcb__row" type="button" role="tab" id="pct-4" aria-controls="pc-4" aria-selected="false" tabindex="-1" data-k="4"><svg class="pcb__sw" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7 13 1l12 6-12 6Z"/></svg><b>05</b><span>Корпус и&nbsp;испытания<small>корпус, стенд, документация</small></span></button>
+        <button class="pcb__row" type="button" role="tab" id="pct-3" aria-controls="pc-3" aria-selected="false" tabindex="-1" data-k="3"><svg class="pcb__sw" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7 13 1l12 6-12 6Z"/></svg><b>04</b><span>Прошивка<small>логика, обмен, обновления</small></span></button>
+        <button class="pcb__row" type="button" role="tab" id="pct-2" aria-controls="pc-2" aria-selected="false" tabindex="-1" data-k="2"><svg class="pcb__sw" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7 13 1l12 6-12 6Z"/></svg><b>03</b><span>Компоненты<small>подбор, монтаж, макет</small></span></button>
+        <button class="pcb__row" type="button" role="tab" id="pct-1" aria-controls="pc-1" aria-selected="false" tabindex="-1" data-k="1"><svg class="pcb__sw" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7 13 1l12 6-12 6Z"/></svg><b>02</b><span>Трассировка<small>печатная плата</small></span></button>
+        <button class="pcb__row" type="button" role="tab" id="pct-0" aria-controls="pc-0" aria-selected="true" data-k="0"><svg class="pcb__sw" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7 13 1l12 6-12 6Z"/></svg><b>01</b><span>Схема<small>схемотехника и&nbsp;расчёты</small></span></button>
+      </div>
+      <button class="btn btn--glass btn--sm pcb__pack" type="button" aria-pressed="false" data-pack><svg class="ico" aria-hidden="true"><path class="pk-a" d="M5 9l7-4 7 4-7 4z"/><path class="pk-b" d="M5 15l7 4 7-4"/></svg><span>Собрать плату</span></button>
+    </div>
+  </div>
+  <div class="pcb__panel glass" data-spot data-in>
+    <div class="pcb__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div role="tabpanel" id="pc-0" aria-labelledby="pct-0">
+      <div class="pcb__head"><p class="pcb__k"><span>01 / 05</span>Схема</p><h3>Схемо&shy;техника</h3></div>
+      <dl class="pcb__cols">
+        <div><dt>Делаем</dt><dd>Выбираем элементную базу с&nbsp;доступными аналогами, рисуем принципиальную схему, считаем питание, нагрев и&nbsp;интерфейсы.</dd></div>
+        <div><dt>На&nbsp;выходе</dt><dd>Схема, перечень элементов и&nbsp;список замен для каждого дефицитного компонента.</dd></div>
+        <div><dt>Проверяем</dt><dd>Расчёты питания и&nbsp;разбор схемы вторым инженером до&nbsp;начала трассировки.</dd></div>
+      </dl>
+    </div>
+    <div role="tabpanel" id="pc-1" aria-labelledby="pct-1" hidden>
+      <div class="pcb__head"><p class="pcb__k"><span>02 / 05</span>Трассировка</p><h3>Печатная плата</h3></div>
+      <dl class="pcb__cols">
+        <div><dt>Делаем</dt><dd>Раскладываем компоненты и&nbsp;дорожки, разделяем силовые цепи и&nbsp;сигналы, выводим контрольные точки для стенда.</dd></div>
+        <div><dt>На&nbsp;выходе</dt><dd>Файлы для изготовления платы и&nbsp;монтажа, сборочный чертёж.</dd></div>
+        <div><dt>Проверяем</dt><dd>Правила трассировки и&nbsp;требования завода к&nbsp;изготовлению&nbsp;— до&nbsp;отправки файлов.</dd></div>
+      </dl>
+    </div>
+    <div role="tabpanel" id="pc-2" aria-labelledby="pct-2" hidden>
+      <div class="pcb__head"><p class="pcb__k"><span>03 / 05</span>Компоненты</p><h3>Монтаж и&nbsp;макет</h3></div>
+      <dl class="pcb__cols">
+        <div><dt>Делаем</dt><dd>Заказываем компоненты, собираем первые платы, при необходимости дорабатываем их&nbsp;вручную.</dd></div>
+        <div><dt>На&nbsp;выходе</dt><dd>Рабочий макет устройства и&nbsp;список правок для следующей ревизии платы.</dd></div>
+        <div><dt>Проверяем</dt><dd>Первое включение: токи потребления, напряжения в&nbsp;контрольных точках, нагрев.</dd></div>
+      </dl>
+    </div>
+    <div role="tabpanel" id="pc-3" aria-labelledby="pct-3" hidden>
+      <div class="pcb__head"><p class="pcb__k"><span>04 / 05</span>Прошивка</p><h3>Встроенное&nbsp;ПО</h3></div>
+      <dl class="pcb__cols">
+        <div><dt>Делаем</dt><dd>Пишем драйверы, логику работы и&nbsp;обмен данными. Закладываем обновление прошивки по&nbsp;сети.</dd></div>
+        <div><dt>На&nbsp;выходе</dt><dd>Прошивка, исходный код и&nbsp;инструкция по&nbsp;сборке и&nbsp;загрузке.</dd></div>
+        <div><dt>Проверяем</dt><dd>Автотесты на&nbsp;стенде: реакцию на&nbsp;команды, обрыв связи, неверные данные.</dd></div>
+      </dl>
+    </div>
+    <div role="tabpanel" id="pc-4" aria-labelledby="pct-4" hidden>
+      <div class="pcb__head"><p class="pcb__k"><span>05 / 05</span>Корпус и&nbsp;испытания</p><h3>Готовое устройство</h3></div>
+      <dl class="pcb__cols">
+        <div><dt>Делаем</dt><dd>Подбираем или проектируем корпус, проводим испытания, готовим документацию для выпуска партии.</dd></div>
+        <div><dt>На&nbsp;выходе</dt><dd>Протокол испытаний, конструкторская документация, стенд для проверки каждой платы.</dd></div>
+        <div><dt>Проверяем</dt><dd>Работу в&nbsp;корпусе: питание, нагрев, обмен данными с&nbsp;вашей системой.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="dscene__legend" data-in><span><i></i>данные с&nbsp;датчиков идут наверх, в&nbsp;систему</span><span><i class="w"></i>команды и&nbsp;обновления прошивки&nbsp;— вниз, на&nbsp;плату</span></div>
+</section>
+
+<!-- ============ Содержание ============ -->
+<div class="wrap dinner">
+  <div class="inner">
+    <div>
+
+      <section class="dblock dsvc" id="services" data-toc-title="Что делаем">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Что делаем</p>
+          <h2 class="h2" data-split>От&nbsp;схемы до&nbsp;опытной партии</h2>
+          <p data-in>Берём устройство целиком или отдельный этап: схему, плату, прошивку, испытания.</p>
+        </div>
+        <div class="dsvc__bar" data-in>
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-f="hw" aria-pressed="false">Схемы и&nbsp;платы</button>
+            <button class="chip" type="button" data-f="fw" aria-pressed="false">Встроенное ПО</button>
+            <button class="chip" type="button" data-f="test" aria-pressed="false">Макеты и&nbsp;испытания</button>
+            <button class="chip" type="button" data-f="link" aria-pressed="false">Связь и&nbsp;обмен данными</button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+        <div class="dsvc__grid" data-stagger>
+          <article class="glass dsvc__i" data-spot data-in data-cat="hw"><div class="dsvc__top"><span class="num-label">01</span><span class="dsvc__tag">Схемы и&nbsp;платы</span></div><h3>Схемотехника</h3><p>Выбираем элементную базу с&nbsp;доступными аналогами, рисуем схему, считаем питание и&nbsp;нагрев.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="hw"><div class="dsvc__top"><span class="num-label">02</span><span class="dsvc__tag">Схемы и&nbsp;платы</span></div><h3>Трассировка плат</h3><p>Разводим многослойные платы, разделяем питание и&nbsp;сигналы, готовим файлы для изготовления и&nbsp;монтажа.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="hw fw"><div class="dsvc__top"><span class="num-label">03</span><span class="dsvc__tag">Схемы и&nbsp;платы</span></div><h3>Замена компонентов</h3><p>Переводим устройство на&nbsp;доступную элементную базу: подбираем аналоги, правим плату и&nbsp;прошивку.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="fw"><div class="dsvc__top"><span class="num-label">04</span><span class="dsvc__tag">Встроенное ПО</span></div><h3>Прошивка микро&shy;контроллеров</h3><p>Пишем драйверы и&nbsp;логику работы устройства. Код храним с&nbsp;историей изменений, сборку можно повторить.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="fw link"><div class="dsvc__top"><span class="num-label">05</span><span class="dsvc__tag">Встроенное ПО</span></div><h3>Обновление по&nbsp;сети</h3><p>Устройство получает новую прошивку без выезда инженера. Если загрузка прервалась, оно возвращается к&nbsp;рабочей версии.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="test"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag">Макеты и&nbsp;испытания</span></div><h3>Макеты и&nbsp;опытные образцы</h3><p>Собираем первые платы, проверяем включение, токи и&nbsp;нагрев. Ошибки исправляем до&nbsp;серии.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="test"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag">Макеты и&nbsp;испытания</span></div><h3>Испытательные стенды</h3><p>Делаем стенды, которые проверяют каждую плату: питание, интерфейсы, обмен данными. Результат пишется в&nbsp;протокол.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="link"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag">Связь</span></div><h3>Интерфейсы и&nbsp;протоколы</h3><p>Подключаем датчики и&nbsp;исполнительные устройства, настраиваем обмен с&nbsp;контроллерами и&nbsp;АСУ&nbsp;ТП.</p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="link"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag">Связь</span></div><h3>Данные в&nbsp;системы</h3><p>Передаём показания с&nbsp;устройства в&nbsp;MES, учётные системы и&nbsp;аналитику, команды&nbsp;— обратно на&nbsp;устройство.</p></article>
+        </div>
+      </section>
+
+      <section class="dblock" id="process" data-toc-title="Как идёт проект">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Как идёт проект</p>
+          <h2 class="h2" data-split>Ошибки ловим на&nbsp;макете, а&nbsp;не&nbsp;в&nbsp;серии</h2>
+          <p data-in>После каждого этапа остаётся результат, который можно проверить и&nbsp;принять.</p>
+        </div>
+        <ol class="dsteps" data-reveal>
+          <li style="--i:0"><small>01</small><h3>Обследование</h3><p>Разбираем задачу: что устройство измеряет, чем управляет, где стоит и&nbsp;с&nbsp;чем обменивается данными.</p><span class="res">На&nbsp;выходе<b>техническое задание</b></span></li>
+          <li style="--i:1"><small>02</small><h3>Проект</h3><p>Схема, плата, архитектура прошивки. Компоненты выбираем с&nbsp;оглядкой на&nbsp;поставки.</p><span class="res">На&nbsp;выходе<b>схема, плата, план прошивки</b></span></li>
+          <li style="--i:2"><small>03</small><h3>Стенд</h3><p>Собираем макет и&nbsp;проверяем на&nbsp;стенде питание, интерфейсы, прошивку и&nbsp;обмен данными.</p><span class="res">На&nbsp;выходе<b>протокол испытаний</b></span></li>
+          <li style="--i:3"><small>04</small><h3>Запуск</h3><p>Готовим документацию для производства и&nbsp;сопровождаем выпуск первой партии.</p><span class="res">На&nbsp;выходе<b>опытная партия</b></span></li>
+          <li style="--i:4"><small>05</small><h3>Сопровож&shy;дение</h3><p>Выпускаем обновления прошивки, подбираем замену компонентам, которые сняли с&nbsp;производства.</p><span class="res">На&nbsp;выходе<b>обновления и&nbsp;поддержка</b></span></li>
+        </ol>
+      </section>
+
+      <section class="dblock" id="why" data-toc-title="Почему Блик+">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Почему Блик+</p>
+          <h2 class="h2" data-split>Плата, прошивка и&nbsp;<em>система</em> в&nbsp;одних руках</h2>
+        </div>
+        <div class="dwhy">
+          <div class="dwhy__nums" data-stagger>
+            <div data-in><b><span class="ph" title="Заглушка: сколько устройств и плат спроектировали инженеры команды">XX</span></b><p>устройств и&nbsp;плат спроектировали инженеры команды</p></div>
+            <div data-in><b><span class="ph" title="Заглушка: средний опыт инженеров в разработке электроники, лет">XX</span></b><p>лет средний опыт в&nbsp;разработке электроники</p></div>
+          </div>
+          <ul class="dwhy__list" data-stagger>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Схемотехник и&nbsp;программист рядом</h3><p>Плату и&nbsp;прошивку делает одна команда, поэтому ошибки на&nbsp;стыке находим на&nbsp;макете, а&nbsp;не&nbsp;у&nbsp;заказчика.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Компоненты, которые можно купить</h3><p>Подбираем доступную элементную базу и&nbsp;заранее закладываем замены, чтобы выпуск не&nbsp;встал из‑за одной микросхемы.</p></div></li>
+            <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Устройство сразу работает в&nbsp;системе</h3><p>Данные с&nbsp;платы попадают в&nbsp;АСУ&nbsp;ТП, MES или аналитику: эти направления у&nbsp;нас&nbsp;же.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="dblock" id="related" data-toc-title="Смежные направления">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Смежные направления</p>
+          <h2 class="h2" data-split>Что обычно нужно вместе с&nbsp;электроникой</h2>
+        </div>
+        <div class="drel" data-stagger>
+          <a class="glass" href="industrial-automation.html" data-spot data-in style="--beam: var(--c1)"><span class="drel__g"><i></i>Устройства и&nbsp;производство</span><h3>Промышленная автоматизация</h3><p>Устройство встаёт в&nbsp;линию и&nbsp;отдаёт данные контроллеру.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="custom-development.html" data-spot data-in style="--beam: var(--c2)"><span class="drel__g"><i></i>Бизнес и&nbsp;разработка</span><h3>Заказная разработка&nbsp;ПО</h3><p>Веб- и&nbsp;мобильное приложение для настройки устройства и&nbsp;просмотра данных.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="ai.html" data-spot data-in style="--beam: var(--c3)"><span class="drel__g"><i></i>Данные и&nbsp;ИИ</span><h3>Искусственный интеллект</h3><p>Модели, которые замечают отклонения по&nbsp;данным с&nbsp;датчиков.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+          <a class="glass" href="security.html" data-spot data-in style="--beam: var(--c4)"><span class="drel__g"><i></i>Инфраструктура и&nbsp;защита</span><h3>Информационная безопасность</h3><p>Доступ к&nbsp;устройству и&nbsp;проверка подлинности обновлений прошивки.</p><span class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="dblock" id="faq" data-toc-title="Частые вопросы">
+        <div class="dhead">
+          <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Частые вопросы</p>
+          <h2 class="h2" data-split>Коротко о&nbsp;главном</h2>
+        </div>
+        <div class="acc" data-acc="single">
+          <div class="acc__item is-open"><button class="acc__q" type="button">Можно прийти с&nbsp;идеей, без технического задания?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. На&nbsp;обследовании вместе разберём, что устройство должно измерять и&nbsp;чем управлять, и&nbsp;составим техническое задание. С&nbsp;ним можно идти дальше к&nbsp;нам или к&nbsp;другому подрядчику.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Доработаете чужую плату или прошивку?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Да. Сначала разбираемся в&nbsp;схеме и&nbsp;коде, восстанавливаем недостающую документацию, затем предлагаем, что исправить и&nbsp;в&nbsp;каком порядке.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Что делать, если компонент сняли с&nbsp;производства?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Подбираем аналог, проверяем его на&nbsp;макете и&nbsp;при необходимости правим плату и&nbsp;прошивку. Лучше заложить замены ещё на&nbsp;этапе схемы&nbsp;— так мы&nbsp;и&nbsp;делаем.</p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button">Кому принадлежат схемы и&nbsp;исходный код?<span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p>Договариваемся до&nbsp;старта и&nbsp;фиксируем в&nbsp;договоре. Схемы, файлы платы и&nbsp;исходный код прошивки можно получить вместе с&nbsp;документацией, чтобы дальше развивать устройство самим.</p></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="toc" data-toc aria-label="Содержание страницы">
+      <h4>Содержание</h4>
+      <div data-toc-links></div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-message="Электроника и встроенное ПО: "><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    </aside>
+  </div>
+</div>
+
+<!-- @cta -->
+<section class="ask" id="ask" aria-labelledby="ask-t">
+  <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заявка</p>
+  <h2 id="ask-t" data-sweep>Расскажите, что хотите изменить</h2>
+  <p>Одной-двумя фразами. Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+  <form class="ask__form" data-ask>
+    <input aria-label="Опишите задачу" placeholder="Например: хотим видеть выпуск по сменам в 1С">
+    <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Продолжить</button>
+  </form>
+  <div class="ask__contacts"><a href="tel:+79627600176">+7 (962) 760‑01‑76</a><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></div>
+</section>
+<!-- /@cta -->
+</main>
+<!-- @footer -->
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="../index.html"><img src="../assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="../directions/electronics.html" aria-current="page">Электроника</a></li>
+        <li><a href="../directions/industrial-automation.html">Промавтоматизация</a></li>
+        <li><a href="../directions/mes.html">MES</a></li>
+        <li><a href="../directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="../directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="../directions/custom-development.html">Заказная разработка</a></li>
+        <li><a href="../directions/analytics.html">Аналитика</a></li>
+        <li><a href="../directions/ai.html">ИИ</a></li>
+        <li><a href="../directions/infrastructure.html">Инфраструктура</a></li>
+        <li><a href="../directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="../approach.html">Как работаем</a></li>
+        <li><a href="../partnership.html">Партнёрство</a></li>
+        <li><a href="../cases.html">Проекты</a></li>
+        <li><a href="../industries.html">Отрасли</a></li>
+        <li><a href="../about.html">О компании</a></li>
+        <li><a href="../careers.html">Карьера</a></li>
+        <li><a href="../contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="../privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="../privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/blik.js"></script>
+<!-- /@footer -->
+<script src="../assets/js/pages/direction.js"></script>
+<script src="../assets/js/pages/directions/electronics.js"></script>
+</body>
+</html>

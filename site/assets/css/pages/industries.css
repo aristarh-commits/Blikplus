@@ -19,11 +19,11 @@
 .iart.on .iart__scan { opacity: 1; }
 .iart__scan--r { left: 0; right: 0; top: 1.2rem; height: 4.4rem; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 7%) 20% 80%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), inset 0 -1px 0 rgb(255 255 255 / 10%); animation: scanR 9.6s var(--ease) infinite; }
 .iart__scan--c { top: 0; bottom: 0; left: 1.2rem; width: calc((100% - 2.4rem) / 10); background: linear-gradient(180deg, transparent, rgb(var(--c3) / 12%) 20% 80%, transparent); animation: scanC 13s var(--ease) infinite; }
-.iart__nums { display: flex; align-items: flex-end; gap: 2.4rem; }
-.iart__n b { display: block; font: 200 13rem/.86 var(--display); letter-spacing: -.06em; background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 8%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.iart__n:first-child b { padding-bottom: .8rem; border-bottom: 2px dashed rgb(180 240 106 / 60%); cursor: help; }
+.iart__nums { display: flex; align-items: flex-start; gap: 2.4rem; }
+.iart__n b { display: block; padding-bottom: .8rem; border-bottom: 2px solid transparent; font: 200 13rem/.86 var(--display); letter-spacing: -.06em; background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 8%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.iart__n:first-child b { border-bottom: 2px dashed rgb(180 240 106 / 60%); cursor: help; }
 .iart__n small { display: block; margin-top: 1.4rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.iart__x { width: 5.2rem; height: 5.2rem; margin-bottom: 6.4rem; fill: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgb(var(--c3))); animation: twinkle 3.2s ease-in-out infinite; }
+.iart__x { width: 5.2rem; height: 5.2rem; margin-top: 3.6rem; fill: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgb(var(--c3))); animation: twinkle 3.2s ease-in-out infinite; }
 @keyframes scanR {
   0%, 12% { transform: translateY(0); }
   16.67%, 28.67% { transform: translateY(100%); }
@@ -53,8 +53,9 @@
 .mx__grid { display: grid; grid-template-columns: 21rem repeat(10, minmax(0, 1fr)); grid-template-rows: 2.6rem 13.6rem repeat(6, 6.4rem); }
 .mx__corner { grid-column: 1; grid-row: 1 / 3; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 1.6rem 2.4rem 1.6rem 0; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .mx__corner span:first-child { align-self: flex-end; }
-.mx__corner::after { content: ""; position: absolute; left: 0; right: 2.4rem; top: 50%; height: 1px; background: linear-gradient(90deg, var(--stroke-2), transparent); transform: rotate(18deg); transform-origin: center; }
-.mx__grp { grid-row: 1; align-self: end; margin: 0 .4rem; padding-bottom: .4rem; border-bottom: 2px solid rgb(var(--beam) / 70%); box-shadow: 0 1px 1rem -.2rem rgb(var(--beam) / 70%); font: 300 1.1rem var(--display); color: rgb(var(--beam)); }
+.mx__corner::after { content: ""; position: absolute; inset: .8rem 2.4rem .8rem 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--stroke-2) 50%, transparent calc(50% + 1px)); pointer-events: none; }
+.mx__grp { position: relative; grid-row: 1; align-self: end; margin: 0 .4rem; padding-bottom: .6rem; font: 300 1.1rem/1 var(--display); color: rgb(var(--beam)); }
+.mx__grp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--beam)), rgb(var(--beam) / 35%)); box-shadow: 0 0 1rem rgb(var(--beam) / 60%); }
 .mx__grp--1 { grid-column: 2 / 5; } .mx__grp--2 { grid-column: 5 / 8; } .mx__grp--3 { grid-column: 8 / 10; } .mx__grp--4 { grid-column: 10 / 12; }
 .mx__col { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 1.4rem; border: 0; border-radius: 1.2rem; background: none; color: var(--muted); font-size: 1.4rem; transition: color .3s, background .3s; }
 .mx__col span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
@@ -87,7 +88,7 @@
 .mx__cell.is-xc i::before { animation: mxFlash .9s var(--ease) calc(var(--r) * 45ms) both; }
 @keyframes mxFlash { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(2.6); } }
 .mx:not(.on) .mx__cell i { opacity: 0; transform: scale(0); }
-.mx.is-act .mx__cell:not(.is-x) i { opacity: calc(var(--o, .3) * .35); }
+.mx.is-act .mx__cell:not(.is-x) i { opacity: calc(var(--o, .3) * .6); }
 .mx__cell.is-x i { transform: scale(1.25); box-shadow: 0 0 calc(var(--g, 0rem) * 1.6) rgb(var(--beam)); }
 .mx__cell.is-xr.is-xc i { transform: scale(1.7); }
 
@@ -117,8 +118,8 @@
 /* ---------- Типовые задачи ---------- */
 .itabs .tabs__list { margin-bottom: 4rem; }
 .itabs [role="tab"] .ph { background: none; }
-.tasks__note { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 2.4rem; font-size: 1.4rem; color: var(--dim); }
-.tasks__note .spark { width: 1.1rem; height: 1.1rem; color: var(--lime); }
+.tasks__note { margin-bottom: 2.4rem; font-size: 1.4rem; color: var(--dim); }
+.tasks__note .spark { display: inline-block; vertical-align: -.1rem; width: 1.1rem; height: 1.1rem; margin-right: 1rem; color: var(--lime); }
 .tasks { border-top: 1px solid var(--stroke); }
 .task { --bw: 14rem; position: relative; display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) var(--bw) minmax(0, 1.15fr) 25rem; gap: 2.4rem; align-items: center; padding: 3.2rem 0; border-bottom: 1px solid var(--stroke); animation: taskIn .8s var(--ease) calc(var(--i) * 90ms) both; }
 @keyframes taskIn { from { opacity: 0; transform: translateY(1.6rem); } }
@@ -191,7 +192,8 @@
   .iart__field i[data-l="3"] { --s: .9rem; }
   .iart__scan--r { top: .8rem; height: 3.4rem; } .iart__scan--c { left: .8rem; width: calc((100% - 1.6rem) / 10); }
   .iart__n b { font-size: 8.8rem; }
-  .iart__x { width: 3.6rem; height: 3.6rem; margin-bottom: 4.4rem; }
+  .iart__x { width: 3.6rem; height: 3.6rem; margin-top: 2.4rem; }
+  .ihero .btns .btn { flex: 1 1 100%; }
   .iart__n small { font-size: 1.1rem; }
 
   .mx__board { padding: 1.6rem 1.2rem 1.6rem; margin-inline: -.8rem; border-radius: 2rem; }
