@@ -49,6 +49,7 @@ ul, ol { list-style: none; }
 img, svg, video { display: block; max-width: 100%; }
 ::selection { background: var(--lime); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: .4rem; }
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: fixed; left: 2rem; top: -10rem; z-index: 300; padding: 1.2rem 2rem; border-radius: 10rem; background: var(--lime); color: var(--bg); }
 .skip:focus { top: 2rem; }

@@ -16,19 +16,22 @@
     const pinMq = matchMedia('(min-width: 641px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
     const vMq = matchMedia('(max-width: 640px)');
     const SEG = [[0, .28], [.28, .6], [.6, .9]], DOCK = .6; // доли прокрутки: шаги и момент стыковки
-    let mode = '', top = 0, dist = 1, D = 0, v = false, pos = 0, raf = 0, docked = null, stepI = -1, iface = null, played = false;
+    let mode = '', top = 0, dist = 1, D = 0, S0 = 0, v = false, pos = 0, raf = 0, docked = null, stepI = -1, iface = null, played = false;
 
     const measure = () => {
       top = dock.getBoundingClientRect().top + scrollY;
       dist = Math.max(1, dock.offsetHeight - innerHeight);
       v = vMq.matches;
-      D = v ? 64 : sys.offsetWidth * .12;
+      // сдвиг на старте: на широком экране — в свободные поля; на планшете полей нет — модули ещё и чуть уменьшены
+      const w = sys.offsetWidth, free = (innerWidth - w) / 2;
+      if (v) { D = 64; S0 = 0; } else if (free >= w * .12) { D = w * .12; S0 = 0; } else { D = Math.max(40, free + 16); S0 = .1; }
     };
     // k — насколько модули сблизились (0…1); pp — прогресс прокрутки (только в закреплённом режиме)
     const render = (k, pp) => {
       const off = ((1 - k) * D).toFixed(1);
-      L.style.transform = v ? `translate3d(0,${-off}px,0)` : `translate3d(${-off}px,0,0)`;
-      R.style.transform = v ? `translate3d(0,${off}px,0)` : `translate3d(${off}px,0,0)`;
+      const sc = S0 ? ` scale(${(1 - (1 - k) * S0).toFixed(4)})` : '';
+      L.style.transform = (v ? `translate3d(0,${-off}px,0)` : `translate3d(${-off}px,0,0)`) + sc;
+      R.style.transform = (v ? `translate3d(0,${off}px,0)` : `translate3d(${off}px,0,0)`) + sc;
       L.style.opacity = R.style.opacity = (.45 + .55 * k).toFixed(3);
       const s = clamp(k * 1.3, 0, 1).toFixed(3);
       seam.style.transform = v ? `scaleX(${s})` : `scaleY(${s})`;

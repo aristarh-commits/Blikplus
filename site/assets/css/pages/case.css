@@ -243,6 +243,12 @@ a:hover .cv-halo { opacity: .9; }
   .sc-notes { grid-template-columns: 1fr; }
   .ex-checks { gap: 3.2rem; }
 }
+/* планшет: 3 карточки «Других проектов» в 2 колонки — третья ложится во всю ширину, обложка слева */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .ex-more > .pcard:nth-child(3) { grid-column: 1 / -1; flex-direction: row; }
+  .ex-more > .pcard:nth-child(3) .pcard__cover { flex: 0 0 calc(50% - 1.4rem); aspect-ratio: auto; min-height: 26rem; margin: .8rem 0 .8rem .8rem; }
+  .ex-more > .pcard:nth-child(3) .pcard__body { min-width: 0; }
+}
 @media (max-width: 640px) {
   .note { font-size: 1.4rem; padding: 1.4rem 1.6rem; }
   .pcard__body { padding: 2rem 2rem 2.4rem; }
