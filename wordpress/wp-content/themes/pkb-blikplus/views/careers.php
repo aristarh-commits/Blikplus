@@ -168,7 +168,7 @@
   </section>
 
   <!-- Открытые вакансии: карточки настроены на свою частоту спектра; список и пустое состояние — динамический блок темы -->
-  <section class="sec wrap jobs-sec" id="jobs" aria-labelledby="jb-t">
+  <section class="sec wrap" id="jobs" aria-labelledby="jb-t">
     <div class="shead">
       <div>
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'jobs.p-b844' ); ?></p>
