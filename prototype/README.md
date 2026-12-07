@@ -18,7 +18,7 @@
 | Сетка, ритм, компоненты и поведение | разбор reksoft.com ([`docs/reksoft-study`](../docs/reksoft-study/README.md)), код написан заново |
 | Цвета, изображения, слоганы и тексты-основа | PDF-материалы ПКБ БЛИК+, направление A ([`docs/blik-brand`](../docs/blik-brand/README.md)) |
 | Шрифт | Golos Text (SIL OFL 1.1) вместо Ink Free |
-| Знак логотипа | вырезан из QR-кода визитки, временно: нужен SVG |
+| Знак логотипа | новый знак ПКБ&nbsp;БЛИК+, вариант Б, в векторе ([`docs/blik-brand/logo-variant-b`](../docs/blik-brand/logo-variant-b/README.md)) |
 
 ## Дизайн-токены
 

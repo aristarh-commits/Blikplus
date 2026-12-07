@@ -69,7 +69,7 @@
 .hub { position: relative; display: grid; place-items: center; width: 15rem; height: 15rem; border-radius: 50%; border: 1px solid rgb(180 240 106 / 35%);
   background: radial-gradient(circle, rgb(97 178 57 / 32%), rgb(14 17 16 / 96%) 68%); box-shadow: 0 0 8rem rgb(140 230 80 / 18%), inset 0 0 3rem rgb(180 240 106 / 10%); }
 .hub::before { content: ""; position: absolute; inset: -1.4rem; border-radius: 50%; border: 1px dashed rgb(255 255 255 / 16%); animation: spin 60s linear infinite; }
-.hub img { width: 5.2rem; height: auto; filter: drop-shadow(0 0 1.6rem rgb(140 230 80 / 55%)); }
+.hub img { width: 6.2rem; height: auto; filter: drop-shadow(0 0 1.6rem rgb(140 230 80 / 55%)); }
 .hub .port--in { left: 0; top: 50%; } .hub .port--out { left: 100%; top: 50%; }
 .hub .port { background: #fff; border-color: #fff; box-shadow: 0 0 1rem #fff, 0 0 2rem var(--lime); }
 .hub__ring { position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--lime); box-shadow: 0 0 2rem var(--lime); opacity: 0; }
@@ -195,7 +195,7 @@
   .ct-console { width: 100%; }
   .ct-waves { left: 50%; }
   .route { grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr); column-gap: 3.2rem; padding: 3.2rem 2.4rem; }
-  .hub { width: 11rem; height: 11rem; } .hub img { width: 4rem; }
+  .hub { width: 11rem; height: 11rem; } .hub img { width: 4.6rem; }
   .hub__t { font-size: 1.8rem; }
   .rt, .st { padding: 1.6rem 1.8rem; }
   .rt__t, .st__t { font-size: 1.6rem; } .rt__d, .st__d { font-size: 1.3rem; }
@@ -225,7 +225,7 @@
   .st__tag { right: 1.2rem; }
   .route__hub { grid-template-columns: 4.8rem 1fr; justify-items: start; align-items: center; text-align: left; column-gap: 2rem; }
   .route__hub .route__cap { grid-column: 1 / -1; }
-  .hub { width: 4.8rem; height: 4.8rem; } .hub::before { inset: -.8rem; } .hub img { width: 2rem; }
+  .hub { width: 4.8rem; height: 4.8rem; } .hub::before { inset: -.8rem; } .hub img { width: 2.6rem; }
   .hub .port--in { left: 50%; top: 0; } .hub .port--out { left: 50%; top: 100%; }
   .hub__t { font-size: 1.8rem; }
   .route__legend { margin-left: 0; }

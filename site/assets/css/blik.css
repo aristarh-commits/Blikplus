@@ -2,7 +2,7 @@
  * ПКБ БЛИК+ — дизайн-система сайта.
  * Идея: блик — отражение света. Главный материал сайта — свет на тёмном:
  * светящиеся линии-сигналы, искра ✦ (четырёхлучевой блик вместо «+»), подсветка за курсором,
- * стеклянные панели. Зелёная лента логотипа — данные, тёмная — управление.
+ * стеклянные панели. Знак ПКБ БЛИК+ — дорожки платы: зелёные — данные, белые — управление.
  *
  * Состав файла:
  *  1. Токены и масштабирование      7. Карточки, строки, чипы
@@ -150,10 +150,24 @@ a:hover > .arrow, a:hover .arrow, .arrow:hover { background: var(--lime); border
 /* ============ 5. Шапка, мега-меню, полноэкранное меню ============ */
 .hdr { position: fixed; z-index: 100; inset: 2rem var(--pad) auto; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; transition: transform .6s var(--ease); }
 .hdr.is-hidden { transform: translateY(-14rem); }
-.logo { display: inline-flex; align-items: center; gap: 1.2rem; font: 500 1.9rem/1 var(--display); letter-spacing: -.03em; white-space: nowrap; }
-.logo img { height: 4.4rem; width: auto; transition: transform .8s var(--ease), filter .6s; }
-.logo:hover img { transform: rotate(-8deg) scale(1.06); filter: drop-shadow(0 0 1.2rem rgb(140 230 80 / 50%)); }
-.logo small { display: block; margin-top: .4rem; font: 400 1.1rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* логотип ПКБ БЛИК+ (вариант Б, как на заставке 1920): знак — две дорожки платы и плюс, справа «ПКБ / БЛИК+» */
+.logo { display: inline-flex; align-items: center; gap: 1.2rem; white-space: nowrap; }
+.logo__svg { display: block; height: 4rem; width: auto; overflow: visible; }
+.logo__mk { transition: filter .6s; }
+.logo__plus { transform-box: fill-box; transform-origin: center; transition: transform .9s var(--ease); }
+/* при наведении по дорожкам пробегает свет: зелёный — данные к острию, белый — команды обратно */
+.logo__run path { fill: none; stroke: #f1ffe0; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 16 100; stroke-dashoffset: 16; opacity: 0; }
+.logo__run path.w { stroke: #fff; }
+.logo:hover .logo__run path, .logo:focus-visible .logo__run path { animation: logoRun 1.15s var(--ease-io) forwards; }
+.logo:hover .logo__run > path:nth-child(2) { animation-delay: .12s; }
+.logo:hover .logo__run g path { animation-delay: .3s; }
+.logo:hover .logo__run g path:nth-child(2) { animation-delay: .42s; }
+.logo:hover .logo__mk { filter: drop-shadow(0 0 .6rem rgb(140 230 80 / 45%)); }
+.logo:hover .logo__plus { transform: rotate(90deg); }
+@keyframes logoRun { 0% { opacity: 0; stroke-dashoffset: 16; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+.logo small { display: block; font: 400 1.1rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.logo--ftr { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+.logo--ftr .logo__svg { height: 5.6rem; }
 .pill { display: flex; align-items: center; gap: .2rem; padding: .6rem; border-radius: 10rem; background: rgb(16 20 18 / 55%); border: 1px solid var(--stroke); backdrop-filter: blur(1.6rem) saturate(1.4); -webkit-backdrop-filter: blur(1.6rem) saturate(1.4); transition: background .4s; }
 .hdr.is-solid .pill { background: rgb(16 20 18 / 82%); }
 .pill a, .pill button { display: inline-flex; align-items: center; gap: .6rem; height: 4.4rem; padding: 0 1.8rem; border: 0; border-radius: 10rem; background: none; font-size: 1.5rem; color: var(--muted); transition: color .3s, background .3s; }
@@ -416,7 +430,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 @media (max-width: 640px) {
   .display { font-size: 4.2rem; } .h1 { font-size: 3.3rem; } .h2 { font-size: 3.2rem; } .h3 { font-size: 2.2rem; } .lead { font-size: 1.8rem; }
   body { font-size: 1.6rem; }
-  .hdr { inset: 1.2rem var(--pad) auto; } .logo img { height: 3.6rem; } .logo { font-size: 1.7rem; } .burger { width: 4.8rem; height: 4.8rem; } .burger i { left: 1.5rem; right: 1.5rem; } .burger i:nth-child(1) { top: 2rem; } .burger i:nth-child(2) { top: 2.7rem; }
+  .hdr { inset: 1.2rem var(--pad) auto; } .logo__svg { height: 3.4rem; } .burger { width: 4.8rem; height: 4.8rem; } .burger i { left: 1.5rem; right: 1.5rem; } .burger i:nth-child(1) { top: 2rem; } .burger i:nth-child(2) { top: 2.7rem; }
   .menu-open .burger i:nth-child(1), .menu-open .burger i:nth-child(2) { top: 2.35rem; }
   .menu { padding-top: 10rem; } .menu__main a { font-size: 3.2rem; }
   .cards, .cards--2, .cards--4 { grid-template-columns: 1fr; } .card { min-height: 22rem; }

@@ -123,8 +123,10 @@
 .dev__bar > span { margin-left: 1.4rem; padding: .4rem 1.4rem; border-radius: 10rem; background: var(--panel-2); font-size: 1.2rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dev--web .dev__screen { display: grid; grid-template-columns: 12rem repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "side head head head" "side . . ." "side ch ch tb"; gap: 1.2rem; height: 38rem; padding: 1.4rem; }
 .blk--side { grid-area: side; display: flex; flex-direction: column; gap: 1.4rem; padding: 1.6rem 1.4rem; }
-.blk--side .t { align-self: flex-start; margin-bottom: .6rem; }
-.blk--side .t img { display: none; }
+.blk--side .t { align-self: flex-start; margin-bottom: .6rem; line-height: 0; }
+.blk--side .t img { display: block; height: 2.4rem; width: auto; transition: opacity .5s; }
+.blk--side .t .t__mark { display: none; }
+.build[data-k="1"] .blk--side .t img { opacity: 0; } /* на каркасе вместо логотипа серая плашка */
 .blk--side i { display: block; height: .8rem; width: 70%; border-radius: 1rem; background: rgb(255 255 255 / 10%); transition: background .6s, box-shadow .6s; }
 .blk--side i:nth-of-type(2n) { width: 54%; }
 .build:is([data-k="3"], [data-k="4"]) .blk--side i.on { background: var(--lime); box-shadow: 0 0 .8rem rgb(180 240 106 / 50%); }
@@ -254,8 +256,8 @@
   .blk strong { font-size: 2rem; }
   .blk--side { padding: 1rem .8rem; gap: 1rem; }
   .blk--side .t { font-size: 1.1rem; }
-  .blk--side .t img { display: block; width: 1.8rem; height: auto; } /* полное название не помещается в узкую колонку */
-  .blk--side .t span { display: none; }
+  .blk--side .t .t__full { display: none; } /* логотип целиком не помещается в узкую колонку — только знак */
+  .blk--side .t .t__mark { display: block; width: 1.8rem; height: auto; }
   .blk--head { padding: .6rem .6rem .6rem 1rem; }
   .blk__btn { padding: .5rem .9rem; font-size: 1rem; }
   .blk--kpi, .blk--chart { padding: 1rem; }

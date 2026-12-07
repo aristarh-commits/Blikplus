@@ -152,7 +152,7 @@
 .loop__pd { stroke: var(--lime); stroke-width: 4; filter: drop-shadow(0 0 6px var(--lime)); }
 .loop__pc { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 6px #fff); }
 .loop__node { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--lime)); }
-.loop__mark { position: absolute; left: 50%; top: 50%; width: 6.4rem; height: 8.8rem; margin: -4.4rem 0 0 -3.2rem; opacity: 0; filter: drop-shadow(0 0 2.4rem rgb(97 178 57 / 55%)); transition: opacity 1.4s ease .6s; }
+.loop__mark { position: absolute; left: 50%; top: 50%; width: 6.4rem; height: 6.8rem; margin: -3.4rem 0 0 -3.2rem; opacity: 0; filter: drop-shadow(0 0 2.4rem rgb(97 178 57 / 55%)); transition: opacity 1.4s ease .6s; }
 .loop__l { position: absolute; font-size: 1.4rem; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity 1s ease 1.6s; }
 .loop__l--t, .loop__l--b { left: 50%; transform: translateX(-50%); font: 400 1.6rem var(--display); letter-spacing: -.02em; color: var(--text); }
 .loop__l--t { top: calc(13.9% - 4.4rem); } .loop__l--b { top: calc(86.1% + 2rem); }
@@ -224,7 +224,7 @@
   .loop { max-width: 26rem; }
   .loop__l { font-size: 1.2rem; }
   .loop__l--t, .loop__l--b { font-size: 1.4rem; }
-  .loop__mark { width: 4.8rem; height: 6.6rem; margin: -3.3rem 0 0 -2.4rem; }
+  .loop__mark { width: 4.8rem; height: 5.1rem; margin: -2.55rem 0 0 -2.4rem; }
   .other__text .lead { font-size: 1.7rem; }
   .other__text .btns .btn { flex: 1 1 100%; }
 }
