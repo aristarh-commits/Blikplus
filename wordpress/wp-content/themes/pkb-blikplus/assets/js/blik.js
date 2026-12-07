@@ -233,8 +233,15 @@
   const openModal = (id = 'contact', opts = {}) => {
     const m = d.getElementById('modal-' + id); if (!m) return;
     lastFocus = d.activeElement; m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden';
-    if (opts.message) { const ta = $('textarea', m); if (ta) ta.value = opts.message; }
-    if (opts.topic) $$('.chip[data-topic]', m).forEach((c) => c.setAttribute('aria-pressed', c.dataset.topic === opts.topic));
+    // отклик на вакансию (topic=career): свои заголовок и подписи, без форматов и компании
+    m.classList.toggle('is-career', opts.topic === 'career');
+    const ta = $('textarea', m);
+    if (ta) { // подставленный прошлой кнопкой текст не переносим в другую заявку
+      if (opts.message) ta.value = opts.message; else if (ta.value === m._prefill) ta.value = '';
+      m._prefill = opts.message || ''; ta.dispatchEvent(new Event('input'));
+    }
+    const chips = $$('.chip[data-topic]', m);
+    if (chips.some((c) => c.dataset.topic === opts.topic)) chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.topic === opts.topic));
     const mf = $('form[data-form]', m);
     if (mf) { mf.dataset.topic = opts.topic || ''; mf.dataset.vacancy = opts.vacancy || ''; mf._t0 = Date.now(); }
     setTimeout(() => $('input, textarea', m)?.focus({ preventScroll: true }), 350);

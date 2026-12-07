@@ -50,20 +50,20 @@
 <div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
   <div class="modal__box">
     <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
-    <h2 id="modal-contact-t"><?php blik_t( 'modal.h2-f3a6', '_global' ); ?></h2>
-    <p class="modal__lead"><?php blik_t( 'modal.p-ac66', '_global' ); ?></p>
+    <h2 id="modal-contact-t"><span data-mode="lead"><?php blik_t( 'modal.span-f3a6', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-4ab0', '_global' ); ?></span></h2>
+    <p class="modal__lead"><span data-mode="lead"><?php blik_t( 'modal.span-ac66', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-e409', '_global' ); ?></span></p>
     <form class="form" data-form novalidate>
-      <div class="chips" role="group" aria-label="Формат">
+      <div class="chips" role="group" aria-label="Формат" data-mode="lead">
         <button class="chip" type="button" data-topic="task" aria-pressed="true"><?php blik_t( 'modal.button-e198', '_global' ); ?></button>
         <button class="chip" type="button" data-topic="complex" aria-pressed="false"><?php blik_t( 'modal.button-6144', '_global' ); ?></button>
         <button class="chip" type="button" data-topic="partner" aria-pressed="false"><?php blik_t( 'modal.button-1516', '_global' ); ?></button>
         <button class="chip" type="button" data-topic="other" aria-pressed="false"><?php blik_t( 'modal.button-8f96', '_global' ); ?></button>
       </div>
       <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span><?php blik_t( 'modal.span-72d8', '_global' ); ?></span></label>
-      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'modal.span-d8f9', '_global' ); ?></span></label>
+      <label class="field" data-mode="lead"><input name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'modal.span-d8f9', '_global' ); ?></span></label>
       <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span><?php blik_t( 'modal.span-03c0', '_global' ); ?></span></label>
-      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'modal.span-d6e2', '_global' ); ?></span></label>
-      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><?php blik_t( 'modal.span-79bf', '_global' ); ?></span><em></em></label>
+      <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'modal.span-d6e2', '_global' ); ?></span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead"><?php blik_t( 'modal.span-79bf', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-46bf', '_global' ); ?></span></span><em></em></label>
       <label class="check"><input type="checkbox" required> <span><?php blik_t( 'modal.span-4b00', '_global' ); ?><a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'modal.a-887c', '_global' ); ?></a></span></label>
       <div class="form__foot"><span class="form__note"><?php blik_t( 'modal.span-7d59', '_global' ); ?></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'modal.button-7d2e', '_global' ); ?></button></div>
     </form>

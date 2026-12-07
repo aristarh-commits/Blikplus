@@ -238,7 +238,9 @@ node site/tools/sync.mjs site/about.html site/careers.html
 
 - Кнопка с `data-modal-open="contact"` открывает общую модальную форму.
 - `data-topic="task|complex|partner|other"` выбирает формат.
-- `data-message="…"` заполняет текст заявки.
+- `data-topic="career"` — отклик на вакансию: окно показывает тексты с `data-mode="career"` вместо `data-mode="lead"`, прячет форматы и поле «Компания».
+- `data-vacancy="…"` — название вакансии, уходит в заявку отдельным полем.
+- `data-message="…"` заполняет текст заявки (при следующем открытии без него текст очищается, если его не правили).
 
 ## 5. Движение (blik.js)
 

@@ -432,20 +432,20 @@
 <div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
   <div class="modal__box">
     <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
-    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
-    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <h2 id="modal-contact-t"><span data-mode="lead">Расскажите, что хотите изменить</span><span data-mode="career">Расскажите о&nbsp;себе</span></h2>
+    <p class="modal__lead"><span data-mode="lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</span><span data-mode="career">Оставьте контакты и&nbsp;пару слов об&nbsp;опыте&nbsp;— свяжемся и&nbsp;договоримся о&nbsp;знакомстве.</span></p>
     <form class="form" data-form novalidate>
-      <div class="chips" role="group" aria-label="Формат">
+      <div class="chips" role="group" aria-label="Формат" data-mode="lead">
         <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
         <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
         <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
         <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
       </div>
       <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
-      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-mode="lead"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
       <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
-      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
-      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
       <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="../privacy.html">политике</a></span></label>
       <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
     </form>

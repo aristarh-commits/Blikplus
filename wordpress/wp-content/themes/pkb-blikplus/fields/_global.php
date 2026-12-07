@@ -480,16 +480,28 @@ return [
       'label' => 'Окно заявки',
       'fields' => [
         [
-          'key' => 'modal.h2-f3a6',
-          'label' => 'Заголовок',
+          'key' => 'modal.span-f3a6',
+          'label' => 'Заголовок — для заявки',
           'multiline' => false,
           'default' => 'Расскажите, что хотите изменить',
         ],
         [
-          'key' => 'modal.p-ac66',
-          'label' => 'Текст',
+          'key' => 'modal.span-4ab0',
+          'label' => 'Заголовок — для отклика на вакансию',
+          'multiline' => false,
+          'default' => 'Расскажите о себе',
+        ],
+        [
+          'key' => 'modal.span-ac66',
+          'label' => 'Текст — для заявки',
           'multiline' => false,
           'default' => 'Ответим, с чего начать и кто из инженеров возьмётся за проект.',
+        ],
+        [
+          'key' => 'modal.span-e409',
+          'label' => 'Текст — для отклика на вакансию',
+          'multiline' => false,
+          'default' => 'Оставьте контакты и пару слов об опыте — свяжемся и договоримся о знакомстве.',
         ],
         [
           'key' => 'modal.button-e198',
@@ -541,9 +553,15 @@ return [
         ],
         [
           'key' => 'modal.span-79bf',
-          'label' => 'Подпись поля',
+          'label' => 'Подпись поля — для заявки',
           'multiline' => false,
           'default' => 'Что хотите изменить',
+        ],
+        [
+          'key' => 'modal.span-46bf',
+          'label' => 'Подпись поля — для отклика на вакансию',
+          'multiline' => false,
+          'default' => 'Опыт и ссылка на резюме',
         ],
         [
           'key' => 'modal.span-4b00',

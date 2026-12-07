@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'css/blik.css' => 'af9c3267',
+  'css/blik.css' => '044f9f06',
   'css/fonts.css' => 'a5d31277',
   'css/pages/404.css' => 'c5f438c5',
   'css/pages/about.css' => '159d0515',
@@ -38,7 +38,7 @@ return [
   'img/logo-ondark.svg' => 'ab1effb0',
   'img/logo.svg' => '58db0085',
   'img/og.png' => 'e9057465',
-  'js/blik.js' => 'd87284fa',
+  'js/blik.js' => 'cfd59409',
   'js/pages/404.js' => 'a95b30cf',
   'js/pages/about.js' => 'a50e2896',
   'js/pages/approach.js' => '4f44d92d',
