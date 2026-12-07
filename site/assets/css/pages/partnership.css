@@ -117,7 +117,7 @@
   .mod--blik .mod__list li::after { right: 100%; }
   .dock.is-docked .mod__list li::after { background: rgb(var(--c) / 80%); box-shadow: 0 0 .8rem rgb(var(--c) / 60%); }
   .mod__pins { top: 0; bottom: 0; left: auto; right: auto; width: var(--pin); height: auto; }
-  .mod--you .mod__pins { left: 100%; }
+  .mod--you .mod__pins { left: 100%; top: 0; }
   .mod--blik .mod__pins { right: 100%; bottom: 0; }
   .mod__pins i { left: 0 !important; right: 0; top: auto; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
   .mod__pins i:nth-child(1) { top: calc(var(--u) * 14.4); } .mod__pins i:nth-child(2) { top: calc(var(--u) * 22); } .mod__pins i:nth-child(3) { top: calc(var(--u) * 29.6); }

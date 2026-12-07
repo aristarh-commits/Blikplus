@@ -67,7 +67,7 @@
 .is-after .smap__stage::after { opacity: 0; }
 .smap__svg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 560; overflow: visible; }
 .smap__svg.is-t { aspect-ratio: 900 / 560; }
-.smap__svg.is-m { aspect-ratio: 360 / 600; }
+.smap__svg.is-m { aspect-ratio: 360 / 630; }
 .smap__tag { position: absolute; right: 2rem; bottom: 1.6rem; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); pointer-events: none; }
 
 /* связи «как сейчас»: рисуются после переезда узлов назад, стираются первыми при переходе вперёд */
@@ -110,7 +110,7 @@
 .sm-n rect { fill: rgb(16 20 18 / 94%); stroke: rgb(255 255 255 / 18%); stroke-width: 1; transition: stroke .5s, fill .5s; }
 .sm-t { font: 500 13px var(--sans); fill: var(--text); letter-spacing: -.01em; }
 .sm-s { font: 400 10.5px var(--sans); fill: var(--muted); letter-spacing: .02em; }
-.is-t .sm-t { font-size: 14.5px; } .is-t .sm-s { font-size: 11.5px; }
+.is-t .sm-t { font-size: 16px; } .is-t .sm-s { font-size: 12.5px; } .is-t .sm-tag-t { font-size: 11.5px; } .is-t .sm-bus-t { font-size: 11.5px; }
 .is-m .sm-t { font-size: 12.5px; } .is-m .sm-s { font-size: 10px; }
 .sm-n--gone rect { stroke: rgb(var(--warm) / 45%); stroke-dasharray: 4 4; }
 .sm-n--born rect { stroke: rgb(var(--beam) / 70%); fill: rgb(22 34 20 / 96%); }
@@ -121,7 +121,7 @@
 .sm-tag-t { font: 500 10px var(--sans); fill: rgb(var(--warm) / 80%); letter-spacing: .04em; }
 
 /* метки находок: номер «как сейчас», галочка «как будет» */
-.sm-m { cursor: pointer; transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)); transition: transform 1.3s var(--ease-io) .25s, opacity .6s ease 1.6s; }
+.sm-m { cursor: pointer; transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)); transition: transform 1.3s var(--ease-io) .25s, opacity .6s ease 1.1s; }
 .is-after .sm-m { transform: translate(calc(var(--bx) * 1px), calc(var(--by) * 1px)); }
 .smap__stage:not(.on) .sm-m { opacity: 0; }
 .sm-m__h { fill: rgb(var(--warm) / 12%); stroke: rgb(var(--warm) / 40%); opacity: 0; transform-box: fill-box; transform-origin: center; transition: fill .5s, stroke .5s; }

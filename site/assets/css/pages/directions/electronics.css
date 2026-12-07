@@ -153,6 +153,7 @@
   .pcb__panel [role="tabpanel"]:not([hidden]) { grid-template-columns: 1fr; gap: 3.2rem; }
 }
 @media (max-width: 640px) {
+  .pcb__scene { aspect-ratio: 480 / 612; }
   .pcb__ends text { display: none; }
   .pcb__row { gap: 1.2rem; padding: 1.4rem 1.2rem; grid-template-columns: 2.2rem 2.6rem minmax(0, 1fr); }
   .pcb__row span { font-size: 1.6rem; }

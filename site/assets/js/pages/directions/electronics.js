@@ -28,6 +28,12 @@
   const n = layers.length;
   let cur = 0, timer = 0, touched = false, packed = false;
 
+  // на телефоне кадрируем сцену плотнее, чтобы слои были крупнее
+  const svg = $('svg', scene), vbD = svg.getAttribute('viewBox'), vbM = svg.dataset.vbM;
+  const mq = matchMedia('(max-width: 640px)');
+  const frame = () => svg.setAttribute('viewBox', mq.matches && vbM ? vbM : vbD);
+  frame(); mq.addEventListener('change', frame);
+
   const sel = (k, focus) => {
     cur = (k + n) % n;
     tabs.forEach((t) => {

@@ -135,7 +135,7 @@
   .pcard__foot { flex-wrap: wrap; }
   .anat__steps li { grid-template-columns: 4rem minmax(0, 1fr); padding: 2.4rem 0; }
   .anat__steps h3 button { font-size: 2.4rem; }
-  .anat__blk.is-on { transform: translateX(.8rem); }
+  .anat__blk.is-on { transform: scale(1.02); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pgrid.is-js .pcard:not(.is-in) { opacity: 1; }

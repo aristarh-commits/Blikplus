@@ -5,11 +5,115 @@
 <title>Инженерное партнёрство — ПКБ Блик+</title>
 <meta name="description" content="Две команды — одна система. Берём часть системы: электронику, прошивку, интеграции, ПО или инфраструктуру. Ответственность за модули, общий интерфейс, совместные испытания на стенде.">
 <!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0a">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/blik.css">
 <!-- /@head -->
 <link rel="stylesheet" href="assets/css/pages/partnership.css">
 </head>
 <body data-page="partnership">
 <!-- @header -->
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+</svg>
+<header class="hdr">
+  <a class="logo" href="index.html" aria-label="ПКБ Блик+ — на главную"><img src="assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>Блик+</span></a>
+  <nav class="pill" aria-label="Основное меню">
+    <button type="button" data-mega-btn data-nav="directions" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="approach.html" data-nav="approach">Как работаем</a>
+    <a href="partnership.html" aria-current="page" data-nav="partnership" aria-current="page">Партнёрство</a>
+    <a href="cases.html" data-nav="cases">Проекты</a>
+    <a href="about.html" data-nav="about">О компании</a>
+    <a href="contacts.html" data-nav="contacts">Контакты</a>
+  </nav>
+  <div class="hdr__end">
+    <button class="btn btn--sm" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mega" id="mega">
+  <div class="mega__g" style="--beam: var(--c1)">
+    <h3><small>01</small>Устройства и&nbsp;производство</h3>
+    <a href="directions/electronics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Электроника и встроенное ПО</a>
+    <a href="directions/industrial-automation.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Промышленная автоматизация</a>
+    <a href="directions/mes.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Производственные системы (MES)</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c2)">
+    <h3><small>02</small>Бизнес и&nbsp;разработка</h3>
+    <a href="directions/consulting.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑консалтинг и стратегия</a>
+    <a href="directions/business-apps.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Бизнес‑приложения (ERP, 1С)</a>
+    <a href="directions/custom-development.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Заказная разработка ПО</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c3)">
+    <h3><small>03</small>Данные и&nbsp;ИИ</h3>
+    <a href="directions/analytics.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обработка данных и сквозная аналитика</a>
+    <a href="directions/ai.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Искусственный интеллект</a>
+  </div>
+  <div class="mega__g" style="--beam: var(--c4)">
+    <h3><small>04</small>Инфраструктура и&nbsp;защита</h3>
+    <a href="directions/infrastructure.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>ИТ‑инфраструктура</a>
+    <a href="directions/security.html"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Информационная безопасность</a>
+  </div>
+  <div class="mega__cta">
+    <p>Не&nbsp;знаете, какое направление нужно? Опишите задачу&nbsp;— подскажем.</p>
+    <div>
+      <button class="btn btn--sm" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Описать задачу</button>
+      <p style="margin-top:2rem"><a class="more" href="directions.html"><span>Все направления</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Разделы сайта">
+    <ul class="menu__main">
+      <li><a href="directions.html"><small>01</small>Направления</a></li>
+      <li><a href="approach.html"><small>02</small>Как работаем</a></li>
+      <li><a href="partnership.html" aria-current="page"><small>03</small>Партнёрство</a></li>
+      <li><a href="cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="industries.html"><small>05</small>Отрасли</a></li>
+      <li><a href="about.html"><small>06</small>О компании</a></li>
+      <li><a href="careers.html"><small>07</small>Карьера</a></li>
+      <li><a href="contacts.html"><small>08</small>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="menu__side">
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="directions/electronics.html">Электроника и встроенное ПО</a></li>
+        <li><a href="directions/industrial-automation.html">Промышленная автоматизация</a></li>
+        <li><a href="directions/mes.html">Производственные системы (MES)</a></li>
+        <li><a href="directions/consulting.html">ИТ‑консалтинг и стратегия</a></li>
+        <li><a href="directions/business-apps.html">Бизнес‑приложения (ERP, 1С)</a></li>
+        <li><a href="directions/custom-development.html">Заказная разработка ПО</a></li>
+        <li><a href="directions/analytics.html">Обработка данных и аналитика</a></li>
+        <li><a href="directions/ai.html">Искусственный интеллект</a></li>
+        <li><a href="directions/infrastructure.html">ИТ‑инфраструктура</a></li>
+        <li><a href="directions/security.html">Информационная безопасность</a></li>
+      </ul>
+    </div>
+    <div class="menu__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+    </div>
+    <div><button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Обсудить задачу</button></div>
+  </div>
+</div>
 <!-- /@header -->
 <main id="main">
 
@@ -313,6 +417,77 @@
   </section>
 </main>
 <!-- @footer -->
+<footer class="ftr">
+  <div class="ftr__grid">
+    <div class="ftr__brand">
+      <a class="logo" href="index.html"><img src="assets/img/logo-mark-ondark.svg" alt="" width="32" height="44"><span>ПКБ Блик+<small>Инженерное ИТ‑подразделение</small></span></a>
+      <p>От микросхемы <em>до&nbsp;ИИ‑системы</em></p>
+    </div>
+    <div>
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="directions/electronics.html">Электроника</a></li>
+        <li><a href="directions/industrial-automation.html">Промавтоматизация</a></li>
+        <li><a href="directions/mes.html">MES</a></li>
+        <li><a href="directions/consulting.html">ИТ‑консалтинг</a></li>
+        <li><a href="directions/business-apps.html">ERP и 1С</a></li>
+        <li><a href="directions/custom-development.html">Заказная разработка</a></li>
+        <li><a href="directions/analytics.html">Аналитика</a></li>
+        <li><a href="directions/ai.html">ИИ</a></li>
+        <li><a href="directions/infrastructure.html">Инфраструктура</a></li>
+        <li><a href="directions/security.html">Безопасность</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="approach.html">Как работаем</a></li>
+        <li><a href="partnership.html" aria-current="page">Партнёрство</a></li>
+        <li><a href="cases.html">Проекты</a></li>
+        <li><a href="industries.html">Отрасли</a></li>
+        <li><a href="about.html">О компании</a></li>
+        <li><a href="careers.html">Карьера</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="ftr__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+79627600176">+7 (962) 760‑01‑76</a>
+      <a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a>
+      <p>Генеральный директор — Олег Валерьевич Иванько</p>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© <span data-year>2026</span> ПКБ Блик+</span>
+    <a href="privacy.html">Политика обработки персональных данных</a>
+    <span>Прототип: тексты — черновики</span>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-reveal>Блик+</div>
+</footer>
+
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-t" aria-hidden="true">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+    <h2 id="modal-contact-t">Расскажите, что хотите изменить</h2>
+    <p class="modal__lead">Ответим, с&nbsp;чего начать и&nbsp;кто из&nbsp;инженеров возьмётся за&nbsp;проект.</p>
+    <form class="form" data-form novalidate>
+      <div class="chips" role="group" aria-label="Формат">
+        <button class="chip" type="button" data-topic="task" aria-pressed="true">Отдельная задача</button>
+        <button class="chip" type="button" data-topic="complex" aria-pressed="false">Комплексный проект</button>
+        <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
+        <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
+      </div>
+      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+      <label class="check"><input type="checkbox" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+    </form>
+  </div>
+</div>
+<script src="assets/js/blik.js"></script>
 <!-- /@footer -->
 <script src="assets/js/pages/partnership.js"></script>
 </body>

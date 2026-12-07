@@ -39,7 +39,7 @@
     { id: 'xls', t: 'Excel', s: 'таблицы', gone: true, d: { a: [690, 290, -7], b: [750, 420, 0, .55, 0] }, m: { a: [190, 330, -7], b: [78, 490, 0, .55, 0] } },
   ];
   // копии справочника у трёх систем (смещение от узла)
-  const TAGS = [{ on: 'crm', d: [60, -46], m: [40, -36] }, { on: 'erp', d: [-62, -46], m: [50, -36] }, { on: 'wms', d: [62, 46], m: [50, 36] }];
+  const TAGS = [{ on: 'crm', d: [60, -46], m: [40, -36] }, { on: 'erp', d: [-62, -46], m: [40, 40] }, { on: 'wms', d: [62, 46], m: [50, 36] }];
   // связи «как сейчас»: откуда, куда, ручной перенос, номер находки
   const LA = [['site', 'crm', 1, 1], ['crm', 'erp', 1, 1], ['wms', 'xls', 1, 2], ['xls', 'crm', 1, 2], ['erp', 'xls', 1, 3], ['mes', 'xls', 1, 3], ['xls', 'bi', 1, 3],
     ['erp', 'hr', 0, 0], ['erp', 'wms', 0, 0], ['mes', 'wms', 0, 0], ['crm', 'mes', 0, 0], ['hr', 'bi', 0, 0]];
@@ -51,8 +51,8 @@
 
   const LAY = {
     d: { w: 1200, h: 560, cw: 150, ch: 60, r: 16, ty: -2, sy: 15, tw: 84, th: 22, bus: [40, 280, 1160] },
-    t: { w: 900, h: 560, cw: 128, ch: 58, r: 15, ty: -2, sy: 16, tw: 80, th: 22, bus: [30, 280, 870], sx: .75 },
-    m: { w: 360, h: 600, cw: 124, ch: 46, r: 13, ty: -1, sy: 13, tw: 76, th: 20, bus: [180, 22, 590], v: true },
+    t: { w: 900, h: 560, cw: 142, ch: 64, r: 16, ty: -2, sy: 17, tw: 92, th: 24, bus: [30, 280, 870], sx: .75 },
+    m: { w: 360, h: 630, cw: 124, ch: 46, r: 13, ty: -1, sy: 13, tw: 76, th: 20, bus: [180, 36, 590], v: true },
   };
   const pick = () => (matchMedia('(max-width: 640px)').matches ? 'm' : matchMedia('(max-width: 1023px)').matches ? 't' : 'd');
   const full = (p) => [p[0], p[1], p[2] || 0, p[3] ?? 1, p[4] ?? 1];
@@ -76,7 +76,7 @@
     mk('path', { class: 'sm-lb sm-lb--bus', d: busD, pathLength: 1, style: '--i:0' }, gB);
     // подпись шины — между первыми двумя системами, чтобы не пересекать отводы
     const lx = (P.site.b[0] + P.crm.b[0]) / 2;
-    const lbl = mk('text', L.v ? { class: 'sm-bus-t', x: b0 + 8, y: b1 + 6, transform: `rotate(90 ${b0 + 8} ${b1 + 6})` } : { class: 'sm-bus-t', x: lx, y: b1 - 10, 'text-anchor': 'middle' }, gB);
+    const lbl = mk('text', L.v ? { class: 'sm-bus-t', x: b0, y: b1 - 12, 'text-anchor': 'middle' } : { class: 'sm-bus-t', x: lx, y: b1 - 10, 'text-anchor': 'middle' }, gB);
     lbl.textContent = 'ОБМЕН ДАННЫМИ';
     const edge = (id) => { // точка, где отвод касается карточки, и точка на шине
       const [x, y] = P[id].b;
