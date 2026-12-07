@@ -11,9 +11,9 @@ wordpress/
   docker-compose.yml        db (MariaDB 11.4) + wp (наш образ) + caddy (HTTPS); профиль dev — mailpit
   .env.example              все настройки запуска
   Dockerfile                FROM wordpress:7.1.5-php8.3-apache, ядро в /var/www/blik, wp-cli
-  docker/                   entrypoint.sh, wp-config.php, php.ini, apache-blik.conf, Caddyfile
+  docker/                   entrypoint.sh, wp-config.php, php.ini, apache-blik.conf, Caddyfile, wp-cli.sh (обёртка wp)
   vendor/wp-ru_RU-7.1.5.zip русский языковой пакет ядра (распаковывается при сборке образа)
-  scripts/                  backup.sh, restore.sh
+  scripts/                  init.sh (создать .env), backup.sh, restore.sh
   tools/                    build-theme.mjs (+ package.json; node_modules не коммитим)
   wp-content/
     themes/pkb-blikplus/    тема (см. §3)
@@ -31,12 +31,24 @@ wordpress/
 - Обновления ядра из админки выключены (ядро — в образе). Плагины из каталога ставить можно: они в томе.
 - Caddy получает сертификат Let's Encrypt для `DOMAIN` и проксирует на `wp:80`. Для `DOMAIN=localhost` — локальный сертификат.
 
+Что важно знать теме и плагину:
+
+- Переменные `.env` попадают в PHP как переменные процесса: читать через `getenv('SMTP_HOST')`, а не `$_ENV` (в `variables_order` нет `E`). Работает и в Apache (mod_php), и в wp-cli. `DB_ROOT_PASSWORD` в контейнер `wp` не передаётся.
+- `wp` в контейнере — обёртка: wp-cli всегда работает от `www-data` с тем же окружением, путь к сайту задан в `/etc/wp-cli/config.yml`. entrypoint вызывает просто `wp blik setup` — только если `wp cli has-command 'blik setup'` успешна; ошибка команды пишется в журнал, но сайт всё равно запускается.
+- Установка и служебные шаги (`core install`, опции, `theme activate`, `core update-db`) идут без темы и mu-плагинов, поэтому ошибка PHP в них не мешает установке. `wp blik setup` и `wp rewrite flush` — с темой и плагином, и только если WordPress с ними загружается.
+- Служебная опция `blik_docker_theme_activated`: тема `pkb-blikplus` включается один раз; если администратор выберет другую, entrypoint её не трогает.
+- Apache не читает `.htaccess` (правила — `docker/apache-blik.conf`). Закрыты: `xmlrpc.php`, `wp-admin/install.php`, любой PHP в `uploads/`, `*.log`, `*.sql`, `*.mo`/`*.po`, скрытые файлы. `REMOTE_ADDR` — настоящий IP посетителя (mod_remoteip берёт его из `X-Forwarded-For`, который ставит Caddy), `is_ssl()` — `true`. PHP: загрузка до 32 МБ, `max_input_vars = 5000`.
+- Кеш в браузере: файлы с `?v=`/`?ver=` в адресе и шрифты — год (`immutable`), прочие файлы темы — неделя, загрузки — 30 дней. Поэтому все ссылки на `assets/` — через `blik_asset()`.
+- Проверка здоровья контейнера — `GET /wp-login.php` с `127.0.0.1` (User-Agent `blik-healthcheck`): не закрывайте эту страницу для локальных запросов.
+
 Переменные `.env` (имена фиксированы, их читают `docker-compose.yml`, `wp-config.php`, `entrypoint.sh`, плагин):
 
 | Переменная | Смысл |
 |---|---|
 | `DOMAIN` | домен сайта, например `pkb-blik.ru` |
-| `SITE_URL` | необязательно; по умолчанию `https://$DOMAIN` |
+| `SITE_URL` | необязательно; по умолчанию `https://$DOMAIN` (с `:$HTTPS_PORT`, если он не 443) |
+| `HTTP_PORT`, `HTTPS_PORT` | порты Caddy на сервере, по умолчанию 80 и 443 |
+| `ACME_EMAIL` | почта для Let's Encrypt; пусто — `WP_ADMIN_EMAIL` |
 | `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_ADMIN_EMAIL` | первый администратор (пустой пароль — сгенерируется и напечатается в лог один раз) |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | база |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_SECURE` (`ssl`/`tls`/пусто), `MAIL_FROM`, `MAIL_FROM_NAME` | почта; если `SMTP_HOST` задан, он важнее настроек в админке |

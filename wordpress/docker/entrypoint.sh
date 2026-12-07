@@ -31,6 +31,13 @@ try() {
 	fi
 }
 
+# wp-cli «только ядро»: без плагинов, тем и mu-плагинов. Так установка и служебные
+# шаги работают, даже если в теме или плагине ошибка PHP.
+NO_MU_DIR=/nonexistent/mu-plugins
+wpc() {
+	wp --skip-plugins --skip-themes --exec="define( 'WPMU_PLUGIN_DIR', '$NO_MU_DIR' );" "$@"
+}
+
 # Любая команда, кроме Apache (например, `docker compose run wp bash`), — без подготовки.
 if [ "${1:-}" != "apache2-foreground" ]; then
 	exec "$@"
@@ -223,23 +230,23 @@ set_language() {
 	# `wp core install --locale=ru_RU` обычно уже включает русский. Если нет —
 	# switch-language (проверяет файлы перевода, в интернет не ходит),
 	# а если и он не сработал — ставим опцию напрямую.
-	if [ "$(wp option get WPLANG --skip-plugins --skip-themes 2>/dev/null || true)" = "ru_RU" ]; then
+	if [ "$(wpc option get WPLANG 2>/dev/null || true)" = "ru_RU" ]; then
 		log "Язык сайта и админки — русский."
 		return 0
 	fi
-	if ! wp site switch-language ru_RU --skip-plugins --skip-themes; then
-		wp option update WPLANG ru_RU --skip-plugins --skip-themes
+	if ! wpc site switch-language ru_RU; then
+		wpc option update WPLANG ru_RU
 	fi
 }
 
 delete_default_content() {
 	local ids
-	ids=$(wp post list --post_type=post,page --post_status=any --field=ID --skip-plugins --skip-themes)
+	ids=$(wpc post list --post_type=post,page --post_status=any --field=ID)
 	if [ -n "$ids" ]; then
 		# shellcheck disable=SC2086
-		wp post delete $ids --force --skip-plugins --skip-themes >/dev/null
+		wpc post delete $ids --force >/dev/null
 	fi
-	wp option update wp_page_for_privacy_policy 0 --skip-plugins --skip-themes >/dev/null
+	wpc option update wp_page_for_privacy_policy 0 >/dev/null
 	log "Демо-содержимое WordPress удалено (запись «Привет, мир!», пример страницы, черновик политики)."
 }
 
@@ -257,13 +264,13 @@ install_wp() {
 	fi
 
 	log "WordPress ещё не установлен — устанавливаю: $url"
-	wp core install --url="$url" --title="$SITE_TITLE" \
+	wpc core install --url="$url" --title="$SITE_TITLE" \
 		--admin_user="$user" --admin_password="$pass" --admin_email="$email" \
-		--locale=ru_RU --skip-email --skip-plugins --skip-themes
+		--locale=ru_RU --skip-email
 
 	set_language
 	# Если рубрику по умолчанию создали по-английски — переименовываем.
-	wp term update category 1 --name='Без рубрики' --slug='bez-rubriki' --skip-plugins --skip-themes >/dev/null 2>&1 || true
+	wpc term update category 1 --name='Без рубрики' --slug='bez-rubriki' >/dev/null 2>&1 || true
 
 	local opt
 	for opt in \
@@ -278,12 +285,13 @@ install_wp() {
 		"comment_registration 1" \
 		"users_can_register 0"; do
 		# shellcheck disable=SC2086
-		wp option update ${opt%% *} "${opt#* }" --skip-plugins --skip-themes >/dev/null
+		wpc option update ${opt%% *} "${opt#* }" >/dev/null
 	done
 	log "Часовой пояс — Москва, формат даты — д.м.Г, комментарии и пинги выключены."
 
 	delete_default_content
-	wp rewrite structure '/%postname%/' >/dev/null
+	# Только опция: правила целиком пересоберёт `wp rewrite flush` ниже, уже с темой и плагином.
+	wpc option update permalink_structure '/%postname%/' >/dev/null
 	log "Постоянные ссылки: /%postname%/"
 
 	log "================================================================"
@@ -307,11 +315,11 @@ activate_theme_once() {
 		warn "темы $THEME нет — сайт показывает запасную тему $FALLBACK_THEME."
 		return 0
 	fi
-	if [ "$(wp option get blik_docker_theme_activated --skip-plugins --skip-themes 2>/dev/null || true)" = "1" ]; then
+	if [ "$(wpc option get blik_docker_theme_activated 2>/dev/null || true)" = "1" ]; then
 		return 0
 	fi
-	if wp theme activate "$THEME" --skip-plugins --skip-themes; then
-		wp option update blik_docker_theme_activated 1 --autoload=no --skip-plugins --skip-themes >/dev/null
+	if wpc theme activate "$THEME"; then
+		wpc option update blik_docker_theme_activated 1 --autoload=no >/dev/null
 	else
 		warn "не удалось включить тему $THEME."
 	fi
@@ -321,7 +329,7 @@ activate_theme_once() {
 # update_option() тут не годится: WP_HOME в wp-config.php «подменяет» опцию.
 sync_site_url() {
 	local changed
-	changed=$(wp eval --skip-plugins --skip-themes '
+	changed=$(wpc eval '
 		global $wpdb;
 		foreach ( array( "home" => WP_HOME, "siteurl" => WP_SITEURL ) as $name => $url ) {
 			$current = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) );
@@ -338,12 +346,25 @@ sync_site_url() {
 	fi
 }
 
+# Загружается ли WordPress целиком — с темой и плагином? Если нет, печатаем
+# суть ошибки PHP один раз (полный текст — в журнале Apache при открытии сайта).
+wp_loads_fully() {
+	local out
+	if out=$(wp eval 'echo "blik-ok";' 2>&1) && grep -qx 'blik-ok' <<<"$out"; then
+		return 0
+	fi
+	warn "WordPress с темой и плагином не загружается — пропускаю wp blik setup и сброс ссылок."
+	printf '%s\n' "$out" | grep -m 3 -E 'Fatal error|Parse error|Uncaught|Error:' | sed 's/^/[blik]   /' >&2 || true
+	warn "Исправьте ошибку и пересоберите: docker compose up -d --build"
+	return 1
+}
+
 run_blik_setup() {
 	if wp cli has-command 'blik setup' >/dev/null 2>&1; then
 		log "Выполняю wp blik setup (страницы, настройки)…"
 		wp blik setup
 	else
-		warn "команды wp blik setup нет (плагин pkb-blikplus не загрузился?) — пропускаю."
+		log "Команды wp blik setup пока нет в плагине — пропускаю."
 	fi
 }
 
@@ -361,7 +382,7 @@ main() {
 	wait_for_db
 
 	local rc=0
-	wp core is-installed --skip-plugins --skip-themes >/dev/null 2>&1 || rc=$?
+	wpc core is-installed >/dev/null 2>&1 || rc=$?
 	case "$rc" in
 		0) log "WordPress уже установлен." ;;
 		1) install_wp "$url" ;;
@@ -369,11 +390,13 @@ main() {
 		   exec apache2-foreground "$@" ;;
 	esac
 
-	try wp core update-db --skip-plugins --skip-themes
+	try wpc core update-db
 	try sync_site_url
 	try activate_theme_once
-	try run_blik_setup
-	try wp rewrite flush
+	if wp_loads_fully; then
+		try run_blik_setup
+		try wp rewrite flush
+	fi
 
 	# Файлы, созданные на шагах выше, — тоже www-data.
 	fix_owner
