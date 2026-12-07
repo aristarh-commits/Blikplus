@@ -21,6 +21,8 @@ const path = require('path'); const fs = require('fs');
     p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
     p.on('requestfailed', (r) => errs.push('REQFAIL ' + r.url()));
     await p.goto('file://' + path.resolve(page)); await p.waitForTimeout(2500);
+    // главная: переход логотипа идёт 6,4 с — снимаем первый экран в финальном кадре
+    if (await p.evaluate(() => !!(window.__hlogo && window.__hlogo.finish && (window.__hlogo.finish(), 1)))) await p.waitForTimeout(400);
     await p.screenshot({ path: path.join(out, `${name}-${w}-fold.png`) });
     const H = await p.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < H; y += 350) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(70); }

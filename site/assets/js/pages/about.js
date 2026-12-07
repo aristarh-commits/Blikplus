@@ -1,4 +1,4 @@
-/* О компании: сцена «Две ленты» по прокрутке, принципы загораются по мере чтения */
+/* О компании: сцена «Два потока навстречу» (смысл знака) по прокрутке, принципы загораются по мере чтения */
 (() => {
   const B = window.Blik || {};
   const d = document;
@@ -11,11 +11,11 @@
     run();
   };
 
-  /* ---------- Две ленты: фазы 0 — знак, 1 — данные, 2 — управление, 3 — одна система ---------- */
-  const rb = d.querySelector('[data-ribbons]');
-  if (rb) {
-    const stage = rb.querySelector('.rb__stage');
-    const items = [...rb.querySelectorAll('.co')].map((el) => [el, +el.dataset.at || 0]);
+  /* ---------- Знак как плата: фазы 0 — знак, 1 — данные (зелёные дорожки), 2 — управление (белые), 3 — одна система (плюс) ---------- */
+  const sg = d.querySelector('[data-sign]');
+  if (sg) {
+    const stage = sg.querySelector('.sg__stage');
+    const items = [...sg.querySelectorAll('.co')].map((el) => [el, +el.dataset.at || 0]);
     const phaseOf = (p) => (p < 0.1 ? 0 : p < 0.4 ? 1 : p < 0.7 ? 2 : 3);
     const set = (p) => {
       stage.style.setProperty('--p', p.toFixed(3));
@@ -28,7 +28,7 @@
       set(1); stage.classList.add('on');
     } else {
       onScroll(() => {
-        const r = rb.getBoundingClientRect(), span = r.height - innerHeight;
+        const r = sg.getBoundingClientRect(), span = r.height - innerHeight;
         set(span > 0 ? clamp(-r.top / span, 0, 1) : 1);
       });
     }

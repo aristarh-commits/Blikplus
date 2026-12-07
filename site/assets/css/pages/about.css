@@ -1,4 +1,4 @@
-/* О компании: паспорт подразделения, сцена «Две ленты», принципы, цифры, руководство, реквизиты, дальше */
+/* О компании: паспорт подразделения, сцена «Два потока навстречу» (смысл знака), принципы, цифры, руководство, реквизиты, дальше */
 
 /* ---------- Первый экран: паспорт подразделения ---------- */
 .ab-hero::after { content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none;
@@ -45,120 +45,172 @@
 .ab-anchors a { color: var(--muted); transition: color .3s; }
 .ab-anchors a:hover { color: var(--text); }
 
-/* ---------- Сцена «Две ленты» (липкая, по прокрутке) ---------- */
-.rb { position: relative; height: 420vh; }
-.rb__stage { --lw: 52rem; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
+/* ---------- Сцена «Два потока навстречу» (липкая, по прокрутке): знак как печатная плата ---------- */
+/* фазы: 0 — знак целиком, 1 — данные (зелёные дорожки), 2 — управление (белые), 3 — одна система (плюс) */
+.sg { position: relative; height: 420vh; }
+.sg__stage { --lw: 52rem; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2.4rem; padding: calc(var(--hdr) + 1.2rem) var(--pad) 3.6rem;
   border-top: 1px solid var(--stroke); }
-/* свет сцены: зелёный — данные, белый — управление */
-.rb__stage::before, .rb__stage::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 54%; width: 100rem; height: 100rem; border-radius: 50%; pointer-events: none; transition: opacity 1.4s ease, transform 1.8s var(--ease); }
-.rb__stage::before { background: radial-gradient(closest-side, rgb(97 178 57 / 24%), rgb(97 178 57 / 6%) 55%, transparent 75%); transform: translate(-50%, -50%); opacity: .55; }
-.rb__stage::after { background: radial-gradient(closest-side, rgb(255 255 255 / 9%), transparent 70%); transform: translate(-50%, -50%) scale(.8); opacity: 0; }
-.rb__stage[data-phase="1"]::before { opacity: 1; transform: translate(-62%, -58%); }
-.rb__stage[data-phase="2"]::before { opacity: .2; transform: translate(-62%, -58%); }
-.rb__stage[data-phase="2"]::after { opacity: 1; transform: translate(-38%, -42%) scale(.9); }
-.rb__stage[data-phase="3"]::before { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
-.rb__stage[data-phase="3"]::after { opacity: .6; transform: translate(-50%, -50%) scale(.6); }
+/* свет сцены: зелёный — данные (слева сверху, где зелёные дорожки), белый — управление (справа снизу) */
+.sg__stage::before, .sg__stage::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 54%; width: 100rem; height: 100rem; border-radius: 50%; pointer-events: none; transition: opacity 1.4s ease, transform 1.8s var(--ease); }
+.sg__stage::before { background: radial-gradient(closest-side, rgb(97 178 57 / 24%), rgb(97 178 57 / 6%) 55%, transparent 75%); transform: translate(-50%, -50%); opacity: .55; }
+.sg__stage::after { background: radial-gradient(closest-side, rgb(255 255 255 / 9%), transparent 70%); transform: translate(-50%, -50%) scale(.8); opacity: 0; }
+.sg__stage[data-phase="1"]::before { opacity: 1; transform: translate(-62%, -58%); }
+.sg__stage[data-phase="2"]::before { opacity: .2; transform: translate(-62%, -58%); }
+.sg__stage[data-phase="2"]::after { opacity: 1; transform: translate(-38%, -42%) scale(.9); }
+.sg__stage[data-phase="3"]::before { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+.sg__stage[data-phase="3"]::after { opacity: .6; transform: translate(-50%, -50%) scale(.6); }
 
-.rb__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 3.2rem; }
-.rb__top .eyebrow { margin-bottom: 1.6rem; }
-.rb__title { font-size: 4.4rem; }
-.rb__steps { display: flex; gap: 1.2rem; padding-bottom: .6rem; }
-.rb__steps li { width: 15rem; font-size: 1.3rem; color: var(--dim); transition: color .6s; }
-.rb__steps i { position: relative; display: block; height: 2px; margin-bottom: 1rem; border-radius: 2px; background: var(--stroke); overflow: hidden; }
-.rb__steps i::after { content: ""; position: absolute; inset: 0; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); transform-origin: 0 50%;
+.sg__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 3.2rem; }
+.sg__top .eyebrow { margin-bottom: 1.6rem; }
+.sg__title { font-size: 4.4rem; }
+.sg__steps { display: flex; gap: 1.2rem; padding-bottom: .6rem; }
+.sg__steps li { width: 15rem; font-size: 1.3rem; color: var(--dim); transition: color .6s; }
+.sg__steps i { position: relative; display: block; height: 2px; margin-bottom: 1rem; border-radius: 2px; background: var(--stroke); overflow: hidden; }
+.sg__steps i::after { content: ""; position: absolute; inset: 0; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); transform-origin: 0 50%;
   transform: scaleX(clamp(0, calc((var(--p, 0) - var(--a)) / (var(--b) - var(--a))), 1)); }
-.rb__steps li:nth-child(2) i::after { background: #fff; box-shadow: 0 0 .8rem #fff; }
-.rb__steps li:nth-child(3) i::after { background: linear-gradient(90deg, var(--lime), #fff); }
-.rb__stage[data-phase="1"] .rb__steps li:nth-child(1), .rb__stage[data-phase="2"] .rb__steps li:nth-child(2), .rb__stage[data-phase="3"] .rb__steps li:nth-child(3) { color: var(--text); }
+.sg__steps li:nth-child(2) i::after { background: #f3f6ee; box-shadow: 0 0 .8rem #fff; }
+.sg__steps li:nth-child(3) i::after { background: linear-gradient(90deg, var(--lime), #f3f6ee); }
+.sg__stage[data-phase="1"] .sg__steps li:nth-child(1), .sg__stage[data-phase="2"] .sg__steps li:nth-child(2), .sg__stage[data-phase="3"] .sg__steps li:nth-child(3) { color: var(--text); }
 
-.rb__mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--lw)) minmax(0, 1fr); gap: 4.8rem; align-items: center; min-height: 0; }
-.rb__logo { position: relative; align-self: stretch; min-height: 0; }
-.rb__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sg__mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--lw)) minmax(0, 1fr); gap: 4.8rem; align-items: center; min-height: 0; }
+.sg__logo { position: relative; align-self: stretch; min-height: 0; }
+/* единицы внутри SVG — координаты знака (0…100): px в transform и filter ниже — это они */
+.sg__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-/* ленты */
-.rib { transition: transform 1.4s var(--ease), opacity 1s ease; }
-.rib__halo { opacity: 0; transition: opacity 1.2s ease; }
-.rib--g .rib__halo { fill: #61b239; } .rib--d .rib__halo { fill: #fff; }
-.rib__lit { opacity: 0; mix-blend-mode: screen; transition: opacity 1s ease; }
-.rib__line { fill: none; stroke: var(--lime); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .35; filter: drop-shadow(0 0 4px var(--lime)); transition: opacity 1s ease; }
-.rib--d .rib__line { stroke: #fff; filter: drop-shadow(0 0 4px rgb(255 255 255 / 80%)); }
-.rb__stage.on .rib__line { animation: abLine 2.4s var(--ease-io) forwards; }
-.rb__stage.on .rib--d .rib__line { animation-delay: .35s; }
-@keyframes abLine { to { stroke-dashoffset: 0; } }
-.rib__run { fill: none; stroke: #e2ffb8; stroke-width: 30; stroke-linecap: round; stroke-dasharray: 7 93; filter: url(#ab-soft); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; animation: run 3s linear infinite paused; }
-.rib--d .rib__run { stroke: #fff; animation-duration: 3.8s; }
-.rib__tip { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.3) rotate(-90deg); transition: opacity .6s ease, transform 1s var(--ease); filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 14px var(--lime)); }
-.rib--d .rib__tip { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgb(255 255 255 / 60%)); }
-.rb-rings { transform-box: view-box; transform-origin: 320px 318px; animation: spin 120s linear infinite; }
-.rb-rings circle { fill: none; stroke: rgb(255 255 255 / 7%); stroke-dasharray: 2 7; }
-.rb-rings circle:nth-child(2) { stroke: rgb(180 240 106 / 9%); stroke-dasharray: 1 13; }
+/* плата: точечная сетка и тихие кольца */
+.sg-board { opacity: 0; transition: opacity 2s ease .3s; }
+.sg__stage.on .sg-board { opacity: 1; }
+.sg-rings { transform-box: fill-box; transform-origin: center; animation: spin 140s linear infinite; }
+.sg-rings circle { fill: none; stroke: rgb(255 255 255 / 8%); stroke-width: .16; stroke-dasharray: .35 1.65; }
+.sg-rings circle:last-child { stroke: rgb(180 240 106 / 11%); stroke-dasharray: .2 3; }
 
-/* фаза 1: данные */
-.rb__stage[data-phase="1"] .rib--g { transform: translate(-26px, -20px); }
-.rb__stage[data-phase="1"] .rib--d { transform: translate(26px, 20px); opacity: .22; }
-.rb__stage[data-phase="1"] .rib--g .rib__halo { opacity: .5; }
-/* фаза 2: управление */
-.rb__stage[data-phase="2"] .rib--g { transform: translate(-26px, -20px); opacity: .22; }
-.rb__stage[data-phase="2"] .rib--d { transform: translate(26px, 20px); }
-.rb__stage[data-phase="2"] .rib--d .rib__halo { opacity: .2; }
-.rb__stage[data-phase="1"] .rib--g :is(.rib__lit, .rib__tip), .rb__stage[data-phase="2"] .rib--d :is(.rib__lit, .rib__tip), .rb__stage[data-phase="3"] .rib__tip { opacity: 1; transform: none; }
-.rb__stage[data-phase="1"] .rib--g .rib__line, .rb__stage[data-phase="2"] .rib--d .rib__line { opacity: 1; }
-.rb__stage[data-phase="1"] .rib--g .rib__run, .rb__stage[data-phase="2"] .rib--d .rib__run { opacity: .6; animation-play-state: running; }
-/* фаза 3: одна система */
-.rb__stage[data-phase="3"] .rib__line { opacity: .6; }
-.rb__stage[data-phase="3"] .rib__run { opacity: .45; animation-play-state: running; }
-.rb__stage[data-phase="3"] .rib--g .rib__halo { opacity: .35; }
-.rb__stage[data-phase="3"] .rib--d .rib__halo { opacity: .12; }
-.rb-flash, .rb-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.rb-ring { fill: none; stroke: var(--lime); stroke-width: 1.5; }
-.rb-pluswrap { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-120deg); transition: opacity .5s ease, transform 1s var(--ease); }
-.rb-plus { fill: #fff; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--lime)); }
-.rb__stage[data-phase="3"] .rb-pluswrap { opacity: 1; transform: none; transition-delay: .35s; }
-.rb__stage[data-phase="3"] .rb-plus { animation: abTw 3.2s ease-in-out 1.6s infinite; }
-@keyframes abTw { 50% { transform: scale(.82) rotate(45deg); } }
-.rb__stage[data-phase="3"] .rb-flash { animation: abFlash 1.8s ease .3s forwards; }
-.rb__stage[data-phase="3"] .rb-ring { animation: abRing 1.6s var(--ease) .4s forwards; }
-@keyframes abFlash { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: .6; transform: scale(.85); } }
-@keyframes abRing { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(4); } }
+/* дорожки: свечение, площадки и тело проявляются после контура; контур обводится светом при первом появлении */
+.tr { transition: opacity 1s ease, transform 1.4s var(--ease); }
+.tr__fill { opacity: 0; }
+.sg__stage.on .tr__fill { animation: abFill 1.6s ease 1s forwards; }
+.sg__stage.on .tr--w .tr__fill { animation-delay: 1.35s; }
+@keyframes abFill { to { opacity: 1; } }
+.tr__halo, .tr__body { fill-rule: evenodd; }
+.tr__halo { fill: #61b239; opacity: .14; filter: blur(2.4px); transition: opacity 1.2s ease; }
+.tr__body { fill: #83c85d; transition: fill-opacity 1s ease; }
+.tr--w .tr__halo { fill: #fff; }
+.tr--w .tr__body { fill: #f3f6ee; }
+/* площадки: свет виден в отверстии и ореолом вокруг */
+.tr__pads circle { fill: url(#ab-padG); opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 1s ease; }
+.tr--w .tr__pads circle { fill: url(#ab-padW); }
+.tr__edge { fill: none; stroke: var(--lime); stroke-width: .3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 .7px var(--lime)); }
+.tr--w .tr__edge { stroke: #fff; filter: drop-shadow(0 0 .7px rgb(255 255 255 / 85%)); }
+.sg__stage.on .tr__edge { animation: abDraw 2.6s var(--ease-io) .1s forwards; }
+.sg__stage.on .tr--w .tr__edge { animation-delay: .45s; }
+@keyframes abDraw { 0% { stroke-dashoffset: 1; stroke-opacity: 1; } 62% { stroke-dashoffset: 0; stroke-opacity: 1; } 100% { stroke-dashoffset: 0; stroke-opacity: .4; } }
+/* точка подключения отвечает: волна от площадки */
+.tr__ping circle { fill: none; stroke: var(--lime); stroke-width: .3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.tr--w .tr__ping circle { stroke: #fff; }
+@keyframes abPing { 0% { opacity: .9; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(2.2); } }
+
+/* импульсы по осевым линиям (pathLength="100"): хвост и светлая голова идут внутри дорожки к стрелке.
+   У внутренней дорожки период 164: она короче, и так импульс идёт с той же скоростью, что по внешней. */
+.tr__flow { opacity: 0; transition: opacity .8s ease; }
+.tr__lane { filter: drop-shadow(0 0 .8px var(--lime)) drop-shadow(0 0 2.4px rgb(180 240 106 / 70%)); }
+.tr--w .tr__lane { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3.2px rgb(255 255 255 / 80%)); }
+.tr__trail, .tr__head { fill: none; stroke-linecap: round; animation: run 3.2s linear infinite paused; }
+.tr__trail { stroke: var(--lime); stroke-opacity: .6; filter: blur(.9px); }
+.tr__head { stroke: #f6ffea; filter: blur(.5px); }
+.tr--w .tr__trail { stroke: #fff; stroke-opacity: .8; }
+.tr--w .tr__head { stroke: #fff; }
+/* хвост ≈ 25, голова ≈ 6 единиц знака на обеих дорожках; голова идёт вровень с передним краем хвоста */
+.tr__trail--o { stroke-width: 6.2; stroke-dasharray: 30 70; }
+.tr__head--o { stroke-width: 2.4; stroke-dasharray: 7 93; animation-name: abHeadO; }
+.tr__trail--i { stroke-width: 4.4; stroke-dasharray: 49 115; animation-name: abRunI; }
+.tr__head--i { stroke-width: 1.8; stroke-dasharray: 11.5 152.5; animation-name: abHeadI; }
+@keyframes abHeadO { from { stroke-dashoffset: 77; } to { stroke-dashoffset: -23; } }
+@keyframes abRunI { from { stroke-dashoffset: 164; } to { stroke-dashoffset: 0; } }
+@keyframes abHeadI { from { stroke-dashoffset: 126.5; } to { stroke-dashoffset: -37.5; } }
+/* вспышка у стрелки, когда импульс доходит до конца (в такт с ним: передний край приходит на 70% периода) */
+.tr__tip { fill: url(#ab-flash); opacity: 0; transform-box: fill-box; transform-origin: center; animation: abTip 3.2s linear infinite paused; }
+.tr--w .tr__tip { fill: url(#ab-tipW); }
+@keyframes abTip { 0%, 62% { opacity: 0; transform: scale(.5); } 75% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.2); } }
+
+/* фазы 1–2: горит одна пара дорожек, другая отходит и гаснет */
+.sg__stage:is([data-phase="1"], [data-phase="2"]) .tr--g { transform: translate(-1.4px, -1.4px); }
+.sg__stage:is([data-phase="1"], [data-phase="2"]) .tr--w { transform: translate(1.4px, 1.4px); }
+.sg__stage[data-phase="1"] .tr--w, .sg__stage[data-phase="2"] .tr--g { opacity: .2; }
+.sg__stage[data-phase="1"] .tr--g .tr__halo { opacity: .5; }
+.sg__stage[data-phase="2"] .tr--w .tr__halo { opacity: .3; }
+.sg__stage[data-phase="1"] .tr--g .tr__pads circle, .sg__stage[data-phase="2"] .tr--w .tr__pads circle { opacity: .7; }
+.sg__stage[data-phase="1"] .tr--g .tr__flow, .sg__stage[data-phase="2"] .tr--w .tr__flow, .sg__stage[data-phase="3"] .tr__flow { opacity: 1; }
+.sg__stage[data-phase="1"] .tr--g :is(.tr__trail, .tr__head, .tr__tip),
+.sg__stage[data-phase="2"] .tr--w :is(.tr__trail, .tr__head, .tr__tip),
+.sg__stage[data-phase="3"] :is(.tr__trail, .tr__head, .tr__tip) { animation-play-state: running; }
+/* фаза 3: одна система — обе пары горят, площадки светятся и отвечают волной */
+.sg__stage[data-phase="3"] .tr--g .tr__halo { opacity: .38; }
+.sg__stage[data-phase="3"] .tr--w .tr__halo { opacity: .2; }
+/* по почти белой меди светлый импульс не виден: пока бегут импульсы, белое тело чуть приглушаем */
+.sg__stage[data-phase="2"] .tr--w .tr__body { fill-opacity: .8; }
+.sg__stage[data-phase="3"] .tr--w .tr__body { fill-opacity: .86; }
+.sg__stage[data-phase="3"] .tr__pads circle { opacity: 1; animation: breathe 3.2s ease-in-out 1.6s infinite; }
+.sg__stage[data-phase="3"] .tr__ping circle { animation: abPing 3.2s var(--ease) .9s infinite; }
+.sg__stage[data-phase="3"] .tr__ping circle + circle { animation-delay: 1.15s; }
+
+/* плюс: в фазах 1–2 приглушён; в фазе 3 вспышка, искра сжимается в плюс, и он остаётся ярким */
+.pl { transition: opacity 1s ease; }
+.pl__in { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.6) rotate(-90deg); }
+.sg__stage.on .pl__in { animation: abPlusIn 1.2s var(--ease) 2s forwards; }
+@keyframes abPlusIn { to { opacity: 1; transform: none; } }
+.sg__stage:is([data-phase="1"], [data-phase="2"]) .pl { opacity: .3; }
+.pl__body { fill: #f3f6ee; transform-box: fill-box; transform-origin: center; }
+.pl__halo { fill: var(--lime); opacity: .12; filter: blur(2.4px); transform-box: fill-box; transform-origin: center; transition: opacity 1.2s ease; }
+.pl__flash, .pl__ring, .pl__spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pl__ring { fill: none; stroke: var(--lime); stroke-width: .3; }
+.pl__spark { fill: #fff; filter: drop-shadow(0 0 .8px #fff) drop-shadow(0 0 2.4px var(--lime)); }
+.sg__stage[data-phase="3"] .pl__flash { animation: abFlash 1.8s ease .3s forwards; }
+.sg__stage[data-phase="3"] .pl__ring { animation: abRing 1.6s var(--ease) .4s forwards; }
+.sg__stage[data-phase="3"] .pl__spark { animation: abSpark 1.3s var(--ease) .25s forwards; }
+.sg__stage[data-phase="3"] .pl__body { fill: #fff; filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 2.4px rgb(180 240 106 / 80%)); animation: abPop 1.2s var(--ease) .55s both; }
+.sg__stage[data-phase="3"] .pl__halo { opacity: .6; animation: breathe 3.6s ease-in-out 2s infinite; }
+@keyframes abFlash { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: .45; transform: scale(.8); } }
+@keyframes abRing { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(4); } }
+@keyframes abSpark { 0% { opacity: 0; transform: scale(.2) rotate(-90deg); } 40% { opacity: 1; transform: scale(1.2) rotate(0deg); } 100% { opacity: 0; transform: scale(.6) rotate(0deg); } }
+@keyframes abPop { 0% { transform: scale(.86); } 45% { transform: scale(1.14); } 100% { transform: none; } }
 
 /* подписи‑выноски */
-.rb__list { position: relative; z-index: 2; display: grid; gap: 1.2rem; align-content: center; }
-.rb__list--g { justify-items: end; text-align: right; transform: translateY(-5rem); }
-.rb__list--d { justify-items: start; transform: translateY(5rem); }
-.rb__lh { display: inline-flex; align-items: center; gap: 1rem; margin-bottom: .8rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); opacity: .35; transition: opacity .8s, color .8s; }
-.rb__lh i { width: 2.4rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
-.rb__list--d .rb__lh i { background: #fff; box-shadow: 0 0 .8rem #fff; }
-.rb__stage[data-phase="1"] .rb__list--g .rb__lh, .rb__stage[data-phase="2"] .rb__list--d .rb__lh, .rb__stage[data-phase="3"] .rb__lh { opacity: 1; color: var(--text); }
+.sg__list { position: relative; z-index: 2; display: grid; gap: 1.2rem; align-content: center; }
+.sg__list--g { justify-items: end; text-align: right; transform: translateY(-3rem); }
+.sg__list--w { justify-items: start; transform: translateY(3rem); }
+.sg__lh { display: inline-flex; align-items: center; gap: 1rem; margin-bottom: .8rem; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); opacity: .35; transition: opacity .8s, color .8s; }
+.sg__lh i { width: 2.4rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
+.sg__list--w .sg__lh i { background: #f3f6ee; box-shadow: 0 0 .8rem #fff; }
+.sg__stage[data-phase="1"] .sg__list--g .sg__lh, .sg__stage[data-phase="2"] .sg__list--w .sg__lh, .sg__stage[data-phase="3"] .sg__lh { opacity: 1; color: var(--text); }
 .co { position: relative; display: grid; gap: .2rem; width: min(100%, 30rem); padding: 1.2rem 2rem; border-radius: 1.4rem; background: var(--panel); border: 1px solid var(--stroke);
   opacity: 0; transform: translateX(-2.4rem); transition: opacity .7s ease, transform .9s var(--ease), border-color .6s, background .6s; }
-.rb__list--d .co { transform: translateX(2.4rem); }
+.sg__list--w .co { transform: translateX(2.4rem); }
 .co b { font: 400 1.7rem/1.25 var(--display); letter-spacing: -.025em; }
 .co small { font-size: 1.3rem; color: var(--muted); }
-/* поводок к ленте и бегущий по нему пакет */
-.co::before { content: ""; position: absolute; top: 50%; width: 10rem; height: 1px; background: linear-gradient(90deg, transparent, var(--lime) 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(180 240 106 / 30%);
+/* поводок к знаку и бегущий по нему пакет */
+.co::before { content: ""; position: absolute; top: 50%; width: 6rem; height: 1px; background: linear-gradient(90deg, transparent, var(--lime) 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(180 240 106 / 30%);
   transform: scaleX(0); transition: transform .9s var(--ease) .2s; animation: abPacket 1.8s linear infinite; }
 .co::after { content: ""; position: absolute; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 1rem var(--lime); opacity: 0; transition: opacity .5s ease .5s; }
-.rb__list--g .co::before { left: 100%; transform-origin: 0 50%; }
-.rb__list--g .co::after { left: calc(100% + 9.6rem); }
-.rb__list--d .co::before { right: 100%; transform-origin: 100% 50%; background: linear-gradient(90deg, transparent, #fff 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(255 255 255 / 22%); animation-direction: reverse; }
-.rb__list--d .co::after { right: calc(100% + 9.6rem); background: #fff; box-shadow: 0 0 1rem #fff; }
+.sg__list--g .co::before { left: 100%; transform-origin: 0 50%; }
+.sg__list--g .co::after { left: calc(100% + 5.6rem); }
+.sg__list--w .co::before { right: 100%; transform-origin: 100% 50%; background: linear-gradient(90deg, transparent, #fff 50%, transparent) 0 0 / 40% 100% no-repeat, rgb(255 255 255 / 22%); animation-direction: reverse; }
+.sg__list--w .co::after { right: calc(100% + 5.6rem); background: #f3f6ee; box-shadow: 0 0 1rem #fff; }
 @keyframes abPacket { from { background-position: -100% 0, 0 0; } to { background-position: 200% 0, 0 0; } }
 .co.on { opacity: 1; transform: none; }
 .co.on::before { transform: scaleX(1); } .co.on::after { opacity: 1; }
-.rb__list--g .co.on { border-color: rgb(180 240 106 / 32%); background: linear-gradient(270deg, rgb(97 178 57 / 16%), rgb(97 178 57 / 3%)); }
-.rb__list--d .co.on { border-color: rgb(255 255 255 / 26%); background: linear-gradient(90deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 2%)); }
-.rb__stage[data-phase="2"] .rb__list--g .co.on { opacity: .35; }
-.rb__stage[data-phase="3"] .co.on { opacity: .7; }
+.sg__list--g .co.on { border-color: rgb(180 240 106 / 32%); background: linear-gradient(270deg, rgb(97 178 57 / 16%), rgb(97 178 57 / 3%)); }
+.sg__list--w .co.on { border-color: rgb(255 255 255 / 26%); background: linear-gradient(90deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 2%)); }
+.sg__stage[data-phase="2"] .sg__list--g .co.on { opacity: .35; }
+.sg__stage[data-phase="3"] .co.on { opacity: .7; }
 
 /* подпись фазы */
-.rb__cap { position: relative; z-index: 2; display: grid; text-align: center; }
-.rb__cap p { grid-area: 1 / 1; display: grid; justify-items: center; align-content: end; gap: .8rem; opacity: 0; transform: translateY(1.6rem); transition: opacity .5s ease, transform .9s var(--ease); }
-.rb__stage[data-phase="0"] [data-ph="0"], .rb__stage[data-phase="1"] [data-ph="1"], .rb__stage[data-phase="2"] [data-ph="2"], .rb__stage[data-phase="3"] [data-ph="3"] { opacity: 1; transform: none; transition-delay: .15s; }
-.rb__cap b { font: 300 3.2rem/1.1 var(--display); letter-spacing: -.04em; }
-.rb__cap [data-ph="3"] b { font-size: 4.4rem; }
-.rb__cap em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--lime) 60%, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.rb__cap span { font-size: 1.6rem; color: var(--muted); }
+.sg__cap { position: relative; z-index: 2; display: grid; text-align: center; }
+.sg__cap p { grid-area: 1 / 1; display: grid; justify-items: center; align-content: end; gap: .8rem; opacity: 0; transform: translateY(1.6rem); transition: opacity .5s ease, transform .9s var(--ease); }
+.sg__stage[data-phase="0"] [data-ph="0"], .sg__stage[data-phase="1"] [data-ph="1"], .sg__stage[data-phase="2"] [data-ph="2"], .sg__stage[data-phase="3"] [data-ph="3"] { opacity: 1; transform: none; transition-delay: .15s; }
+.sg__cap b { font: 300 3.2rem/1.1 var(--display); letter-spacing: -.04em; }
+.sg__cap [data-ph="3"] b { font-size: 4.4rem; }
+.sg__cap em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--lime) 60%, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sg__cap span { max-width: 72rem; font-size: 1.6rem; color: var(--muted); }
 
 /* ---------- Принципы: строки загораются по мере чтения ---------- */
 .vows { border-top: 1px solid var(--stroke); }
@@ -247,23 +299,23 @@
   .ab-hero .phero__art { justify-content: center; min-height: 0; }
   .stamp { max-width: 60rem; margin-inline: auto; }
 
-  .rb { height: 380vh; }
-  .rb__stage { gap: 2rem; padding-bottom: 3.2rem; }
-  .rb__top { flex-direction: column; align-items: stretch; gap: 1.6rem; }
-  .rb__title { font-size: 3.6rem; }
-  .rb__steps li { flex: 1; width: auto; }
-  .rb__mid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2rem 1.6rem; align-items: start; }
-  .rb__logo { grid-column: 1 / -1; grid-row: 1; height: 100%; }
-  .rb__list { grid-row: 2; align-content: start; gap: .8rem; }
-  .rb__list--g, .rb__list--d { justify-items: stretch; text-align: left; transform: none; }
+  .sg { height: 380vh; }
+  .sg__stage { gap: 2rem; padding-bottom: 3.2rem; }
+  .sg__top { flex-direction: column; align-items: stretch; gap: 1.6rem; }
+  .sg__title { font-size: 3.6rem; }
+  .sg__steps li { flex: 1; width: auto; }
+  .sg__mid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2rem 1.6rem; align-items: start; }
+  .sg__logo { grid-column: 1 / -1; grid-row: 1; height: 100%; }
+  .sg__list { grid-row: 2; align-content: start; gap: .8rem; }
+  .sg__list--g, .sg__list--w { justify-items: stretch; text-align: left; transform: none; }
   .co { width: 100%; padding: 1rem 1.4rem; transform: translateY(1.2rem); }
-  .rb__list--d .co { transform: translateY(1.2rem); }
-  .rb__list .co.on { transform: none; }
+  .sg__list--w .co { transform: translateY(1.2rem); }
+  .sg__list .co.on { transform: none; }
   .co::before, .co::after { display: none; }
   .co b { font-size: 1.5rem; }
-  .rb__lh { margin-bottom: .4rem; font-size: 1.1rem; }
-  .rb__cap b { font-size: 2.6rem; } .rb__cap [data-ph="3"] b { font-size: 3.2rem; }
-  .rb__cap span { font-size: 1.5rem; }
+  .sg__lh { margin-bottom: .4rem; font-size: 1.1rem; }
+  .sg__cap b { font-size: 2.6rem; } .sg__cap [data-ph="3"] b { font-size: 3.2rem; }
+  .sg__cap span { font-size: 1.5rem; }
 
   .vow { grid-template-columns: 6rem minmax(0, 1fr); padding: 3.2rem 0; }
   .vow__p { grid-column: 2; }
@@ -294,22 +346,22 @@
   .cell dd { font-size: 1.5rem; }
   .cell + .cell:nth-child(odd) { padding-left: 1.4rem; }
 
-  .rb { height: 360vh; }
-  .rb__stage { gap: 1.6rem; padding-top: calc(var(--hdr) + .8rem); padding-bottom: 2.4rem; }
-  .rb__top .eyebrow { margin-bottom: 1rem; }
-  .rb__title { font-size: 2.8rem; }
-  .rb__steps { gap: .8rem; padding: 0; }
-  .rb__steps li { font-size: 1.15rem; }
-  .rb__steps i { margin-bottom: .6rem; }
-  .rb__mid { gap: 1.2rem .8rem; }
+  .sg { height: 360vh; }
+  .sg__stage { gap: 1.6rem; padding-top: calc(var(--hdr) + .8rem); padding-bottom: 2.4rem; }
+  .sg__top .eyebrow { margin-bottom: 1rem; }
+  .sg__title { font-size: 2.8rem; }
+  .sg__steps { gap: .8rem; padding: 0; }
+  .sg__steps li { font-size: 1.15rem; }
+  .sg__steps i { margin-bottom: .6rem; }
+  .sg__mid { gap: 1.2rem .8rem; }
   .co { padding: .8rem 1rem; border-radius: 1rem; }
   .co b { font-size: 1.25rem; letter-spacing: -.02em; }
   .co small { display: none; }
-  .rb__lh { font-size: 1rem; letter-spacing: .08em; gap: .6rem; }
-  .rb__lh i { width: 1.4rem; }
-  .rb__cap b { font-size: 2rem; } .rb__cap [data-ph="3"] b { font-size: 2.4rem; }
-  .rb__cap span { font-size: 1.4rem; }
-  .rb__cap p { gap: .4rem; }
+  .sg__lh { font-size: 1rem; letter-spacing: .08em; gap: .6rem; }
+  .sg__lh i { width: 1.4rem; }
+  .sg__cap b { font-size: 2rem; } .sg__cap [data-ph="3"] b { font-size: 2.4rem; }
+  .sg__cap span { font-size: 1.4rem; }
+  .sg__cap p { gap: .4rem; }
 
   .vow { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.8rem 0; }
   .vow__p { grid-column: 1; }
@@ -333,14 +385,32 @@
   .next__dot { left: -3.2rem; }
   .next__st b { font-size: 2.6rem; }
 }
+/* невысокие телефоны: сжимаем подписи сцены, чтобы знаку осталось место */
+@media (max-width: 640px) and (max-height: 760px) {
+  .sg__stage { gap: 1.2rem; padding-top: calc(var(--hdr) + .2rem); padding-bottom: 1.6rem; }
+  .sg__top { gap: 1rem; }
+  .sg__top .eyebrow { margin-bottom: .6rem; }
+  .sg__title { font-size: 2.4rem; }
+  .sg__mid { gap: 1rem .8rem; }
+  .sg__list { gap: .5rem; }
+  .sg__lh { font-size: .95rem; }
+  .co { padding: .6rem .9rem; border-radius: .8rem; }
+  .co b { font-size: 1.15rem; }
+  .sg__cap b { font-size: 1.8rem; } .sg__cap [data-ph="3"] b { font-size: 2rem; }
+  .sg__cap span { font-size: 1.25rem; }
+}
 @media (hover: none) { .next__st:hover b { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .rb { height: auto; }
-  .rb__stage { position: relative; height: auto; min-height: 100vh; grid-template-rows: auto minmax(48rem, 1fr) auto; }
-  .rib__line { stroke-dashoffset: 0; }
-  .co, .rb__stage[data-phase="3"] .co.on { opacity: 1; transform: none; }
+  .sg { height: auto; }
+  .sg__stage { position: relative; height: auto; min-height: 100vh; grid-template-rows: auto minmax(48rem, 1fr) auto; }
+  .tr__fill, .sg-board, .pl__in { opacity: 1; }
+  .pl__in { transform: none; }
+  .tr__edge { stroke-dashoffset: 0; stroke-opacity: .4; }
+  .tr__flow { display: none; }
+  .sg__stage[data-phase] .tr--w .tr__body { fill-opacity: 1; }
+  .co, .sg__stage[data-phase="3"] .co.on { opacity: 1; transform: none; }
   .co::before { transform: scaleX(1); } .co::after { opacity: 1; }
-  .rb-pluswrap { opacity: 1; transform: none; } .rb-flash { opacity: .6; }
+  .pl__flash { opacity: .45; }
   .stamp__corner, .cell { opacity: 1; transform: none; }
   .stamp__scan { display: none; }
   .vow__p { opacity: 1; transform: none; } .vow__t { background-position: 0 0; } .vow::after { transform: scaleX(1); }
