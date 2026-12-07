@@ -171,7 +171,7 @@
 }
 @media (max-width: 640px) {
   .hlogo { height: 30rem; margin-bottom: 2.4rem; } .hlogo__cap { display: none; }
-  .hero__title { font-size: 4.4rem; } .hero__btns .btn { flex: 1; }
+  .hero__title { font-size: 3.8rem; } .hero__btns .btn { flex: 1 1 100%; }
   .hero__facts { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
   .band-marquee span { font-size: 2.2rem; }
   .band, .band.on { padding: 2.4rem; } .band__t, .band:not(.on) .band__t { font-size: 2.2rem; overflow-wrap: anywhere; }
