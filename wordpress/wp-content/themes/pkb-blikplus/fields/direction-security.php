@@ -115,13 +115,13 @@ return [
         ],
         [
           'key' => 'access.button-11fd',
-          'label' => 'Подпись',
+          'label' => 'Кнопка',
           'multiline' => false,
           'default' => 'Как часто бывает',
         ],
         [
           'key' => 'access.button-cccd',
-          'label' => 'Подпись',
+          'label' => 'Кнопка',
           'multiline' => false,
           'default' => 'Как настраиваем',
         ],

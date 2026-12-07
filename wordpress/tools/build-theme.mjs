@@ -164,7 +164,7 @@ function kindOf(el, run) {
   const t = el.tagName, cls = attr(el, 'class') || '';
   // вариант текста для режима окна (data-mode="lead|career") — подпись по родителю + режим
   const mode = attr(el, 'data-mode');
-  if (mode && el.parentNode?.tagName) {
+  if (MODE_NOTE[mode] && el.parentNode?.tagName) {
     const up = el.parentNode.tagName === 'span' && el.parentNode.parentNode?.tagName ? el.parentNode.parentNode : el.parentNode;
     return kindOf(up, run) + (MODE_NOTE[mode] || '');
   }

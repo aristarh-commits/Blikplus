@@ -115,13 +115,13 @@ return [
         ],
         [
           'key' => 'flow.button-b89a',
-          'label' => 'Подпись',
+          'label' => 'Кнопка',
           'multiline' => false,
           'default' => 'Как сейчас',
         ],
         [
           'key' => 'flow.button-c7d3',
-          'label' => 'Подпись',
+          'label' => 'Кнопка',
           'multiline' => false,
           'default' => 'Как будет',
         ],
