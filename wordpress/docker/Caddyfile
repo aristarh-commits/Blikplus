@@ -15,16 +15,39 @@
 	request_body {
 		max_size 40MB
 	}
+	# Заявка с сайта — несколько килобайт JSON. Большие тела сюда не пускаем (ответ 413):
+	# иначе любой мог бы слать в PHP по 30 МБ на запрос. Путь сравнивается без учёта регистра.
+	@lead {
+		path /wp-json/blik/v1/lead /wp-json/blik/v1/lead/
+	}
+	@lead_query query rest_route=/blik/v1/lead
+	request_body @lead {
+		max_size 64KB
+	}
+	request_body @lead_query {
+		max_size 64KB
+	}
 
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "SAMEORIGIN"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 		-X-Powered-By
 		-Via
 	}
+
+	# Встраивание во фрейм. Страницы сайта может показывать во фрейме Яндекс Метрика (карта кликов,
+	# Вебвизор) — поэтому вместо X-Frame-Options: SAMEORIGIN, который ломает эти отчёты, — CSP frame-ancestors
+	# со списком доменов Метрики. Админка и вход — только свой сайт (WordPress ещё и сам ставит X-Frame-Options).
+	# object-src и base-uri закрыты везде: на сайте нет плагинов браузера и <base>.
+	@admin path /wp-admin/* /wp-login.php
+	header @admin {
+		Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+		X-Frame-Options "SAMEORIGIN"
+	}
+	@site not path /wp-admin/* /wp-login.php
+	header @site Content-Security-Policy "frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.by https://metrika.yandex.kz https://metrika.yandex.com https://webvisor.com https://*.webvisor.com; object-src 'none'; base-uri 'self'"
 
 	# HSTS — только для настоящего домена: на localhost он «залип» бы в браузере.
 	@public not host localhost *.localhost 127.0.0.1

@@ -10,6 +10,10 @@ x-logging: &logging
     max-size: "10m"
     max-file: "3"
 
+# Процессы в контейнерах не могут повысить себе права (setuid-программы и т. п.).
+x-hardening: &hardening
+  - no-new-privileges:true
+
 services:
   db:
     image: mariadb:11.4
@@ -28,6 +32,10 @@ services:
       TZ: Europe/Moscow
     volumes:
       - db_data:/var/lib/mysql
+    # Пределы памяти рассчитаны на сервер с 1 ГБ: если сайт съест всё, ядро завершит процесс
+    # внутри этого контейнера, а не базу данных или Caddy.
+    mem_limit: 384m
+    security_opt: *hardening
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -51,6 +59,8 @@ services:
         condition: service_healthy
     volumes:
       - wp_content:/var/www/blik/wp-content
+    mem_limit: 640m
+    security_opt: *hardening
     healthcheck:
       # Проверяет Apache + PHP + базу. User-Agent — чтобы не засорять журнал.
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-A", "blik-healthcheck", "-H", "X-Forwarded-Proto: https", "http://localhost/wp-login.php"]
@@ -76,6 +86,8 @@ services:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    mem_limit: 128m
+    security_opt: *hardening
     networks:
       default:
         # Запросы WordPress к самому себе (WP-Cron, «Здоровье сайта») идут
@@ -95,6 +107,8 @@ services:
       MP_SMTP_AUTH_ALLOW_INSECURE: "1"
     ports:
       - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+    mem_limit: 128m
+    security_opt: *hardening
     logging: *logging
 
 volumes:
