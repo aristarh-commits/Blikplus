@@ -518,7 +518,7 @@ sequenceDiagram
 | Спецификация API заявок и webhook (OpenAPI 3.1) | `docs/project/api/openapi.yaml` | есть, черновик |
 | Программа и методика испытаний (ПМИ) | `docs/project/04-PMI-programma-ispytanij.md` | в работе |
 | Руководство редактора | `docs/project/` — документ 06 | в работе |
-| Матрица трассировки БТ → F → ФТ → UC → ТК | `docs/project/README.md` | в работе |
+| Матрица трассировки БТ → F → ФТ → UC → ТК | `docs/project/README.md` | готово |
 | Отчёты аудита (`AUD-xx`) | `docs/project/` | по итогам испытаний |
 | Запуск и эксплуатация (руководство системного администратора) | `wordpress/README.md` | есть |
 | Устройство: контракт темы, плагина и Docker | `wordpress/ARCHITECTURE.md` | есть |
