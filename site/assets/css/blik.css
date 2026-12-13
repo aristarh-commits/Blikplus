@@ -18,7 +18,7 @@
   --bg: #090b0a; --bg-2: #0e1110; --bg-3: #141816;
   --panel: rgb(255 255 255 / 3%); --panel-2: rgb(255 255 255 / 5.5%);
   --stroke: rgb(255 255 255 / 9%); --stroke-2: rgb(255 255 255 / 16%);
-  --text: #edf0eb; --muted: #8c948e; --dim: #5a615c;
+  --text: #edf0eb; --muted: #8c948e; --dim: #7a817c; /* --dim: не темнее #7a817c — контраст мелкого текста ≥ 4,5:1 на фоне и панелях */
   --green: #61b239; --lime: #b4f06a; --glow: rgb(140 230 80 / 35%);
   /* Цвет света группы направлений: 1 — устройства, 2 — бизнес, 3 — данные, 4 — инфраструктура */
   --c1: 180 240 106; --c2: 97 178 57; --c3: 120 230 200; --c4: 220 228 222;
@@ -381,6 +381,9 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .check input:checked { background: var(--lime); border-color: var(--lime); }
 .check input:checked::after { content: ""; width: 1rem; height: .5rem; border: 2px solid var(--bg); border-top: 0; border-right: 0; transform: translateY(-.1rem) rotate(-45deg); }
 .check.is-error input { border-color: #ff7a6b; }
+.check > span { flex: 1; min-width: 0; }
+.check.is-error { flex-wrap: wrap; }
+.check.is-error::after { content: attr(data-error); flex-basis: 100%; padding-left: 3.4rem; font-size: 1.3rem; color: #ff9a8e; } /* текст ошибки, а не только красная рамка */
 .check a { color: var(--text); border-bottom: 1px solid var(--stroke-2); }
 .form__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; }
 .form__note { font-size: 1.3rem; color: var(--dim); }

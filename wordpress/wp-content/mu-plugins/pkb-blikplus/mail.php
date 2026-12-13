@@ -166,7 +166,7 @@ add_action(
 		if ( ! $screen || ( ! in_array( $screen->id, $ids, true ) && ! str_contains( $screen->id, 'blik-settings' ) ) ) {
 			return;
 		}
-		if ( str_contains( $screen->id, 'blik-settings' ) && 'mail' === ( $_GET['tab'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- только выбор вкладки.
+		if ( str_contains( $screen->id, 'blik-settings' ) && isset( $_GET['tab'] ) && 'mail' === sanitize_key( wp_unslash( $_GET['tab'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- только выбор вкладки.
 			return; // на самой вкладке «Почта» об этом уже сказано
 		}
 		printf(

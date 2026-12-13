@@ -156,11 +156,26 @@ function blik_settings_tab_leads( array $s ): void {
 	echo '</section>';
 
 	echo '<section class="blik-card"><h2 class="blik-card__title">Telegram</h2>';
+	// сохранённый токен в страницу не выводим (как пароль SMTP): видны только номер бота и последние знаки
+	$token = (string) $s['tg_token'];
+	$saved = '' !== $token ? ( preg_match( '/^(\d+):/', $token, $m ) ? $m[1] . ':' : '' ) . '…' . substr( $token, -4 ) : '';
 	blik_settings_row(
 		'blik-tg_token',
 		'Токен бота',
-		'<span class="blik-secret">' . blik_settings_input( 'tg_token', (string) $s['tg_token'], array( 'type' => 'password', 'class' => 'large-text code', 'placeholder' => '123456789:AA…', 'spellcheck' => 'false' ) ) . '<button type="button" class="button blik-secret__toggle" data-blik-reveal="blik-tg_token">Показать</button></span>',
-		'Создайте бота у <b>@BotFather</b> в Telegram и вставьте сюда токен, который он выдаст.'
+		'<span class="blik-secret">' . blik_settings_input(
+			'tg_token',
+			'',
+			array(
+				'type'         => 'password',
+				'class'        => 'large-text code',
+				'autocomplete' => 'new-password',
+				'placeholder'  => '' !== $saved ? $saved . ' — сохранён' : '123456789:AA…',
+				'spellcheck'   => 'false',
+			)
+		) . '<button type="button" class="button blik-secret__toggle" data-blik-reveal="blik-tg_token">Показать</button></span>',
+		'' !== $saved
+			? 'Токен сохранён. Оставьте поле пустым, чтобы его не менять. <label class="blik-inline"><input type="checkbox" name="blik[tg_token_clear]" value="1"> удалить токен</label>'
+			: 'Создайте бота у <b>@BotFather</b> в Telegram и вставьте сюда токен, который он выдаст.'
 	);
 	blik_settings_row(
 		'blik-tg_chat',
@@ -342,10 +357,15 @@ function blik_settings_save(): void {
 			}
 			$new['leads_emails'] = implode( ', ', array_unique( $good ) );
 
-			$token           = preg_replace( '/\s+/', '', $str( 'tg_token' ) ) ?? '';
-			$new['tg_token'] = sanitize_text_field( $token );
-			if ( '' !== $token && ! preg_match( '/^\d+:[A-Za-z0-9_-]{20,}$/', $token ) ) {
-				blik_flash( 'Токен Telegram выглядит необычно — проверьте, что скопировали его целиком.', 'warning' );
+			// пустое поле — токен не меняется (сохранённый в форму не выводится), галочка — удалить
+			$token = preg_replace( '/\s+/', '', $str( 'tg_token' ) ) ?? '';
+			if ( '' !== $str( 'tg_token_clear' ) ) {
+				$new['tg_token'] = '';
+			} elseif ( '' !== $token ) {
+				$new['tg_token'] = sanitize_text_field( $token );
+				if ( ! preg_match( '/^\d+:[A-Za-z0-9_-]{20,}$/', $token ) ) {
+					blik_flash( 'Токен Telegram выглядит необычно — проверьте, что скопировали его целиком.', 'warning' );
+				}
 			}
 			$chat           = preg_replace( '/\s+/', '', $str( 'tg_chat' ) ) ?? '';
 			$new['tg_chat'] = preg_match( '/^(-?\d+|@[A-Za-z0-9_]{4,})$/', $chat ) ? $chat : '';
@@ -356,6 +376,10 @@ function blik_settings_save(): void {
 			$hook = esc_url_raw( $str( 'webhook' ), array( 'http', 'https' ) );
 			if ( '' !== $str( 'webhook' ) && '' === $hook ) {
 				blik_flash( 'Адрес webhook должен начинаться с https:// или http://. Значение не сохранено.', 'error' );
+			} elseif ( '' !== $hook && ! wp_http_validate_url( $hook ) ) {
+				// внутренние адреса (localhost, сеть Docker, 169.254.169.254) и нестандартные порты запрещены — защита от SSRF
+				blik_flash( 'Адрес webhook должен вести на внешний сервер (не localhost и не внутреннюю сеть), порт 80, 443 или 8080. Значение не сохранено.', 'error' );
+				$hook = '';
 			}
 			$new['webhook']          = $hook;
 			$new['retention_months'] = max( 0, min( 120, absint( $str( 'retention_months' ) ) ) );

@@ -224,13 +224,23 @@ function blik_lead_payload( array $lead, bool $test = false ): array {
 	);
 }
 
-/** POST JSON на адрес webhook. */
+/**
+ * POST JSON на адрес webhook. Как wp_safe_remote_post: только внешние адреса на портах 80, 443, 8080 —
+ * чтобы через настройку webhook нельзя было стучаться во внутреннюю сеть (база db:3306, 127.0.0.1, 169.254.169.254).
+ */
 function blik_webhook_post( string $url, array $payload ): array {
+	if ( ! wp_http_validate_url( $url ) ) {
+		return array(
+			'ok'      => false,
+			'message' => 'адрес webhook должен быть внешним (не localhost и не внутренняя сеть), порт 80, 443 или 8080',
+		);
+	}
 	$res = wp_remote_post(
 		$url,
 		array(
-			'timeout'     => 5,
-			'redirection' => 0,
+			'timeout'            => 5,
+			'redirection'        => 0,
+			'reject_unsafe_urls' => true,
 			'headers'     => array( 'Content-Type' => 'application/json; charset=utf-8' ),
 			'body'        => wp_json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
 			'data_format' => 'body',

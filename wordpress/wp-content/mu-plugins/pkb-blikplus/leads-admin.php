@@ -289,7 +289,7 @@ add_filter(
 	static function ( $views ) {
 		$counts  = blik_lead_counts();
 		$current = blik_leads_current_status();
-		$trash   = 'trash' === ( $_GET['post_status'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification -- фильтр списка.
+		$trash   = isset( $_GET['post_status'] ) && 'trash' === sanitize_key( wp_unslash( $_GET['post_status'] ) ); // phpcs:ignore WordPress.Security.NonceVerification -- фильтр списка.
 		$base    = admin_url( 'edit.php?post_type=blik_lead' );
 		$link    = static function ( string $url, string $label, int $count, bool $active ) {
 			return sprintf( '<a href="%1$s"%2$s>%3$s <span class="count">(%4$d)</span></a>', esc_url( $url ), $active ? ' class="current" aria-current="page"' : '', esc_html( $label ), $count );
@@ -397,7 +397,7 @@ add_action(
 		check_admin_referer( 'blik_leads_csv' );
 
 		$status = blik_leads_current_status();
-		$trash  = isset( $_GET['post_status'] ) && 'trash' === $_GET['post_status'];
+		$trash  = isset( $_GET['post_status'] ) && 'trash' === sanitize_key( wp_unslash( $_GET['post_status'] ) );
 		$args   = array(
 			'post_type'        => 'blik_lead',
 			'post_status'      => $trash ? 'trash' : 'publish',
