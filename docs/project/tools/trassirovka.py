@@ -3,7 +3,8 @@
 
 Запуск из корня репозитория:  python3 docs/project/tools/trassirovka.py
 Печатает таблицу Markdown и список пробелов (функция без ссылок в документе).
-Связь считается, если номер требования и F-xx стоят в одной строке документа.
+Связь считается, если номер требования и F-xx стоят в одной строке документа
+(в строке таблицы с несколькими парами «F-xx | требования» — в одной паре).
 """
 import pathlib
 import re
@@ -31,6 +32,17 @@ def f_refs(line):
     return refs
 
 
+def pieces(line):
+    """Строка таблицы вида «| F-03 | БТ-03 | F-23 | БТ-06 |» (несколько пар в ряд) — по паре на кусок."""
+    if not line.startswith('|'):
+        return [line]
+    cells = line.strip().strip('|').split('|')
+    starts = [i for i, c in enumerate(cells) if re.fullmatch(r'\s*F-\d\d\s*', c)]
+    if len(starts) < 2:
+        return [line]
+    return ['|'.join(cells[a:b]) for a, b in zip(starts, starts[1:] + [len(cells)])]
+
+
 def sort_key(x):
     p, n = x.rsplit('-', 1)
     return (p, int(n))
@@ -48,13 +60,14 @@ def main():
     cover = {f: {k: set() for k in DOCS} for f, _ in fs}
     for key, (name, prefixes) in DOCS.items():
         for line in (ROOT / name).read_text(encoding='utf-8').splitlines():
-            ids = set()
-            for p in prefixes:
-                ids |= set(re.findall(rf'(?<![\w-]){p}-\d+', line))
-            if ids:
-                for f in f_refs(line):
-                    if f in cover:
-                        cover[f][key] |= ids
+            for part in pieces(line):
+                ids = set()
+                for p in prefixes:
+                    ids |= set(re.findall(rf'(?<![\w-]){p}-\d+', part))
+                if ids:
+                    for f in f_refs(part):
+                        if f in cover:
+                            cover[f][key] |= ids
     print('| F | Функция | ' + ' | '.join(DOCS) + ' |')
     print('|---|---|' + '---|' * len(DOCS))
     for f, name in fs:

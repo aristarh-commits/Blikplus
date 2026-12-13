@@ -160,10 +160,10 @@
 <text class="svg-t" x="176" y="72" text-anchor="end">отчёты</text><text class="svg-t" x="364" y="72">план</text></g>
       </svg>
       <div class="levels__tabs" role="tablist" aria-label="Уровни системы" aria-orientation="vertical">
-        <button class="levels__tab" role="tab" id="lvt-0" aria-controls="lv-0" aria-selected="true" style="--y:79.7%"><b>01</b><span><?php blik_t( 'levels.span-f88c' ); ?></span></button>
-        <button class="levels__tab" role="tab" id="lvt-1" aria-controls="lv-1" aria-selected="false" tabindex="-1" style="--y:60.9%"><b>02</b><span><?php blik_t( 'levels.span-92f3' ); ?></span></button>
-        <button class="levels__tab" role="tab" id="lvt-2" aria-controls="lv-2" aria-selected="false" tabindex="-1" style="--y:42.2%"><b>03</b><span><?php blik_t( 'levels.span-f2b1' ); ?></span></button>
-        <button class="levels__tab" role="tab" id="lvt-3" aria-controls="lv-3" aria-selected="false" tabindex="-1" style="--y:23.4%"><b>04</b><span><?php blik_t( 'levels.span-fbc7' ); ?></span></button>
+        <button class="levels__tab" type="button" role="tab" id="lvt-0" aria-controls="lv-0" aria-selected="true" style="--y:79.7%"><b>01</b><span><?php blik_t( 'levels.span-f88c' ); ?></span></button>
+        <button class="levels__tab" type="button" role="tab" id="lvt-1" aria-controls="lv-1" aria-selected="false" tabindex="-1" style="--y:60.9%"><b>02</b><span><?php blik_t( 'levels.span-92f3' ); ?></span></button>
+        <button class="levels__tab" type="button" role="tab" id="lvt-2" aria-controls="lv-2" aria-selected="false" tabindex="-1" style="--y:42.2%"><b>03</b><span><?php blik_t( 'levels.span-f2b1' ); ?></span></button>
+        <button class="levels__tab" type="button" role="tab" id="lvt-3" aria-controls="lv-3" aria-selected="false" tabindex="-1" style="--y:23.4%"><b>04</b><span><?php blik_t( 'levels.span-fbc7' ); ?></span></button>
       </div>
     </div>
     <div class="levels__panel glass" data-spot data-in="right">

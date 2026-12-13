@@ -42,10 +42,7 @@
 	# со списком доменов Метрики. Админка и вход — только свой сайт (WordPress ещё и сам ставит X-Frame-Options).
 	# object-src и base-uri закрыты везде: на сайте нет плагинов браузера и <base>.
 	@admin path /wp-admin/* /wp-login.php
-	header @admin {
-		Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
-		X-Frame-Options "SAMEORIGIN"
-	}
+	header @admin Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
 	@site not path /wp-admin/* /wp-login.php
 	header @site Content-Security-Policy "frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.by https://metrika.yandex.kz https://metrika.yandex.com https://webvisor.com https://*.webvisor.com; object-src 'none'; base-uri 'self'"
 

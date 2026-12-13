@@ -217,7 +217,7 @@ return [
         ],
         [
           'key' => 'check.span-9207',
-          'label' => 'Подпись поля',
+          'label' => 'Подпись',
           'multiline' => false,
           'default' => 'Неделя',
         ],

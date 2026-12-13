@@ -153,7 +153,7 @@
   .rx__zones th.z > .gate { font-size: 1rem; padding: .3rem .8rem; }
   .rx__sys th { font-size: 1.2rem; padding: .8rem .2rem 1.2rem; }
   .rx__sys .s { display: inline; }
-  .rx__sys .l { display: none; }
+  .rx__sys .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* скрыто с экрана, но остаётся заголовком столбца для экранного диктора */
   .rx__t tbody td { height: 5.4rem; }
   .rx__r { min-height: 5.4rem; gap: .6rem; padding: .6rem .8rem; font-size: 1.3rem; }
   .rx__r b { display: none; }

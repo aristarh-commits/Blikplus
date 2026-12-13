@@ -10,7 +10,7 @@
  *                         → fields/<вид>.php  (схема текстовых полей: секции, подписи, тексты по умолчанию)
  *   site/partials/*.html  → parts/*.php + fields/_global.php
  *   список страниц        → setup/pages.php;  карточки cases.html → setup/samples.php;  версии файлов → setup/assets.php
- *   site/assets/          → assets/
+ *   site/assets/          → assets/   (шрифты из css/fonts.css — отдельными файлами assets/fonts/*.woff2)
  * Файлы, которые пишутся руками (inc/, parts/dyn/, functions.php, шаблоны WordPress), генератор не трогает.
  */
 import fs from 'node:fs';
@@ -93,6 +93,27 @@ const ORDER = ['index', 'directions', 'industries', 'approach', 'partnership', '
 
 const assetHashes = {};
 function assetPhp(p) { return `<?php echo esc_url( blik_asset( ${phpStr(p)} ) ); ?>`; }
+
+/* ---------------- шрифты ---------------- */
+// В прототипе шрифты встроены в fonts.css (data URI), чтобы сайт открывался двойным щелчком из файла.
+// В теме они — отдельные woff2: браузер скачивает только нужные начертания и наборы символов (unicode-range),
+// а fonts.css (≈250 КБ) больше не задерживает первый показ страницы. Имя файла содержит хеш — кеш на год безопасен.
+const FONT_FILES = new Map();                                     // 'fonts/<имя>.woff2' → содержимое
+const FONT_PRELOAD = [['Golos Text', '400'], ['Unbounded', '300']]; // текст и заголовки первого экрана — <link rel="preload">
+const fontPreload = [];
+const fontsCss = fs.readFileSync(path.join(SITE, 'assets/css/fonts.css'), 'utf8')
+  .replace(/^\/\*[\s\S]*?\*\//, '/* Шрифты SIL Open Font License 1.1 (@fontsource). СГЕНЕРИРОВАНО build-theme.mjs из site/assets/css/fonts.css: файлы шрифтов — в ../fonts/. */')
+  .replace(/@font-face\{([^}]*)\}/g, (m, body) => {
+    const fam = /font-family:"([^"]+)"/.exec(body)?.[1], w = /font-weight:(\d+)/.exec(body)?.[1];
+    const data = /url\(data:font\/woff2;base64,([^)]+)\)/.exec(body);
+    if (!fam || !w || !data) return m;
+    const buf = Buffer.from(data[1], 'base64');
+    const sub = /unicode-range:\s*U\+0301/.test(body) ? 'cyrillic' : 'latin';
+    const name = `fonts/${fam.toLowerCase().replace(/\s+/g, '-')}-${w}-${sub}.${hash(buf, 8)}.woff2`;
+    FONT_FILES.set(name, buf);
+    if (FONT_PRELOAD.some(([f, fw]) => f === fam && fw === w)) fontPreload.push(name);
+    return m.replace(data[0], `url(../${name})`);
+  });
 
 function mapUrl(value, dir, ctx) {
   if (!value || value.startsWith('#') || /^(https?:|data:|javascript:)/i.test(value)) return null;
@@ -359,6 +380,10 @@ for (const name of ['head', 'header', 'cta', 'footer']) {
   if (name === 'head') {
     php = php.replace(/<meta name="robots"[^>]*>\n?/, '');
     php = `<?php if ( function_exists( 'blik_seo_head' ) ) { blik_seo_head(); } else { blik_fallback_title(); } ?>\n` + php + `<?php wp_head(); ?>\n`;
+    // шрифты первого экрана грузятся параллельно со стилями (адрес — ровно как в fonts.css, без ?v=)
+    const pre = fontPreload.map((f) => `<link rel="preload" href="${assetPhp(f)}" as="font" type="font/woff2" crossorigin>\n`).join('');
+    php = php.replace(/<link rel="stylesheet" href="[^"]*'css\/fonts\.css'/, (m) => pre + m);
+    if (fontPreload.length && !php.includes('rel="preload"')) throw new Error('head: не нашёл подключение fonts.css');
   }
   if (name === 'footer') {
     php = php.replace(/(<script src="[^"]*blik_asset\( 'js\/blik\.js' \)[^"]*"><\/script>)/, `<?php blik_front_config(); ?>\n$1`);
@@ -492,14 +517,19 @@ function readVacancies(src) {
   });
 }
 
-// версии файлов
+// файлы темы: site/assets как есть, кроме fonts.css (шрифты — отдельными файлами)
+const assetOut = new Map(); // путь в assets/ → содержимое
 (function walkAssets(dir, base) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name), r = base ? base + '/' + f.name : f.name;
     if (f.isDirectory()) walkAssets(p, r);
-    else assetHashes[r] = hash(fs.readFileSync(p), 8);
+    else assetOut.set(r, fs.readFileSync(p));
   }
 })(path.join(SITE, 'assets'), '');
+assetOut.set('css/fonts.css', Buffer.from(fontsCss));
+for (const [r, b] of FONT_FILES) assetOut.set(r, b);
+// версии файлов; у шрифтов версия уже в имени, а адрес должен совпадать с адресом в fonts.css
+for (const [r, b] of assetOut) if (!FONT_FILES.has(r)) assetHashes[r] = hash(b, 8);
 put('setup/assets.php', phpFile('Версии файлов темы (для сброса кеша браузера)', assetHashes));
 
 /* ---------------- запись ---------------- */
@@ -521,20 +551,27 @@ for (const d of GENERATED_DIRS) {
     if (!want.has(rel)) { changed++; if (CHECK) console.log('лишний   ' + rel); else fs.rmSync(path.join(full, f)); }
   }
 }
-// assets: зеркало site/assets
-const syncAssets = (from, to) => {
+// assets: зеркало site/assets (с вынесенными шрифтами, см. assetOut)
+const syncAssets = (to) => {
   let n = 0;
-  fs.mkdirSync(to, { recursive: true });
-  const names = new Set(fs.readdirSync(from));
-  for (const f of fs.readdirSync(to)) if (!names.has(f)) { n++; if (!CHECK) fs.rmSync(path.join(to, f), { recursive: true }); }
-  for (const f of names) {
-    const a = path.join(from, f), b = path.join(to, f);
-    if (fs.statSync(a).isDirectory()) n += syncAssets(a, b);
-    else if (!fs.existsSync(b) || !fs.readFileSync(a).equals(fs.readFileSync(b))) { n++; if (!CHECK) fs.copyFileSync(a, b); }
+  // лишние файлы и папки
+  (function prune(dir, base) {
+    if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, f.name), r = base ? base + '/' + f.name : f.name;
+      if (f.isDirectory()) {
+        const used = [...assetOut.keys()].some((k) => k.startsWith(r + '/')) || fs.existsSync(path.join(SITE, 'assets', r));
+        if (!used) { n++; if (!CHECK) fs.rmSync(p, { recursive: true }); } else prune(p, r);
+      } else if (!assetOut.has(r)) { n++; if (!CHECK) fs.rmSync(p); }
+    }
+  })(to, '');
+  for (const [r, b] of assetOut) {
+    const p = path.join(to, r);
+    if (!fs.existsSync(p) || !fs.readFileSync(p).equals(b)) { n++; if (!CHECK) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); } }
   }
   return n;
 };
-changed += syncAssets(path.join(SITE, 'assets'), path.join(THEME, 'assets'));
+changed += syncAssets(path.join(THEME, 'assets'));
 
 if (!CHECK) {
   console.log(report.join('\n'));

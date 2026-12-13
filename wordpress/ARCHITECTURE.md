@@ -25,7 +25,7 @@ wordpress/
 
 - Образ `wp`: ядро WordPress лежит в образе в `/var/www/blik` (не в томе). Наш `wp-content` из репозитория кладётся в образ в `/opt/blik/wp-content`.
 - Том `wp_content` монтируется в `/var/www/blik/wp-content`: загрузки, сторонние плагины, их переводы. При **каждом** старте `entrypoint.sh` копирует из `/opt/blik/wp-content` в том: тему `themes/pkb-blikplus` (с удалением лишних файлов), `mu-plugins/pkb-blikplus*`, `languages/` (без удаления). Поэтому обновление сайта = пересобрать образ.
-- Том `db_data` — база.
+- Том `db_data` — база (префикс таблиц `blik_`). Тома `caddy_data` и `caddy_config` — сертификаты и состояние Caddy: не удаляйте их, иначе Let's Encrypt будет выпускать сертификат заново (у него есть лимиты).
 - Первый запуск (WordPress ещё не установлен): `wp core install` с данными из `.env`, язык `ru_RU`, тема `pkb-blikplus`, постоянные ссылки `/%postname%/`, затем `wp blik setup`. Каждый следующий старт: `wp core update-db`, `wp blik setup` (идемпотентно: создаёт недостающие страницы, ничего не перезаписывает), сброс правил ссылок.
 - Ключи и соли WordPress генерируются при первом запуске и хранятся в томе: `wp-content/blik-secrets.php` (доступ из веба закрыт).
 - Обновления ядра из админки выключены (ядро — в образе). Плагины из каталога ставить можно: они в томе.
@@ -67,7 +67,7 @@ fields/<view>.php               — СГЕНЕРИРОВАНО: схема те�
 setup/pages.php                 — СГЕНЕРИРОВАНО: список страниц для wp blik setup
 setup/samples.php               — СГЕНЕРИРОВАНО: примеры проектов (из карточек cases.html)
 setup/vacancies.php             — СГЕНЕРИРОВАНО: примеры вакансий (из careers.html, метка wp:part vacancies)
-assets/                         — СКОПИРОВАНО из site/assets
+assets/                         — СКОПИРОВАНО из site/assets; шрифты из css/fonts.css вынесены в assets/fonts/*.woff2 (имя с хешем), первые экранные — в <link rel="preload"> в parts/head.php
 ```
 
 ### 3.1 Вид (view)
@@ -116,7 +116,7 @@ assets/                         — СКОПИРОВАНО из site/assets
   - `_global` — опция `blik_fields__global`;
   - `404` — опция `blik_fields_404`.
 - Пустая строка или отсутствие ключа = показывается текст по умолчанию.
-- Разрешённый HTML в значениях: `em` (зелёный акцент), `b`, `strong`, `i`, `br`, `small`, `sup`, `sub`, `span[class|title]`, `a[href|class|target|rel]`. Сущности (`&nbsp;`) сохраняются. Сохранение проходит через `wp_kses` с этим списком и через типограф `blik_typograph()`.
+- Разрешённый HTML в значениях: `em` (зелёный акцент), `b`, `strong`, `i[class]`, `s`, `br`, `wbr`, `small`, `sup`, `sub`, `span[class|title]`, `a[href|class|target|rel]`. Сущности (`&nbsp;`) сохраняются. Сохранение проходит через `wp_kses` с этим списком и через типограф `blik_typograph()`.
 - Подстановки в текстах: `{phone}`, `{email}` → значения из настроек.
 - Заглушки в вёрстке — `<span class="ph" title="Заглушка: …">…</span>`. Пока в значении поля есть `class="ph"`, поле считается незаполненным (отчёт «Что заполнить»).
 
@@ -175,12 +175,15 @@ assets/                         — СКОПИРОВАНО из site/assets
 
 ### 4.2 Заявки
 
-- Тип записи `blik_lead` (не публичный). Мета: `name`, `company`, `phone`, `email`, `message`, `topic`, `form`, `page`, `vacancy`, `status` (`new`/`work`/`done`/`spam`), `ua`, `ip_hash`.
+- Тип записи `blik_lead` (не публичный). Мета: `name`, `company`, `phone`, `email`, `message`, `topic`, `form`, `page`, `vacancy`, `status` (`new`/`work`/`done`/`spam`), `ua`, `ip_hash`; из админки — `note` (заметка менеджера) и `notify_log` (журнал отправки уведомлений: почта, Telegram, webhook).
 - `POST /wp-json/blik/v1/lead`, тело JSON:
-  `{ "form": "modal|contacts", "topic": "task|complex|partner|other|career", "name", "company", "phone", "email", "message", "vacancy", "consent": true, "page": "/about/", "hp": "", "t": 5230 }`
-  - `hp` — ловушка для ботов, должна быть пустой; `t` — сколько миллисекунд форма была открыта (меньше 2500 — бот).
-  - Ответ `200 {"ok":true}`; `422 {"ok":false,"code":"invalid","fields":{"phone":"…"}}`; `429 {"ok":false,"code":"rate"}`. Подозрение на бота — тихо `{"ok":true}`, заявка сохраняется со статусом `spam`.
-  - Обязательные: `name`, `phone` (11 цифр), `consent`. Ограничение: 5 заявок за 10 минут с одного IP.
+  `{ "form": "modal|contacts|careers|page", "topic": "task|complex|partner|other|career", "name", "company", "phone", "email", "message", "vacancy", "consent": true, "page": "/about/", "hp": "", "t": 5230 }`
+  - `hp` — ловушка для ботов, должна быть пустой; `t` — сколько миллисекунд форма была открыта (меньше 2500 или нет поля — бот).
+  - `form` вне списка превращается в `page`, `topic` вне списка — в `career` (если есть `vacancy`) или `other`; `page` — только путь на этом сайте.
+  - Ответ `200 {"ok":true}`; `422 {"ok":false,"code":"invalid","fields":{"phone":"…"}}`; `429 {"ok":false,"code":"rate"}`; `500 {"ok":false,"code":"error"}` — не удалось сохранить. Тело больше 64 КБ Caddy отклоняет с `413`.
+  - Подозрение на бота — тихо `200 {"ok":true}`, уведомления не уходят. Если поля верные, заявка сохраняется со статусом `spam`; если поля пустые или неверные — не сохраняется.
+  - Обязательные: `name`, `phone`, `consent`. Телефон: 11 цифр с `7` или `8` в начале либо 10 цифр с `9` в начале; хранится как `+7XXXXXXXXXX`.
+  - Ограничение: 5 заявок за 10 минут с одного IP; с частного адреса (шлюз Docker — так выглядят посетители по IPv6) — 30.
 - Уведомления: письмо на `leads_emails` (Reply-To — почта клиента), Telegram, webhook. Ошибка уведомления не теряет заявку.
 - В админке: меню «Заявки» с числом новых, колонки, фильтр по статусу, смена статуса, выгрузка CSV.
 
@@ -198,21 +201,23 @@ assets/                         — СКОПИРОВАНО из site/assets
 
 ### 4.5 SEO
 
-- Мета `_blik_seo` у страниц и проектов: `title`, `description`, `image` (ID вложения), `noindex`.
+- Мета `_blik_seo` у страниц и проектов: `title`, `description`, `image` (ID вложения), `noindex`. Служебные: `_blik_seo_default` (заголовок и описание из макета, обновляет `wp blik setup`), `_blik_noindex` (копия флага для исключения из карты сайта одним запросом).
 - Умолчания — из `<title>` и `<meta name="description">` статической страницы (в `setup/pages.php`).
 - `blik_seo_head()` печатает `<title>`, description, canonical, robots, Open Graph, JSON-LD организации. Тема вызывает её в `<head>` вместо своего `<title>`.
 - Карта сайта — встроенная `wp-sitemap.xml` (только страницы и проекты), `robots.txt` со ссылкой на неё.
 
 ### 4.6 Команда `wp blik setup`
 
-Читает `setup/pages.php` темы и создаёт недостающие страницы (по `_blik_view`), назначает главную, создаёт примеры проектов из `setup/samples.php` и черновики вакансий из `setup/vacancies.php` (только при первом запуске; вакансии не видны на сайте, пока их не опубликуют), заполняет `blik_settings` из переменных окружения, если настройки пустые. Повторный запуск ничего не перезаписывает.
+Читает `setup/pages.php` темы и создаёт недостающие страницы (по `_blik_view`), назначает главную, создаёт примеры проектов из `setup/samples.php` и черновики вакансий из `setup/vacancies.php` (только при первом запуске; вакансии не видны на сайте, пока их не опубликуют), при первом запуске берёт из окружения только `LEADS_EMAIL` (адреса для заявок). SMTP в настройки не копируется: `SMTP_*` читаются из окружения при каждой отправке письма. Повторный запуск ничего не перезаписывает.
+
+Отметки выполненных шагов — опции `blik_setup_done` (время первого запуска), `blik_setup_samples_done`, `blik_setup_vacancies_done`: удалённые администратором примеры проектов и вакансий не создаются снова.
 
 ## 5. Форма на сайте
 
 Тема печатает перед `blik.js`:
 
 ```html
-<script>window.BLIK_WP = { lead: "https://…/wp-json/blik/v1/lead", done: { title: "…", text: "…" }, fail: "…" };</script>
+<script>window.BLIK_WP = { base: "https://…/", lead: "https://…/wp-json/blik/v1/lead", done: { title: "…", text: "…" }, fail: "…" };</script>
 ```
 
-`blik.js`: если `window.BLIK_WP` есть, после проверки отправляет JSON (§4.2) и показывает «спасибо» из `done`; если нет — работает как прототип.
+`base` — адрес главной (для ссылок, которые скрипты строят сами). `blik.js`: если `window.BLIK_WP` есть, после проверки отправляет JSON (§4.2) и показывает «спасибо» из `done`; если нет — работает как прототип.

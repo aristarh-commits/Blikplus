@@ -45,11 +45,18 @@ function blik_mail_config(): array {
 	return $cfg;
 }
 
-/** Адрес отправителя по умолчанию: wordpress@домен сайта. */
+/**
+ * Адрес отправителя по умолчанию: wordpress@домен сайта.
+ * Домен без точки (localhost на своём компьютере) PHPMailer не принимает — письмо не уходило вовсе,
+ * поэтому для него — wordpress@localhost.localdomain.
+ */
 function blik_mail_default_from(): string {
 	$host = (string) wp_parse_url( network_home_url(), PHP_URL_HOST );
 	$host = str_starts_with( $host, 'www.' ) ? substr( $host, 4 ) : $host;
-	return 'wordpress@' . ( '' !== $host ? $host : 'localhost' );
+	if ( '' === $host || ! str_contains( $host, '.' ) ) {
+		$host = 'localhost.localdomain';
+	}
+	return 'wordpress@' . $host;
 }
 
 add_action(
@@ -89,7 +96,8 @@ add_filter(
 		if ( '' !== $cfg['host'] && is_email( $cfg['user'] ) && str_starts_with( (string) $from, 'wordpress@' ) ) {
 			return $cfg['user'];
 		}
-		return $from;
+		// адрес WordPress по умолчанию: на localhost он «wordpress@localhost», и PHPMailer его отклоняет
+		return str_starts_with( (string) $from, 'wordpress@' ) ? blik_mail_default_from() : $from;
 	}
 );
 

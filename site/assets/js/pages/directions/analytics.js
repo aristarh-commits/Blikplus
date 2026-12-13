@@ -28,7 +28,7 @@
   const out = { n: $('[data-drill-n]'), m: $('[data-drill-m]'), t: $('[data-drill-total]'), s: $('[data-drill-s]'), p: $('[data-drill-p]'), f: $('[data-drill-f]'), st: $('[data-drill-st]') };
 
   // столбцы
-  chart.innerHTML = months.map((d, i) => `<button class="drill__b${d.warn ? ' is-warn' : ''}" type="button" aria-pressed="false" tabindex="-1" aria-label="${d.full}: маржа ${fmt(d.M)}${d.warn ? ', есть расхождение' : ''}" style="--i:${i}"><span class="drill__bw"><span class="drill__col" style="--h:${(d.M / max).toFixed(3)}"><b>${fmt(d.M)}</b></span></span><span class="drill__m">${d.m}</span></button>`).join('');
+  chart.innerHTML = months.map((d, i) => `<button class="drill__b${d.warn ? ' is-warn' : ''}" type="button" aria-pressed="false" tabindex="-1" style="--i:${i}"><span class="drill__bw"><span class="drill__col" style="--h:${(d.M / max).toFixed(3)}"><b>${fmt(d.M)}</b></span></span><span class="drill__m">${d.m}</span><span class="sr-only"> — маржа за ${d.full.toLowerCase()}${d.warn ? ', есть расхождение' : ''}</span></button>`).join('');
   const bars = [...chart.children];
   bar.innerHTML = months.map(() => '<i></i>').join('');
   const ticks = [...bar.children];

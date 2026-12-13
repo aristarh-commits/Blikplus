@@ -118,11 +118,17 @@
     let i = 0;
     const show = (k) => { const it = list[k]; rv.textContent = it.name; card.style.setProperty('--mx', it.x); card.style.setProperty('--pb', it.b); };
     show(0);
-    if (!B.reduced) setInterval(() => {
-      i = (i + 1) % list.length;
-      rv.classList.add('is-out');
-      setTimeout(() => { show(i); rv.classList.remove('is-out'); }, 380);
-    }, 2600);
+    // роли сменяются, только пока пропуск на экране и вкладка открыта — вне экрана таймер не работает
+    let vis = false;
+    if (!B.reduced) {
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(card);
+      setInterval(() => {
+        if (!vis || d.hidden) return;
+        i = (i + 1) % list.length;
+        rv.classList.add('is-out');
+        setTimeout(() => { show(i); rv.classList.remove('is-out'); }, 380);
+      }, 2600);
+    }
   }
 
   /* ---------- Вакансии: «Задачи и условия» раскрываются в карточке ---------- */

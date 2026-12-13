@@ -39,7 +39,7 @@
           </div>
           <div class="ct-line">
             <span class="ct-line__k"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><?php blik_t( 'ct-t.span-87ec' ); ?></span>
-            <button class="ct-copy" type="button" data-copy="<?php echo esc_attr( blik_opt( 'phone' ) ); ?>" data-copied="Номер скопирован" title="Нажмите, чтобы скопировать" aria-label="Скопировать номер +7 962 760-01-76"><span><?php echo esc_html( blik_opt( 'phone' ) ); ?></span><svg class="ico" aria-hidden="true"><use href="#ct-i-copy"/></svg></button>
+            <button class="ct-copy" type="button" data-copy="<?php echo esc_attr( blik_opt( 'phone' ) ); ?>" data-copied="Номер скопирован" title="Нажмите, чтобы скопировать" aria-label="Скопировать номер <?php echo esc_attr( blik_opt( 'phone' ) ); ?>"><span><?php echo esc_html( blik_opt( 'phone' ) ); ?></span><svg class="ico" aria-hidden="true"><use href="#ct-i-copy"/></svg></button>
             <div class="ct-line__act"><a class="btn btn--sm" href="<?php echo esc_attr( blik_phone_href() ); ?>"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><?php blik_t( 'ct-t.a-24e9' ); ?></a><span class="ct-line__hint"><?php blik_t( 'ct-t.span-14db' ); ?></span></div>
           </div>
           <div class="ct-line">

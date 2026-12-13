@@ -15,6 +15,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 KEEP="${BACKUP_KEEP:-14}"
+# В копии — персональные данные из заявок и ключи WordPress: читать их может только владелец (root).
+umask 077
 
 log() { printf '[backup] %s\n' "$*"; }
 die() { printf '[backup] ОШИБКА: %s\n' "$*" >&2; exit 1; }

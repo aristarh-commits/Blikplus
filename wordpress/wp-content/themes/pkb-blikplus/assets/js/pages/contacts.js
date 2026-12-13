@@ -141,7 +141,7 @@
 
   /* ---------- встроенная форма: доработки общего скрипта ---------- */
   if (form) {
-    const wrap = form.parentElement; // .ct-form__body — его содержимое blik.js заменит на «спасибо»
+    const wrap = form.parentElement; // .ct-form__body — blik.js спрячет в нём форму и добавит «спасибо»
     // проверка до общего обработчика (фаза перехвата на обёртке): общий скрипт не проверяет
     // необязательный e-mail и не ставит aria-invalid
     wrap.addEventListener('submit', (e) => {

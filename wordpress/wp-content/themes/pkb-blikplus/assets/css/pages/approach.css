@@ -292,6 +292,7 @@
 .need__item input:checked ~ .need__txt b { color: var(--lime); }
 .need__foot { display: flex; align-items: center; justify-content: space-between; gap: 2rem 3.2rem; margin-top: 2.8rem; }
 .need__foot p { font-size: 1.5rem; color: var(--muted); transition: color .4s; }
+.need__foot .btn { flex: none; } /* кнопка не сжимается: иначе текст упирается в край */
 .need__panel.is-full { box-shadow: 0 0 8rem rgb(140 230 80 / 12%); }
 .need__panel.is-full .need__foot p { color: var(--lime); }
 

@@ -336,8 +336,8 @@ return [
           'default' => 'От микросхемы <em>до ИИ‑системы</em>',
         ],
         [
-          'key' => 'footer.h4-01dd',
-          'label' => 'Подзаголовок',
+          'key' => 'footer.h2-01dd',
+          'label' => 'Заголовок',
           'multiline' => false,
           'default' => 'Направления',
         ],
@@ -402,8 +402,8 @@ return [
           'default' => 'Безопасность',
         ],
         [
-          'key' => 'footer.h4-d8f9',
-          'label' => 'Подзаголовок',
+          'key' => 'footer.h2-d8f9',
+          'label' => 'Заголовок',
           'multiline' => false,
           'default' => 'Компания',
         ],
@@ -450,8 +450,8 @@ return [
           'default' => 'Контакты',
         ],
         [
-          'key' => 'footer.h4-9fc8',
-          'label' => 'Подзаголовок',
+          'key' => 'footer.h2-9fc8',
+          'label' => 'Заголовок',
           'multiline' => false,
           'default' => 'Связаться',
         ],

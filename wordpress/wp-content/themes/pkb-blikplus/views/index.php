@@ -107,7 +107,7 @@
   </section>
 
   <!-- Бегущая строка направлений -->
-  <div class="band-marquee marquee" data-marquee aria-label="Направления ПКБ&nbsp;БЛИК+">
+  <div class="band-marquee marquee" data-marquee role="marquee" aria-label="Направления ПКБ&nbsp;БЛИК+">
     <div class="marquee__track" style="--dur: 60s">
       <span><?php blik_t( 'page.span-3884' ); ?><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg></span>
       <span><?php blik_t( 'page.span-16fc' ); ?><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg></span>

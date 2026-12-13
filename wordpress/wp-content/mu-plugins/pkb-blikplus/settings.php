@@ -60,7 +60,24 @@ function blik_settings_row( string $id, string $label, string $control, string $
 	echo '<label class="blik-row__label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 	echo '<div class="blik-row__control">' . $control; // phpcs:ignore WordPress.Security.EscapeOutput -- элементы формы собраны с экранированием ниже.
 	if ( '' !== $hint ) {
-		echo '<p class="blik-row__hint">' . wp_kses( $hint, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'b' => array(), 'code' => array(), 'br' => array() ) ) . '</p>';
+		// label и input — для галочек «удалить пароль» / «удалить токен» в подсказке (без них галочки вырезались)
+		$allowed = array(
+			'a'     => array(
+				'href'   => true,
+				'target' => true,
+				'rel'    => true,
+			),
+			'b'     => array(),
+			'code'  => array(),
+			'br'    => array(),
+			'label' => array( 'class' => true ),
+			'input' => array(
+				'type'  => true,
+				'name'  => true,
+				'value' => true,
+			),
+		);
+		echo '<p class="blik-row__hint">' . wp_kses( $hint, $allowed ) . '</p>';
 	}
 	echo '</div></div>';
 }

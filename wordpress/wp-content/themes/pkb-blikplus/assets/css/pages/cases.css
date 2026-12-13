@@ -26,7 +26,7 @@
 .gen__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: 0 .4rem; }
 .gen__cap b { font: 400 1.9rem/1.25 var(--display); letter-spacing: -.03em; text-align: right; }
 .gen__g { font-size: 1.25rem; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--beam)); white-space: nowrap; transition: color .8s; }
-.gen__dots { display: flex; gap: .4rem; padding: 0 .2rem; }
+.gen__dots { order: 1; display: flex; gap: .4rem; padding: 0 .2rem; } /* в разметке перед figcaption (так требует HTML), на экране — под подписью */
 .gen__dot { position: relative; flex: 1; height: 2.8rem; padding: 0; border: 0; background: none; }
 .gen__dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: rgb(var(--beam) / 22%); transition: background .4s, box-shadow .4s, transform .4s var(--ease); }
 .gen__dot:hover::before { background: rgb(var(--beam) / 60%); }

@@ -402,7 +402,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .ftr__grid { display: grid; grid-template-columns: 4fr 2fr 2fr 3fr; gap: var(--gap); }
 .ftr__brand p { margin-top: 2.4rem; font: 300 2.4rem/1.2 var(--display); letter-spacing: -.03em; max-width: 14ch; }
 .ftr__brand p em { font-style: normal; color: var(--lime); }
-.ftr h4 { font-size: 1.2rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 2rem; }
+.ftr h2 { font-size: 1.2rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 2rem; }
 .ftr li + li { margin-top: 1rem; }
 .ftr li a { color: var(--muted); font-size: 1.5rem; transition: color .3s; } .ftr li a:hover { color: var(--text); }
 .ftr__contacts a { display: block; font: 300 2.2rem/1.5 var(--display); letter-spacing: -.03em; transition: color .3s; }

@@ -188,21 +188,23 @@ function blik_view_pages(): array {
 		$map = wp_cache_get( 'view_pages', 'blik' );
 		if ( ! is_array( $map ) ) {
 			$map = array();
-			$ids = get_posts(
+			// записи целиком, а не только ID: так одним запросом в кеш попадают и записи, и их мета —
+			// get_post_meta() и get_permalink() ниже уже не ходят в базу по разу на каждую страницу
+			$posts = get_posts(
 				array(
-					'post_type'      => 'page',
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-					'meta_key'       => '_blik_view', // phpcs:ignore WordPress.DB.SlowDBQuery -- десятки страниц, кешируется.
-					'orderby'        => 'ID',
-					'order'          => 'ASC',
+					'post_type'              => 'page',
+					'post_status'            => 'publish',
+					'posts_per_page'         => -1,
+					'meta_key'               => '_blik_view', // phpcs:ignore WordPress.DB.SlowDBQuery -- десятки страниц, кешируется.
+					'orderby'                => 'ID',
+					'order'                  => 'ASC',
+					'update_post_term_cache' => false,
 				)
 			);
-			foreach ( $ids as $id ) {
-				$view = (string) get_post_meta( $id, '_blik_view', true );
+			foreach ( $posts as $post ) {
+				$view = (string) get_post_meta( $post->ID, '_blik_view', true );
 				if ( $view && ! isset( $map[ $view ] ) ) {
-					$map[ $view ] = (int) $id;
+					$map[ $view ] = (int) $post->ID;
 				}
 			}
 			wp_cache_set( 'view_pages', $map, 'blik', HOUR_IN_SECONDS );

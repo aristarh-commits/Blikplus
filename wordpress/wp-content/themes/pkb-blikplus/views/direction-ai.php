@@ -174,7 +174,7 @@
         </div>
         <div class="fc__ctl">
           <button class="btn btn--glass btn--sm fc__play" type="button" data-fc-play><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><?php blik_t( 'check.button-5146' ); ?></button>
-          <label class="fc__range"><span><?php blik_t( 'check.span-9207' ); ?></span><input type="range" min="1" max="12" value="12" step="1" data-fc-range aria-label="Неделя"><output data-fc-out>12</output></label>
+          <div class="fc__range"><span><?php blik_t( 'check.span-9207' ); ?></span><input type="range" min="1" max="12" value="12" step="1" data-fc-range aria-label="Неделя"><output data-fc-out>12</output></div>
         </div>
       </div>
       <div class="fc__info glass" aria-live="polite">

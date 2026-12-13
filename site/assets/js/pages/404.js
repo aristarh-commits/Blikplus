@@ -50,7 +50,7 @@
   pulse.addEventListener('animationiteration', arrive);
 
   /* ---------- луч к разрыву ---------- */
-  let target = null, lastMove = 0, linked = false, visible = true, frame = 0;
+  let target = null, lastMove = 0, linked = false, visible = true, frame = 0, raf = 0;
   const t0 = performance.now();
   const setLinked = (v) => {
     if (v === linked) return; linked = v;
@@ -64,8 +64,10 @@
     root.addEventListener('pointerleave', () => { target = null; });
   }
   const tick = (now) => {
-    requestAnimationFrame(tick);
-    if (!visible || d.hidden || !root.classList.contains('on') || (frame++ & 1)) return;
+    raf = 0;
+    if (!visible || d.hidden) return; // вне экрана и в фоновой вкладке цикл стоит; его снова запускает run()
+    raf = requestAnimationFrame(tick);
+    if (!root.classList.contains('on') || (frame++ & 1)) return;
     let end, power;
     if (target && now - lastMove < 2500) {
       const dx = target[0] - O[0], dy = target[1] - O[1], dist = Math.hypot(dx, dy) || 1;
@@ -89,6 +91,8 @@
     beam.setAttribute('d', s); beam.style.opacity = (power * (.75 + Math.random() * .25)).toFixed(2);
     if (Math.random() < .05 * power) burst(end[0], end[1], 1);
   };
-  requestAnimationFrame(tick);
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(root);
+  const run = () => { if (!raf && visible && !d.hidden) raf = requestAnimationFrame(tick); };
+  run();
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(root);
+  d.addEventListener('visibilitychange', run);
 })();
