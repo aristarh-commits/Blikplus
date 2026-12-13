@@ -142,8 +142,9 @@
     if (!(rx > 0.5) || !(ry > 0.5)) return 'none';
     const stops = parseStops(args.slice(i), rx); if (!stops) return null;
     // видна ли вообще эта подсветка внутри прямоугольника
-    let last = 0; stops.forEach((s) => { if (s.color.a > 0.004) last = Math.max(last, s.position); });
-    if (stops[stops.length - 1].color.a > 0.004) last = 1e6;
+    let li = -1; stops.forEach((s, k) => { if (s.color.a > 0.004) li = k; });
+    if (li < 0) return 'none';
+    const last = li === stops.length - 1 ? 1e6 : stops[li + 1].position;
     const ex = rx * last, ey = ry * last;
     const nx = Math.min(Math.max(cx, 0), w), ny = Math.min(Math.max(cy, 0), h);
     if (ex <= 0 || ey <= 0 || ((nx - cx) / ex) ** 2 + ((ny - cy) / ey) ** 2 >= 1) return 'none';
@@ -511,7 +512,7 @@
           const r = rg.getBoundingClientRect(); if (!r.width && !r.height) continue;
           const cy = r.top + r.height / 2;
           if (cur && Math.abs(cy - cur.cy) < r.height / 2) { cur.s += word[i]; cur.r = Math.max(cur.r, r.right); cur.t = Math.min(cur.t, r.top); cur.b = Math.max(cur.b, r.bottom); }
-          else { if (cur) out.push(cur); cur = { s: word[i], l: r.left, r: r.right, t: r.top, b: r.bottom, cy, st }; }
+          else { if (cur) { if (word[i - 1] === '\u00ad') cur.s += '-'; out.push(cur); } cur = { s: word[i], l: r.left, r: r.right, t: r.top, b: r.bottom, cy, st }; }
         }
         if (cur) out.push(cur);
         continue;
@@ -613,7 +614,18 @@
   const isSC = (el, cs) => (cs.position !== 'static' && cs.zIndex !== 'auto') || parseFloat(cs.opacity) < 1 || cs.transform !== 'none' || cs.filter !== 'none' || cs.isolation === 'isolate' || (cs.mixBlendMode && cs.mixBlendMode !== 'normal') || cs.position === 'fixed' || cs.position === 'sticky' || (cs.zIndex !== 'auto' && /flex|grid/.test(el.parentElement ? CS(el.parentElement).display : ''));
   const sortKids = (k) => k.map((n, i) => [n, i]).sort((a, b) => a[0].k - b[0].k || a[1] - b[1]).map((x) => x[0]);
 
-  function mkRaster(el, b, ctx, why, kind = 'subtree') {
+  function mkRaster(el, b0, ctx, why, kind = 'subtree') {
+    let b = b0;
+    if (kind === 'subtree' && CS(el).overflow === 'visible') {
+      // потомки, вылезающие за рамку (подписи под сценой и т. п.)
+      let x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
+      for (const e of el.querySelectorAll('*')) {
+        const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+        const ec = CS(e); if (ec.visibility !== 'visible' || ec.display === 'none') continue;
+        x0 = Math.min(x0, r.left + scrollX); y0 = Math.min(y0, r.top + scrollY); x1 = Math.max(x1, r.right + scrollX); y1 = Math.max(y1, r.bottom + scrollY);
+      }
+      b = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     const c = inter(ctx.clip, { x0: 0, y0: ctx.y0 ?? -1e9, x1: VW(), y1: ctx.y1 ?? 1e9 });
     const x0 = Math.max(Math.floor(b.x), Math.floor(c.x0)), y0 = Math.max(Math.floor(b.y), Math.floor(c.y0));
     const x1 = Math.min(Math.ceil(b.x + b.w), Math.ceil(c.x1)), y1 = Math.min(Math.ceil(b.y + b.h), Math.ceil(c.y1));

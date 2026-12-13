@@ -1,0 +1,14 @@
+{
+  "name": "blik-plus-figma-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Экспорт сайта ПКБ БЛИК+ в JSON для плагина Figma, проверка и превью",
+  "scripts": {
+    "export": "node export.cjs",
+    "check": "node mock-figma.cjs",
+    "preview": "node preview.cjs"
+  },
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}

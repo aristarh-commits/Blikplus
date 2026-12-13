@@ -95,7 +95,7 @@ function nodeHtml(n, images) {
   const root = { ...frame.node, x: 0, y: 0 };
   const fontsCss = fs.readFileSync(path.join(ROOT, 'site/assets/css/fonts.css'), 'utf8');
   const html = `<!doctype html><meta charset="utf-8"><style>${fontsCss} body{margin:0;background:#222} .n{position:absolute;box-sizing:border-box} #r{position:relative} svg{display:block}</style><div id="r" style="width:${root.w}px;height:${root.h}px">${nodeHtml(root, data.images)}</div>`;
-  const tmp = path.join(path.dirname(out), '.preview.html'); fs.writeFileSync(tmp, html);
+  const tmp = path.resolve(path.dirname(out), '.preview-' + path.basename(out) + '.html'); fs.writeFileSync(tmp, html);
   const browser = await chromium.launch();
   const kind = data.kind === 'mobile' ? 'mobile' : 'desktop';
   const W = Math.round(root.w), H = Math.round(HMAX ? Math.min(HMAX, root.h) : root.h);

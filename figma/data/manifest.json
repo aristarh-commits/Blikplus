@@ -1,0 +1,461 @@
+{
+ "format": "blik-figma/1",
+ "generated": "2026-12-13T16:27:05.502Z",
+ "site": "ПКБ БЛИК+",
+ "files": [
+  {
+   "file": "design-system.json",
+   "group": "design-system",
+   "kind": "design-system",
+   "bytes": 269171,
+   "components": [
+    {
+     "name": "Кнопка/Основная",
+     "nodes": 4
+    },
+    {
+     "name": "Кнопка/Стеклянная",
+     "nodes": 4
+    },
+    {
+     "name": "Кнопка/Маленькая",
+     "nodes": 4
+    },
+    {
+     "name": "Ссылка со стрелкой",
+     "nodes": 4
+    },
+    {
+     "name": "Надзаголовок",
+     "nodes": 4
+    },
+    {
+     "name": "Форма/Быстрая заявка",
+     "nodes": 6
+    },
+    {
+     "name": "Карточка/Группа направлений",
+     "nodes": 23
+    },
+    {
+     "name": "Карточка/Формат",
+     "nodes": 9
+    },
+    {
+     "name": "Шапка",
+     "nodes": 35
+    },
+    {
+     "name": "Подвал",
+     "nodes": 49
+    },
+    {
+     "name": "Поле/Строка",
+     "nodes": 3
+    },
+    {
+     "name": "Поле/Многострочное",
+     "nodes": 4
+    },
+    {
+     "name": "Поле/Согласие",
+     "nodes": 4
+    },
+    {
+     "name": "Круг со стрелкой",
+     "nodes": 3
+    },
+    {
+     "name": "Чип/Активный",
+     "nodes": 3
+    },
+    {
+     "name": "Чип/Обычный",
+     "nodes": 5
+    },
+    {
+     "name": "Карточка/Направление (строка)",
+     "nodes": 9
+    },
+    {
+     "name": "Карточка/Проект",
+     "nodes": 17
+    }
+   ]
+  },
+  {
+   "file": "desktop-pages.json",
+   "group": "desktop-pages",
+   "kind": "desktop",
+   "row": "Страницы",
+   "bytes": 3514426,
+   "frames": [
+    {
+     "id": "index",
+     "title": "Главная",
+     "file": "index.html",
+     "w": 1440,
+     "h": 9567,
+     "nodes": 361
+    },
+    {
+     "id": "directions",
+     "title": "Направления",
+     "file": "directions.html",
+     "w": 1440,
+     "h": 6935,
+     "nodes": 395
+    },
+    {
+     "id": "industries",
+     "title": "Отрасли",
+     "file": "industries.html",
+     "w": 1440,
+     "h": 5348,
+     "nodes": 652
+    },
+    {
+     "id": "approach",
+     "title": "Как работаем",
+     "file": "approach.html",
+     "w": 1440,
+     "h": 8584,
+     "nodes": 376
+    },
+    {
+     "id": "partnership",
+     "title": "Инженерное партнёрство",
+     "file": "partnership.html",
+     "w": 1440,
+     "h": 8322,
+     "nodes": 486
+    },
+    {
+     "id": "cases",
+     "title": "Проекты",
+     "file": "cases.html",
+     "w": 1440,
+     "h": 6948,
+     "nodes": 366
+    },
+    {
+     "id": "case-example",
+     "title": "Страница проекта",
+     "file": "cases/example.html",
+     "w": 1440,
+     "h": 8223,
+     "nodes": 370
+    },
+    {
+     "id": "about",
+     "title": "О компании",
+     "file": "about.html",
+     "w": 1440,
+     "h": 7861,
+     "nodes": 358
+    },
+    {
+     "id": "careers",
+     "title": "Карьера",
+     "file": "careers.html",
+     "w": 1440,
+     "h": 6962,
+     "nodes": 446
+    },
+    {
+     "id": "contacts",
+     "title": "Контакты",
+     "file": "contacts.html",
+     "w": 1440,
+     "h": 4799,
+     "nodes": 319
+    },
+    {
+     "id": "privacy",
+     "title": "Политика данных",
+     "file": "privacy.html",
+     "w": 1440,
+     "h": 6776,
+     "nodes": 344
+    },
+    {
+     "id": "404",
+     "title": "404",
+     "file": "404.html",
+     "w": 1440,
+     "h": 1748,
+     "nodes": 106
+    }
+   ]
+  },
+  {
+   "file": "desktop-directions.json",
+   "group": "desktop-directions",
+   "kind": "desktop",
+   "row": "Направления",
+   "bytes": 4458589,
+   "frames": [
+    {
+     "id": "electronics",
+     "title": "Электроника и встроенное ПО",
+     "file": "directions/electronics.html",
+     "w": 1440,
+     "h": 8662,
+     "nodes": 428
+    },
+    {
+     "id": "industrial-automation",
+     "title": "Промышленная автоматизация",
+     "file": "directions/industrial-automation.html",
+     "w": 1440,
+     "h": 8146,
+     "nodes": 405
+    },
+    {
+     "id": "mes",
+     "title": "Производственные системы (MES)",
+     "file": "directions/mes.html",
+     "w": 1440,
+     "h": 8247,
+     "nodes": 496
+    },
+    {
+     "id": "consulting",
+     "title": "ИТ-консалтинг",
+     "file": "directions/consulting.html",
+     "w": 1440,
+     "h": 8520,
+     "nodes": 399
+    },
+    {
+     "id": "business-apps",
+     "title": "Бизнес-приложения",
+     "file": "directions/business-apps.html",
+     "w": 1440,
+     "h": 7987,
+     "nodes": 439
+    },
+    {
+     "id": "custom-development",
+     "title": "Заказная разработка",
+     "file": "directions/custom-development.html",
+     "w": 1440,
+     "h": 8373,
+     "nodes": 505
+    },
+    {
+     "id": "analytics",
+     "title": "Сквозная аналитика",
+     "file": "directions/analytics.html",
+     "w": 1440,
+     "h": 8296,
+     "nodes": 494
+    },
+    {
+     "id": "ai",
+     "title": "Искусственный интеллект",
+     "file": "directions/ai.html",
+     "w": 1440,
+     "h": 8123,
+     "nodes": 419
+    },
+    {
+     "id": "infrastructure",
+     "title": "ИТ-инфраструктура",
+     "file": "directions/infrastructure.html",
+     "w": 1440,
+     "h": 8529,
+     "nodes": 435
+    },
+    {
+     "id": "security",
+     "title": "Информационная безопасность",
+     "file": "directions/security.html",
+     "w": 1440,
+     "h": 8738,
+     "nodes": 561
+    }
+   ]
+  },
+  {
+   "file": "desktop-states.json",
+   "group": "desktop-states",
+   "kind": "desktop",
+   "row": "Состояния",
+   "bytes": 164905,
+   "frames": [
+    {
+     "id": "mega",
+     "title": "Мега-меню «Направления»",
+     "file": "index.html",
+     "w": 1440,
+     "h": 900,
+     "nodes": 114
+    },
+    {
+     "id": "modal",
+     "title": "Окно заявки",
+     "file": "index.html",
+     "w": 1440,
+     "h": 900,
+     "nodes": 94
+    },
+    {
+     "id": "career",
+     "title": "Отклик на вакансию",
+     "file": "careers.html",
+     "w": 1440,
+     "h": 900,
+     "nodes": 91
+    }
+   ]
+  },
+  {
+   "file": "mobile-pages.json",
+   "group": "mobile-pages",
+   "kind": "mobile",
+   "row": "Страницы",
+   "bytes": 6173739,
+   "frames": [
+    {
+     "id": "index",
+     "title": "Главная",
+     "file": "index.html",
+     "w": 390,
+     "h": 13864,
+     "nodes": 336
+    },
+    {
+     "id": "mes",
+     "title": "Производственные системы (MES)",
+     "file": "directions/mes.html",
+     "w": 390,
+     "h": 13675,
+     "nodes": 451
+    },
+    {
+     "id": "cases",
+     "title": "Проекты",
+     "file": "cases.html",
+     "w": 390,
+     "h": 12284,
+     "nodes": 360
+    },
+    {
+     "id": "about",
+     "title": "О компании",
+     "file": "about.html",
+     "w": 390,
+     "h": 10640,
+     "nodes": 306
+    },
+    {
+     "id": "careers",
+     "title": "Карьера",
+     "file": "careers.html",
+     "w": 390,
+     "h": 11136,
+     "nodes": 418
+    },
+    {
+     "id": "contacts",
+     "title": "Контакты",
+     "file": "contacts.html",
+     "w": 390,
+     "h": 7719,
+     "nodes": 304
+    },
+    {
+     "id": "directions",
+     "title": "Направления",
+     "file": "directions.html",
+     "w": 390,
+     "h": 10564,
+     "nodes": 340
+    },
+    {
+     "id": "approach",
+     "title": "Как работаем",
+     "file": "approach.html",
+     "w": 390,
+     "h": 12980,
+     "nodes": 362
+    },
+    {
+     "id": "partnership",
+     "title": "Инженерное партнёрство",
+     "file": "partnership.html",
+     "w": 390,
+     "h": 12359,
+     "nodes": 454
+    },
+    {
+     "id": "industries",
+     "title": "Отрасли",
+     "file": "industries.html",
+     "w": 390,
+     "h": 8017,
+     "nodes": 626
+    },
+    {
+     "id": "case-example",
+     "title": "Страница проекта",
+     "file": "cases/example.html",
+     "w": 390,
+     "h": 12282,
+     "nodes": 339
+    },
+    {
+     "id": "privacy",
+     "title": "Политика данных",
+     "file": "privacy.html",
+     "w": 390,
+     "h": 10036,
+     "nodes": 328
+    },
+    {
+     "id": "404",
+     "title": "404",
+     "file": "404.html",
+     "w": 390,
+     "h": 2348,
+     "nodes": 93
+    }
+   ]
+  },
+  {
+   "file": "mobile-states.json",
+   "group": "mobile-states",
+   "kind": "mobile",
+   "row": "Состояния",
+   "bytes": 128322,
+   "frames": [
+    {
+     "id": "menu",
+     "title": "Мобильное меню",
+     "file": "index.html",
+     "w": 390,
+     "h": 844,
+     "nodes": 58
+    },
+    {
+     "id": "modal",
+     "title": "Окно заявки",
+     "file": "index.html",
+     "w": 390,
+     "h": 844,
+     "nodes": 55
+    },
+    {
+     "id": "career",
+     "title": "Отклик на вакансию",
+     "file": "careers.html",
+     "w": 390,
+     "h": 844,
+     "nodes": 62
+    }
+   ]
+  }
+ ],
+ "totalBytes": 14709152
+}

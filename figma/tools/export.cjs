@@ -52,7 +52,7 @@ const VIEW = {
   mobile: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
 const STATES = {
-  mega: { page: 'index', title: 'Мега-меню «Направления»', act: async (p) => { await p.click('[data-mega-btn]'); } },
+  mega: { page: 'index', title: 'Мега-меню «Направления»', act: async (p) => { await p.evaluate(() => document.querySelector('[data-mega-btn]').click()); } },
   menu: { page: 'index', title: 'Мобильное меню', act: async (p) => { await p.click('[data-burger]'); } },
   modal: { page: 'index', title: 'Окно заявки', act: async (p) => { await p.evaluate(() => window.Blik.openModal('contact', { topic: 'task' })); } },
   career: { page: 'careers', title: 'Отклик на вакансию', act: async (p) => {
@@ -189,11 +189,11 @@ async function exportDesignSystem(browser, base) {
     const out = await p.evaluate(({ vars, TEXT_STYLES }) => {
       const probe = document.createElement('div'); document.body.appendChild(probe);
       const colors = [], sizes = [];
+      const read = (css, prop) => { const e = document.createElement('i'); e.style.cssText = 'position:absolute;display:block;transition:none!important;' + css; document.body.appendChild(e); const v = getComputedStyle(e)[prop]; e.remove(); return v; };
       for (const [name, raw] of vars) {
-        if (/^\s*\d+\s+\d+\s+\d+\s*$/.test(raw)) { probe.style.color = `rgb(var(${name}))`; colors.push({ name, raw, c: window.__fx.color(getComputedStyle(probe).color) }); continue; }
-        probe.style.color = ''; probe.style.color = `var(${name})`;
-        if (/^(#|rgb|hsl)/.test(raw) || /^var\(--c/.test(raw)) { const c = window.__fx.color(getComputedStyle(probe).color); if (c) colors.push({ name, raw, c }); continue; }
-        if (/rem|px/.test(raw)) { probe.style.width = `var(${name})`; sizes.push({ name, raw, px: parseFloat(getComputedStyle(probe).width) }); }
+        if (/^\s*\d+\s+\d+\s+\d+\s*$/.test(raw)) { colors.push({ name, raw, c: window.__fx.color(read(`color:rgb(var(${name}))`, 'color')) }); continue; }
+        if (/^(#|rgb|hsl)/.test(raw) || /^var\(--c/.test(raw)) { const c = window.__fx.color(read(`color:var(${name})`, 'color')); if (c) colors.push({ name, raw, c }); continue; }
+        if (/rem|px/.test(raw)) sizes.push({ name, raw, px: parseFloat(read(`width:var(${name})`, 'width')) });
       }
       const ts = TEXT_STYLES.map(([name, cls, tag]) => {
         const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = 'Проба'; document.querySelector('main').appendChild(e);

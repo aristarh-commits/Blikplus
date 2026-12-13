@@ -1,0 +1,97 @@
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 16px; font: 13px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text, #222); background: var(--figma-color-bg, #fff); }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; color: var(--figma-color-text-secondary, #666); }
+  .drop { display: block; border: 1.5px dashed var(--figma-color-border-strong, #bbb); border-radius: 10px; padding: 16px; text-align: center; cursor: pointer; }
+  .drop:hover { border-color: #61b239; }
+  .drop b { display: block; font-size: 14px; margin-bottom: 4px; }
+  input[type=file] { display: none; }
+  ul { list-style: none; padding: 0; margin: 10px 0; max-height: 150px; overflow: auto; }
+  li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--figma-color-border, #eee); }
+  li small { color: var(--figma-color-text-secondary, #888); white-space: nowrap; }
+  label.opt { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  button { width: 100%; height: 36px; border: 0; border-radius: 8px; background: #61b239; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+  button:disabled { background: #aaa; cursor: default; }
+  .bar { height: 8px; border-radius: 4px; background: var(--figma-color-bg-secondary, #eee); overflow: hidden; margin: 12px 0 4px; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #61b239, #b4f06a); transition: width .2s; }
+  #status { min-height: 18px; }
+  #log { margin-top: 8px; max-height: 170px; overflow: auto; font-size: 12px; }
+  #log div { padding: 3px 0; }
+  #log .w { color: #b26b00; } #log .e { color: #c0392b; } #log .ok { color: #2e7d32; font-weight: 600; }
+</style>
+<h1>ПКБ БЛИК+ — сборка макета сайта</h1>
+<p>Файлы лежат в папке <code>figma/data</code> репозитория. Можно выбрать все сразу.</p>
+<label class="drop" for="f"><b>Выберите файлы макета (.json)</b><span id="hint">design-system.json, desktop-*.json, mobile-*.json</span></label>
+<input id="f" type="file" accept=".json,application/json" multiple>
+<ul id="list"></ul>
+<label class="opt"><input id="link" type="checkbox" checked> Привязать цвета и шрифты к стилям дизайн-системы</label>
+<button id="go" disabled>Собрать</button>
+<div class="bar"><i id="bar"></i></div>
+<div id="status"></div>
+<div id="log"></div>
+<script>
+  var files = [], total = 0, queue = [], startT = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function log(t, cls) { var d = document.createElement('div'); d.textContent = t; if (cls) d.className = cls; $('log').appendChild(d); $('log').scrollTop = 1e9; }
+  function mb(n) { return (n / 1048576).toFixed(1) + ' МБ'; }
+  function countNodes(n) { var c = 1; (n.ch || []).forEach(function (k) { c += countNodes(k); }); return c; }
+  function order(f) { return f.data.kind === 'design-system' ? 0 : f.data.kind === 'desktop' ? 1 : 2; }
+  $('f').onchange = function (e) {
+    var list = Array.prototype.slice.call(e.target.files).filter(function (f) { return /\.json$/i.test(f.name) && !/^manifest/i.test(f.name); });
+    files = []; $('list').innerHTML = ''; $('go').disabled = true; $('log').innerHTML = '';
+    var left = list.length; if (!left) return;
+    list.forEach(function (file) {
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var data = JSON.parse(r.result);
+          if (data.format !== 'blik-figma/1') throw new Error('не файл макета');
+          var nodes = 0; (data.frames || []).forEach(function (fr) { nodes += countNodes(fr.node); }); (data.components || []).forEach(function (c) { nodes += countNodes(c.node); });
+          files.push({ name: file.name, size: file.size, data: data, nodes: nodes });
+        } catch (err) { log(file.name + ': ' + err.message, 'e'); }
+        if (--left === 0) ready();
+      };
+      r.readAsText(file);
+    });
+  };
+  function ready() {
+    files.sort(function (a, b) { return order(a) - order(b) || a.name.localeCompare(b.name); });
+    total = 0;
+    files.forEach(function (f) {
+      total += f.nodes;
+      var li = document.createElement('li');
+      var what = f.data.kind === 'design-system' ? 'дизайн-система' : (f.data.frames.length + ' кадр.');
+      li.innerHTML = '<span></span><small></small>'; li.firstChild.textContent = f.name; li.lastChild.textContent = what + ' · ' + f.nodes + ' слоёв · ' + mb(f.size);
+      $('list').appendChild(li);
+    });
+    $('go').disabled = !files.length;
+    $('status').textContent = files.length ? 'Готово к сборке: ' + total + ' слоёв. Большой макет собирается несколько минут.' : '';
+  }
+  $('go').onclick = function () {
+    $('go').disabled = true; $('f').disabled = true; startT = Date.now();
+    var summary = files.map(function (f) { return { kind: f.data.kind, row: f.data.row, frames: (f.data.frames || []).map(function (fr) { return { id: fr.id, w: fr.w, h: fr.h }; }) }; });
+    queue = files.slice();
+    parent.postMessage({ pluginMessage: { type: 'begin', summary: summary, total: total, options: { link: $('link').checked } } }, '*');
+  };
+  function next() {
+    var f = queue.shift();
+    if (!f) { parent.postMessage({ pluginMessage: { type: 'end' } }, '*'); return; }
+    $('status').textContent = 'Файл ' + f.name + '…';
+    parent.postMessage({ pluginMessage: { type: 'file', name: f.name, data: f.data } }, '*');
+  }
+  onmessage = function (e) {
+    var m = e.data.pluginMessage; if (!m) return;
+    if (m.type === 'ready') next();
+    else if (m.type === 'progress') { $('bar').style.width = Math.min(100, (100 * m.done) / Math.max(1, m.total)) + '%'; $('status').textContent = (m.label || '') + ' — ' + m.done + ' / ' + m.total; }
+    else if (m.type === 'file-done') { log('✓ ' + m.name); next(); }
+    else if (m.type === 'warn') log(m.text, 'w');
+    else if (m.type === 'error') { log('Ошибка: ' + m.text, 'e'); $('go').disabled = false; $('f').disabled = false; }
+    else if (m.type === 'finished') {
+      $('bar').style.width = '100%';
+      $('status').textContent = '';
+      log('Готово: ' + m.count + ' слоёв, ' + m.frames + ' кадров за ' + Math.round((Date.now() - startT) / 1000) + ' с' + (m.errors ? ', пропущено узлов: ' + m.errors : ''), 'ok');
+      $('f').disabled = false;
+    }
+  };
+</script>
