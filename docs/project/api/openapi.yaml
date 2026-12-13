@@ -1,0 +1,515 @@
+openapi: 3.1.0
+info:
+  title: Сайт ПКБ БЛИК+ — приём заявок и webhook для CRM
+  version: 1.0.0
+  summary: REST-эндпоинт формы заявки и формат уведомления CRM по webhook.
+  description: |
+    Спецификация составлена по коду mu-плагина `pkb-blikplus`
+    (`wordpress/wp-content/mu-plugins/pkb-blikplus/leads.php`, `leads-notify.php`, `helpers.php`)
+    и фронтенд-скрипта `site/assets/js/blik.js`. Описание поведения — в документе
+    «Системный анализ» (`docs/project/03-SA-sistemnyj-analiz.md`, раздел 10).
+
+    Версия 1.0 от 13.12.2026. Разработал: Аристарх. Статус: черновик для согласования.
+
+    Ключевые правила обработки `POST /blik/v1/lead`:
+
+    1. Сначала проверяется лимит по IP: не больше 5 принятых заявок за 10 минут
+       с публичного адреса и 30 — с частного или служебного (шлюз Docker, IPv6 через docker-proxy).
+       Превышение — `429`. Отклонённые с `422` запросы в лимит не засчитываются.
+    2. Поля очищаются и проверяются. Ошибки возвращаются в `fields` с кодом `422`.
+    3. Ловушка для ботов: непустое `hp` или `t` меньше 2500 (в том числе отсутствующее `t`)
+       означает бота. Боту всегда отвечают `200 {"ok":true}`, заявка сохраняется
+       со статусом `spam`, уведомления не отправляются, ошибки полей не возвращаются.
+    4. Заявка сохраняется как запись типа `blik_lead`; затем синхронно отправляются
+       уведомления: письмо, Telegram, webhook. Ошибка уведомления не отменяет ответ `200`.
+
+    Авторизация, nonce и капча не нужны: эндпоинт открыт всем (`permission_callback = __return_true`).
+    CORS плагин не настраивает: действует поведение ядра WordPress.
+  contact:
+    name: ПКБ БЛИК+
+  license:
+    name: Внутренний документ ПКБ БЛИК+, не для публикации
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: https://{domain}/wp-json
+    description: |
+      Сайт за Caddy (HTTPS) → Apache → WordPress. `domain` — значение `DOMAIN` из `wordpress/.env`;
+      при локальном запуске — `localhost` (или `localhost:HTTPS_PORT`).
+    variables:
+      domain:
+        default: pkb-blik.ru
+tags:
+  - name: Заявки
+    description: Приём заявок с форм сайта (F-13).
+paths:
+  /blik/v1/lead:
+    post:
+      tags:
+        - Заявки
+      operationId: submitLead
+      summary: Отправить заявку с формы сайта
+      description: |
+        Принимает заявку из окна заявки (`form=modal`), с формы на странице «Контакты»
+        (`form=contacts`) и из других форм (`form=page`). Отклик на вакансию — `topic=career`
+        с названием вакансии в `vacancy`.
+
+        Тело — JSON. Если JSON пустой или не массив, сервер берёт поля из тела формы
+        (`application/x-www-form-urlencoded`). Неизвестные поля игнорируются.
+        Каждый принятый запрос создаёт новую заявку (идемпотентности нет).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadRequest'
+            examples:
+              modal:
+                summary: Заявка из окна заявки
+                value:
+                  form: modal
+                  topic: complex
+                  name: Иван Петров
+                  company: ООО «Пример»
+                  phone: +7 (900) 123‑45‑67
+                  email: ivan@example.com
+                  message: Нужна MES для цеха сборки.
+                  vacancy: ''
+                  consent: true
+                  page: /directions/mes/
+                  hp: ''
+                  t: 5230
+              career:
+                summary: Отклик на вакансию
+                value:
+                  form: modal
+                  topic: career
+                  name: Анна
+                  phone: '89001234567'
+                  email: anna@example.com
+                  message: 'Отклик на вакансию: Инженер АСУ ТП'
+                  vacancy: Инженер АСУ ТП
+                  consent: true
+                  page: /careers/
+                  hp: ''
+                  t: 12800
+              contacts:
+                summary: Форма на странице «Контакты»
+                value:
+                  form: contacts
+                  topic: task
+                  name: Сергей
+                  company: АО «Завод»
+                  phone: +7 (900) 765‑43‑21
+                  email: ''
+                  message: ''
+                  consent: true
+                  page: /contacts/
+                  hp: ''
+                  t: 41000
+              bot:
+                summary: Бот (заполнена ловушка) — ответ 200, заявка со статусом spam
+                value:
+                  form: modal
+                  name: Bot
+                  phone: '123'
+                  consent: true
+                  hp: https://spam.example
+                  t: 300
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeadRequest'
+      responses:
+        '200':
+          description: |
+            Заявка принята (статус `new`) или распознана как спам (статус `spam`, ответ тот же).
+            Браузер показывает текст «спасибо» из `window.BLIK_WP.done` и шлёт событие `blik:lead`
+            (цель `lead` в Яндекс Метрике).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadAccepted'
+              examples:
+                ok:
+                  value:
+                    ok: true
+        '400':
+          description: |
+            Тело не является корректным JSON при `Content-Type: application/json`.
+            Ответ формирует ядро WordPress до вызова обработчика плагина.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpRestError'
+              examples:
+                invalidJson:
+                  value:
+                    code: rest_invalid_json
+                    message: Invalid JSON body passed.
+                    data:
+                      status: 400
+        '422':
+          description: |
+            Ошибки в полях (только для запросов, не похожих на бота).
+            В `fields` — только поля с ошибками; текст — для показа посетителю.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadInvalid'
+              examples:
+                emptyName:
+                  summary: Пустое имя и неверный телефон
+                  value:
+                    ok: false
+                    code: invalid
+                    fields:
+                      name: Как к вам обращаться?
+                      phone: 'Проверьте номер: нужно 11 цифр, например +7 900 123-45-67'
+                noConsent:
+                  summary: Нет согласия и неверная почта
+                  value:
+                    ok: false
+                    code: invalid
+                    fields:
+                      email: Проверьте адрес почты
+                      consent: Нужно согласие на обработку персональных данных
+        '429':
+          description: |
+            Превышен лимит: за последние 10 минут с этого IP уже принято 5 заявок
+            (30 — для частного или служебного адреса). Проверка идёт до проверки полей.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadRateLimited'
+              examples:
+                rate:
+                  value:
+                    ok: false
+                    code: rate
+        '500':
+          description: Заявку не удалось сохранить в базе (`wp_insert_post` вернул ошибку; текст — в журнале PHP).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadError'
+              examples:
+                error:
+                  value:
+                    ok: false
+                    code: error
+webhooks:
+  leadCreated:
+    post:
+      operationId: leadWebhook
+      summary: Заявка для CRM (исходящий POST сайта)
+      security: []
+      description: |
+        Сайт отправляет POST на адрес из «ПКБ БЛИК+ → Настройки → Заявки и уведомления → Адрес webhook»
+        (ключ `webhook` опции `blik_settings`) после сохранения каждой заявки, не похожей на спам,
+        а также по кнопке «Отправить уведомления ещё раз» в карточке заявки.
+        Кнопка «Сохранить и отправить тестовую заявку» шлёт то же тело с `event = test` и `id = 0`.
+
+        Таймаут ожидания ответа — 5 секунд, перенаправления не выполняются (`redirection = 0`),
+        повторных попыток нет. Подписи и заголовка авторизации нет.
+        Заголовок `User-Agent` — стандартный для HTTP API ядра WordPress.
+        Результат (код ответа или текст ошибки) пишется в журнал уведомлений заявки (`notify_log`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadWebhookPayload'
+            examples:
+              lead:
+                value:
+                  event: lead
+                  id: 154
+                  date: '2026-12-13T14:05:12+03:00'
+                  name: Иван Петров
+                  company: ООО «Пример»
+                  phone: '+79001234567'
+                  phone_formatted: +7 (900) 123-45-67
+                  email: ivan@example.com
+                  message: Нужна MES для цеха сборки.
+                  topic: complex
+                  topic_label: Комплексный проект
+                  form: modal
+                  page: /directions/mes/
+                  page_url: https://pkb-blik.ru/directions/mes/
+                  vacancy: ''
+                  admin_url: https://pkb-blik.ru/wp-admin/post.php?post=154&action=edit
+                  site: https://pkb-blik.ru/
+              test:
+                value:
+                  event: test
+                  id: 0
+                  date: '2026-12-13T14:10:00+03:00'
+                  name: Проверка
+                  company: ПКБ БЛИК+
+                  phone: '+79000000000'
+                  phone_formatted: +7 (900) 000-00-00
+                  email: test@example.com
+                  message: Тестовая заявка из настроек сайта.
+                  topic: other
+                  topic_label: Другое
+                  form: modal
+                  page: /
+                  page_url: https://pkb-blik.ru/
+                  vacancy: ''
+                  admin_url: ''
+                  site: https://pkb-blik.ru/
+      responses:
+        '2XX':
+          description: Любой код 200–299 — уведомление считается доставленным («ответ HTTP 200»).
+        default:
+          description: Любой другой код, ошибка соединения или таймаут — уведомление считается неудачным; заявка при этом сохранена.
+components:
+  schemas:
+    LeadRequest:
+      type: object
+      description: |
+        Поля формы заявки. Длинные значения не отклоняются, а обрезаются до указанной длины
+        (кроме `email`: длиннее 150 символов — ошибка). Строки очищаются функциями WordPress
+        `sanitize_text_field` / `sanitize_textarea_field`.
+      required:
+        - name
+        - phone
+        - consent
+      properties:
+        form:
+          type: string
+          maxLength: 30
+          description: |
+            Откуда отправлена заявка. `blik.js` шлёт `modal` (окно заявки), `contacts`
+            (форма с `data-form-name="contacts"`) или `page` (прочие формы).
+            Значение приводится `sanitize_key` (строчные латинские буквы, цифры, `_`, `-`) и не сверяется со списком.
+            Названия для админки: `modal` — «Окно заявки», `contacts` — «Страница «Контакты»»,
+            `careers` — «Страница «Карьера»», `page` — «Форма на странице».
+          examples:
+            - modal
+        topic:
+          type: string
+          enum:
+            - task
+            - complex
+            - partner
+            - other
+            - career
+          description: |
+            Тема: `task` — «Отдельная задача», `complex` — «Комплексный проект»,
+            `partner` — «Инженерное партнёрство», `other` — «Другое», `career` — «Отклик на вакансию».
+            Неизвестное или пустое значение заменяется на `career`, если заполнено `vacancy`, иначе на `other`.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Имя. Обязательно. Ошибка — «Как к вам обращаться?».
+        company:
+          type: string
+          maxLength: 150
+          description: Компания. Необязательно.
+        phone:
+          type: string
+          maxLength: 40
+          description: |
+            Телефон в любом виде. Обязателен. Из строки берутся цифры: 10 цифр с первой 9 дополняются
+            кодом 7, 11 цифр с первой 8 — заменой 8 на 7. Допустим только российский номер из 11 цифр,
+            начинающийся с 7. Сохраняется как `+7XXXXXXXXXX`.
+          examples:
+            - +7 (900) 123‑45‑67
+            - '89001234567'
+            - '9001234567'
+        email:
+          description: Почта. Необязательна (пустая строка или адрес); если указана — проверяется `is_email()`. Становится адресом Reply-To в письме о заявке.
+          anyOf:
+            - type: string
+              format: email
+              maxLength: 150
+            - type: string
+              maxLength: 0
+        message:
+          type: string
+          maxLength: 2000
+          description: Сообщение. Необязательно; переводы строк сохраняются. В вёрстке у поля `maxlength="1000"`.
+        vacancy:
+          type: string
+          maxLength: 150
+          description: Название вакансии для отклика (`data-vacancy` кнопки «Откликнуться»).
+        consent:
+          type:
+            - boolean
+            - string
+          description: Согласие на обработку персональных данных. Принимаются `true` и строки `1`, `true`, `on`, `yes` (без учёта регистра). Иначе — ошибка «Нужно согласие на обработку персональных данных».
+          examples:
+            - true
+        page:
+          type: string
+          maxLength: 200
+          description: Адрес страницы, с которой отправлена форма (`location.pathname`). Сохраняется только путь; символы вне букв, цифр и `/ _ - . % ~` удаляются; путь начинается с `/`.
+          examples:
+            - /directions/mes/
+        hp:
+          type: string
+          description: Ловушка для ботов (скрытое поле `website`). У человека пустая; непустое значение — бот.
+        t:
+          type:
+            - integer
+            - string
+          description: |
+            Сколько миллисекунд форма была открыта до отправки. Число или числовая строка.
+            Меньше 2500 или отсутствует — бот.
+          examples:
+            - 5230
+      additionalProperties: true
+    LeadAccepted:
+      type: object
+      required:
+        - ok
+      properties:
+        ok:
+          const: true
+      additionalProperties: false
+    LeadInvalid:
+      type: object
+      required:
+        - ok
+        - code
+        - fields
+      properties:
+        ok:
+          const: false
+        code:
+          const: invalid
+        fields:
+          type: object
+          description: Поля с ошибками и тексты ошибок для посетителя.
+          properties:
+            name:
+              const: Как к вам обращаться?
+            phone:
+              type: string
+              enum:
+                - Нужен номер, чтобы перезвонить
+                - 'Проверьте номер: нужно 11 цифр, например +7 900 123-45-67'
+            email:
+              const: Проверьте адрес почты
+            consent:
+              const: Нужно согласие на обработку персональных данных
+          additionalProperties: false
+      additionalProperties: false
+    LeadRateLimited:
+      type: object
+      required:
+        - ok
+        - code
+      properties:
+        ok:
+          const: false
+        code:
+          const: rate
+      additionalProperties: false
+    LeadError:
+      type: object
+      required:
+        - ok
+        - code
+      properties:
+        ok:
+          const: false
+        code:
+          const: error
+      additionalProperties: false
+    WpRestError:
+      type: object
+      description: Стандартная ошибка REST API ядра WordPress.
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          type: object
+          properties:
+            status:
+              type: integer
+    LeadWebhookPayload:
+      type: object
+      description: Тело POST-запроса на адрес webhook (функция `blik_lead_payload`). JSON без экранирования кириллицы и косых черт.
+      required:
+        - event
+        - id
+        - date
+        - name
+        - company
+        - phone
+        - phone_formatted
+        - email
+        - message
+        - topic
+        - topic_label
+        - form
+        - page
+        - page_url
+        - vacancy
+        - admin_url
+        - site
+      properties:
+        event:
+          type: string
+          enum:
+            - lead
+            - test
+          description: '`lead` — настоящая заявка, `test` — проверка из настроек.'
+        id:
+          type: integer
+          minimum: 0
+          description: ID записи `blik_lead`; `0` у тестовой заявки.
+        date:
+          type: string
+          format: date-time
+          description: Время заявки в ISO 8601 с часовым поясом сайта (по умолчанию Europe/Moscow).
+        name:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+          description: Нормализованный номер `+7XXXXXXXXXX`.
+        phone_formatted:
+          type: string
+          description: Номер для показа `+7 (XXX) XXX-XX-XX`.
+        email:
+          type: string
+        message:
+          type: string
+        topic:
+          type: string
+          enum:
+            - task
+            - complex
+            - partner
+            - other
+            - career
+        topic_label:
+          type: string
+          description: Название темы; у отклика — с названием вакансии в кавычках-ёлочках.
+        form:
+          type: string
+        page:
+          type: string
+          description: Путь страницы на сайте или пустая строка.
+        page_url:
+          type: string
+          description: Полный адрес страницы или пустая строка.
+        vacancy:
+          type: string
+        admin_url:
+          type: string
+          description: Ссылка на карточку заявки в админке; пустая у тестовой заявки.
+        site:
+          type: string
+          description: Адрес главной страницы сайта.
+      additionalProperties: false
