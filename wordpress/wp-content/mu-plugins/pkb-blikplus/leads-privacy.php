@@ -29,7 +29,7 @@ function blik_leads_retention_run(): int {
 		$ids = get_posts(
 			array(
 				'post_type'        => 'blik_lead',
-				'post_status'      => 'any',
+				'post_status'      => array( 'publish', 'trash' ), // и из корзины: там тоже персональные данные
 				'posts_per_page'   => 200,
 				'fields'           => 'ids',
 				'suppress_filters' => true,
@@ -61,7 +61,7 @@ function blik_leads_by_email( string $email, int $page = 1, int $per_page = 50 )
 	return get_posts(
 		array(
 			'post_type'      => 'blik_lead',
-			'post_status'    => 'any',
+			'post_status'    => array( 'publish', 'trash' ), // и из корзины: там тоже персональные данные
 			'posts_per_page' => $per_page,
 			'paged'          => max( 1, $page ),
 			'fields'         => 'ids',

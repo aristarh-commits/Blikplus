@@ -28,6 +28,9 @@
   const WP = window.BLIK_WP || null; // сайт на WordPress: адрес приёма заявок и тексты печатает тема; без него — прототип
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  // элементы, до которых сейчас можно дойти клавишей Tab (видимые, не выключенные, без tabindex="-1")
+  const tabbable = (box) => $$('a[href], button, input, textarea, select, [tabindex]', box)
+    .filter((x) => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
 
   /* ---------- переход между страницами ---------- */
   const pt = d.createElement('div'); pt.className = 'pt'; pt.setAttribute('aria-hidden', 'true'); d.body.appendChild(pt);
@@ -154,7 +157,9 @@
   const megaBtn = $('[data-mega-btn]'), mega = $('#mega');
   if (megaBtn && mega) {
     let t;
-    const set = (open) => { clearTimeout(t); mega.classList.toggle('is-open', open); megaBtn.setAttribute('aria-expanded', open); root.classList.toggle('mega-open', open); };
+    // закрытая панель ещё 0,7 с видна (анимация) — inert сразу убирает её ссылки из порядка Tab
+    const set = (open) => { clearTimeout(t); mega.classList.toggle('is-open', open); mega.inert = !open; megaBtn.setAttribute('aria-expanded', open); root.classList.toggle('mega-open', open); };
+    mega.inert = true;
     const later = () => { clearTimeout(t); t = setTimeout(() => set(false), 220); };
     megaBtn.addEventListener('click', () => set(!mega.classList.contains('is-open')));
     if (fine) {
@@ -164,16 +169,46 @@
       mega.addEventListener('pointerleave', later);
     }
     $('.veil')?.addEventListener('click', () => set(false));
-    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !mega.classList.contains('is-open')) return;
+      const inside = mega.contains(d.activeElement); set(false); if (inside) megaBtn.focus();
+    });
+    // клавиатура: панель стоит в разметке после шапки, поэтому Tab с открытой кнопки ведём сразу в неё,
+    // с последней ссылки — к следующему пункту шапки; фокус ушёл за пределы кнопки и панели — панель закрывается
+    megaBtn.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || e.shiftKey || !mega.classList.contains('is-open')) return;
+      const f = tabbable(mega); if (f.length) { e.preventDefault(); f[0].focus(); }
+    });
+    mega.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = tabbable(mega);
+      if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); megaBtn.focus(); }
+      else if (!e.shiftKey && d.activeElement === f[f.length - 1]) {
+        const h = tabbable(megaBtn.closest('header') || d), nx = h[h.indexOf(megaBtn) + 1];
+        if (nx) { e.preventDefault(); set(false); nx.focus(); }
+      }
+    });
+    [megaBtn, mega].forEach((x) => x.addEventListener('focusout', (e) => {
+      if (mega.classList.contains('is-open') && e.relatedTarget && !mega.contains(e.relatedTarget) && e.relatedTarget !== megaBtn) set(false);
+    }));
   }
 
   /* ---------- полноэкранное меню ---------- */
   const burger = $('[data-burger]'), menu = $('#menu');
   if (burger && menu) {
     $$('.menu__main li', menu).forEach((li, i) => li.firstElementChild?.style.setProperty('--i', i));
-    const set = (open) => { root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); d.body.style.overflow = open ? 'hidden' : ''; if (open) hdr?.classList.remove('is-hidden'); };
+    const label = burger.getAttribute('aria-label');
+    let shut = []; // что закрыли от фокуса, пока меню открыто: страница под меню не должна ловить Tab
+    menu.inert = true;
+    const set = (open) => {
+      root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); menu.inert = !open; d.body.style.overflow = open ? 'hidden' : ''; if (open) hdr?.classList.remove('is-hidden');
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : label);
+      shut.forEach((x) => { x.inert = false; }); shut = [];
+      if (open) shut = [...d.body.children].filter((x) => x !== menu && !x.contains(burger) && !x.matches('.modal, script') && !x.inert);
+      shut.forEach((x) => { x.inert = true; });
+    };
     burger.addEventListener('click', () => set(!root.classList.contains('menu-open')));
-    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open') && !$('.modal.is-open')) set(false); });
     $$('a', menu).forEach((a) => a.addEventListener('click', () => set(false)));
   }
 
@@ -233,6 +268,8 @@
   const openModal = (id = 'contact', opts = {}) => {
     const m = d.getElementById('modal-' + id); if (!m) return;
     lastFocus = d.activeElement; m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden';
+    // после отправленной заявки окно снова открывается с пустой формой, а не со «Спасибо»
+    $$('[data-done-hid]', m).forEach((x) => { x.hidden = false; x.removeAttribute('data-done-hid'); }); $$('.done', m).forEach((x) => x.remove());
     // отклик на вакансию (topic=career): свои заголовок и подписи, без форматов и компании
     m.classList.toggle('is-career', opts.topic === 'career');
     const ta = $('textarea', m);
@@ -250,6 +287,12 @@
   $$('.modal').forEach((m) => {
     m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-modal-close]')) closeModal(m); });
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(m); });
+    // фокус не уходит из открытого окна: Tab с последнего поля — на первое, Shift+Tab с первого — на последнее
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !m.classList.contains('is-open')) return;
+      const f = tabbable(m), i = f.indexOf(d.activeElement); if (!f.length) return;
+      if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
   });
   d.addEventListener('click', (e) => {
     const b = e.target.closest('[data-modal-open]'); if (!b) return;
@@ -265,10 +308,15 @@
       const hp = d.createElement('label'); hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
       hp.innerHTML = '<input type="text" name="website" tabindex="-1" autocomplete="off">'; f.appendChild(hp);
     }
-    $$('input[type=tel]', f).forEach((i) => i.addEventListener('input', () => {
-      let v = i.value.replace(/\D/g, ''); if (v.startsWith('8')) v = '7' + v.slice(1); if (!v.startsWith('7')) v = '7' + v; v = v.slice(0, 11);
+    $$('input[type=tel]', f).forEach((i) => i.addEventListener('input', (e) => {
+      let v = i.value.replace(/\D/g, '');
+      const del = /^delete/.test(e.inputType || '');
+      // пустое поле не превращаем в «+7»: иначе набранные следом «+7 912…» дают лишнюю семёрку, а поле нельзя очистить
+      if (!v || (del && v.length < 2)) { i.value = ''; return; }
+      if (v.startsWith('8')) v = '7' + v.slice(1); if (!v.startsWith('7')) v = '7' + v; v = v.slice(0, 11);
       const p = [v.slice(1, 4), v.slice(4, 7), v.slice(7, 9), v.slice(9, 11)];
-      i.value = '+7' + (p[0] ? ` (${p[0]}` : '') + (p[0].length === 3 ? ')' : '') + (p[1] ? ` ${p[1]}` : '') + (p[2] ? `‑${p[2]}` : '') + (p[3] ? `‑${p[3]}` : '');
+      // при стирании скобку за кодом не возвращаем — иначе Backspace на ней «застревает»
+      i.value = '+7' + (p[0] ? ` (${p[0]}` : '') + (p[0].length === 3 && (p[1] || !del) ? ')' : '') + (p[1] ? ` ${p[1]}` : '') + (p[2] ? `‑${p[2]}` : '') + (p[3] ? `‑${p[3]}` : '');
     }));
     $$('textarea[maxlength]', f).forEach((t) => { const em = t.parentElement.querySelector('em'); const u = () => em && (em.textContent = `${t.value.length} / ${t.maxLength}`); t.addEventListener('input', u); u(); });
     f.addEventListener('submit', (e) => {
@@ -287,8 +335,11 @@
       if (!ok) { $('.is-error input, .is-error textarea', f)?.focus(); return; }
       const box = f.closest('.modal__box, [data-form-box]') || f.parentElement;
       const thanks = (title, text) => {
-        box.innerHTML = `<div class="done"><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><h2 class="h3">${title}</h2><p>${text}</p></div>`;
-        const done = $('.done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
+        // форму не удаляем, а прячем вместе с заголовком (кнопка «Закрыть» остаётся): окно можно открыть снова
+        [...box.children].filter((x) => !x.hidden && !x.matches('.modal__close')).forEach((x) => { x.hidden = true; x.setAttribute('data-done-hid', ''); });
+        box.insertAdjacentHTML('beforeend', `<div class="done"><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><h2 class="h3">${title}</h2><p>${text}</p></div>`);
+        f.reset(); $$('textarea', f).forEach((t) => t.dispatchEvent(new Event('input')));
+        const done = $(':scope > .done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
       };
       if (!WP) return thanks('Спасибо! Заявка у&nbsp;нас', 'Это прототип: данные никуда не&nbsp;отправлены.<br>На&nbsp;рабочем сайте здесь будет подтверждение и&nbsp;срок ответа.');
       sendLead(f).then((r) => {

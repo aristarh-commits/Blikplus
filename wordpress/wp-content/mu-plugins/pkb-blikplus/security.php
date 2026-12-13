@@ -73,11 +73,12 @@ add_filter(
 	}
 );
 
-// REST: список пользователей — только для вошедших
+// REST: список пользователей — только для вошедших.
+// Маршруты REST сравниваются без учёта регистра (/wp/v2/Users — тот же маршрут), поэтому и здесь — в нижнем регистре.
 add_filter(
 	'rest_pre_dispatch',
 	static function ( $result, $server, $request ) {
-		if ( null === $result && str_starts_with( (string) $request->get_route(), '/wp/v2/users' ) && ! is_user_logged_in() ) {
+		if ( null === $result && preg_match( '#^/+wp/v2/users(?:/|$)#', strtolower( (string) $request->get_route() ) ) && ! is_user_logged_in() ) {
 			return new WP_Error( 'rest_forbidden', 'Доступно только после входа.', array( 'status' => 401 ) );
 		}
 		return $result;
@@ -100,6 +101,24 @@ add_filter(
 		}
 		return $message;
 	}
+);
+
+// «Забыли пароль?»: для несуществующего логина или почты — тот же переход «проверьте почту», что и для настоящего,
+// иначе по разнице ответов можно перебрать логины. Пустое поле по-прежнему показывает ошибку.
+add_action(
+	'lostpassword_post',
+	static function ( $errors, $user_data = false ) {
+		if ( $user_data || ! $errors instanceof WP_Error || 'wp-login.php' !== ( $GLOBALS['pagenow'] ?? '' ) ) {
+			return;
+		}
+		if ( array_diff( $errors->get_error_codes(), array( 'invalid_email', 'invalidcombo' ) ) ) {
+			return; // другая ошибка (пустое поле и т. п.) — показываем как есть
+		}
+		wp_safe_redirect( add_query_arg( 'checkemail', 'confirm', wp_login_url() ) );
+		exit;
+	},
+	99,
+	2
 );
 
 /** Ключ счётчика неудачных входов для IP. */
@@ -253,15 +272,20 @@ add_filter(
 
 add_filter(
 	'map_meta_cap',
-	static function ( $caps, $cap ) {
+	static function ( $caps, $cap, $user_id = 0 ) {
 		// ядро и тема приходят из образа: обновлять ядро и править файлы из админки нельзя
 		if ( in_array( $cap, array( 'update_core', 'edit_themes', 'edit_plugins', 'edit_files' ), true ) ) {
+			return array( 'do_not_allow' );
+		}
+		// произвольный HTML и скрипты (в содержимом обычных страниц, в описаниях) — только администратору:
+		// иначе редактор мог бы вставить скрипт на страницу, которую откроет администратор, и действовать от его имени
+		if ( 'unfiltered_html' === $cap && $user_id && ! user_can( (int) $user_id, 'manage_options' ) ) {
 			return array( 'do_not_allow' );
 		}
 		return $caps;
 	},
 	10,
-	2
+	3
 );
 add_filter( 'auto_update_core', '__return_false' );
 add_filter( 'allow_major_auto_core_updates', '__return_false' );

@@ -227,6 +227,10 @@ function blik_lead_sanitize( array $in ): array {
 	if ( ! isset( blik_lead_topics()[ $data['topic'] ] ) ) {
 		$data['topic'] = '' !== $data['vacancy'] ? 'career' : 'other';
 	}
+	// форма — только из известного списка (иначе в заявку попадал бы любой присланный текст)
+	if ( '' !== $data['form'] && ! isset( blik_lead_forms()[ $data['form'] ] ) ) {
+		$data['form'] = 'page';
+	}
 
 	// страница, откуда отправили: только путь на этом сайте
 	$page = $str( 'page' );
@@ -296,6 +300,12 @@ function blik_lead_rest_submit( WP_REST_Request $request ): WP_REST_Response {
 	}
 
 	blik_lead_rate_limited( true );
+
+	// бот с пустыми или неверными полями (пустое тело, не JSON и т. п.) — отвечаем «ок», но не храним:
+	// в такой «заявке» нет ни имени, ни телефона, а список «Спам» засорялся бы пустыми записями
+	if ( $is_bot && $errors ) {
+		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	}
 
 	$data['status']  = $is_bot ? 'spam' : 'new';
 	$data['ua']      = blik_lead_cut( sanitize_text_field( (string) $request->get_header( 'user_agent' ) ), 255 );
