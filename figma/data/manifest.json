@@ -1,13 +1,13 @@
 {
  "format": "blik-figma/1",
- "generated": "2026-12-13T16:27:05.502Z",
+ "generated": "2026-12-14T17:36:16.806Z",
  "site": "ПКБ БЛИК+",
  "files": [
   {
    "file": "design-system.json",
    "group": "design-system",
    "kind": "design-system",
-   "bytes": 269171,
+   "bytes": 267639,
    "components": [
     {
      "name": "Кнопка/Основная",
@@ -88,23 +88,23 @@
    "group": "desktop-pages",
    "kind": "desktop",
    "row": "Страницы",
-   "bytes": 3514426,
+   "bytes": 3487851,
    "frames": [
     {
      "id": "index",
      "title": "Главная",
      "file": "index.html",
      "w": 1440,
-     "h": 9567,
-     "nodes": 361
+     "h": 9496,
+     "nodes": 357
     },
     {
      "id": "directions",
      "title": "Направления",
      "file": "directions.html",
      "w": 1440,
-     "h": 6935,
-     "nodes": 395
+     "h": 6873,
+     "nodes": 389
     },
     {
      "id": "industries",
@@ -112,7 +112,7 @@
      "file": "industries.html",
      "w": 1440,
      "h": 5348,
-     "nodes": 652
+     "nodes": 650
     },
     {
      "id": "approach",
@@ -128,7 +128,7 @@
      "file": "partnership.html",
      "w": 1440,
      "h": 8322,
-     "nodes": 486
+     "nodes": 482
     },
     {
      "id": "cases",
@@ -143,8 +143,8 @@
      "title": "Страница проекта",
      "file": "cases/example.html",
      "w": 1440,
-     "h": 8223,
-     "nodes": 370
+     "h": 8173,
+     "nodes": 361
     },
     {
      "id": "about",
@@ -193,55 +193,55 @@
    "group": "desktop-directions",
    "kind": "desktop",
    "row": "Направления",
-   "bytes": 4458589,
+   "bytes": 4445231,
    "frames": [
     {
      "id": "electronics",
      "title": "Электроника и встроенное ПО",
      "file": "directions/electronics.html",
      "w": 1440,
-     "h": 8662,
-     "nodes": 428
+     "h": 8608,
+     "nodes": 424
     },
     {
      "id": "industrial-automation",
      "title": "Промышленная автоматизация",
      "file": "directions/industrial-automation.html",
      "w": 1440,
-     "h": 8146,
-     "nodes": 405
+     "h": 8093,
+     "nodes": 401
     },
     {
      "id": "mes",
      "title": "Производственные системы (MES)",
      "file": "directions/mes.html",
      "w": 1440,
-     "h": 8247,
-     "nodes": 496
+     "h": 8193,
+     "nodes": 490
     },
     {
      "id": "consulting",
      "title": "ИТ-консалтинг",
      "file": "directions/consulting.html",
      "w": 1440,
-     "h": 8520,
-     "nodes": 399
+     "h": 8466,
+     "nodes": 393
     },
     {
      "id": "business-apps",
      "title": "Бизнес-приложения",
      "file": "directions/business-apps.html",
      "w": 1440,
-     "h": 7987,
-     "nodes": 439
+     "h": 7934,
+     "nodes": 435
     },
     {
      "id": "custom-development",
      "title": "Заказная разработка",
      "file": "directions/custom-development.html",
      "w": 1440,
-     "h": 8373,
-     "nodes": 505
+     "h": 8319,
+     "nodes": 501
     },
     {
      "id": "analytics",
@@ -264,8 +264,8 @@
      "title": "ИТ-инфраструктура",
      "file": "directions/infrastructure.html",
      "w": 1440,
-     "h": 8529,
-     "nodes": 435
+     "h": 8475,
+     "nodes": 429
     },
     {
      "id": "security",
@@ -282,7 +282,7 @@
    "group": "desktop-states",
    "kind": "desktop",
    "row": "Состояния",
-   "bytes": 164905,
+   "bytes": 164385,
    "frames": [
     {
      "id": "mega",
@@ -315,23 +315,23 @@
    "group": "mobile-pages",
    "kind": "mobile",
    "row": "Страницы",
-   "bytes": 6173739,
+   "bytes": 6163029,
    "frames": [
     {
      "id": "index",
      "title": "Главная",
      "file": "index.html",
      "w": 390,
-     "h": 13864,
-     "nodes": 336
+     "h": 13790,
+     "nodes": 332
     },
     {
      "id": "mes",
      "title": "Производственные системы (MES)",
      "file": "directions/mes.html",
      "w": 390,
-     "h": 13675,
-     "nodes": 451
+     "h": 13549,
+     "nodes": 445
     },
     {
      "id": "cases",
@@ -370,8 +370,8 @@
      "title": "Направления",
      "file": "directions.html",
      "w": 390,
-     "h": 10564,
-     "nodes": 340
+     "h": 10464,
+     "nodes": 334
     },
     {
      "id": "approach",
@@ -386,8 +386,8 @@
      "title": "Инженерное партнёрство",
      "file": "partnership.html",
      "w": 390,
-     "h": 12359,
-     "nodes": 454
+     "h": 12334,
+     "nodes": 450
     },
     {
      "id": "industries",
@@ -395,15 +395,15 @@
      "file": "industries.html",
      "w": 390,
      "h": 8017,
-     "nodes": 626
+     "nodes": 624
     },
     {
      "id": "case-example",
      "title": "Страница проекта",
      "file": "cases/example.html",
      "w": 390,
-     "h": 12282,
-     "nodes": 339
+     "h": 12209,
+     "nodes": 330
     },
     {
      "id": "privacy",
@@ -428,7 +428,7 @@
    "group": "mobile-states",
    "kind": "mobile",
    "row": "Состояния",
-   "bytes": 128322,
+   "bytes": 126590,
    "frames": [
     {
      "id": "menu",
@@ -457,5 +457,5 @@
    ]
   }
  ],
- "totalBytes": 14709152
+ "totalBytes": 14654725
 }
