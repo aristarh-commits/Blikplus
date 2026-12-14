@@ -22,7 +22,7 @@
 
     /* ---------- геометрия: старая лента и новая дорожка в одних координатах ---------- */
     const C = [320, 237];                                           // общий центр знаков
-    const OLD = (x, y) => [C[0] + .69 * (x - 320), C[1] + .69 * (y - 318)];   // как у группы .ho
+    const OLD = (x, y) => [205.6 + .42 * x, 74.1 + .42 * y];                  // как у группы .ho (пиксели рендера лент)
     const NEW = (x, y, r) => (r ? [120 + 4 * (100 - x), 37 + 4 * (100 - y)] : [120 + 4 * x, 37 + 4 * y]); // как у .hn
     const N = 160;
     const fromPath = (el, a, b) => {
@@ -88,42 +88,64 @@
 
     /* ---------- элементы ---------- */
     const el = {
-      ho: q('.ho'), hoFill: qa('.ho-fill'), hoHalo: q('.ho-halo'), hoLine: qa('.ho-line'), hoSpark: qa('.ho-spark'), hoGlint: q('.ho-glint'),
-      revs: qa('.rev'), hm: q('.hm'), hmHalo: q('.hm__halo'), hmCore: qa('.hm__core path'), hmGlow: qa('.hm__halo path'),
+      ho: q('.ho'), hoRib: qa('.ho-rib'), hoHalo: qa('.ho-halo'), hoLine: qa('.ho-line'), hoSpark: qa('.ho-spark'), hoGlint: qa('.ho-glint'),
+      hoHot: qa('.ho-hot'), heads: qa('.ho-head'), revs: qa('.rev'), hm: q('.hm'), hmHalo: q('.hm__halo'), hmCore: qa('.hm__core path'), hmGlow: qa('.hm__halo path'),
       hn: q('.hn'), hnHalo: q('.hn-halo'), hnPlus: q('.hn-plus'), pings: qa('.hn-ping circle'), hnGlint: q('.hn-glint'), star: q('.hx-spark'),
       old: q('.hw-old'), oldL: qa('.hw-old .hw-L, .hw-old .hw-plus'), nw: q('.hw-new'), blik: q('.hw-blik'), pkb: qa('.hw-pkb .hw-l'),
     };
     const touched = new Set();
     const css = (e, k, v) => { e.style[k] = v; touched.add(e); };
     const att = (e, k, v) => { e.setAttribute(k, v); touched.add(e); };
-    const G0 = [97, 178, 57], GL = [228, 255, 196], G1 = [131, 200, 93];
-    const W0 = [96, 100, 97], WL = [255, 255, 255], W1 = [243, 246, 238];
+    // нити рождаются из раскалённого металла: начинают почти белыми, затем остывают до цветов нового знака
+    const G0 = [214, 250, 176], GL = [236, 255, 214], G1 = [131, 200, 93];
+    const W0 = [228, 232, 230], WL = [255, 255, 255], W1 = [243, 246, 238];
     const END = 6.4;
 
     /* Кадр перехода в момент t (секунды):
-       0–2.9   старый знак «БЛИК+»: ленты проявляются светом, по ним проходит блик;
-       2.9–5   ленты растворяются в свет и перестраиваются в дорожки платы;
+       0–1.5   свет обводит контуры металлических лент «БЛИК+»;
+       0.2–1.95 металл проявляется вдоль каждой ленты за огоньком, 1.95–2.9 по нему проходит блик;
+       2.5–3.35 металл раскаляется добела и гаснет — остаются нити света;
+       2.9–5   нити перестраиваются в дорожки платы;
        4.3–5.3 искра в центре становится плюсом, на площадках вспыхивает контакт;
        4.9–6   «БЛИК+» опускается, сверху встаёт «ПКБ» — логотип ПКБ БЛИК+ */
     const render = (t) => {
-      // I. старый знак
+      // I. прежний знак: металлические ленты
       css(el.ho, 'opacity', String(1 - seg(t, 3.3, 3.5)));
-      el.revs.forEach((r, i) => css(r, 'strokeDashoffset', String(1 - eIO(seg(t, .2 + i * .25, 1.7 + i * .25)))));
+      // металл проявляется вдоль оси ленты (зелёная первой), фронт ведёт огонёк
+      el.revs.forEach((r, i) => {
+        const L = r.blikLen || (r.blikLen = r.getTotalLength());
+        const f = eIO(seg(t, .05 + i * .25, 1.75 + i * .25));
+        css(r, 'strokeDasharray', `${L.toFixed(1)} ${L.toFixed(1)}`);
+        css(r, 'strokeDashoffset', (L * (1 - f)).toFixed(1));
+        // огонёк виден, только пока фронт идёт по самой ленте (полоса маски длиннее ленты с обоих концов)
+        const d = L * f, e0 = +r.dataset.e0, e1 = +r.dataset.e1;
+        const vis = clamp((d - e0 + 30) / 70) * clamp((L - e1 - d + 10) / 50);
+        const h = el.heads[i], pt = r.getPointAtLength(d);
+        att(h, 'transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) scale(${(.8 + .3 * vis).toFixed(3)})`);
+        css(h, 'opacity', vis.toFixed(3));
+      });
+      const hot = eIO(seg(t, 2.5, 3));                           // металл раскаляется добела
       const fillOut = 1 - eIO(seg(t, 2.95, 3.35));
-      el.hoFill.forEach((f) => css(f, 'opacity', String(fillOut)));
-      css(el.hoHalo, 'opacity', String(.4 * eOut(seg(t, .9, 2)) * fillOut));
+      el.hoRib.forEach((f) => css(f, 'opacity', String(fillOut)));
+      el.hoHot.forEach((h) => css(h, 'opacity', String(.92 * hot)));
+      const amb = eOut(seg(t, .9, 2));
+      css(el.hoHalo[0], 'opacity', String((.42 * amb + .4 * hot) * fillOut));
+      css(el.hoHalo[1], 'opacity', String((.14 * amb + .34 * hot) * fillOut));
       el.hoLine.forEach((l) => {
-        css(l, 'strokeDashoffset', String(1 - eIO(seg(t, 0, 1.8))));
-        css(l, 'opacity', String(mix(1, .3, seg(t, 2, 2.6)) * (1 - seg(t, 2.9, 3.2))));
+        css(l, 'strokeDashoffset', String(1 - eIO(seg(t, 0, 1.5))));
+        css(l, 'opacity', String(1 - eIO(seg(t, 1.45, 2.3))));
       });
       el.hoSpark.forEach((sp, i) => {
         const k = seg(t, 1.55 + i * .2, 2.2 + i * .2);
         css(sp, 'opacity', String(eOut(k) * (1 - seg(t, 2.9, 3.1))));
         css(sp, 'transform', `scale(${Math.max(0, eBack(k)).toFixed(3)}) rotate(${(-120 * (1 - k)).toFixed(1)}deg)`);
       });
-      const gk = seg(t, 2.25, 2.95);
-      css(el.hoGlint, 'opacity', gk > 0 && gk < 1 ? '1' : '0');
-      css(el.hoGlint, 'transform', `translateX(${(540 * eIO(gk)).toFixed(1)}px) skewX(-20deg)`);
+      // блик по металлу: широкая мягкая полоса слева направо, по тёмной ленте чуть позже
+      el.hoGlint.forEach((g, i) => {
+        const gk = seg(t, 1.95 + i * .12, 2.85 + i * .12);
+        css(g, 'opacity', gk > 0 && gk < 1 ? '1' : '0');
+        css(g, 'transform', `translateX(${(1480 * eIO(gk)).toFixed(1)}px) skewX(-20deg)`);
+      });
 
       // название: сначала «БЛИК+» в прежнем серебре, потом белое и зелёный плюс
       el.oldL.forEach((l, i) => {
@@ -201,7 +223,10 @@
         if (r.bottom > 0 && r.top < innerHeight) play(); else finish();
       };
       render(0); logo.classList.add('is-playing');
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, 150));
+      // ждём шрифты и картинки металлических лент (но не дольше 1,5 с — на медленной сети переход всё равно начнётся)
+      const imgs = qa('.ho-rib image').map((i) => { const im = new Image(); im.src = i.href.baseVal; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); });
+      const ready = Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]);
+      Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]).then(() => setTimeout(start, 150));
     }
     if (replay) replay.addEventListener('click', () => { replay.hidden = true; play(); });
 
