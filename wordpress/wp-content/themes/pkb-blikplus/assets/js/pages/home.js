@@ -53,15 +53,15 @@
     // и по пути перетекают в дорожки: форма не перекручивается
     let lines = null, TH = 0;
     const build = () => {
-      const [clG, clD] = qa('.ho-cl');
+      const [clG, clW] = qa('.ho-cl');
       // лента расслаивается на две нити: внешняя станет дорожкой со стрелкой, внутренняя — короткой дорожкой;
       // хвост ленты становится остриём дорожки, а прежнее остриё — площадкой: так формы совпадают лучше всего
       // и знак поворачивается по часовой стрелке, в ту же сторону, куда идут его новые стрелки
       lines = [
         { src: offset(fromPath(clG, 1, 0), -5), dst: traceO(false), w: [17, 24.8], c: 'g' },
         { src: offset(fromPath(clG, .95, .22), 9), dst: traceI(false), w: [9, 17.6], c: 'g' },
-        { src: offset(fromPath(clD, 1, 0), -5), dst: traceO(true), w: [17, 24.8], c: 'w' },
-        { src: offset(fromPath(clD, .95, .22), 9), dst: traceI(true), w: [9, 17.6], c: 'w' },
+        { src: offset(fromPath(clW, 1, 0), -5), dst: traceO(true), w: [17, 24.8], c: 'w' },
+        { src: offset(fromPath(clW, .95, .22), 9), dst: traceI(true), w: [9, 17.6], c: 'w' },
       ];
       let sn = 0, cs = 0;
       lines.forEach((l) => l.src.forEach((p, i) => {
@@ -130,7 +130,7 @@
       el.hoHot.forEach((h) => css(h, 'opacity', String(.92 * hot)));
       const amb = eOut(seg(t, .9, 2));
       css(el.hoHalo[0], 'opacity', String((.42 * amb + .4 * hot) * fillOut));
-      css(el.hoHalo[1], 'opacity', String((.14 * amb + .34 * hot) * fillOut));
+      css(el.hoHalo[1], 'opacity', String((.22 * amb + .36 * hot) * fillOut));
       el.hoLine.forEach((l) => {
         css(l, 'strokeDashoffset', String(1 - eIO(seg(t, 0, 1.5))));
         css(l, 'opacity', String(1 - eIO(seg(t, 1.45, 2.3))));
@@ -140,7 +140,7 @@
         css(sp, 'opacity', String(eOut(k) * (1 - seg(t, 2.9, 3.1))));
         css(sp, 'transform', `scale(${Math.max(0, eBack(k)).toFixed(3)}) rotate(${(-120 * (1 - k)).toFixed(1)}deg)`);
       });
-      // блик по металлу: широкая мягкая полоса слева направо, по тёмной ленте чуть позже
+      // блик по металлу: широкая мягкая полоса слева направо, по серебряной ленте чуть позже
       el.hoGlint.forEach((g, i) => {
         const gk = seg(t, 1.95 + i * .12, 2.85 + i * .12);
         css(g, 'opacity', gk > 0 && gk < 1 ? '1' : '0');

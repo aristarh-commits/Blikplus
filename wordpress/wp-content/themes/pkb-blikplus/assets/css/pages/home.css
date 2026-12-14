@@ -25,12 +25,12 @@
 .ho-head { mix-blend-mode: screen; }
 .rev { fill: none; stroke: #fff; stroke-width: 250; stroke-linejoin: round; }
 .ho-line { fill: none; stroke: var(--lime); stroke-width: 3.4; stroke-linejoin: round; stroke-dasharray: 1; filter: drop-shadow(0 0 7px var(--lime)); }
-.ho-line--d { stroke: #fff; filter: drop-shadow(0 0 7px rgb(255 255 255 / 80%)); }
+.ho-line--w { stroke: #fff; filter: drop-shadow(0 0 7px rgb(255 255 255 / 80%)); }
 .ho-glint, .hn-glint { transform-box: fill-box; transform-origin: center; transform: skewX(-20deg); opacity: 0; mix-blend-mode: screen; }
 .ho-spark, .hx-spark { fill: #fff; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 14px var(--lime)); }
-.ho-spark--d { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgb(255 255 255 / 60%)); }
+.ho-spark--w { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgb(255 255 255 / 60%)); }
 .ho .ho-spark { filter: drop-shadow(0 0 10px var(--lime)) drop-shadow(0 0 24px var(--lime)); }
-.ho .ho-spark--d { filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 24px rgb(255 255 255 / 60%)); }
+.ho .ho-spark--w { filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 24px rgb(255 255 255 / 60%)); }
 .hm path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hm__halo { opacity: .55; mix-blend-mode: screen; }
 .hn-halo { fill: #61b239; opacity: .3; }

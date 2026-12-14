@@ -3,7 +3,7 @@
 
     python3 site/tools/ribbons.py [docs/blik-brand/logo-blik-metal.png]
 
-Пишет site/assets/img/ribbon-green.webp и ribbon-dark.webp (прозрачный фон) и печатает, где каждая
+Пишет site/assets/img/ribbon-green.webp и ribbon-white.webp (прозрачный фон) и печатает, где каждая
 лента лежит в исходной картинке: эти числа стоят в site/index.html (x/y/width/height у <image>)
 и в home.js (осевые линии лент заданы в тех же координатах исходной картинки).
 
@@ -14,7 +14,10 @@
 2. Модель фона: белый × тень, тень = силуэт лент со сдвигом и размытием (подбирается по картинке).
    Светлые фаски, которые отличаются от такого фона, возвращаются в ленты.
 3. Мягкий край: смешение пикселя с предсказанным фоном и цветом ленты рядом — без белой каймы.
-4. Тёмная лента на тёмном сайте: ровный контровой свет по краям, обращённым к свету (вверх-влево).
+4. Вторая лента в рендере графитовая, на сайте — серебряная, как белые дорожки знака ПКБ БЛИК+
+   (палитры материнской и дочерней компании совпадают: зелёный металл и серебро). Тон берём
+   из яркости графита через палитру серебра — блики и тени металла остаются на своих местах;
+   по краям, обращённым к свету (вверх-влево), — ровный контровой свет.
 Нужны numpy, scipy, Pillow. С --contours (нужен scikit-image) печатает ещё контуры лент для SVG
 (линии, которые светом обводят ленты в начале перехода, — атрибут d у .ho-line в index.html).
 """
@@ -29,8 +32,11 @@ from scipy import ndimage as nd
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 SRC = pathlib.Path(ARGS[0]) if ARGS else ROOT / 'docs/blik-brand/logo-blik-metal.png'
-TAILS = {'green': (385, 16), 'dark': (200, 757)}   # хвосты лент: с них начинается обводка
+TAILS = {'green': (385, 16), 'white': (200, 757)}   # хвосты лент: с них начинается обводка
 OUT = ROOT / 'site/assets/img'
+# серебро белых дорожек знака ПКБ БЛИК+ (site/tools/metal-logo.cjs): от тени к блику, с лёгким холодным оттенком
+SILVER_AT = [0, .1, .25, .5, 1]
+SILVER = np.array([[88., 96, 92], [152, 160, 156], [205, 210, 207], [237, 240, 238], [255, 255, 255]])
 
 im = np.asarray(Image.open(SRC).convert('RGB')).astype(float)
 H, W, _ = im.shape
@@ -87,7 +93,7 @@ D = np.abs(im - Bp).max(2)
 
 # 3. маски лент
 masks = {}
-for idx, name in ((2, 'green'), (3, 'dark')):
+for idx, name in ((2, 'green'), (3, 'white')):
     base = ws == idx
     m = base.copy()
     if name == 'green':
@@ -102,9 +108,9 @@ for idx, name in ((2, 'green'), (3, 'dark')):
     m = nd.binary_fill_holes(m)
     m = nd.gaussian_filter(m.astype(float), 1.1) > .5                     # без «лесенки» на границе
     masks[name] = biggest(m, 3000)
-masks['dark'] &= ~masks['green']
+masks['white'] &= ~masks['green']
 
-# 4. мягкий край, очистка цвета, контровой свет
+# 4. мягкий край, очистка цвета, контровой свет, серебро вместо графита
 info = {}
 for name, m in masks.items():
     inner = nd.binary_erosion(m, iterations=2)
@@ -118,13 +124,18 @@ for name, m in masks.items():
     a = np.where(ring, np.where(den > 50 ** 2, .5 * a_mix + .5 * a_geo, a_geo), m.astype(float))
     C = np.clip((im - (1 - a[..., None]) * Bp) / np.maximum(a[..., None], 1e-3), 0, 255)
     col = np.where(ring[..., None], np.where((a > .5)[..., None], C, F), im)
-    if name == 'dark':
+    if name == 'white':
         gy, gx = np.gradient(nd.gaussian_filter(m.astype(float), 1.6))
         gl = np.hypot(gx, gy) + 1e-6
         face = np.clip(((-gx / gl) * -.85 + (-gy / gl) * -.53 - .15) / .6, 0, 1) ** 1.5
         band = np.clip(1 - np.abs(nd.distance_transform_edt(m) - 1.4) / 1.3, 0, 1)
         rim = face * band * .72
         col = col + (np.array([226., 230., 228.]) - col) * rim[..., None]
+        # графит → серебро: яркость (от тёмного к бликам) раскладываем по палитре серебра
+        L = col @ np.array([.299, .587, .114])
+        lo, hi = np.percentile(L[a > .5], [1, 99.5])
+        t = np.clip((L - lo) / (hi - lo), 0, 1)
+        col = np.stack([np.interp(t, SILVER_AT, SILVER[:, c]) for c in range(3)], -1)
     lay = np.dstack([col, a * 255])
     lay[a <= .004] = 0
     ys, xs = np.where(a > .004)
