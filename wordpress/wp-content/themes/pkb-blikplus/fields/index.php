@@ -42,12 +42,6 @@ return [
           'default' => 'Направления',
         ],
         [
-          'key' => 'hero-t.button-8c7e',
-          'label' => 'Кнопка',
-          'multiline' => false,
-          'default' => 'Повторить переход',
-        ],
-        [
           'key' => 'hero-t.dd-eef0',
           'label' => 'Значение',
           'multiline' => false,
@@ -538,18 +532,6 @@ return [
           'label' => 'Текст',
           'multiline' => false,
           'default' => 'ERP',
-        ],
-        [
-          'key' => 'sig-t.span-d8e5',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => 'Данные',
-        ],
-        [
-          'key' => 'sig-t.span-81ed',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => 'Управление',
         ],
         [
           'key' => 'sig-t.b-b773',

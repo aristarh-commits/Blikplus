@@ -329,18 +329,6 @@ return [
           'multiline' => false,
           'default' => 'Бизнес‑приложения',
         ],
-        [
-          'key' => 'levels.span-519a',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные идут наверх',
-        ],
-        [
-          'key' => 'levels.span-7019',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="w"></i>управление идёт вниз',
-        ],
       ],
     ],
     [

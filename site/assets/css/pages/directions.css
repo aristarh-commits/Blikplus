@@ -152,11 +152,6 @@
 .fbase .ico { grid-column: 2; grid-row: 1 / 4; color: rgb(var(--beam)); transition: transform .5s var(--ease); }
 .fbase:hover { border-color: rgb(var(--beam) / 50%); background: linear-gradient(180deg, rgb(var(--beam) / 12%), rgb(var(--beam) / 3%)); box-shadow: inset 0 1px 0 rgb(var(--beam) / 60%), 0 0 4rem rgb(var(--beam) / 10%); }
 .fbase:hover .ico { transform: translateX(.6rem); }
-.dlegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 3.2rem; margin-top: 4rem; font-size: 1.4rem; color: var(--muted); }
-.dlegend span { display: inline-flex; align-items: center; gap: 1rem; }
-.dlegend span::before { content: ""; width: 3.2rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
-.dlegend span:nth-child(2)::before { height: 0; background: none; box-shadow: none; border-top: 1.5px dashed rgb(255 255 255 / 55%); }
-.dlegend span:nth-child(3)::before { height: 1.2rem; width: 2.4rem; border-radius: .4rem; background: none; box-shadow: none; border: 1px dashed rgb(var(--c2) / 60%); }
 
 /* ---------- С чего начать ---------- */
 .pick { display: grid; grid-template-columns: 5fr 7fr; gap: 1.2rem; align-items: stretch; }
@@ -259,7 +254,6 @@
   .fbase b { font-size: 1.9rem; }
   .fbase span { font-size: 1.4rem; }
   .flow__base::before { left: -1.6rem; right: -1.6rem; }
-  .dlegend { justify-content: flex-start; gap: 1.2rem 2.4rem; }
 
   .pick__list { grid-template-columns: 1fr; gap: .8rem; }
   .pick__q { padding: 2rem 2rem 2rem 2.4rem; gap: .6rem; }

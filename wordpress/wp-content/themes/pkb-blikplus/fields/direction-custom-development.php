@@ -359,18 +359,6 @@ return [
           'multiline' => false,
           'default' => 'Подключаем 1С, CRM и уведомления, выпускаем в работу.',
         ],
-        [
-          'key' => 'build.span-ca41',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные к экрану',
-        ],
-        [
-          'key' => 'build.span-d5e3',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="w"></i>запросы и команды',
-        ],
       ],
     ],
     [

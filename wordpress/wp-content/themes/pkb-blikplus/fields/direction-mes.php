@@ -257,24 +257,6 @@ return [
           'multiline' => false,
           'default' => 'Выберите линию на табло',
         ],
-        [
-          'key' => 'shift.span-44f9',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>факт выпуска приходит с линий',
-        ],
-        [
-          'key' => 'shift.span-388d',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="w"></i>сменное задание уходит на линию',
-        ],
-        [
-          'key' => 'shift.span-9f0d',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="warm"></i>отставание и простои',
-        ],
       ],
     ],
     [

@@ -117,7 +117,6 @@
     </ol>
     <p class="sr-only" aria-live="polite" data-smap-live></p>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'map.span-f0fd' ); ?></span><span><?php blik_t( 'map.span-a942' ); ?></span><span><?php blik_t( 'map.span-298c' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

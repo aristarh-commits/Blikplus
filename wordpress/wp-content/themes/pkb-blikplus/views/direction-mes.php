@@ -146,7 +146,6 @@
       <div data-detail><p class="sd__k"><?php blik_t( 'shift.p-2eb9' ); ?></p><h3><?php blik_t( 'shift.h3-4109' ); ?></h3></div>
     </div>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'shift.span-44f9' ); ?></span><span><?php blik_t( 'shift.span-388d' ); ?></span><span><?php blik_t( 'shift.span-9f0d' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

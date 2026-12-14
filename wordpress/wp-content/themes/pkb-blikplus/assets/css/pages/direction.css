@@ -33,7 +33,6 @@ a.dhero__grp:hover { color: var(--text); }
 .dscene__legend { display: flex; flex-wrap: wrap; gap: 1.2rem 3.2rem; margin-top: 3.2rem; font-size: 1.4rem; color: var(--muted); }
 .dscene__legend span { display: inline-flex; align-items: center; gap: 1.2rem; }
 .dscene__legend i { width: 3.2rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 1rem var(--lime); }
-.dscene__legend i.w { background: #fff; box-shadow: 0 0 1rem #fff; }
 
 /* ---------- основной блок с содержанием ---------- */
 .dinner { padding-block: calc(var(--sec) * .5) var(--sec); }

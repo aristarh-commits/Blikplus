@@ -152,7 +152,6 @@
     </div>
     <p class="sr-only" aria-live="polite" data-once-live></p>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'flow.span-9fe6' ); ?></span><span><?php blik_t( 'flow.span-298c' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

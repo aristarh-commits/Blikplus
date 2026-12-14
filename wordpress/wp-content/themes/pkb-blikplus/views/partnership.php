@@ -59,9 +59,7 @@
           <g transform="translate(280 70)"><path class="duo__spark" d="M0 -16C.9 -6.6 6.6 -.9 16 0 6.6 .9 .9 6.6 0 16 -.9 6.6 -6.6 .9 -16 0 -6.6 -.9 -.9 -6.6 0 -16Z"/></g>
           <g class="duo__t">
             <text x="140" y="420" text-anchor="middle" class="duo__k">Ваша команда</text>
-            <text x="140" y="444" text-anchor="middle">управление</text>
             <text x="420" y="420" text-anchor="middle" class="duo__k">ПКБ&nbsp;БЛИК+</text>
-            <text x="420" y="444" text-anchor="middle">данные</text>
             <text x="280" y="34" text-anchor="middle">общий интерфейс</text>
           </g>
         </svg>
@@ -88,7 +86,7 @@
       <div class="dock__stage wrap">
         <div class="dock__sys" data-dock-sys>
           <div class="mod mod--you" data-dock-l>
-            <div class="mod__head"><span class="mod__who"><?php blik_t( 'dock.span-1a46' ); ?></span><span class="mod__code"><?php blik_t( 'dock.span-aae5' ); ?></span></div>
+            <div class="mod__head"><span class="mod__who"><?php blik_t( 'dock.span-1a46' ); ?></span></div>
             <ul class="mod__list">
               <li><?php blik_t( 'dock.li-7e30' ); ?></li>
               <li><?php blik_t( 'dock.li-f845' ); ?></li>
@@ -110,7 +108,7 @@
             </span>
           </div>
           <div class="mod mod--blik" data-dock-r>
-            <div class="mod__head"><span class="mod__who"><?php blik_t( 'dock.span-e87f' ); ?></span><span class="mod__code"><?php blik_t( 'dock.span-57c1' ); ?></span></div>
+            <div class="mod__head"><span class="mod__who"><?php blik_t( 'dock.span-e87f' ); ?></span></div>
             <ul class="mod__list">
               <li><?php blik_t( 'dock.li-5d6c' ); ?></li>
               <li><?php blik_t( 'dock.li-7832' ); ?></li>

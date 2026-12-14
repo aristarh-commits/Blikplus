@@ -156,7 +156,6 @@
     </ol>
     <p class="sr-only" aria-live="polite" data-build-live></p>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'build.span-ca41' ); ?></span><span><?php blik_t( 'build.span-d5e3' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

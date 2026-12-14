@@ -189,7 +189,6 @@
 .mon__cols dd { margin-top: 1rem; font-size: 1.5rem; line-height: 1.5; color: var(--muted); }
 .mon__cols > div:nth-child(2) dd { color: var(--text); }
 
-.dscene__legend i.warm { background: rgb(var(--warm)); box-shadow: 0 0 1rem rgb(var(--warm)); }
 
 @media (max-width: 1023px) {
   .mon { grid-template-columns: 1fr; row-gap: 3.2rem; }

@@ -186,14 +186,6 @@ a:hover .cv-halo { opacity: .9; }
 .sc-p { stroke: #eaffcf; stroke-width: 3; stroke-dasharray: 1.6 23.4; filter: drop-shadow(0 0 5px var(--lime)); opacity: 0; animation: run var(--d, 8s) linear infinite; transition: opacity .6s; }
 .sc-p.sc-cmd { stroke: #fff; filter: drop-shadow(0 0 5px #fff); }
 .sc[data-view="after"] .sc-p { opacity: 1; transition-delay: 1.2s; }
-.sc__legend { display: flex; flex-wrap: wrap; gap: 1.2rem 3.2rem; padding: 2.4rem .8rem .4rem; font-size: 1.4rem; color: var(--muted); }
-.sc__legend span { display: inline-flex; align-items: center; gap: 1rem; }
-.sc__legend i { width: 3.2rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
-.sc__legend .lg-w i { background: #fff; box-shadow: 0 0 .6rem #fff; }
-.sc__legend .lg-m i { height: 0; border-top: 2px dashed rgb(255 255 255 / 35%); background: none; box-shadow: none; }
-.sc__legend .lg-x i { width: 1.2rem; height: 1.2rem; background: none; box-shadow: none; position: relative; }
-.sc__legend .lg-x i::before, .sc__legend .lg-x i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.4rem; height: 2px; margin: -1px 0 0 -.7rem; background: #ff9a8e; transform: rotate(45deg); }
-.sc__legend .lg-x i::after { transform: rotate(-45deg); }
 .sc-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
 .sc-notes[hidden] { display: none; }
 .sc-notes li { padding: 2rem 2.4rem; border-radius: 1.6rem; background: var(--panel); border: 1px solid var(--stroke); font-size: 1.6rem; color: var(--muted); animation: panelIn .7s var(--ease) both; }
@@ -265,7 +257,6 @@ a:hover .cv-halo { opacity: .9; }
   .ex-steps .chip { grid-column: 2; justify-self: start; }
   .sc { padding: 1.2rem; border-radius: 2rem; } .sc__bar { padding: .8rem .4rem 1.6rem; } .sc__state { font-size: 1.9rem; }
   .seg { width: 100%; } .seg button { flex: 1; padding: 0 1.2rem; }
-  .sc__legend { gap: 1rem 2rem; font-size: 1.3rem; padding: 1.6rem .4rem .4rem; }
   .ex-checks { grid-template-columns: 1fr; } .ex-checks li { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1.6rem; } .ex-checks svg { width: 4.4rem; height: 4.4rem; }
   .ex-checks h3 { font-size: 1.9rem; }
   .ex-res .nums { grid-template-columns: 1fr; row-gap: 4rem; } .ex-res .num { padding-left: 0; border: 0; border-image: none; } .ex-res .num b { font-size: 7.2rem; }

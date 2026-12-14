@@ -203,7 +203,6 @@
         <a class="fbase" href="<?php echo esc_url( blik_url( 'direction-security' ) ); ?>" style="--beam: var(--c4)"><small><?php blik_t( 'together.small-481d-2' ); ?></small><b><?php blik_t( 'together.b-34b5' ); ?></b><span><?php blik_t( 'together.span-a87f' ); ?></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <div class="dlegend" aria-hidden="true"><span>Данные</span><span>Управление</span><span>План и&nbsp;основание</span></div>
   </section>
 
   <!-- С чего начать: три частых запроса -->

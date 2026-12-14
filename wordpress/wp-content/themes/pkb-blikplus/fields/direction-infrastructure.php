@@ -311,24 +311,6 @@ return [
           'multiline' => false,
           'default' => 'Протокол проверки восстановления.',
         ],
-        [
-          'key' => 'monitor.span-5458',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные и резервные копии',
-        ],
-        [
-          'key' => 'monitor.span-2c7d',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="w"></i>проверки мониторинга',
-        ],
-        [
-          'key' => 'monitor.span-48d1',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="warm"></i>сбой и оповещение',
-        ],
       ],
     ],
     [

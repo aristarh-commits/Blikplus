@@ -42,8 +42,6 @@
 .mod::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(80% 60% at 50% 0%, rgb(var(--c) / 9%), transparent 70%); pointer-events: none; }
 .mod__head { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; height: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 2); }
 .mod__who { font: 400 calc(var(--u) * 2.6)/1.1 var(--display); letter-spacing: -.03em; }
-.mod__code { display: inline-flex; align-items: center; gap: calc(var(--u) * .8); font-size: calc(var(--u) * 1.3); color: var(--muted); }
-.mod__code i { width: calc(var(--u) * 2.4); height: 2px; border-radius: 2px; background: rgb(var(--c)); box-shadow: 0 0 .8rem rgb(var(--c) / 80%); }
 .mod__list { display: grid; gap: calc(var(--u) * 1.2); }
 .mod__list li { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 1.2); height: calc(var(--u) * 6.4); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 1.4); background: rgb(255 255 255 / 3.5%); border: 1px solid rgb(var(--c) / 12%); font-size: calc(var(--u) * 1.6); line-height: 1.25; }
 .mod__list li::before { content: ""; width: calc(var(--u) * .8); height: calc(var(--u) * .8); flex: none; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 1rem rgb(var(--c) / 80%); }

@@ -143,18 +143,6 @@ return [
           'multiline' => false,
           'default' => 'Расхождений',
         ],
-        [
-          'key' => 'flow.span-9fe6',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные из заказа',
-        ],
-        [
-          'key' => 'flow.span-298c',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="m"></i>ручной перенос',
-        ],
       ],
     ],
     [

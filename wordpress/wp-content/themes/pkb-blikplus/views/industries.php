@@ -289,8 +289,6 @@
         <img class="loop__mark" src="<?php echo esc_url( blik_asset( 'img/logo-mark-ondark.svg' ) ); ?>" alt="" width="64" height="68">
         <span class="loop__l loop__l--t">Офис</span>
         <span class="loop__l loop__l--b">Цех</span>
-        <span class="loop__l loop__l--r">данные</span>
-        <span class="loop__l loop__l--lf">задания</span>
       </div>
       <div class="other__text">
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ot-t.p-e66e' ); ?></p>

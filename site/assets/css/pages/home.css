@@ -38,10 +38,11 @@
 .hn-ping circle { fill: none; stroke: #d6ffa6; stroke-width: .6; opacity: 0; filter: drop-shadow(0 0 1px var(--lime)); transform-box: fill-box; transform-origin: center; }
 .hn-ping circle.w { stroke: #fff; }
 .hw-l, .hw-blik, .hw-old, .hw-new { transform-box: view-box; }
-/* после перехода: по дорожкам бегут огни — данные к зелёному острию, команды к белому; изредка по знаку проходит блик */
-.hn-run path { fill: none; stroke: #effed9; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 100; opacity: 0; filter: drop-shadow(0 0 1.5px var(--lime)); }
-.hn-run path.w { stroke: #fff; filter: drop-shadow(0 0 1.5px #fff); }
-.hlogo.is-idle .hn-run path { opacity: .9; animation: run 3.2s linear infinite; }
+/* после перехода: по металлическим дорожкам бегут огни к остриям стрелок; изредка по знаку проходит блик */
+.hn-run { mix-blend-mode: screen; }
+.hn-run path { fill: none; stroke: #f2ffe0; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 100; opacity: 0; filter: drop-shadow(0 0 1.2px #d6ffa6) drop-shadow(0 0 3px var(--lime)); }
+.hn-run path.w { stroke: #fff; filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 3px rgb(255 255 255 / 70%)); }
+.hlogo.is-idle .hn-run path { opacity: .8; animation: run 3.2s linear infinite; }
 .hlogo.is-idle .hn-run > path:nth-child(2) { animation-duration: 2.6s; animation-delay: -1.1s; }
 .hlogo.is-idle .hn-run g path { animation-duration: 3.6s; animation-delay: -1.8s; }
 .hlogo.is-idle .hn-run g path:nth-child(2) { animation-duration: 2.9s; animation-delay: -.4s; }
@@ -50,15 +51,6 @@
 .hlogo.is-idle::before { animation: breathe 6s ease-in-out infinite; }
 .hl-spec { opacity: 0; transition: opacity .6s; mix-blend-mode: screen; }
 .hlogo.is-lit .hl-spec { opacity: 1; }
-/* подпись: что значат цвета дорожек, и кнопка «повторить переход» */
-.hlogo__cap { position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%); display: flex; align-items: center; gap: 2.4rem; font-size: 1.3rem; color: var(--muted); white-space: nowrap; transition: opacity 1.2s ease; }
-.hlogo.is-playing .hlogo__cap { opacity: 0; transition-duration: .3s; }
-.hlogo__cap span { display: inline-flex; align-items: center; gap: .8rem; }
-.hlogo__cap i { width: 2.4rem; height: 2px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
-.hlogo__cap span + span i { background: #fff; box-shadow: 0 0 .8rem rgb(255 255 255 / 70%); }
-.hlogo__replay { display: inline-flex; align-items: center; gap: .6rem; margin-left: .8rem; padding: .6rem 1.2rem; border: 1px solid var(--stroke-2); border-radius: 10rem; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
-.hlogo__replay:hover { color: var(--text); border-color: rgb(180 240 106 / 45%); background: rgb(180 240 106 / 6%); }
-.hlogo__replay .ico { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* нижняя строка первого экрана */
 .hero__foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 3.2rem; margin-top: 4rem; padding-top: 2.8rem; border-top: 1px solid var(--stroke); }
@@ -121,10 +113,6 @@
 .wire--c i { top: -.2rem; width: .5rem; height: .5rem; background: #fff; box-shadow: 0 0 1rem #fff; animation-name: flowL; animation-duration: 5s; }
 @keyframes flowR { from { left: 0; opacity: 0; } 10%, 90% { opacity: 1; } to { left: 100%; opacity: 0; } }
 @keyframes flowL { from { left: 100%; opacity: 0; } 10%, 90% { opacity: 1; } to { left: 0; opacity: 0; } }
-.legend { display: flex; justify-content: center; gap: 3.2rem; margin-top: 4.8rem; font-size: 1.5rem; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 1rem; }
-.legend span::before { content: ""; width: 3.2rem; height: 2px; background: var(--lime); box-shadow: 0 0 .8rem var(--lime); }
-.legend span + span::before { background: rgb(255 255 255 / 50%); box-shadow: none; }
 .pairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 4.8rem; }
 .pair { padding: 2rem 2.4rem; border-radius: 1.6rem; background: var(--panel); border: 1px solid var(--stroke); font-size: 1.5rem; }
 .pair b { display: block; margin-bottom: .4rem; font-weight: 500; color: var(--lime); }
@@ -177,14 +165,13 @@
   .formats { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .hlogo { height: 34rem; margin-bottom: 4.4rem; } .hlogo__cap span { display: none; } .hlogo__cap { bottom: -2.8rem; } .hlogo__replay { margin: 0; }
+  .hlogo { height: 34rem; margin-bottom: 4.4rem; }
   .hero__title { font-size: 3.8rem; } .hero__btns .btn { flex: 1 1 100%; }
   .hero__facts { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
   .band-marquee span { font-size: 2.2rem; }
   .band, .band.on { padding: 2.4rem; } .band__t, .band:not(.on) .band__t { font-size: 2.2rem; overflow-wrap: anywhere; }
   .node h3 { font-size: 1.7rem; } .node::before { width: 6.4rem; height: 6.4rem; margin-left: -3.2rem; } .node::after { top: 4.6rem; } .node { padding-top: 9.6rem; }
   .pairs { grid-template-columns: 1fr; }
-  .legend { flex-wrap: wrap; gap: 1.6rem 3.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hn-run { display: none; }

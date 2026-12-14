@@ -84,7 +84,6 @@
               </div>
             </div>
             <div class="sc__stage" data-scheme-stage role="img" aria-label="Схема: было — линия, журнал мастера, Excel и 1С связаны ручным переносом с разрывами; стало — датчики и контроллеры передают выпуск в MES, MES — в 1С, сменное задание идёт обратно, план и факт выводятся на экран смены"></div>
-            <div class="sc__legend" aria-hidden="true"><span><i></i>Данные</span><span class="lg-w"><i></i>Команды и&nbsp;план</span><span class="lg-m"><i></i>Ручной перенос</span><span class="lg-x"><i></i>Разрыв</span></div>
           </div>
           <ul class="sc-notes" data-note="before" aria-live="polite">
             <li><?php blik_t( 'scheme.li-d15b' ); ?></li>

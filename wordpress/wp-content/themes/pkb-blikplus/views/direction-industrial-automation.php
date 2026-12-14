@@ -202,7 +202,6 @@
       </div>
     </div>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'levels.span-519a' ); ?></span><span><?php blik_t( 'levels.span-7019' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

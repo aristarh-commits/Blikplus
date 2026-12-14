@@ -7,7 +7,6 @@
     const svg = logo.querySelector('.hlogo__svg');
     const tilt = logo.querySelector('.hlogo__tilt');
     const spec = logo.querySelector('.hl-spec');
-    const replay = logo.querySelector('[data-hlogo-replay]');
     const q = (s) => svg.querySelector(s), qa = (s) => [...svg.querySelectorAll(s)];
 
     /* ---------- математика кадра ---------- */
@@ -97,8 +96,9 @@
     const css = (e, k, v) => { e.style[k] = v; touched.add(e); };
     const att = (e, k, v) => { e.setAttribute(k, v); touched.add(e); };
     // нити рождаются из раскалённого металла: начинают почти белыми, затем остывают до цветов нового знака
-    const G0 = [214, 250, 176], GL = [236, 255, 214], G1 = [131, 200, 93];
-    const W0 = [228, 232, 230], WL = [255, 255, 255], W1 = [243, 246, 238];
+    // конечные цвета нитей — средний тон металлических слоёв знака (зелёный металл и серебро)
+    const G0 = [214, 250, 176], GL = [236, 255, 214], G1 = [108, 180, 54];
+    const W0 = [228, 232, 230], WL = [255, 255, 255], W1 = [218, 223, 220];
     const END = 6.4;
 
     /* Кадр перехода в момент t (секунды):
@@ -202,7 +202,6 @@
       el.hmCore.concat(el.hmGlow).forEach((p) => p.removeAttribute('d'));
       logo.style.removeProperty('--glow');
       logo.classList.remove('is-playing'); logo.classList.add('is-idle');
-      if (replay) replay.hidden = false;
     };
     const play = () => {
       if (!lines) build();
@@ -223,12 +222,11 @@
         if (r.bottom > 0 && r.top < innerHeight) play(); else finish();
       };
       render(0); logo.classList.add('is-playing');
-      // ждём шрифты и картинки металлических лент (но не дольше 1,5 с — на медленной сети переход всё равно начнётся)
-      const imgs = qa('.ho-rib image').map((i) => { const im = new Image(); im.src = i.href.baseVal; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); });
+      // ждём шрифты и картинки металлических лент и знака (но не дольше 1,5 с — на медленной сети переход всё равно начнётся)
+      const imgs = [...new Set(qa('image').map((i) => i.href.baseVal))].map((src) => { const im = new Image(); im.src = src; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); });
       const ready = Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]);
       Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]).then(() => setTimeout(start, 150));
     }
-    if (replay) replay.addEventListener('click', () => { replay.hidden = true; play(); });
 
     if (B.fine && !B.reduced) {
       hero.addEventListener('pointermove', (e) => {

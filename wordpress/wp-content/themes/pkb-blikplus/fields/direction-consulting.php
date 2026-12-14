@@ -215,24 +215,6 @@ return [
           'multiline' => false,
           'default' => 'Один справочник, остальные системы получают его копию.',
         ],
-        [
-          'key' => 'map.span-f0fd',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные идут по обмену',
-        ],
-        [
-          'key' => 'map.span-a942',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="w"></i>план и команды',
-        ],
-        [
-          'key' => 'map.span-298c',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i class="m"></i>ручной перенос',
-        ],
       ],
     ],
     [

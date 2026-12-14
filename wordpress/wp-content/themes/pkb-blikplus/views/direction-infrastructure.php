@@ -189,7 +189,6 @@
       </div>
     </div>
   </div>
-  <div class="dscene__legend" data-in><span><?php blik_t( 'monitor.span-5458' ); ?></span><span><?php blik_t( 'monitor.span-2c7d' ); ?></span><span><?php blik_t( 'monitor.span-48d1' ); ?></span></div>
 </section>
 
 <!-- ============ Содержание ============ -->

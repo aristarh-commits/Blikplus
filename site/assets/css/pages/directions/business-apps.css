@@ -127,7 +127,6 @@
 .is-manual .once__st { color: rgb(var(--warm) / 85%); }
 .is-done .once__st { color: var(--text); }
 
-.dscene__legend i.m { background: repeating-linear-gradient(90deg, rgb(var(--warm)) 0 .5rem, transparent .5rem .9rem); box-shadow: none; }
 
 @media (max-width: 1023px) {
   .once__line { grid-template-columns: 1fr; gap: 1.2rem; }

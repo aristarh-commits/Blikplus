@@ -156,8 +156,6 @@
 .loop__l { position: absolute; font-size: 1.4rem; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity 1s ease 1.6s; }
 .loop__l--t, .loop__l--b { left: 50%; transform: translateX(-50%); font: 400 1.6rem var(--display); letter-spacing: -.02em; color: var(--text); }
 .loop__l--t { top: calc(13.9% - 4.4rem); } .loop__l--b { top: calc(86.1% + 2rem); }
-.loop__l--r { left: 64%; top: 50%; transform: translateY(-50%); color: var(--lime); }
-.loop__l--lf { right: 64%; top: 50%; transform: translateY(-50%); }
 .other.on .loop__d { animation: pzDraw 1.6s var(--ease-io) .2s forwards; }
 .other.on .loop__c { animation: pzDraw 1.6s var(--ease-io) .7s forwards; }
 .other.on .loop__node { animation: nodeIn .8s var(--ease) 1.2s forwards; }

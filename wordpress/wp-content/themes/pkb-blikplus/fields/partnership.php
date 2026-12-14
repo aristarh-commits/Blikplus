@@ -102,12 +102,6 @@ return [
           'default' => 'Ваша команда',
         ],
         [
-          'key' => 'dock.span-aae5',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>управление',
-        ],
-        [
           'key' => 'dock.li-7e30',
           'label' => 'Пункт',
           'multiline' => false,
@@ -130,12 +124,6 @@ return [
           'label' => 'Подпись',
           'multiline' => false,
           'default' => 'ПКБ БЛИК+',
-        ],
-        [
-          'key' => 'dock.span-57c1',
-          'label' => 'Подпись',
-          'multiline' => false,
-          'default' => '<i></i>данные',
         ],
         [
           'key' => 'dock.li-5d6c',

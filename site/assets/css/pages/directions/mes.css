@@ -128,7 +128,6 @@
 .sd__downs li.is-on span { color: rgb(var(--warm)); }
 .sd__none { margin-top: 1.4rem; font-size: 1.4rem; color: var(--dim); }
 .sd__note { margin-top: 2.4rem; font-size: 1.4rem; line-height: 1.5; color: var(--dim); }
-.dscene__legend i.warm { background: rgb(var(--warm)); box-shadow: 0 0 1rem rgb(var(--warm)); }
 
 @media (max-width: 1023px) {
   .shift { grid-template-columns: 1fr; row-gap: 1.6rem; }
