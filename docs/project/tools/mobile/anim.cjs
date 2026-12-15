@@ -7,7 +7,7 @@
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE || 'https://blik-pkb.ru';
-const U = (path) => BASE.includes('127.0.0.1') ? BASE + (path === '/' ? '/index.html' : path.replace(/\/$/, '.html')) : BASE + path;
+const U = (path) => BASE.includes('127.0.0.1') || BASE.includes('localhost') ? BASE + (path === '/' ? '/index.html' : path.replace(/\/$/, '.html')) : BASE + path;
 const OUT = (process.env.OUT || __dirname + '/out') + '/anim';
 fs.mkdirSync(OUT, { recursive: true });
 const ALL = JSON.parse(fs.readFileSync(__dirname + '/pages.json'));

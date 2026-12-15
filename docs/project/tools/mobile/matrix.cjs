@@ -7,6 +7,7 @@ const BASE = process.env.BASE || 'https://blik-pkb.ru';
 const OUT = process.env.OUT || __dirname + '/out';
 fs.mkdirSync(OUT + '/shots', { recursive: true });
 const ALL = JSON.parse(fs.readFileSync(__dirname + '/pages.json'));
+const U = (path) => BASE.includes('127.0.0.1') || BASE.includes('localhost') ? BASE + (path === '/' ? '/index.html' : path.replace(/\/$/, '.html')) : BASE + path; // локальная копия site/ — файлы .html
 const MAIN = ALL.filter((p) => !p.startsWith('/cases/') || p === '/cases/plan-fact-shift/');
 const DEV = (process.env.DEV || 'Galaxy S24,iPhone SE (3rd gen),iPhone 13,iPhone 15 Pro Max,Pixel 7,Galaxy S9+,iPad Mini,iPad Pro 11,iPhone 13 landscape,Pixel 7 landscape').split(',');
 const SHOTS = new Set((process.env.SHOTS || 'Galaxy S24,iPhone 13 landscape,iPad Mini').split(','));
@@ -83,7 +84,7 @@ const covered = () => {
       p.on('requestfailed', (r) => errs.push('FAIL ' + r.url()));
       // заявки не отправляем ни при каких условиях
       await p.route('**/wp-json/blik/v1/lead', (r) => r.abort());
-      try { await p.goto(BASE + path, { waitUntil: 'load', timeout: 45000 }); } catch (e) { errs.push('goto ' + e.message.slice(0, 80)); }
+      try { await p.goto(U(path), { waitUntil: 'load', timeout: 45000 }); } catch (e) { errs.push('goto ' + e.message.slice(0, 80)); }
       await p.waitForTimeout(path === '/' ? 7200 : 900);
       const cov = new Set();
       const H = await p.evaluate(() => document.documentElement.scrollHeight);
