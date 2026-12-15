@@ -424,6 +424,10 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 @media (max-width: 1023px) {
   .display { font-size: 6.4rem; } .h1 { font-size: 5.2rem; } .h2 { font-size: 4.2rem; } .h3 { font-size: 2.4rem; }
   .pill { display: none; } .hdr__end .btn { display: none; }
+  /* логотип при прокрутке — на подложке, как кнопка меню: иначе, когда шапка возвращается, он висит прямо поверх текста и схем.
+     Поля заданы всегда и погашены отрицательным отступом, поэтому логотип не сдвигается, меняется только фон */
+  .hdr .logo { padding: .6rem 1.2rem; margin: -.6rem -1.2rem; border: 1px solid transparent; border-radius: 10rem; transition: background-color .4s, border-color .4s; }
+  .hdr.is-solid .logo { background-color: rgb(16 20 18 / 72%); border-color: var(--stroke); backdrop-filter: blur(1.6rem); -webkit-backdrop-filter: blur(1.6rem); }
   .mega { display: none; }
   .menu { grid-template-columns: 1fr; padding-top: 12rem; } .menu__main a { font-size: 4.4rem; }
   .shead > :first-child, .shead .lead, .shead > p { grid-column: 1 / -1; } .shead .lead, .shead > p { margin-top: 2.4rem; }
