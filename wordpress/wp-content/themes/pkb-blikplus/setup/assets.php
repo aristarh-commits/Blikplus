@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'css/blik.css' => 'bbc8de54',
+  'css/blik.css' => '341deefb',
   'css/fonts.css' => '025221ba',
   'css/pages/404.css' => 'c5f438c5',
   'css/pages/about.css' => '159d0515',

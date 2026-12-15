@@ -410,6 +410,11 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .ftr__contacts p { margin-top: 1.6rem; font-size: 1.4rem; color: var(--muted); }
 .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 3.2rem; margin-top: 6.4rem; padding-top: 2.4rem; border-top: 1px solid var(--stroke); font-size: 1.3rem; color: var(--dim); }
 .ftr__bottom a:hover { color: var(--text); }
+/* сенсорные экраны: зона нажатия ссылок подвала и «крошек» не меньше 24 px (сами ссылки 18–21 px), вёрстка не сдвигается */
+@media (pointer: coarse) {
+  .ftr li a, .ftr__bottom a, .crumbs a { position: relative; }
+  .ftr li a::after, .ftr__bottom a::after, .crumbs a::after { content: ""; position: absolute; inset: -.5rem -.2rem; }
+}
 .ftr__word { position: relative; margin-top: 4rem; font: 500 20rem/.78 var(--display); letter-spacing: -.07em; white-space: nowrap; user-select: none;
   background: linear-gradient(100deg, rgb(255 255 255 / 10%) 0 40%, rgb(180 240 106 / 45%) 48%, rgb(255 255 255 / 70%) 50%, rgb(180 240 106 / 45%) 52%, rgb(255 255 255 / 10%) 60% 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position 2.4s var(--ease);
   -webkit-mask: linear-gradient(180deg, #000 30%, transparent 92%); mask: linear-gradient(180deg, #000 30%, transparent 92%); }
