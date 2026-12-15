@@ -160,7 +160,7 @@
 /* закреплённая сцена: модули сближаются по мере прокрутки */
 @media (min-width: 641px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .dock { --u: min(1rem, 1.04vh); height: 320vh; padding: 0; }
-  .dock__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 9) 0 calc(var(--u) * 3); }
+  .dock__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 9) 0 calc(var(--u) * 3); }
   .dock__pin::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 58%; width: 120rem; height: 64rem; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(97 178 57 / 9%), transparent); pointer-events: none; }
   .dock__head .eyebrow { margin-bottom: calc(var(--u) * 2.4); }
   .dock__head .h2 { font-size: calc(var(--u) * 5.2); }

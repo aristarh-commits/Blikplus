@@ -4,11 +4,11 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'css/blik.css' => '8bd6f918',
+  'css/blik.css' => 'bbc8de54',
   'css/fonts.css' => '025221ba',
   'css/pages/404.css' => 'c5f438c5',
   'css/pages/about.css' => '159d0515',
-  'css/pages/approach.css' => '62c51538',
+  'css/pages/approach.css' => '08fe0c75',
   'css/pages/careers.css' => 'ff2cbb56',
   'css/pages/case.css' => '25754502',
   'css/pages/cases.css' => '9bd198bb',
@@ -25,9 +25,9 @@ return [
   'css/pages/directions/mes.css' => '1c78362f',
   'css/pages/directions/security.css' => '98b19b6b',
   'css/pages/directions.css' => '1b0bc883',
-  'css/pages/home.css' => '054f1fca',
+  'css/pages/home.css' => 'bd9fbd87',
   'css/pages/industries.css' => '99bdbd53',
-  'css/pages/partnership.css' => '985abdaa',
+  'css/pages/partnership.css' => '9f887cbb',
   'css/pages/privacy.css' => 'bddc3837',
   'img/icon-180.png' => '19e5f1a9',
   'img/icon-32.png' => 'e1fc85c5',

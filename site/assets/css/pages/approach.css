@@ -53,7 +53,7 @@
 @media (min-width: 641px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .tl { --u: min(1rem, 1.12vh); --gx: calc(var(--u) * 60); --card: calc(var(--u) * 46); --top: calc(var(--u) * 13); --nx: calc(var(--u) * 3.2);
     --head: 44vw; height: 440vh; padding: 0; }
-  .tl__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: calc(var(--u) * 11) 0 calc(var(--u) * 4); overflow: hidden; }
+  .tl__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: calc(var(--u) * 11) 0 calc(var(--u) * 4); overflow: hidden; }
   .tl__pin::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: 140rem; height: 70rem; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(97 178 57 / 9%), transparent); pointer-events: none; }
   .tl__head { margin-bottom: 0; }
   .tl__head .eyebrow { margin-bottom: calc(var(--u) * 2.4); }
