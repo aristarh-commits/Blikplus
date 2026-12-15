@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'css/blik.css' => '3ae62e56',
+  'css/blik.css' => 'b2eb3d64',
   'css/fonts.css' => '025221ba',
   'css/pages/404.css' => 'c5f438c5',
   'css/pages/about.css' => '159d0515',
@@ -53,7 +53,7 @@ return [
   'js/pages/approach.js' => '4f44d92d',
   'js/pages/careers.js' => 'f8073a95',
   'js/pages/case.js' => 'c84fc6f9',
-  'js/pages/cases.js' => '38be7473',
+  'js/pages/cases.js' => '55e8f3b2',
   'js/pages/contacts.js' => 'a7fce56e',
   'js/pages/direction.js' => 'e1e47592',
   'js/pages/directions/ai.js' => 'c0b3cb7d',

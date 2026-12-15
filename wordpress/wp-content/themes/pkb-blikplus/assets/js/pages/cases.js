@@ -35,7 +35,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('on')));
       gen.style.setProperty('--beam', `var(--c${g})`);
       nameEl.textContent = C.TYPES[t].name; groupEl.textContent = C.GROUPS[g];
-      seedEl.textContent = 'seed ' + (Math.abs([...seed].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7)) % 65536).toString(16).padStart(4, '0');
+      seedEl.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(types.length).padStart(2, '0');
       btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     };
     const tick = () => { if (visible && !d.hidden) { if (cur === types.length - 1) gen2++; show((cur + 1) % types.length); } };

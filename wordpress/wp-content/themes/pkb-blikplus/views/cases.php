@@ -24,8 +24,8 @@
       <div class="phero__art">
         <figure class="gen" data-gen data-in="scale">
           <div class="gen__screen" data-gen-screen>
-            <span class="gen__hud gen__hud--tl" aria-hidden="true">обложка · генерируется</span>
-            <span class="gen__hud gen__hud--tr" aria-hidden="true" data-gen-seed>seed —</span>
+            <span class="gen__hud gen__hud--tl" aria-hidden="true">схема направления</span>
+            <span class="gen__hud gen__hud--tr" aria-hidden="true" data-gen-seed>03 / 10</span>
           </div>
           <div class="gen__dots" role="group" aria-label="Обложки направлений" data-gen-dots></div>
           <figcaption class="gen__cap" aria-live="polite"><span class="gen__g" data-gen-group><?php blik_t( 'cs-t.span-1699' ); ?></span><b data-gen-name><?php blik_t( 'cs-t.b-3884' ); ?></b></figcaption>

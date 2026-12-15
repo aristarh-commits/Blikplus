@@ -353,7 +353,7 @@ button.chip:hover, a.chip:hover { color: var(--text); border-color: rgb(180 240 
 .ask__contacts a:hover { color: var(--lime); }
 /* модальное окно */
 /* уведомление о cookies (показывается, только если подключена Метрика) */
-.cookie { position: fixed; left: 2.4rem; bottom: 2.4rem; z-index: 140; display: flex; align-items: center; gap: 2rem; max-width: 56rem; padding: 1.6rem 1.6rem 1.6rem 2.4rem; border-radius: 2rem; font-size: 1.4rem; line-height: 1.45; color: var(--muted); }
+.cookie { position: fixed; left: 2.4rem; bottom: 2.4rem; z-index: 140; display: flex; align-items: center; gap: 2rem; max-width: 56rem; padding: 1.6rem 1.6rem 1.6rem 2.4rem; border-radius: 2rem; font-size: 1.4rem; line-height: 1.45; color: var(--muted); background: rgb(20 24 22 / 94%); backdrop-filter: blur(1.6rem); -webkit-backdrop-filter: blur(1.6rem); box-shadow: 0 2.4rem 6.4rem rgb(0 0 0 / 55%); } /* поверх страницы: фон плотный, кнопки страницы не просвечивают */
 .cookie[hidden] { display: none; }
 .cookie a { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
 .cookie .btn { flex: none; }

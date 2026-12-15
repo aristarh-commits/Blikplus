@@ -289,7 +289,8 @@ function transform(src, opts) {
     return sections.get(id);
   }
   function findFirst(n, f) { for (const c of n.childNodes || []) { if (c.tagName && f(c)) return c; const r = c.tagName && findFirst(c, f); if (r) return r; } return null; }
-  function textOf(n) { const L = n.sourceCodeLocation; return L ? plain(src.slice(L.startTag ? L.startTag.endOffset : L.startOffset, L.endTag ? L.endTag.startOffset : L.endOffset)) : ''; }
+  // подпись секции: надзаголовок <small> отделяется точкой («Для договоров и счетов · Реквизиты компании»)
+  function textOf(n) { const L = n.sourceCodeLocation; return L ? plain(src.slice(L.startTag ? L.startTag.endOffset : L.startOffset, L.endTag ? L.endTag.startOffset : L.endOffset).replace(/<\/small>\s*/gi, '</small> · ')).replace(/^· |· $/g, '').trim() : ''; }
 
   // 4. обход: тексты → поля
   const keys = new Set();
