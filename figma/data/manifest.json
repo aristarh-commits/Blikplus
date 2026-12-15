@@ -1,13 +1,13 @@
 {
  "format": "blik-figma/1",
- "generated": "2026-12-14T17:36:16.806Z",
+ "generated": "2026-12-15T14:16:56.408Z",
  "site": "ПКБ БЛИК+",
  "files": [
   {
    "file": "design-system.json",
    "group": "design-system",
    "kind": "design-system",
-   "bytes": 267639,
+   "bytes": 256417,
    "components": [
     {
      "name": "Кнопка/Основная",
@@ -59,7 +59,7 @@
     },
     {
      "name": "Поле/Согласие",
-     "nodes": 4
+     "nodes": 5
     },
     {
      "name": "Круг со стрелкой",
@@ -78,8 +78,8 @@
      "nodes": 9
     },
     {
-     "name": "Карточка/Проект",
-     "nodes": 17
+     "name": "Карточка/Решение",
+     "nodes": 15
     }
    ]
   },
@@ -88,7 +88,7 @@
    "group": "desktop-pages",
    "kind": "desktop",
    "row": "Страницы",
-   "bytes": 3487851,
+   "bytes": 3321722,
    "frames": [
     {
      "id": "index",
@@ -96,7 +96,7 @@
      "file": "index.html",
      "w": 1440,
      "h": 9496,
-     "nodes": 357
+     "nodes": 355
     },
     {
      "id": "directions",
@@ -111,8 +111,8 @@
      "title": "Отрасли",
      "file": "industries.html",
      "w": 1440,
-     "h": 5348,
-     "nodes": 650
+     "h": 5338,
+     "nodes": 631
     },
     {
      "id": "approach",
@@ -120,7 +120,7 @@
      "file": "approach.html",
      "w": 1440,
      "h": 8584,
-     "nodes": 376
+     "nodes": 371
     },
     {
      "id": "partnership",
@@ -132,51 +132,59 @@
     },
     {
      "id": "cases",
-     "title": "Проекты",
+     "title": "Решения",
      "file": "cases.html",
      "w": 1440,
-     "h": 6948,
-     "nodes": 366
+     "h": 6878,
+     "nodes": 344
     },
     {
      "id": "case-example",
-     "title": "Страница проекта",
-     "file": "cases/example.html",
+     "title": "Страница решения",
+     "file": "cases/plan-fact-shift.html",
      "w": 1440,
-     "h": 8173,
-     "nodes": 361
+     "h": 7308,
+     "nodes": 316
     },
     {
      "id": "about",
      "title": "О компании",
      "file": "about.html",
      "w": 1440,
-     "h": 7861,
-     "nodes": 358
+     "h": 8079,
+     "nodes": 348
     },
     {
      "id": "careers",
      "title": "Карьера",
      "file": "careers.html",
      "w": 1440,
-     "h": 6962,
-     "nodes": 446
+     "h": 6406,
+     "nodes": 370
     },
     {
      "id": "contacts",
      "title": "Контакты",
      "file": "contacts.html",
      "w": 1440,
-     "h": 4799,
-     "nodes": 319
+     "h": 4802,
+     "nodes": 313
     },
     {
      "id": "privacy",
      "title": "Политика данных",
      "file": "privacy.html",
      "w": 1440,
-     "h": 6776,
-     "nodes": 344
+     "h": 8674,
+     "nodes": 349
+    },
+    {
+     "id": "consent",
+     "title": "Согласие на обработку данных",
+     "file": "consent.html",
+     "w": 1440,
+     "h": 4918,
+     "nodes": 216
     },
     {
      "id": "404",
@@ -193,7 +201,7 @@
    "group": "desktop-directions",
    "kind": "desktop",
    "row": "Направления",
-   "bytes": 4445231,
+   "bytes": 4444606,
    "frames": [
     {
      "id": "electronics",
@@ -201,7 +209,7 @@
      "file": "directions/electronics.html",
      "w": 1440,
      "h": 8608,
-     "nodes": 424
+     "nodes": 422
     },
     {
      "id": "industrial-automation",
@@ -209,7 +217,7 @@
      "file": "directions/industrial-automation.html",
      "w": 1440,
      "h": 8093,
-     "nodes": 401
+     "nodes": 399
     },
     {
      "id": "mes",
@@ -217,7 +225,7 @@
      "file": "directions/mes.html",
      "w": 1440,
      "h": 8193,
-     "nodes": 490
+     "nodes": 488
     },
     {
      "id": "consulting",
@@ -225,7 +233,7 @@
      "file": "directions/consulting.html",
      "w": 1440,
      "h": 8466,
-     "nodes": 393
+     "nodes": 391
     },
     {
      "id": "business-apps",
@@ -233,7 +241,7 @@
      "file": "directions/business-apps.html",
      "w": 1440,
      "h": 7934,
-     "nodes": 435
+     "nodes": 433
     },
     {
      "id": "custom-development",
@@ -241,7 +249,7 @@
      "file": "directions/custom-development.html",
      "w": 1440,
      "h": 8319,
-     "nodes": 501
+     "nodes": 499
     },
     {
      "id": "analytics",
@@ -249,7 +257,7 @@
      "file": "directions/analytics.html",
      "w": 1440,
      "h": 8296,
-     "nodes": 494
+     "nodes": 492
     },
     {
      "id": "ai",
@@ -257,7 +265,7 @@
      "file": "directions/ai.html",
      "w": 1440,
      "h": 8123,
-     "nodes": 419
+     "nodes": 417
     },
     {
      "id": "infrastructure",
@@ -265,7 +273,7 @@
      "file": "directions/infrastructure.html",
      "w": 1440,
      "h": 8475,
-     "nodes": 429
+     "nodes": 427
     },
     {
      "id": "security",
@@ -273,7 +281,7 @@
      "file": "directions/security.html",
      "w": 1440,
      "h": 8738,
-     "nodes": 561
+     "nodes": 557
     }
    ]
   },
@@ -282,7 +290,7 @@
    "group": "desktop-states",
    "kind": "desktop",
    "row": "Состояния",
-   "bytes": 164385,
+   "bytes": 164203,
    "frames": [
     {
      "id": "mega",
@@ -306,7 +314,7 @@
      "file": "careers.html",
      "w": 1440,
      "h": 900,
-     "nodes": 91
+     "nodes": 89
     }
    ]
   },
@@ -315,7 +323,7 @@
    "group": "mobile-pages",
    "kind": "mobile",
    "row": "Страницы",
-   "bytes": 6163029,
+   "bytes": 5622383,
    "frames": [
     {
      "id": "index",
@@ -323,7 +331,7 @@
      "file": "index.html",
      "w": 390,
      "h": 13790,
-     "nodes": 332
+     "nodes": 330
     },
     {
      "id": "mes",
@@ -331,39 +339,39 @@
      "file": "directions/mes.html",
      "w": 390,
      "h": 13549,
-     "nodes": 445
+     "nodes": 443
     },
     {
      "id": "cases",
-     "title": "Проекты",
+     "title": "Решения",
      "file": "cases.html",
      "w": 390,
-     "h": 12284,
-     "nodes": 360
+     "h": 12077,
+     "nodes": 334
     },
     {
      "id": "about",
      "title": "О компании",
      "file": "about.html",
      "w": 390,
-     "h": 10640,
-     "nodes": 306
+     "h": 11117,
+     "nodes": 295
     },
     {
      "id": "careers",
      "title": "Карьера",
      "file": "careers.html",
      "w": 390,
-     "h": 11136,
-     "nodes": 418
+     "h": 10182,
+     "nodes": 342
     },
     {
      "id": "contacts",
      "title": "Контакты",
      "file": "contacts.html",
      "w": 390,
-     "h": 7719,
-     "nodes": 304
+     "h": 8024,
+     "nodes": 299
     },
     {
      "id": "directions",
@@ -378,8 +386,8 @@
      "title": "Как работаем",
      "file": "approach.html",
      "w": 390,
-     "h": 12980,
-     "nodes": 362
+     "h": 13002,
+     "nodes": 357
     },
     {
      "id": "partnership",
@@ -394,24 +402,24 @@
      "title": "Отрасли",
      "file": "industries.html",
      "w": 390,
-     "h": 8017,
-     "nodes": 624
+     "h": 7966,
+     "nodes": 609
     },
     {
      "id": "case-example",
-     "title": "Страница проекта",
-     "file": "cases/example.html",
+     "title": "Страница решения",
+     "file": "cases/plan-fact-shift.html",
      "w": 390,
-     "h": 12209,
-     "nodes": 330
+     "h": 11006,
+     "nodes": 287
     },
     {
      "id": "privacy",
      "title": "Политика данных",
      "file": "privacy.html",
      "w": 390,
-     "h": 10036,
-     "nodes": 328
+     "h": 13559,
+     "nodes": 334
     },
     {
      "id": "404",
@@ -428,7 +436,7 @@
    "group": "mobile-states",
    "kind": "mobile",
    "row": "Состояния",
-   "bytes": 126590,
+   "bytes": 127053,
    "frames": [
     {
      "id": "menu",
@@ -452,10 +460,10 @@
      "file": "careers.html",
      "w": 390,
      "h": 844,
-     "nodes": 62
+     "nodes": 63
     }
    ]
   }
  ],
- "totalBytes": 14654725
+ "totalBytes": 13936384
 }
