@@ -45,7 +45,7 @@
               <div class="cell" style="--i:1"><dt><?php blik_t( 'ab-t.dt-4817' ); ?></dt><dd><?php blik_t( 'ab-t.dd-55b9' ); ?></dd></div>
               <div class="cell" style="--i:2"><dt><?php blik_t( 'ab-t.dt-2b10' ); ?></dt><dd>4</dd></div>
               <div class="cell" style="--i:3"><dt><?php blik_t( 'ab-t.dt-3dc6' ); ?></dt><dd><?php blik_t( 'ab-t.dd-bcba' ); ?></dd></div>
-              <div class="cell" style="--i:4"><dt><?php blik_t( 'ab-t.dt-cee8' ); ?></dt><dd><?php blik_t( 'ab-t.dd-e3a8' ); ?></dd></div>
+              <div class="cell" style="--i:4"><dt><?php blik_t( 'ab-t.dt-cee8' ); ?></dt><dd><?php blik_t( 'ab-t.dd-aee6' ); ?></dd></div>
             </dl>
             <i class="stamp__scan" aria-hidden="true"></i>
           </div>
@@ -208,15 +208,15 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'numbers.p-a532' ); ?></p>
         <h2 class="h2" id="nm-t" data-sweep><?php blik_t( 'numbers.h2-ae25' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'numbers.p-e859' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'numbers.p-bfba' ); ?></p>
     </div>
     <div class="nums ab-nums" data-stagger>
       <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-0ade' ); ?></b><p><?php blik_t( 'numbers.p-fff7' ); ?></p></div>
       <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-1b64' ); ?></b><p><?php blik_t( 'numbers.p-5666' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'numbers.b-e3a8' ); ?></b><p><?php blik_t( 'numbers.p-62b7' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002' ); ?></b><p><?php blik_t( 'numbers.p-3b12' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002-2' ); ?></b><p><?php blik_t( 'numbers.p-2284' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'numbers.b-2002-3' ); ?></b><p><?php blik_t( 'numbers.p-4845' ); ?></p></div>
+      <div class="num num--real" data-in><b><?php blik_t( 'numbers.b-aee6' ); ?></b><p><?php blik_t( 'numbers.p-c524' ); ?></p></div>
+      <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-da4b' ); ?></b><p><?php blik_t( 'numbers.p-f9a6' ); ?></p></div>
+      <div class="num num--real" data-in><b><?php blik_t( 'numbers.b-527d' ); ?></b><p><?php blik_t( 'numbers.p-6f19' ); ?></p></div>
+      <div class="num num--real" data-in><b data-count><?php blik_t( 'numbers.b-f370' ); ?></b><p><?php blik_t( 'numbers.p-1fe4' ); ?></p></div>
     </div>
   </section>
 
@@ -241,7 +241,7 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'lead.p-88d6' ); ?></p>
         <h2 class="h2" id="ld-t" data-split><?php blik_t( 'lead.h2-b4f0' ); ?></h2>
         <p class="chief__role"><?php blik_t( 'lead.p-744b' ); ?></p>
-        <p class="chief__bio" data-in><?php blik_t( 'lead.p-7a49' ); ?></p>
+        <p class="chief__bio" data-in><?php blik_t( 'lead.p-65f0' ); ?></p>
         <div class="btns" data-in>
           <button class="btn" type="button" data-modal-open="contact"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'lead.button-7e37' ); ?></button>
         </div>
@@ -256,21 +256,21 @@
       <div class="req__head">
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'requisites.p-d727' ); ?></p>
         <h2 class="h2" id="rq-t" data-split><?php blik_t( 'requisites.h2-7344' ); ?></h2>
-        <p class="req__badge" data-in><?php blik_t( 'requisites.p-e671' ); ?></p>
-        <p class="req__lead" data-in><?php blik_t( 'requisites.p-7988' ); ?></p>
-        <p data-in><a class="more" href="#" data-soon="Карточка предприятия появится после согласования реквизитов"><span><?php blik_t( 'requisites.span-884f' ); ?></span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></p>
+        <p class="req__badge" data-in><?php blik_t( 'requisites.p-362a' ); ?></p>
+        <p class="req__lead" data-in><?php blik_t( 'requisites.p-0229' ); ?></p>
+        <p data-in><a class="more" href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>?subject=%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D1%8F%20%D0%9F%D0%9A%D0%91%20%D0%91%D0%9B%D0%98%D0%9A%2B"><span><?php blik_t( 'requisites.span-58e4' ); ?></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
       <div class="req__box" data-in>
         <table class="req__table">
-          <caption class="sr-only"><?php blik_t( 'requisites.caption-1dd4' ); ?></caption>
+          <caption class="sr-only"><?php blik_t( 'requisites.caption-6e4c' ); ?></caption>
           <tbody>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-643f' ); ?></th><td><?php blik_t( 'requisites.td-4b3b' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-5598' ); ?></th><td><?php blik_t( 'requisites.td-e87f' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-79ff' ); ?></th><td><?php blik_t( 'requisites.td-727e' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-a86e' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-fc74' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-dffe' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-1734' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-9524' ); ?></th><td><?php blik_t( 'requisites.td-3312' ); ?></td></tr>
-            <tr><th scope="row"><?php blik_t( 'requisites.th-ac61' ); ?></th><td><?php blik_t( 'requisites.td-6fa3' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-643f' ); ?></th><td><?php blik_t( 'requisites.td-a55a' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-5598' ); ?></th><td><?php blik_t( 'requisites.td-e594' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-a86e' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-c87e' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-dffe' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-b17e' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-6bf9' ); ?></th><td class="req__num"><?php blik_t( 'requisites.td-6760' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-9524' ); ?></th><td><?php blik_t( 'requisites.td-59e1' ); ?></td></tr>
+            <tr><th scope="row"><?php blik_t( 'requisites.th-1756' ); ?></th><td><?php blik_t( 'requisites.td-6bab' ); ?></td></tr>
           </tbody>
         </table>
       </div>

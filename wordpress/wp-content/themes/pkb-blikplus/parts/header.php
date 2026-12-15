@@ -19,7 +19,7 @@
     <button type="button" data-mega-btn data-nav="directions"<?php blik_nav_current( 'directions' ); ?> aria-expanded="false" aria-controls="mega"><?php blik_t( 'header.button-01dd', '_global' ); ?><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <a href="<?php echo esc_url( blik_url( 'approach' ) ); ?>"<?php blik_aria_current( 'approach' ); ?> data-nav="approach"<?php blik_nav_current( 'approach', 'approach' ); ?>><?php blik_t( 'header.a-7341', '_global' ); ?></a>
     <a href="<?php echo esc_url( blik_url( 'partnership' ) ); ?>"<?php blik_aria_current( 'partnership' ); ?> data-nav="partnership"<?php blik_nav_current( 'partnership', 'partnership' ); ?>><?php blik_t( 'header.a-47fa', '_global' ); ?></a>
-    <a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?> data-nav="cases"<?php blik_nav_current( 'cases', 'cases' ); ?>><?php blik_t( 'header.a-b90d', '_global' ); ?></a>
+    <a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?> data-nav="cases"<?php blik_nav_current( 'cases', 'cases' ); ?>><?php blik_t( 'header.a-1ec7', '_global' ); ?></a>
     <a href="<?php echo esc_url( blik_url( 'about' ) ); ?>"<?php blik_aria_current( 'about' ); ?> data-nav="about"<?php blik_nav_current( 'about', 'about' ); ?>><?php blik_t( 'header.a-e764', '_global' ); ?></a>
     <a href="<?php echo esc_url( blik_url( 'contacts' ) ); ?>"<?php blik_aria_current( 'contacts' ); ?> data-nav="contacts"<?php blik_nav_current( 'contacts', 'contacts' ); ?>><?php blik_t( 'header.a-dba0', '_global' ); ?></a>
   </nav>
@@ -66,7 +66,7 @@
       <li><a href="<?php echo esc_url( blik_url( 'directions' ) ); ?>"<?php blik_aria_current( 'directions' ); ?>><?php blik_t( 'header.a-7476', '_global' ); ?></a></li>
       <li><a href="<?php echo esc_url( blik_url( 'approach' ) ); ?>"<?php blik_aria_current( 'approach' ); ?>><?php blik_t( 'header.a-7e8e', '_global' ); ?></a></li>
       <li><a href="<?php echo esc_url( blik_url( 'partnership' ) ); ?>"<?php blik_aria_current( 'partnership' ); ?>><?php blik_t( 'header.a-5f92', '_global' ); ?></a></li>
-      <li><a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?>><?php blik_t( 'header.a-ec3f', '_global' ); ?></a></li>
+      <li><a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?>><?php blik_t( 'header.a-eccf', '_global' ); ?></a></li>
       <li><a href="<?php echo esc_url( blik_url( 'industries' ) ); ?>"<?php blik_aria_current( 'industries' ); ?>><?php blik_t( 'header.a-8883', '_global' ); ?></a></li>
       <li><a href="<?php echo esc_url( blik_url( 'about' ) ); ?>"<?php blik_aria_current( 'about' ); ?>><?php blik_t( 'header.a-9d20', '_global' ); ?></a></li>
       <li><a href="<?php echo esc_url( blik_url( 'careers' ) ); ?>"<?php blik_aria_current( 'careers' ); ?>><?php blik_t( 'header.a-d216', '_global' ); ?></a></li>

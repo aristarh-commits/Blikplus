@@ -230,6 +230,19 @@ function blik_url( string $target ): string {
 	if ( 'index' === $view ) {
 		return home_url( '/' ) . $anchor;
 	}
+	// решение по адресу записи: «case:<slug>»; не опубликовано — первое решение
+	if ( str_starts_with( $view, 'case:' ) ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'blik_case',
+				'post_status'    => 'publish',
+				'name'           => sanitize_title( substr( $view, 5 ) ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		return ( $found ? get_permalink( $found[0] ) : blik_url( 'case' ) ) . $anchor;
+	}
 	if ( 'case' === $view ) {
 		$first = get_posts(
 			array(

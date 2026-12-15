@@ -23,8 +23,8 @@
   }));
   $('[data-copy-req]')?.addEventListener('click', async () => {
     const text = $$('[data-req] > div').map((r) => `${$('dt', r).textContent.trim()}: ${$('dd', r).textContent.trim()}`).join('\n');
-    const ok = await copyText('ПКБ БЛИК+ — реквизиты (заглушки, уточняются)\n' + text);
-    toast(ok ? 'Скопировано. Пока это заглушки — реквизиты уточняются' : 'Не удалось скопировать реквизиты');
+    const ok = await copyText('ПКБ БЛИК+ — реквизиты\n' + text);
+    toast(ok ? 'Реквизиты скопированы' : 'Не удалось скопировать реквизиты');
   });
 
   /* ---------- маршрут обращения ---------- */

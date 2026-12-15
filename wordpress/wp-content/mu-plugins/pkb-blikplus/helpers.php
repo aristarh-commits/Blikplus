@@ -28,7 +28,7 @@ function blik_settings_defaults(): array {
 		'metrika'          => '',
 		'head_code'        => '',
 		'body_code'        => '',
-		'retention_months' => 0,
+		'retention_months' => 12,
 	);
 }
 

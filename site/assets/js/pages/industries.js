@@ -9,8 +9,6 @@
   const N = data.dirs.length;
   const cols = $$('.mx__col', mx), rows = $$('.mx__row', mx), cells = $$('.mx__cell', mx);
   const grid = $('.mx__grid', mx), box = $('.mx__in', mx);
-  const PH_IND = 'Заглушка: нужен список отраслей', PH_EX = 'Заглушка: пример, заменить реальными данными';
-  const ph = (t, title) => `<span class="ph" title="${title}">${t}</span>`;
   const LV = ['', 'редко', 'иногда', 'часто'];
   const url = B.url || ((p) => p + '.html'); // адрес страницы направления: прототип или WordPress
 
@@ -18,8 +16,8 @@
   const renderInd = (r) => {
     const it = data.inds[r];
     const by = (l) => data.dirs.filter((x, c) => it.lv[c] === l);
-    return `<p class="mx__kick">Что обычно нужно · ${ph('пример', PH_EX)}</p>
-      <h3 class="mx__ttl">${ph(it.name, PH_IND)}</h3>
+    return `<p class="mx__kick">Что обычно нужно</p>
+      <h3 class="mx__ttl">${it.name}</h3>
       <p class="mx__lead">${it.need}</p>
       <p class="mx__sub">Чаще всего</p>
       <ul class="mx__list">${by(3).map((x) => `<li><a href="${url('directions/' + x.slug)}" style="--beam: var(--c${x.g})"><i data-l="3"></i>${x.full}</a></li>`).join('')}</ul>
@@ -32,8 +30,8 @@
     return `<p class="mx__kick">Направление · ${data.groups[x.g]}</p>
       <h3 class="mx__ttl">${x.full}</h3>
       <p class="mx__lead">${x.desc}</p>
-      <p class="mx__sub">Где обычно нужно · ${ph('пример', PH_EX)}</p>
-      <ul class="mx__list">${list.map(([it, l]) => `<li style="--beam: var(--c${x.g})"><i data-l="${l}"></i>${ph(it.name, PH_IND)}<small>${LV[l]}</small></li>`).join('')}</ul>
+      <p class="mx__sub">Где обычно нужно</p>
+      <ul class="mx__list">${list.map(([it, l]) => `<li style="--beam: var(--c${x.g})"><i data-l="${l}"></i>${it.name}<small>${LV[l]}</small></li>`).join('')}</ul>
       <a class="more" href="${url('directions/' + x.slug)}"><span>О&nbsp;направлении</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
   };
   let shown = 'r0';

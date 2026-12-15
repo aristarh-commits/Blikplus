@@ -105,7 +105,7 @@
                   </svg>
                   <div><b><?php blik_t( 'stages.b-7f8e' ); ?></b><span><?php blik_t( 'stages.span-f76d' ); ?></span></div>
                 </div>
-                <p class="tl__time"><?php blik_t( 'stages.p-dadc' ); ?></p>
+                <p class="tl__time"><?php blik_t( 'stages.p-a4b8' ); ?></p>
               </div>
             </li>
             <li class="step tl__st">
@@ -123,7 +123,7 @@
                   </svg>
                   <div><b><?php blik_t( 'stages.b-7f8e-2' ); ?></b><span><?php blik_t( 'stages.span-88dd' ); ?></span></div>
                 </div>
-                <p class="tl__time"><?php blik_t( 'stages.p-dadc-2' ); ?></p>
+                <p class="tl__time"><?php blik_t( 'stages.p-3b0d' ); ?></p>
               </div>
             </li>
             <li class="step tl__st">
@@ -142,7 +142,7 @@
                   </svg>
                   <div><b><?php blik_t( 'stages.b-7f8e-3' ); ?></b><span><?php blik_t( 'stages.span-4a1a' ); ?></span></div>
                 </div>
-                <p class="tl__time"><?php blik_t( 'stages.p-dadc-3' ); ?></p>
+                <p class="tl__time"><?php blik_t( 'stages.p-a4b8-2' ); ?></p>
               </div>
             </li>
             <li class="step tl__st">
@@ -162,7 +162,7 @@
                   </svg>
                   <div><b><?php blik_t( 'stages.b-7f8e-4' ); ?></b><span><?php blik_t( 'stages.span-df18' ); ?></span></div>
                 </div>
-                <p class="tl__time"><?php blik_t( 'stages.p-8701' ); ?></p>
+                <p class="tl__time"><?php blik_t( 'stages.p-6794' ); ?></p>
               </div>
             </li>
             <li class="step tl__st">
@@ -181,7 +181,7 @@
                   </svg>
                   <div><b><?php blik_t( 'stages.b-7f8e-5' ); ?></b><span><?php blik_t( 'stages.span-5014' ); ?></span></div>
                 </div>
-                <p class="tl__time"><?php blik_t( 'stages.p-db65' ); ?></p>
+                <p class="tl__time"><?php blik_t( 'stages.p-a19d' ); ?></p>
               </div>
             </li>
           </ol>
@@ -380,7 +380,7 @@
       <div class="acc" data-acc="single" data-in>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-09d5' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><?php blik_t( 'faq.p-230b' ); ?></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-9501' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-1071' ); ?><span class="x" aria-hidden="true"></span></button>
@@ -388,7 +388,7 @@
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-4aa0' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><?php blik_t( 'faq.p-f828' ); ?></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-c56b' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-618c' ); ?><span class="x" aria-hidden="true"></span></button>
@@ -396,7 +396,7 @@
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-5baa' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><?php blik_t( 'faq.p-5927' ); ?></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-e8c6' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-e32b' ); ?><span class="x" aria-hidden="true"></span></button>

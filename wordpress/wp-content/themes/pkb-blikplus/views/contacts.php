@@ -24,7 +24,7 @@
       <div class="phero__text">
         <nav class="crumbs" aria-label="Хлебные крошки" data-in="fade"><a href="<?php echo esc_url( blik_url( 'index' ) ); ?>"><?php blik_t( 's1.a-ffdd' ); ?></a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><?php blik_t( 's1.span-dba0' ); ?></span></nav>
         <h1 class="h1" id="ct-t" data-split><?php blik_t( 'ct-t.h1-f3a6' ); ?></h1>
-        <p class="lead" data-in style="--i:4"><?php blik_t( 'ct-t.p-d524' ); ?></p>
+        <p class="lead" data-in style="--i:4"><?php blik_t( 'ct-t.p-b2c2' ); ?></p>
         <div class="btns" data-in style="--i:6">
           <a class="btn" href="#form" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ct-t.a-64f9' ); ?></a>
           <a class="btn btn--glass" href="#route"><?php blik_t( 'ct-t.a-f821' ); ?><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -35,7 +35,7 @@
         <div class="ct-console glass" data-spot data-in="right" style="--i:3">
           <div class="ct-console__top">
             <span class="ct-led" aria-hidden="true"></span><span><?php blik_t( 'ct-t.span-d28d' ); ?></span>
-            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'ct-t.span-249a' ); ?></span>
+            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'ct-t.span-2e58' ); ?></span>
           </div>
           <div class="ct-line">
             <span class="ct-line__k"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><?php blik_t( 'ct-t.span-87ec' ); ?></span>
@@ -111,7 +111,7 @@
         <p class="lead" data-in><?php blik_t( 'form.p-7776' ); ?></p>
         <ol class="ct-next" data-stagger>
           <li data-in><b>01</b><div><h3><?php blik_t( 'form.h3-70fa' ); ?></h3><p><?php blik_t( 'form.p-57c1' ); ?> <span data-route-name><?php blik_t( 'form.span-ab99' ); ?></span>.</p></div></li>
-          <li data-in><b>02</b><div><h3><?php blik_t( 'form.h3-2d45' ); ?></h3><p><?php blik_t( 'form.p-0ebf' ); ?></p></div></li>
+          <li data-in><b>02</b><div><h3><?php blik_t( 'form.h3-2d45' ); ?></h3><p><?php blik_t( 'form.p-5167' ); ?></p></div></li>
           <li data-in><b>03</b><div><h3><?php blik_t( 'form.h3-78e8' ); ?></h3><p><?php blik_t( 'form.p-0d34' ); ?></p></div></li>
         </ol>
       </div>
@@ -126,12 +126,12 @@
               <button class="chip" type="button" data-topic="partner" aria-pressed="false"><?php blik_t( 'form.button-1516' ); ?></button>
               <button class="chip" type="button" data-topic="other" aria-pressed="false"><?php blik_t( 'form.button-8f96' ); ?></button>
             </div>
-            <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span><?php blik_t( 'form.span-72d8' ); ?></span></label>
-            <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'form.span-d8f9' ); ?></span></label>
-            <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><span><?php blik_t( 'form.span-03c0' ); ?></span></label>
-            <label class="field" data-error="Проверьте адрес почты"><input name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'form.span-d6e2' ); ?></span></label>
-            <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><?php blik_t( 'form.span-79bf' ); ?></span><em></em></label>
-            <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span><?php blik_t( 'form.span-4b00' ); ?><a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"><?php blik_t( 'form.a-887c' ); ?></a></span></label>
+            <label class="field" data-error="Как к вам обращаться?"><input class="ym-disable-keys" name="name" placeholder=" " required autocomplete="name"><span><?php blik_t( 'form.span-72d8' ); ?></span></label>
+            <label class="field"><input class="ym-disable-keys" name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'form.span-d8f9' ); ?></span></label>
+            <label class="field" data-error="Нужен номер, чтобы перезвонить"><input class="ym-disable-keys" name="phone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><span><?php blik_t( 'form.span-03c0' ); ?></span></label>
+            <label class="field" data-error="Проверьте адрес почты"><input class="ym-disable-keys" name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'form.span-d6e2' ); ?></span></label>
+            <label class="field full"><textarea class="ym-disable-keys" name="message" placeholder=" " maxlength="1000"></textarea><span><?php blik_t( 'form.span-79bf' ); ?></span><em></em></label>
+            <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span><?php blik_t( 'form.span-2ef0' ); ?> <a href="<?php echo esc_url( blik_url( 'consent' ) ); ?>"><?php blik_t( 'form.a-9343' ); ?></a> <?php blik_t( 'form.span-9348' ); ?> <a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"><?php blik_t( 'form.a-3445' ); ?></a></span></label>
             <div class="form__foot"><span class="form__note"><?php blik_t( 'form.span-2b98' ); ?></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'form.button-7d2e' ); ?></button></div>
           </form>
         </div>
@@ -139,14 +139,14 @@
     </div>
   </section>
 
-  <!-- Офис: световая карта-заглушка -->
+  <!-- Офис: световая схема-карта -->
   <section class="sec wrap ct-office-sec" aria-labelledby="office-t">
     <div class="shead">
       <div>
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'office-t.p-5f82' ); ?></p>
         <h2 class="h2" id="office-t" data-sweep><?php blik_t( 'office-t.h2-46a3' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'office-t.p-3d98' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'office-t.p-2e57' ); ?></p>
     </div>
     <div class="ct-office">
       <div class="ct-map" data-map data-in="scale">
@@ -177,13 +177,13 @@
             <path class="m-pin__spark" d="M497 179C497.9 189.6 503.4 195.1 515 197 503.4 198.9 497.9 204.4 497 215 496.1 204.4 490.6 198.9 479 197 490.6 195.1 496.1 189.6 497 179Z"/>
           </g>
         </svg>
-        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><?php blik_t( 'office-t.span-67f8' ); ?></span></div>
-        <p class="ct-map__note" aria-hidden="true">Схема условная</p>
+        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><?php blik_t( 'office-t.span-7fc5' ); ?></span></div>
+        <a class="ct-map__note" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2042%D1%811" target="_blank" rel="noopener"><?php blik_t( 'office-t.a-5c3a' ); ?></a>
       </div>
       <dl class="ct-info" data-stagger>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><?php blik_t( 'office-t.dt-e7bb' ); ?></dt><dd><?php blik_t( 'office-t.dd-0669' ); ?></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'office-t.dt-9695' ); ?></dt><dd><?php blik_t( 'office-t.dd-111f' ); ?></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-chat"/></svg><?php blik_t( 'office-t.dt-e5de' ); ?></dt><dd><?php blik_t( 'office-t.dd-e671' ); ?></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><?php blik_t( 'office-t.dt-5f82' ); ?></dt><dd><?php blik_t( 'office-t.dd-59e1' ); ?></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><?php blik_t( 'office-t.dt-69af' ); ?></dt><dd><?php blik_t( 'office-t.dd-6198' ); ?></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><?php blik_t( 'office-t.dt-9695' ); ?></dt><dd><?php blik_t( 'office-t.dd-b8f3' ); ?></dd></div>
         <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><?php blik_t( 'office-t.dt-73c0' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>"><?php echo esc_html( blik_opt( 'email' ) ); ?></a></dd></div>
       </dl>
     </div>
@@ -197,15 +197,16 @@
         <div class="acc__a" id="req-body"><div>
           <div class="ct-req__body">
             <dl class="ct-req__list" data-req>
-              <div><dt><?php blik_t( 's2.dt-643f' ); ?></dt><dd><?php blik_t( 's2.dd-23f9' ); ?></dd></div>
-              <div><dt><?php blik_t( 's2.dt-a86e' ); ?></dt><dd><?php blik_t( 's2.dd-fc74' ); ?></dd></div>
-              <div><dt><?php blik_t( 's2.dt-dffe' ); ?></dt><dd><?php blik_t( 's2.dd-1734' ); ?></dd></div>
-              <div><dt><?php blik_t( 's2.dt-9524' ); ?></dt><dd><?php blik_t( 's2.dd-63e2' ); ?></dd></div>
-              <div><dt><?php blik_t( 's2.dt-ac61' ); ?></dt><dd><?php blik_t( 's2.dd-22f7' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-643f' ); ?></dt><dd><?php blik_t( 's2.dd-a55a' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-5598' ); ?></dt><dd><?php blik_t( 's2.dd-e594' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-a86e' ); ?></dt><dd><?php blik_t( 's2.dd-c87e' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-dffe' ); ?></dt><dd><?php blik_t( 's2.dd-b17e' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-9524' ); ?></dt><dd><?php blik_t( 's2.dd-59e1' ); ?></dd></div>
+              <div><dt><?php blik_t( 's2.dt-1756' ); ?></dt><dd><?php blik_t( 's2.dd-6bab' ); ?></dd></div>
             </dl>
             <div class="ct-req__foot">
               <button class="btn btn--sm btn--glass" type="button" data-copy-req><svg class="ico" aria-hidden="true"><use href="#ct-i-copy"/></svg><?php blik_t( 's2.button-b1ae' ); ?></button>
-              <p class="small dim"><?php blik_t( 's2.p-a304' ); ?></p>
+              <p class="small dim"><?php blik_t( 's2.p-011e' ); ?></p>
             </div>
           </div>
         </div></div>

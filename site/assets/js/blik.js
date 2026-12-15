@@ -345,7 +345,7 @@
         f.reset(); $$('textarea', f).forEach((t) => t.dispatchEvent(new Event('input')));
         const done = $(':scope > .done', box); done.setAttribute('role', 'status'); done.tabIndex = -1; done.focus({ preventScroll: true });
       };
-      if (!WP) return thanks('Спасибо! Заявка у&nbsp;нас', 'Это прототип: данные никуда не&nbsp;отправлены.<br>На&nbsp;рабочем сайте здесь будет подтверждение и&nbsp;срок ответа.');
+      if (!WP) return thanks('Спасибо! Заявка у&nbsp;нас', 'В&nbsp;статической копии сайта заявки не&nbsp;отправляются. Позвоните или напишите нам: +7&nbsp;(962)&nbsp;760‑01‑76, pkb.blik@yandex.ru');
       sendLead(f).then((r) => {
         if (r.ok) { thanks(WP.done.title, WP.done.text); d.dispatchEvent(new CustomEvent('blik:lead', { detail: { topic: r.topic } })); return; }
         if (r.fields) Object.keys(r.fields).forEach((n) => { const i = $(`[name="${n}"]`, f); const w = i && i.closest('.field, .check'); if (w) { w.classList.add('is-error'); i.setAttribute('aria-invalid', 'true'); } });
@@ -377,6 +377,20 @@
 
   /* ---------- подвал ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // уведомление о cookies: только когда подключена Яндекс Метрика (её код в <head> объявляет window.ym)
+  const ck = $('[data-cookie]');
+  if (ck && typeof window.ym === 'function') {
+    let seen = false;
+    try { seen = localStorage.getItem('blik-cookie') === '1'; } catch (e) { /* хранилище недоступно — покажем */ }
+    if (!seen) {
+      ck.hidden = false;
+      $('[data-cookie-ok]', ck)?.addEventListener('click', () => {
+        ck.hidden = true;
+        try { localStorage.setItem('blik-cookie', '1'); } catch (e) { /* не сохранится — покажем в следующий раз */ }
+      });
+    }
+  }
 
   // адрес своей страницы: «directions/mes» → directions/mes.html в прототипе, /directions/mes/ на WordPress
   const url = (p) => (WP ? WP.base + p.replace(/^[/]+|[/]+$/g, '') + '/' : p + '.html');

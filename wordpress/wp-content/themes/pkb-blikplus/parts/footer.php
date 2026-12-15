@@ -26,7 +26,7 @@
       <ul>
         <li><a href="<?php echo esc_url( blik_url( 'approach' ) ); ?>"<?php blik_aria_current( 'approach' ); ?>><?php blik_t( 'footer.a-7341', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'partnership' ) ); ?>"<?php blik_aria_current( 'partnership' ); ?>><?php blik_t( 'footer.a-47fa', '_global' ); ?></a></li>
-        <li><a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?>><?php blik_t( 'footer.a-b90d', '_global' ); ?></a></li>
+        <li><a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?>><?php blik_t( 'footer.a-1ec7', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'industries' ) ); ?>"<?php blik_aria_current( 'industries' ); ?>><?php blik_t( 'footer.a-a2bd', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'about' ) ); ?>"<?php blik_aria_current( 'about' ); ?>><?php blik_t( 'footer.a-e764', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'careers' ) ); ?>"<?php blik_aria_current( 'careers' ); ?>><?php blik_t( 'footer.a-f139', '_global' ); ?></a></li>
@@ -43,6 +43,7 @@
   <div class="ftr__bottom">
     <span>© <span data-year>2026</span> <?php blik_t( 'footer.span-e87f', '_global' ); ?></span>
     <a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'footer.a-5b18', '_global' ); ?></a>
+    <a href="<?php echo esc_url( blik_url( 'consent' ) ); ?>"<?php blik_aria_current( 'consent' ); ?>><?php blik_t( 'footer.a-325f', '_global' ); ?></a>
   </div>
   <div class="ftr__word" aria-hidden="true" data-reveal>ПКБ&nbsp;БЛИК+</div>
 </footer>
@@ -59,15 +60,19 @@
         <button class="chip" type="button" data-topic="partner" aria-pressed="false"><?php blik_t( 'modal.button-1516', '_global' ); ?></button>
         <button class="chip" type="button" data-topic="other" aria-pressed="false"><?php blik_t( 'modal.button-8f96', '_global' ); ?></button>
       </div>
-      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span><?php blik_t( 'modal.span-72d8', '_global' ); ?></span></label>
-      <label class="field" data-mode="lead"><input name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'modal.span-d8f9', '_global' ); ?></span></label>
-      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span><?php blik_t( 'modal.span-03c0', '_global' ); ?></span></label>
-      <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'modal.span-d6e2', '_global' ); ?></span></label>
-      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead"><?php blik_t( 'modal.span-79bf', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-46bf', '_global' ); ?></span></span><em></em></label>
-      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span><?php blik_t( 'modal.span-4b00', '_global' ); ?><a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'modal.a-887c', '_global' ); ?></a></span></label>
-      <div class="form__foot"><span class="form__note"><?php blik_t( 'modal.span-7d59', '_global' ); ?></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'modal.button-7d2e', '_global' ); ?></button></div>
+      <label class="field" data-error="Как к вам обращаться?"><input class="ym-disable-keys" name="name" placeholder=" " required autocomplete="name"><span><?php blik_t( 'modal.span-72d8', '_global' ); ?></span></label>
+      <label class="field" data-mode="lead"><input class="ym-disable-keys" name="company" placeholder=" " autocomplete="organization"><span><?php blik_t( 'modal.span-d8f9', '_global' ); ?></span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input class="ym-disable-keys" name="phone" type="tel" placeholder=" " required autocomplete="tel"><span><?php blik_t( 'modal.span-03c0', '_global' ); ?></span></label>
+      <label class="field field--email" data-error="Проверьте адрес"><input class="ym-disable-keys" name="email" type="email" placeholder=" " autocomplete="email"><span><?php blik_t( 'modal.span-d6e2', '_global' ); ?></span></label>
+      <label class="field full"><textarea class="ym-disable-keys" name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead"><?php blik_t( 'modal.span-79bf', '_global' ); ?></span><span data-mode="career"><?php blik_t( 'modal.span-46bf', '_global' ); ?></span></span><em></em></label>
+      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span><?php blik_t( 'modal.span-2ef0', '_global' ); ?> <a href="<?php echo esc_url( blik_url( 'consent' ) ); ?>"<?php blik_aria_current( 'consent' ); ?>><?php blik_t( 'modal.a-9343', '_global' ); ?></a> <?php blik_t( 'modal.span-9348', '_global' ); ?> <a href="<?php echo esc_url( blik_url( 'privacy' ) ); ?>"<?php blik_aria_current( 'privacy' ); ?>><?php blik_t( 'modal.a-3445', '_global' ); ?></a></span></label>
+      <div class="form__foot"><span class="form__note"><?php blik_t( 'modal.span-2412', '_global' ); ?></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'modal.button-7d2e', '_global' ); ?></button></div>
     </form>
   </div>
+</div>
+<div class="cookie glass" data-cookie hidden role="region" aria-label="Уведомление о&nbsp;cookies">
+  <p><?php blik_t( 'footer.p-e50e', '_global' ); ?><a href="<?php echo esc_url( blik_url( 'privacy#cookies' ) ); ?>"><?php blik_t( 'footer.a-887c', '_global' ); ?></a>.</p>
+  <button class="btn btn--sm" type="button" data-cookie-ok><?php blik_t( 'footer.button-f127', '_global' ); ?></button>
 </div>
 <?php blik_front_config(); ?>
 <script src="<?php echo esc_url( blik_asset( 'js/blik.js' ) ); ?>"></script>

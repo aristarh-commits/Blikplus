@@ -78,16 +78,19 @@ const pages = [];
 })(SITE);
 pages.sort();
 
+// страница решения, из которой собран вид «case»; остальные cases/<slug>.html — тексты записей «Решение»
+const CASE_TEMPLATE = 'cases/plan-fact-shift.html';
 function viewOf(rel) {
   rel = rel.replace(/\.html$/, '');
-  if (rel === 'cases/example') return 'case';
+  if (rel === CASE_TEMPLATE.replace(/\.html$/, '')) return 'case';
+  if (rel.startsWith('cases/')) return 'case:' + rel.slice('cases/'.length);
   if (rel.startsWith('directions/')) return 'direction-' + rel.slice('directions/'.length);
   if (rel.includes('/')) throw new Error('Неизвестная вложенная страница: ' + rel);
   return rel;
 }
 
 // порядок страниц в админке
-const ORDER = ['index', 'directions', 'industries', 'approach', 'partnership', 'cases', 'about', 'careers', 'contacts', 'privacy'];
+const ORDER = ['index', 'directions', 'industries', 'approach', 'partnership', 'cases', 'about', 'careers', 'contacts', 'privacy', 'consent'];
 
 /* ---------------- ссылки и файлы ---------------- */
 
@@ -126,7 +129,8 @@ function mapUrl(value, dir, ctx) {
   if (target.startsWith('assets/')) return assetPhp(target.slice('assets/'.length));
   if (target.endsWith('.html')) {
     if (!pages.includes(target)) ctx.warn(`ссылка на несуществующую страницу: ${value}`);
-    const v = viewOf(target);
+    // ссылка на решение — на его запись (blik_url понимает «case:<slug>»)
+    const v = target.startsWith('cases/') ? 'case:' + target.slice('cases/'.length, -'.html'.length) : viewOf(target);
     ctx.links.add(v);
     return `<?php echo esc_url( blik_url( ${phpStr(v + anchor)} ) ); ?>`;
   }
@@ -395,7 +399,7 @@ for (const name of ['head', 'header', 'cta', 'footer']) {
 // сообщения формы — тоже общие тексты (в вёрстке их нет, их показывает blik.js)
 globalSections.push({ id: 'form', label: 'Сообщения формы заявки', fields: [
   { key: 'form.done-title', label: 'Заголовок после отправки', multiline: false, default: 'Спасибо! Заявка у нас' },
-  { key: 'form.done-text', label: 'Текст после отправки', multiline: true, default: 'Ответим в течение рабочего дня. Если вопрос срочный — позвоните: {phone}' },
+  { key: 'form.done-text', label: 'Текст после отправки', multiline: true, default: 'Ответим в течение 1 рабочего дня. Если вопрос срочный — позвоните: {phone}' },
   { key: 'form.fail', label: 'Ошибка отправки', multiline: true, default: 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните: {phone}' },
 ] });
 put('fields/_global.php', phpFile('Общие блоки: шапка, подвал, заявка, окно заявки, сообщения формы', { view: '_global', title: 'Общие блоки', sections: globalSections }));
@@ -405,10 +409,20 @@ const manifest = [];
 let samples = [];
 let vacancies = [];
 const report = [];
+const caseSrc = new Map(); // slug → site/cases/<slug>.html (кроме шаблона)
+let caseTemplate = null;    // секции и поля вида «case»
 for (const rel of pages) {
   const view = viewOf(rel);
+  if (view.startsWith('case:')) { caseSrc.set(view.slice('case:'.length), rel); continue; }
   const src = fs.readFileSync(path.join(SITE, rel), 'utf8');
   const r = transform(src, { rel, view });
+  if (view === 'case') {
+    caseTemplate = r.sections;
+    // цвет луча страницы — по группе записи
+    r.php = r.php.replace(/(<body[^>]*\bstyle="--beam: var\(--c)\d(\)")/, (m, a, b) => `${a}<?php echo esc_attr( blik_case_beam() ); ?>${b}`);
+    if (!r.php.includes('blik_case_beam')) throw new Error(`${rel}: не нашёл --beam в <body>`);
+    put('parts/case-scheme.php', caseScheme(src, rel));
+  }
   put(`views/${view}.php`, header(`Вид «${view}» — из site/${rel}`) + r.php);
   const title = view === 'index' ? 'Главная' : (r.meta.title || view).split(' — ')[0].replace(/\s+/g, ' ').trim();
   put(`fields/${view}.php`, phpFile(`Тексты: ${title} (site/${rel})`, { view, title, sections: r.sections }));
@@ -430,17 +444,66 @@ for (const rel of pages) {
   if (view === 'cases') samples = readSamples(src);
   if (view === 'careers') vacancies = readVacancies(src);
 }
+// решения: тексты страниц cases/<slug>.html → правки полей вида «case» у записи (по порядку полей в секции)
+for (const s of samples) {
+  const rel = caseSrc.get(s.slug);
+  if (!rel) {
+    if ('cases/' + s.slug + '.html' !== CASE_TEMPLATE) console.warn(`! cases.html: у карточки «${s.slug}» нет страницы cases/${s.slug}.html`);
+    continue;
+  }
+  caseSrc.delete(s.slug);
+  const r = transform(fs.readFileSync(path.join(SITE, rel), 'utf8'), { rel, view: 'case' });
+  s.fields = caseFields(rel, r.sections);
+  s.seo_desc = r.meta.description || '';
+}
+for (const rel of caseSrc.values()) console.warn(`! ${rel}: нет карточки на cases.html — страница в WordPress не попадёт`);
+const tplSample = samples.find((s) => 'cases/' + s.slug + '.html' === CASE_TEMPLATE);
+if (tplSample) tplSample.seo_desc = special_desc(CASE_TEMPLATE);
+
+function special_desc(rel) {
+  return decodeHTML((fs.readFileSync(path.join(SITE, rel), 'utf8').match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/\u00a0/g, ' ');
+}
+
+// поля решения против шаблона: та же разметка, другие тексты; в записи храним только отличия
+function caseFields(rel, secs) {
+  if (!caseTemplate) throw new Error('нет шаблона решения ' + CASE_TEMPLATE);
+  const tpl = new Map(caseTemplate.map((x) => [x.id, x]));
+  const out = {};
+  if (secs.length !== caseTemplate.length) throw new Error(`${rel}: секций ${secs.length}, в шаблоне ${CASE_TEMPLATE} — ${caseTemplate.length}`);
+  for (const sec of secs) {
+    const t = tpl.get(sec.id);
+    if (!t || t.fields.length !== sec.fields.length) throw new Error(`${rel}: секция «${sec.label}» (${sec.id}) не совпадает с шаблоном ${CASE_TEMPLATE}: полей ${sec.fields.length}, в шаблоне ${t ? t.fields.length : 'нет секции'}`);
+    sec.fields.forEach((f, i) => {
+      const tf = t.fields[i];
+      if (tf.bind === 'title') return; // заголовок — из записи
+      if (f.default !== tf.default) out[tf.key] = f.default;
+    });
+  }
+  return out;
+}
+
+// схема «было / стало» шаблона — только у его записи (у остальных решений схемы нет)
+function caseScheme(src, rel) {
+  const m = src.match(/<!-- wp:part case-scheme -->([\s\S]*?)<!-- \/wp:part -->/);
+  if (!m) throw new Error(`${rel}: нет схемы (<!-- wp:part case-scheme -->)`);
+  const ctx = { warn: (x) => console.warn(`! ${rel}: ${x}`), links: new Set() };
+  const slug = posix.basename(CASE_TEMPLATE, '.html');
+  return `<?php /* Схема «было / стало» решения «${slug}» — из site/${rel}\n * СГЕНЕРИРОВАНО wordpress/tools/build-theme.mjs из site/ — не правьте руками. */ defined( 'ABSPATH' ) || exit;\n`
+    + `if ( ${phpStr(slug)} !== get_post_field( 'post_name', get_queried_object_id() ) ) {\n\treturn;\n} ?>\n`
+    + rewriteAttrs(m[1].replace(/^\n/, ''), posix.dirname(rel), ctx);
+}
+
 // служебные виды: раздел (data-page) для подсветки меню
 const special = {};
-for (const rel of ['cases/example.html', '404.html']) {
+for (const rel of [CASE_TEMPLATE, '404.html']) {
   const src = fs.readFileSync(path.join(SITE, rel), 'utf8');
   const v = viewOf(rel);
   special[v] = { section: (src.match(/<body[^>]*\bdata-page="([^"]+)"/) || [])[1] || '', seo_title: plain((src.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''), seo_desc: decodeHTML((src.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '') };
 }
 manifest.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || a.order - b.order);
 put('setup/pages.php', phpFile('Страницы сайта: wp blik setup создаёт их по этому списку', { pages: manifest, special }));
-put('setup/samples.php', phpFile('Примеры проектов из карточек site/cases.html (создаются один раз при первом запуске)', samples));
-put('setup/vacancies.php', phpFile('Примеры вакансий из site/careers.html (создаются один раз при первом запуске — черновиками)', vacancies));
+put('setup/samples.php', phpFile('Решения из карточек site/cases.html и страниц site/cases/<slug>.html (создаются при первом запуске; fields — тексты страницы)', samples));
+put('setup/vacancies.php', phpFile('Вакансии из site/careers.html (создаются один раз при первом запуске — черновиками)', vacancies));
 
 // карточки проектов → примеры записей
 function readSamples(src) {
@@ -575,7 +638,7 @@ changed += syncAssets(path.join(THEME, 'assets'));
 
 if (!CHECK) {
   console.log(report.join('\n'));
-  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; примеров проектов: ${samples.length}; примеров вакансий: ${vacancies.length}`);
+  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; решений: ${samples.length}; вакансий-черновиков: ${vacancies.length}`);
 }
 console.log(`${CHECK ? 'устаревших файлов' : 'изменено файлов'}: ${changed}`);
 if (CHECK && changed) process.exit(1);

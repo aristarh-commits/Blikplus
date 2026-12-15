@@ -248,3 +248,5 @@
   .m-pin__ring { animation: none; opacity: .5; transform: scale(2); } .m-pin__ring--2 { opacity: 0; }
   .ct-map { transition: none; }
 }
+a.ct-map__note { text-decoration: none; transition: color .3s; }
+a.ct-map__note:hover, a.ct-map__note:focus-visible { color: var(--lime); }

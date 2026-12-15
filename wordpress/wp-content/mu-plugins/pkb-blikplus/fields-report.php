@@ -55,20 +55,20 @@ function blik_todo_items( string $view, array $overrides, ?WP_Post $post = null 
 	return $items;
 }
 
-/** Заглушки в карточке проекта (заказчик, описание). */
+/** Заглушки в карточке решения (заказчик, описание). */
 function blik_todo_case_card_items( WP_Post $post ): array {
 	$meta  = blik_case_meta( $post->ID );
 	$items = array();
 	foreach ( array(
 		'client'  => 'Заказчик',
-		'summary' => 'Коротко о проекте',
+		'summary' => 'Коротко о решении',
 	) as $key => $label ) {
 		$value = (string) $meta[ $key ];
 		if ( blik_has_placeholder( $value ) ) {
 			$items[] = array(
 				'key'     => 'blik-case-' . $key,
 				'anchor'  => 'blik-f-blik-case-' . $key,
-				'section' => 'Карточка проекта',
+				'section' => 'Карточка решения',
 				'label'   => $label,
 				'value'   => $value,
 				'hints'   => blik_placeholder_hints( $value ),
@@ -146,7 +146,7 @@ function blik_todo_collect(): array {
 		if ( $items ) {
 			$groups[] = array(
 				'title' => get_the_title( $post ),
-				'kind'  => 'Проект',
+				'kind'  => 'Решение',
 				'edit'  => (string) get_edit_post_link( $post->ID, 'raw' ),
 				'view'  => 'publish' === $post->post_status ? (string) get_permalink( $post ) : '',
 				'items' => $items,

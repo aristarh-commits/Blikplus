@@ -19,7 +19,7 @@ add_action( 'blik_leads_retention', 'blik_leads_retention_run' );
 
 /** Удалить заявки старше срока хранения. Возвращает число удалённых. */
 function blik_leads_retention_run(): int {
-	$months = (int) blik_opt( 'retention_months', 0 );
+	$months = (int) blik_opt( 'retention_months' );
 	if ( $months <= 0 ) {
 		return 0;
 	}

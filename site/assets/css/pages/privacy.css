@@ -6,7 +6,7 @@
 .pv-hero .phero__art { grid-column: 9 / 13; min-height: 0; display: grid; justify-items: center; align-content: center; gap: 1.6rem; }
 .pv-hero .h1 { font-size: 5.6rem; line-height: 1.06; }
 .pv-hero .lead { max-width: 56rem; }
-.pv-draft { display: flex; align-items: flex-start; gap: 1.6rem; max-width: 66rem; margin-top: 4rem; padding: 2rem 2.4rem; border-radius: 1.6rem; border: 1px dashed rgb(180 240 106 / 45%);
+.pv-draft { display: flex; align-items: flex-start; gap: 1.6rem; max-width: 66rem; margin-top: 4rem; padding: 2rem 2.4rem; border-radius: 1.6rem; border: 1px solid rgb(180 240 106 / 30%);
   background: repeating-linear-gradient(135deg, rgb(180 240 106 / 5%) 0 .8rem, transparent .8rem 1.6rem), rgb(14 17 16 / 70%); font-size: 1.5rem; line-height: 1.5; color: var(--muted); }
 .pv-draft .spark { width: 1.6rem; height: 1.6rem; margin-top: .3rem; color: var(--lime); animation: twinkle 3s ease-in-out infinite; }
 .pv-draft b { display: block; margin-bottom: .4rem; font-weight: 500; color: var(--text); }

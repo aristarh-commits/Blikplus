@@ -51,7 +51,7 @@ function blik_dashboard_start(): void {
 	if ( current_user_can( 'edit_posts' ) ) {
 		$cases   = (int) ( wp_count_posts( 'blik_case' )->publish ?? 0 );
 		$vacs    = (int) ( wp_count_posts( 'blik_vacancy' )->publish ?? 0 );
-		$tiles[] = blik_dashboard_tile( admin_url( 'edit.php?post_type=blik_case' ), 'dashicons-portfolio', 'Проекты', 'Карточки на странице «Проекты»: ' . $cases . ' ' . blik_plural( $cases, 'опубликован', 'опубликовано', 'опубликовано' ) );
+		$tiles[] = blik_dashboard_tile( admin_url( 'edit.php?post_type=blik_case' ), 'dashicons-portfolio', 'Решения', 'Карточки на странице «Решения»: ' . $cases . ' ' . blik_plural( $cases, 'опубликовано', 'опубликовано', 'опубликовано' ) );
 		$tiles[] = blik_dashboard_tile( admin_url( 'edit.php?post_type=blik_vacancy' ), 'dashicons-id-alt', 'Вакансии', $vacs ? 'На странице «Карьера»: ' . $vacs : 'Пока нет — на сайте: «Сейчас открытых вакансий нет»' );
 	}
 	if ( current_user_can( 'edit_pages' ) ) {

@@ -37,7 +37,7 @@
     <button type="button" data-mega-btn data-nav="directions" aria-expanded="false" aria-controls="mega">Направления<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <a href="approach.html" data-nav="approach">Как работаем</a>
     <a href="partnership.html" data-nav="partnership">Партнёрство</a>
-    <a href="cases.html" data-nav="cases">Проекты</a>
+    <a href="cases.html" data-nav="cases">Решения</a>
     <a href="about.html" data-nav="about">О компании</a>
     <a href="contacts.html" aria-current="page" data-nav="contacts">Контакты</a>
   </nav>
@@ -84,7 +84,7 @@
       <li><a href="directions.html"><small>01</small>Направления</a></li>
       <li><a href="approach.html"><small>02</small>Как работаем</a></li>
       <li><a href="partnership.html"><small>03</small>Партнёрство</a></li>
-      <li><a href="cases.html"><small>04</small>Проекты</a></li>
+      <li><a href="cases.html"><small>04</small>Решения</a></li>
       <li><a href="industries.html"><small>05</small>Отрасли</a></li>
       <li><a href="about.html"><small>06</small>О компании</a></li>
       <li><a href="careers.html"><small>07</small>Карьера</a></li>
@@ -130,7 +130,7 @@
       <div class="phero__text">
         <nav class="crumbs" aria-label="Хлебные крошки" data-in="fade"><a href="index.html">Главная</a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span>Контакты</span></nav>
         <h1 class="h1" id="ct-t" data-split>Расскажите, что хотите <em>изменить</em></h1>
-        <p class="lead" data-in style="--i:4">Позвоните, напишите или оставьте заявку на&nbsp;этой странице. Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа на заявку">XX</span> рабочего дня.</p>
+        <p class="lead" data-in style="--i:4">Позвоните, напишите или оставьте заявку на&nbsp;этой странице. Ответим в&nbsp;течение 1&nbsp;рабочего дня.</p>
         <div class="btns" data-in style="--i:6">
           <a class="btn" href="#form" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Оставить заявку</a>
           <a class="btn btn--glass" href="#route">Кто ответит<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -141,7 +141,7 @@
         <div class="ct-console glass" data-spot data-in="right" style="--i:3">
           <div class="ct-console__top">
             <span class="ct-led" aria-hidden="true"></span><span>Связь с&nbsp;ПКБ&nbsp;БЛИК+</span>
-            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg><span class="ph" title="Заглушка: часы работы">XX:XX–XX:XX</span></span>
+            <span class="ct-console__hours"><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg>Пн–пт, 9:00–18:00 МСК</span>
           </div>
           <div class="ct-line">
             <span class="ct-line__k"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Телефон</span>
@@ -217,7 +217,7 @@
         <p class="lead" data-in>Напишите, что сейчас работает и&nbsp;что хотите изменить. Сроки и&nbsp;бюджет можно не&nbsp;указывать&nbsp;— уточним в&nbsp;разговоре.</p>
         <ol class="ct-next" data-stagger>
           <li data-in><b>01</b><div><h3>Получим заявку</h3><p>Её прочитает <span data-route-name>инженер направления</span>.</p></div></li>
-          <li data-in><b>02</b><div><h3>Свяжемся с&nbsp;вами</h3><p>Позвоним или напишем в&nbsp;течение <span class="ph" title="Заглушка: срок ответа на заявку">XX</span> рабочего дня.</p></div></li>
+          <li data-in><b>02</b><div><h3>Свяжемся с&nbsp;вами</h3><p>Позвоним или напишем в&nbsp;течение 1&nbsp;рабочего дня.</p></div></li>
           <li data-in><b>03</b><div><h3>Договоримся о&nbsp;следующем шаге</h3><p>Например, о&nbsp;встрече или обследовании.</p></div></li>
         </ol>
       </div>
@@ -232,12 +232,12 @@
               <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
               <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
             </div>
-            <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
-            <label class="field"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
-            <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><span>Телефон *</span></label>
-            <label class="field" data-error="Проверьте адрес почты"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
-            <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
-            <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике</a></span></label>
+            <label class="field" data-error="Как к вам обращаться?"><input class="ym-disable-keys" name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+            <label class="field"><input class="ym-disable-keys" name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+            <label class="field" data-error="Нужен номер, чтобы перезвонить"><input class="ym-disable-keys" name="phone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><span>Телефон *</span></label>
+            <label class="field" data-error="Проверьте адрес почты"><input class="ym-disable-keys" name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+            <label class="field full"><textarea class="ym-disable-keys" name="message" placeholder=" " maxlength="1000"></textarea><span>Что хотите изменить</span><em></em></label>
+            <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Даю <a href="consent.html">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="privacy.html">политику</a></span></label>
             <div class="form__foot"><span class="form__note">* обязательные поля</span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
           </form>
         </div>
@@ -245,14 +245,14 @@
     </div>
   </section>
 
-  <!-- Офис: световая карта-заглушка -->
+  <!-- Офис: световая схема-карта -->
   <section class="sec wrap ct-office-sec" aria-labelledby="office-t">
     <div class="shead">
       <div>
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Офис</p>
         <h2 class="h2" id="office-t" data-sweep>Где нас найти</h2>
       </div>
-      <p class="lead" data-in>Адрес офиса уточняется. Пока договориться о&nbsp;встрече можно по&nbsp;телефону или почте.</p>
+      <p class="lead" data-in>Офис&nbsp;— в&nbsp;инновационном центре «Сколково» в&nbsp;Москве, испытательная лаборатория&nbsp;— в&nbsp;Волгоградской области. О&nbsp;встрече договоримся по&nbsp;телефону или почте.</p>
     </div>
     <div class="ct-office">
       <div class="ct-map" data-map data-in="scale">
@@ -283,13 +283,13 @@
             <path class="m-pin__spark" d="M497 179C497.9 189.6 503.4 195.1 515 197 503.4 198.9 497.9 204.4 497 215 496.1 204.4 490.6 198.9 479 197 490.6 195.1 496.1 189.6 497 179Z"/>
           </g>
         </svg>
-        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Офис ПКБ&nbsp;БЛИК+</b><span class="ph" title="Заглушка: адрес офиса, нужна точка на карте">Адрес уточняется</span></span></div>
-        <p class="ct-map__note" aria-hidden="true">Схема условная</p>
+        <div class="ct-map__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Офис ПКБ&nbsp;БЛИК+</b>Москва, «Сколково», Большой бульвар, 42, стр.&nbsp;1</span></div>
+        <a class="ct-map__note" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2042%D1%811" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a>
       </div>
       <dl class="ct-info" data-stagger>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Адрес офиса</dt><dd><span class="ph" title="Заглушка: адрес офиса">Город, улица, дом</span></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg>Часы работы</dt><dd><span class="ph" title="Заглушка: часы работы и выходные">Пн–пт, XX:XX–XX:XX</span></dd></div>
-        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-chat"/></svg>Мессенджеры</dt><dd><span class="ph" title="Заглушка: ссылки на мессенджеры, если они есть">Уточняются</span></dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Офис</dt><dd>121205, г.&nbsp;Москва, территория Инновационного центра «Сколково», Большой бульвар, д.&nbsp;42, стр.&nbsp;1</dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Испытательная лаборатория</dt><dd>404153, Волгоградская область, Среднеахтубинский район, х.&nbsp;Новенький, ул.&nbsp;Майская, д.&nbsp;2А</dd></div>
+        <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#ct-i-clock"/></svg>Часы работы</dt><dd>Пн–пт, 9:00–18:00 по&nbsp;Москве</dd></div>
         <div class="ct-info__row" data-in><dt><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Документы и&nbsp;письма</dt><dd><a href="mailto:pkb.blik@yandex.ru">pkb.blik@yandex.ru</a></dd></div>
       </dl>
     </div>
@@ -303,15 +303,16 @@
         <div class="acc__a" id="req-body"><div>
           <div class="ct-req__body">
             <dl class="ct-req__list" data-req>
-              <div><dt>Полное наименование</dt><dd><span class="ph" title="Заглушка: полное наименование юрлица">Полное наименование организации</span></dd></div>
-              <div><dt>ИНН / КПП</dt><dd><span class="ph" title="Заглушка: ИНН и КПП">XXXXXXXXXX / XXXXXXXXX</span></dd></div>
-              <div><dt>ОГРН</dt><dd><span class="ph" title="Заглушка: ОГРН">XXXXXXXXXXXXX</span></dd></div>
-              <div><dt>Юридический адрес</dt><dd><span class="ph" title="Заглушка: юридический адрес">Индекс, город, улица, дом</span></dd></div>
-              <div><dt>Банк</dt><dd><span class="ph" title="Заглушка: банк, БИК, расчётный и корреспондентский счета">Банк, БИК, р/с, к/с</span></dd></div>
+              <div><dt>Полное наименование</dt><dd>Общество с&nbsp;ограниченной ответственностью «Проектно‑конструкторское бюро „БЛИК+“»</dd></div>
+              <div><dt>Сокращённое наименование</dt><dd>ООО «ПКБ „БЛИК+“»</dd></div>
+              <div><dt>ИНН / КПП</dt><dd>7801749059 / 773101001</dd></div>
+              <div><dt>ОГРН</dt><dd>1267800028286</dd></div>
+              <div><dt>Юридический адрес</dt><dd>121205, г.&nbsp;Москва, территория Инновационного центра «Сколково», Большой бульвар, д.&nbsp;42, стр.&nbsp;1</dd></div>
+              <div><dt>Генеральный директор</dt><dd>Иванько Олег Валерьевич</dd></div>
             </dl>
             <div class="ct-req__foot">
               <button class="btn btn--sm btn--glass" type="button" data-copy-req><svg class="ico" aria-hidden="true"><use href="#ct-i-copy"/></svg>Скопировать реквизиты</button>
-              <p class="small dim">Реквизиты уточняются: сейчас скопируются заглушки.</p>
+              <p class="small dim">Банковские реквизиты пришлём вместе с&nbsp;договором или счётом.</p>
             </div>
           </div>
         </div></div>
@@ -346,7 +347,7 @@
       <ul>
         <li><a href="approach.html">Как работаем</a></li>
         <li><a href="partnership.html">Партнёрство</a></li>
-        <li><a href="cases.html">Проекты</a></li>
+        <li><a href="cases.html">Решения</a></li>
         <li><a href="industries.html">Отрасли</a></li>
         <li><a href="about.html">О компании</a></li>
         <li><a href="careers.html">Карьера</a></li>
@@ -363,7 +364,7 @@
   <div class="ftr__bottom">
     <span>© <span data-year>2026</span> ПКБ&nbsp;БЛИК+</span>
     <a href="privacy.html">Политика обработки персональных данных</a>
-    <span data-proto>Прототип: тексты — черновики</span>
+    <a href="consent.html">Согласие на&nbsp;обработку данных</a>
   </div>
   <div class="ftr__word" aria-hidden="true" data-reveal>ПКБ&nbsp;БЛИК+</div>
 </footer>
@@ -380,15 +381,19 @@
         <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
         <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
       </div>
-      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
-      <label class="field" data-mode="lead"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
-      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
-      <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
-      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
-      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике</a></span></label>
-      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+      <label class="field" data-error="Как к вам обращаться?"><input class="ym-disable-keys" name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field" data-mode="lead"><input class="ym-disable-keys" name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input class="ym-disable-keys" name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field field--email" data-error="Проверьте адрес"><input class="ym-disable-keys" name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea class="ym-disable-keys" name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
+      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Даю <a href="consent.html">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="privacy.html">политику</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение 1&nbsp;рабочего дня</span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
     </form>
   </div>
+</div>
+<div class="cookie glass" data-cookie hidden role="region" aria-label="Уведомление о&nbsp;cookies">
+  <p>Сайт использует cookies и&nbsp;Яндекс Метрику, чтобы считать посещаемость. Подробнее&nbsp;— в&nbsp;<a href="privacy.html#cookies">политике</a>.</p>
+  <button class="btn btn--sm" type="button" data-cookie-ok>Понятно</button>
 </div>
 <script src="assets/js/blik.js"></script>
 <!-- /@footer -->

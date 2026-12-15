@@ -18,7 +18,7 @@
         <nav class="crumbs" aria-label="Хлебные крошки"><a href="<?php echo esc_url( blik_url( 'index' ) ); ?>"><?php blik_t( 's1.a-ffdd' ); ?></a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><?php blik_t( 's1.span-a2bd' ); ?></span></nav>
         <h1 class="h1" id="ih-t" data-split><?php blik_t( 'ih-t.h1-6645' ); ?></h1>
         <p class="lead" data-in><?php blik_t( 'ih-t.p-dfb5' ); ?></p>
-        <p class="inote" data-in style="--i:2"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ih-t.p-7f72' ); ?></p>
+        <p class="inote" data-in style="--i:2"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ih-t.p-236e' ); ?></p>
         <div class="btns" data-in style="--i:3">
           <button class="btn" type="button" data-modal-open="contact" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ih-t.button-7e37' ); ?></button>
           <a class="btn btn--glass" href="#matrix"><?php blik_t( 'ih-t.a-7b26' ); ?><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -35,7 +35,7 @@
         <i data-l="2" style="--beam: var(--c1); --d:300ms"></i><i data-l="3" style="--beam: var(--c1); --d:360ms"></i><i data-l="3" style="--beam: var(--c1); --d:420ms"></i><i data-l="1" style="--beam: var(--c2); --d:480ms"></i><i data-l="3" style="--beam: var(--c2); --d:540ms"></i><i data-l="1" style="--beam: var(--c2); --d:600ms"></i><i data-l="2" style="--beam: var(--c3); --d:660ms"></i><i data-l="1" style="--beam: var(--c3); --d:720ms"></i><i data-l="2" style="--beam: var(--c4); --d:780ms"></i><i data-l="1" style="--beam: var(--c4); --d:840ms"></i>
         </div>
         <div class="iart__nums">
-          <div class="iart__n"><b title="Заглушка: число отраслей уточняется">6</b><small>отраслей · заглушка</small></div>
+          <div class="iart__n"><b>6</b><small>отраслей</small></div>
           <svg class="iart__x" viewBox="-12 -12 24 24"><path d="M0-12C.6-5.4 5.4-.6 12 0 5.4.6.6 5.4 0 12-.6 5.4-5.4.6-12 0-5.4-.6-.6-5.4 0-12Z"/></svg>
           <div class="iart__n"><b>10</b><small>направлений</small></div>
         </div>
@@ -85,12 +85,12 @@
         </div>
         <div class="mx__legend" aria-hidden="true">
           <span><i data-l="1"></i>редко</span><span><i data-l="2"></i>иногда</span><span><i data-l="3"></i>часто</span>
-          <em>Значения&nbsp;— <span class="ph" title="Заглушка: пример, заменить реальными данными">пример для макета</span></em>
+          <em>Как часто направление нужно отрасли</em>
         </div>
       </div>
       <aside class="mx__panel" aria-live="polite" aria-label="Подробности">
         <div class="mx__in">
-          <p class="mx__kick"><?php blik_t( 's2.p-01de' ); ?></p>
+          <p class="mx__kick"><?php blik_t( 's2.p-a86e' ); ?></p>
           <h3 class="mx__ttl"><?php blik_t( 's2.h3-4aa7' ); ?></h3>
           <p class="mx__lead"><?php blik_t( 's2.p-8fdb' ); ?></p>
           <p class="mx__sub"><?php blik_t( 's2.p-08d7' ); ?></p>
@@ -109,12 +109,12 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-be04' ); ?></p>
         <h2 class="h2" id="tk-t" data-sweep><?php blik_t( 'tasks.h2-340f' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'tasks.p-37d8' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'tasks.p-016a' ); ?></p>
     </div>
     <div class="itabs" data-tabs data-in>
       <div class="tabs__list" role="tablist" aria-label="Отрасли"><button type="button" role="tab" id="tt-0" aria-controls="tp-0" aria-selected="true"><?php blik_t( 'tasks.button-4aa7' ); ?></button><button type="button" role="tab" id="tt-1" aria-controls="tp-1" aria-selected="false" tabindex="-1"><?php blik_t( 'tasks.button-2aa5' ); ?></button><button type="button" role="tab" id="tt-2" aria-controls="tp-2" aria-selected="false" tabindex="-1"><?php blik_t( 'tasks.button-1ce7' ); ?></button><button type="button" role="tab" id="tt-3" aria-controls="tp-3" aria-selected="false" tabindex="-1"><?php blik_t( 'tasks.button-870e' ); ?></button><button type="button" role="tab" id="tt-4" aria-controls="tp-4" aria-selected="false" tabindex="-1"><?php blik_t( 'tasks.button-baa6' ); ?></button><button type="button" role="tab" id="tt-5" aria-controls="tp-5" aria-selected="false" tabindex="-1"><?php blik_t( 'tasks.button-e15e' ); ?></button></div>
       <div role="tabpanel" id="tp-0" aria-labelledby="tt-0">
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-7864' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-0f57' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>
@@ -140,7 +140,7 @@
         </ol>
       </div>
       <div role="tabpanel" id="tp-1" aria-labelledby="tt-1" hidden>
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-8211' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-298a' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>
@@ -166,7 +166,7 @@
         </ol>
       </div>
       <div role="tabpanel" id="tp-2" aria-labelledby="tt-2" hidden>
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-7051' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-6f00' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>
@@ -192,7 +192,7 @@
         </ol>
       </div>
       <div role="tabpanel" id="tp-3" aria-labelledby="tt-3" hidden>
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-499b' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-50e7' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>
@@ -218,7 +218,7 @@
         </ol>
       </div>
       <div role="tabpanel" id="tp-4" aria-labelledby="tt-4" hidden>
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-1dae' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-3a1e' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>
@@ -244,7 +244,7 @@
         </ol>
       </div>
       <div role="tabpanel" id="tp-5" aria-labelledby="tt-5" hidden>
-        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-dbe0' ); ?></p>
+        <p class="tasks__note"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'tasks.p-80b5' ); ?></p>
         <ol class="tasks">
           <li class="task" style="--i:0">
             <span class="task__n">01</span>

@@ -105,7 +105,10 @@ a:hover .cv-halo { opacity: .9; }
 .ex-body { padding-top: 4rem; }
 .ex-sec + .ex-sec { margin-top: 12rem; }
 .ex-sec__h { display: flex; align-items: baseline; gap: 2rem; margin-bottom: 4rem; }
+.ex-body .inner > div { counter-reset: exs; }
+.ex-sec { counter-increment: exs; }
 .ex-sec__h small { font: 300 1.4rem var(--display); color: rgb(var(--beam)); letter-spacing: .02em; }
+.ex-sec__h small::before { content: counter(exs, decimal-leading-zero); }
 .ex-sec__h h2 { font: 300 4.4rem/1.1 var(--display); letter-spacing: -.04em; }
 .ex-text { max-width: 76rem; font-size: 2.2rem; line-height: 1.5; color: var(--text); }
 .ex-text + .ex-text { margin-top: 2rem; }
@@ -211,6 +214,7 @@ a:hover .cv-halo { opacity: .9; }
 .ex-res .num b { font-size: 10.4rem; }
 .ex-res .num p { max-width: 24rem; }
 .ex-res__list { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 5.6rem; }
+.ex-res .ex-text + .ex-res__list { margin-top: 3.2rem; }
 .ex-res__list li { display: inline-flex; align-items: center; gap: 1rem; padding: 1.2rem 2rem 1.2rem 1.6rem; border-radius: 10rem; background: rgb(var(--beam) / 7%); border: 1px solid rgb(var(--beam) / 22%); font-size: 1.55rem; }
 .ex-res__list .ico { width: 1.8rem; height: 1.8rem; color: rgb(var(--beam)); }
 

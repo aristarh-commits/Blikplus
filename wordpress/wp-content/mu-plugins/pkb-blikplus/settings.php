@@ -218,7 +218,7 @@ function blik_settings_tab_leads( array $s ): void {
 		'blik-retention_months',
 		'Хранить заявки',
 		blik_settings_input( 'retention_months', (string) (int) $s['retention_months'], array( 'type' => 'number', 'min' => '0', 'max' => '120', 'step' => '1', 'class' => 'small-text' ) ) . ' <span class="blik-unit">мес.</span>',
-		'Заявки старше этого срока удаляются автоматически раз в сутки. <b>0</b> — не удалять.'
+		'Заявки старше этого срока удаляются автоматически раз в сутки. <b>0</b> — не удалять. Срок указан в политике обработки персональных данных: меняйте их вместе.'
 	);
 	echo '</section>';
 }

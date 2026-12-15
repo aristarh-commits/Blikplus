@@ -175,8 +175,8 @@
         </div>
         <div class="dwhy">
           <div class="dwhy__nums" data-stagger>
-            <div data-in><b><?php blik_t( 'why.b-2002' ); ?></b><p><?php blik_t( 'why.p-d89a' ); ?></p></div>
-            <div data-in><b><?php blik_t( 'why.b-2002-2' ); ?></b><p><?php blik_t( 'why.p-2a49' ); ?></p></div>
+            <div data-in><b data-count><?php blik_t( 'why.b-ac34' ); ?></b><p><?php blik_t( 'why.p-c76c' ); ?></p></div>
+            <div data-in><b data-count><?php blik_t( 'why.b-356a' ); ?></b><p><?php blik_t( 'why.p-4797' ); ?></p></div>
           </div>
           <ul class="dwhy__list" data-stagger>
             <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3><?php blik_t( 'why.h3-305e' ); ?></h3><p><?php blik_t( 'why.p-9cc7' ); ?></p></div></li>

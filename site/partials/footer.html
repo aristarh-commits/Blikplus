@@ -24,7 +24,7 @@
       <ul>
         <li><a href="{{root}}approach.html">Как работаем</a></li>
         <li><a href="{{root}}partnership.html">Партнёрство</a></li>
-        <li><a href="{{root}}cases.html">Проекты</a></li>
+        <li><a href="{{root}}cases.html">Решения</a></li>
         <li><a href="{{root}}industries.html">Отрасли</a></li>
         <li><a href="{{root}}about.html">О компании</a></li>
         <li><a href="{{root}}careers.html">Карьера</a></li>
@@ -41,7 +41,7 @@
   <div class="ftr__bottom">
     <span>© <span data-year>2026</span> ПКБ&nbsp;БЛИК+</span>
     <a href="{{root}}privacy.html">Политика обработки персональных данных</a>
-    <span data-proto>Прототип: тексты — черновики</span>
+    <a href="{{root}}consent.html">Согласие на&nbsp;обработку данных</a>
   </div>
   <div class="ftr__word" aria-hidden="true" data-reveal>ПКБ&nbsp;БЛИК+</div>
 </footer>
@@ -58,14 +58,18 @@
         <button class="chip" type="button" data-topic="partner" aria-pressed="false">Инженерное партнёрство</button>
         <button class="chip" type="button" data-topic="other" aria-pressed="false">Другое</button>
       </div>
-      <label class="field" data-error="Как к вам обращаться?"><input name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
-      <label class="field" data-mode="lead"><input name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
-      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
-      <label class="field field--email" data-error="Проверьте адрес"><input name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
-      <label class="field full"><textarea name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
-      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Соглашаюсь на&nbsp;обработку персональных данных по&nbsp;<a href="{{root}}privacy.html">политике</a></span></label>
-      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение <span class="ph" title="Заглушка: срок ответа уточняется">рабочего дня</span></span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
+      <label class="field" data-error="Как к вам обращаться?"><input class="ym-disable-keys" name="name" placeholder=" " required autocomplete="name"><span>Имя *</span></label>
+      <label class="field" data-mode="lead"><input class="ym-disable-keys" name="company" placeholder=" " autocomplete="organization"><span>Компания</span></label>
+      <label class="field" data-error="Нужен номер, чтобы перезвонить"><input class="ym-disable-keys" name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Телефон *</span></label>
+      <label class="field field--email" data-error="Проверьте адрес"><input class="ym-disable-keys" name="email" type="email" placeholder=" " autocomplete="email"><span>E‑mail</span></label>
+      <label class="field full"><textarea class="ym-disable-keys" name="message" placeholder=" " maxlength="1000"></textarea><span><span data-mode="lead">Что хотите изменить</span><span data-mode="career">Опыт и&nbsp;ссылка на&nbsp;резюме</span></span><em></em></label>
+      <label class="check" data-error="Нужно согласие, чтобы мы могли ответить"><input type="checkbox" name="consent" required> <span>Даю <a href="{{root}}consent.html">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="{{root}}privacy.html">политику</a></span></label>
+      <div class="form__foot"><span class="form__note">Ответим в&nbsp;течение 1&nbsp;рабочего дня</span><button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>Отправить заявку</button></div>
     </form>
   </div>
+</div>
+<div class="cookie glass" data-cookie hidden role="region" aria-label="Уведомление о&nbsp;cookies">
+  <p>Сайт использует cookies и&nbsp;Яндекс Метрику, чтобы считать посещаемость. Подробнее&nbsp;— в&nbsp;<a href="{{root}}privacy.html#cookies">политике</a>.</p>
+  <button class="btn btn--sm" type="button" data-cookie-ok>Понятно</button>
 </div>
 <script src="{{root}}assets/js/blik.js"></script>

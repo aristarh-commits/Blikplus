@@ -54,6 +54,143 @@ function blik_setup_drop_default( string $type, string $slug ): bool {
 /**
  * Выполнить настройку. Возвращает строки отчёта: [ [ 'log'|'warning', текст ], … ].
  */
+/** Тексты страницы решения из setup/samples.php ('fields'): ключ поля вида «case» → HTML. */
+function blik_setup_case_fields( array $s ): array {
+	$out = array();
+	foreach ( (array) ( $s['fields'] ?? array() ) as $key => $value ) {
+		if ( is_string( $key ) && preg_match( '/^[a-z0-9_.-]+$/i', $key ) && is_scalar( $value ) ) {
+			$out[ $key ] = blik_kses( (string) $value );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Обновление содержимого сайта, созданного прошлыми версиями темы (option blik_content_version).
+ * 2: примеры проектов → типовые решения (только записи с нетронутым заголовком «Пример: …»; у остальных —
+ *    только значок «Пример формата» и заказчик-заглушка),
+ *    черновики-примеры вакансий с «XXX» в зарплате → в корзину, страница «Проекты» → «Решения»,
+ *    срок хранения заявок 0 → 12 месяцев (так написано в политике обработки персональных данных).
+ */
+function blik_setup_migrate(): array {
+	$out     = array();
+	$version = (int) get_option( 'blik_content_version', 0 );
+	if ( $version >= 2 ) {
+		return $out;
+	}
+
+	$samples = blik_setup_read( 'samples' );
+	$updated = 0;
+	foreach ( (array) $samples as $s ) {
+		if ( ! is_array( $s ) || empty( $s['slug'] ) || empty( $s['title'] ) ) {
+			continue;
+		}
+		$found = get_posts(
+			array(
+				'post_type'      => 'blik_case',
+				'name'           => sanitize_title( (string) $s['slug'] ),
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'posts_per_page' => 1,
+			)
+		);
+		$post  = $found[0] ?? null;
+		if ( ! $post || ! str_starts_with( $post->post_title, 'Пример:' ) ) {
+			continue; // нет записи или её уже переписал редактор
+		}
+		$meta = blik_case_meta( $post->ID );
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'         => $post->ID,
+					'post_title' => (string) $s['title'],
+				)
+			)
+		);
+		$meta['summary'] = blik_typograph( blik_kses( (string) ( $s['summary'] ?? '' ) ) );
+		$meta['tags']    = array_values( array_filter( array_map( static fn( $t ) => sanitize_text_field( (string) $t ), (array) ( $s['tags'] ?? array() ) ) ) );
+		$meta['client']  = '';
+		$meta['badge']   = '';
+		update_post_meta( $post->ID, '_blik_case', wp_slash( $meta ) );
+		$fields = blik_setup_case_fields( $s );
+		if ( $fields ) {
+			update_post_meta( $post->ID, '_blik_fields', wp_slash( $fields ) );
+		} else {
+			delete_post_meta( $post->ID, '_blik_fields' );
+		}
+		update_post_meta(
+			$post->ID,
+			'_blik_seo_default',
+			wp_slash(
+				array(
+					'title'       => '',
+					'description' => (string) ( $s['seo_desc'] ?? '' ),
+				)
+			)
+		);
+		++$updated;
+	}
+	if ( $updated ) {
+		$out[] = array( 'log', 'Решения: примеры проектов переписаны как типовые решения (' . $updated . ').' );
+	}
+
+	// у остальных записей — только явные следы примеров: значок «Пример формата» и заказчик-заглушка
+	$cleaned = 0;
+	foreach ( get_posts( array( 'post_type' => 'blik_case', 'post_status' => 'any', 'numberposts' => -1 ) ) as $c ) {
+		$meta  = blik_case_meta( $c->ID );
+		$dirty = false;
+		if ( 'Пример формата' === trim( (string) $meta['badge'] ) ) {
+			$meta['badge'] = '';
+			$dirty         = true;
+		}
+		if ( str_contains( (string) $meta['client'], 'class="ph"' ) ) {
+			$meta['client'] = '';
+			$dirty          = true;
+		}
+		if ( $dirty ) {
+			update_post_meta( $c->ID, '_blik_case', wp_slash( $meta ) );
+			++$cleaned;
+		}
+	}
+	if ( $cleaned ) {
+		$out[] = array( 'log', 'Решения: убраны значок «Пример формата» и заказчик-заглушка у записей, которые уже правил редактор (' . $cleaned . ').' );
+	}
+
+	// черновики-примеры вакансий, которые никто не заполнял
+	$trashed = 0;
+	foreach ( get_posts( array( 'post_type' => 'blik_vacancy', 'post_status' => 'draft', 'numberposts' => -1 ) ) as $v ) {
+		$salary = (string) ( blik_vacancy_meta( $v->ID )['salary'] ?? '' );
+		if ( str_contains( $salary, 'XXX' ) && wp_trash_post( $v->ID ) ) {
+			++$trashed;
+		}
+	}
+	if ( $trashed ) {
+		$out[] = array( 'log', 'Вакансии: незаполненные черновики-примеры перенесены в корзину (' . $trashed . ').' );
+	}
+
+	// раздел «Проекты» теперь «Решения»
+	$cases = blik_setup_view_posts()['cases'] ?? null;
+	if ( $cases && 'Проекты' === $cases->post_title ) {
+		wp_update_post(
+			array(
+				'ID'         => $cases->ID,
+				'post_title' => 'Решения',
+			)
+		);
+		$out[] = array( 'log', 'Страница «Проекты» переименована в «Решения».' );
+	}
+
+	// срок хранения заявок — как в политике (12 месяцев), если раньше было «не удалять»
+	$saved = get_option( 'blik_settings', array() );
+	if ( is_array( $saved ) && array_key_exists( 'retention_months', $saved ) && 0 === (int) $saved['retention_months'] ) {
+		$saved['retention_months'] = 12;
+		update_option( 'blik_settings', $saved );
+		$out[] = array( 'log', 'Срок хранения заявок: 12 месяцев (как в политике обработки персональных данных).' );
+	}
+
+	update_option( 'blik_content_version', 2, false );
+	return $out;
+}
+
 function blik_setup_run(): array {
 	$out   = array();
 	$first = ! get_option( 'blik_setup_done' );
@@ -193,13 +330,13 @@ function blik_setup_run(): array {
 		}
 	}
 
-	/* --- Примеры проектов (только при первом запуске) --- */
+	/* --- Решения (только при первом запуске) --- */
 	if ( get_option( 'blik_setup_samples_done' ) ) {
-		$out[] = array( 'log', 'Примеры проектов: пропущено — уже создавались при первом запуске.' );
+		$out[] = array( 'log', 'Решения: пропущено — уже создавались при первом запуске.' );
 	} else {
 		$samples = blik_setup_read( 'samples' );
 		if ( null === $samples ) {
-			$out[] = array( 'warning', 'В теме нет setup/samples.php — примеры проектов не созданы.' );
+			$out[] = array( 'warning', 'В теме нет setup/samples.php — решения не созданы.' );
 		} else {
 			$made = 0;
 			foreach ( $samples as $s ) {
@@ -240,6 +377,11 @@ function blik_setup_run(): array {
 									'featured' => ! empty( $s['featured'] ),
 									'badge'    => sanitize_text_field( (string) ( $s['badge'] ?? '' ) ),
 								),
+								'_blik_fields'       => blik_setup_case_fields( $s ),
+								'_blik_seo_default'  => array(
+									'title'       => '',
+									'description' => (string) ( $s['seo_desc'] ?? '' ),
+								),
 							),
 						)
 					),
@@ -250,17 +392,17 @@ function blik_setup_run(): array {
 				}
 			}
 			update_option( 'blik_setup_samples_done', 1, false );
-			$out[] = array( 'log', 'Примеры проектов: создано ' . $made . '.' );
+			$out[] = array( 'log', 'Решения: создано ' . $made . '.' );
 		}
 	}
 
-	/* --- Примеры вакансий (только при первом запуске; черновики — на сайте не видны) --- */
+	/* --- Вакансии из вёрстки (только при первом запуске; черновики — на сайте не видны) --- */
 	if ( get_option( 'blik_setup_vacancies_done' ) ) {
-		$out[] = array( 'log', 'Примеры вакансий: пропущено — уже создавались при первом запуске.' );
+		$out[] = array( 'log', 'Черновики вакансий: пропущено — уже создавались при первом запуске.' );
 	} else {
 		$vacancies = blik_setup_read( 'vacancies' );
 		if ( null === $vacancies ) {
-			$out[] = array( 'warning', 'В теме нет setup/vacancies.php — примеры вакансий не созданы.' );
+			$out[] = array( 'warning', 'В теме нет setup/vacancies.php — черновики вакансий не созданы.' );
 		} else {
 			$made = 0;
 			$line = static fn( $v ): string => blik_typograph( sanitize_text_field( is_scalar( $v ) ? (string) $v : '' ) );
@@ -299,7 +441,7 @@ function blik_setup_run(): array {
 				}
 			}
 			update_option( 'blik_setup_vacancies_done', 1, false );
-			$out[] = array( 'log', 'Примеры вакансий: создано черновиков ' . $made . ' — заполните и опубликуйте в разделе «Вакансии».' );
+			$out[] = array( 'log', $made ? 'Вакансии: создано черновиков ' . $made . ' — заполните и опубликуйте в разделе «Вакансии».' : 'Вакансии: открытых нет — на «Карьере» показано «Сейчас открытых вакансий нет».' );
 		}
 	}
 
@@ -323,6 +465,9 @@ function blik_setup_run(): array {
 	} else {
 		$out[] = array( 'log', 'Настройки: без изменений.' );
 	}
+
+	/* --- Обновление содержимого (один раз на версию) --- */
+	$out = array_merge( $out, blik_setup_migrate() );
 
 	/* --- Первый запуск: индексация, часовой пояс, описание --- */
 	if ( $first ) {

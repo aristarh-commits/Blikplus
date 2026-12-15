@@ -16,11 +16,10 @@
   <section class="phero cs-hero" aria-labelledby="cs-t">
     <div class="phero__grid">
       <div class="phero__text">
-        <nav class="crumbs" aria-label="Хлебные крошки"><a href="<?php echo esc_url( blik_url( 'index' ) ); ?>"><?php blik_t( 's1.a-ffdd' ); ?></a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><?php blik_t( 's1.span-b90d' ); ?></span></nav>
-        <h1 class="h1" id="cs-t" data-split><?php blik_t( 'cs-t.h1-cc03' ); ?></h1>
-        <p class="lead" data-in><?php blik_t( 'cs-t.p-333e' ); ?></p>
-        <p class="note" data-in style="--i:2"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><?php blik_t( 'cs-t.span-d36e' ); ?></span></p>
-        <div class="btns" data-in style="--i:3"><a class="btn" href="#list"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'cs-t.a-dc11' ); ?></a><a class="btn btn--glass" href="<?php echo esc_url( blik_url( 'case' ) ); ?>"><?php blik_t( 'cs-t.a-2822' ); ?><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <nav class="crumbs" aria-label="Хлебные крошки"><a href="<?php echo esc_url( blik_url( 'index' ) ); ?>"><?php blik_t( 's1.a-ffdd' ); ?></a><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span><?php blik_t( 's1.span-1ec7' ); ?></span></nav>
+        <h1 class="h1" id="cs-t" data-split><?php blik_t( 'cs-t.h1-4dd2' ); ?></h1>
+        <p class="lead" data-in><?php blik_t( 'cs-t.p-2dd1' ); ?></p>
+        <div class="btns" data-in style="--i:2"><a class="btn" href="#list"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'cs-t.a-1db1' ); ?></a><button class="btn btn--glass" type="button" data-modal-open="contact" data-topic="task"><?php blik_t( 'cs-t.button-316a' ); ?></button></div>
       </div>
       <div class="phero__art">
         <figure class="gen" data-gen data-in="scale">
@@ -36,18 +35,18 @@
     <div class="phero__foot">
       <div><?php blik_t( 'cs-t.div-b055' ); ?></div>
       <div><?php blik_t( 'cs-t.div-887c' ); ?></div>
-      <div><?php blik_t( 'cs-t.div-5b5f' ); ?></div>
+      <div><?php blik_t( 'cs-t.div-17cf' ); ?></div>
     </div>
   </section>
 
-  <!-- Примеры: фильтр и сетка -->
+  <!-- Решения: фильтр и сетка -->
   <section class="sec wrap" id="list" aria-labelledby="list-t">
     <div class="shead">
       <div>
-        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'list.p-9ac7' ); ?></p>
+        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'list.p-a4bc' ); ?></p>
         <h2 class="h2" id="list-t" data-split><?php blik_t( 'list.h2-be92' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'list.p-979a' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'list.p-3728' ); ?></p>
     </div>
 
     <div class="flt" data-in>
@@ -58,7 +57,7 @@
         <button class="chip" type="button" data-filter="g3" aria-pressed="false" style="--beam: var(--c3)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'list.button-44e3' ); ?><span class="chip__n" data-n></span></button>
         <button class="chip" type="button" data-filter="g4" aria-pressed="false" style="--beam: var(--c4)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'list.button-4790' ); ?><span class="chip__n" data-n></span></button>
       </div>
-      <p class="flt__count" aria-live="polite" data-flt-count><?php blik_t( 'list.p-1f25' ); ?></p>
+      <p class="flt__count" aria-live="polite" data-flt-count><?php blik_t( 'list.p-552b' ); ?></p>
     </div>
 
     <div class="pgrid" data-pgrid>
@@ -76,7 +75,7 @@
           </svg>
         </div>
         <div class="pcard__body">
-          <p class="pcard__meta"><span class="num-label">09</span><span><?php blik_t( 'list.span-195f' ); ?></span></p>
+          <p class="pcard__meta"><span class="num-label">09</span><span><?php blik_t( 'list.span-f421' ); ?></span></p>
           <h3><?php blik_t( 'list.h3-f2ad' ); ?></h3>
           <p><?php blik_t( 'list.p-92cb' ); ?></p>
           <div class="pcard__btn"><button class="btn btn--sm" type="button" data-modal-open="contact" data-topic="task" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'list.button-7e37' ); ?></button></div>
@@ -85,14 +84,14 @@
     </div>
   </section>
 
-  <!-- Формат кейса: анатомия страницы проекта -->
+  <!-- Как устроено решение: анатомия страницы -->
   <section class="sec sec--alt wrap" aria-labelledby="fmt-t">
     <div class="shead">
       <div>
-        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'fmt-t.p-5e16' ); ?></p>
-        <h2 class="h2" id="fmt-t" data-sweep><?php blik_t( 'fmt-t.h2-aed0' ); ?></h2>
+        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'fmt-t.p-e344' ); ?></p>
+        <h2 class="h2" id="fmt-t" data-sweep><?php blik_t( 'fmt-t.h2-d101' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'fmt-t.p-a6a5' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'fmt-t.p-b0c3' ); ?></p>
     </div>
     <div class="anat" data-anat>
       <div class="anat__sheet" aria-hidden="true" data-in="left">
@@ -103,16 +102,16 @@
         <div class="anat__blk" data-k="0"><small>01 · Задача</small><i class="sk"></i><i class="sk sk--s"></i><svg class="anat__ico" viewBox="0 0 120 24"><path class="anat__gap" d="M2 12H52M68 12H118"/><path class="anat__xx" d="M56 8l8 8M64 8l-8 8"/></svg></div>
         <div class="anat__blk" data-k="1"><small>02 · Решение</small><svg class="anat__ico" viewBox="0 0 120 24"><path class="anat__w" d="M8 12H112"/><circle cx="8" cy="12" r="4"/><circle cx="44" cy="12" r="4"/><circle cx="80" cy="12" r="4"/><circle cx="112" cy="12" r="4"/><path class="pulse" pathLength="100" d="M8 12H112"/></svg><i class="sk sk--s"></i></div>
         <div class="anat__blk" data-k="2"><small>03 · Проверка</small><span class="anat__checks"><svg class="ico"><use href="#i-check"/></svg><svg class="ico"><use href="#i-check"/></svg><svg class="ico"><use href="#i-check"/></svg></span><i class="sk sk--s"></i></div>
-        <div class="anat__blk" data-k="3"><small>04 · Результат</small><span class="anat__nums"><b>XX</b><b>XX%</b><b>X</b></span></div>
+        <div class="anat__blk" data-k="3"><small>04 · Результат</small><span class="anat__checks"><svg class="ico"><use href="#i-check"/></svg></span><i class="sk sk--m"></i></div>
       </div>
       <ol class="anat__steps">
-        <li class="is-on" data-k="0"><span class="anat__n">01</span><h3><button type="button" aria-pressed="true"><?php blik_t( 'fmt-t.button-4a19' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-1723' ); ?></p></li>
-        <li data-k="1"><span class="anat__n">02</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-92f4' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-1ee0' ); ?></p></li>
-        <li data-k="2"><span class="anat__n">03</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-4579' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-d2ee' ); ?></p></li>
-        <li data-k="3"><span class="anat__n">04</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-9fa2' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-10b2' ); ?></p></li>
+        <li class="is-on" data-k="0"><span class="anat__n">01</span><h3><button type="button" aria-pressed="true"><?php blik_t( 'fmt-t.button-4a19' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-4141' ); ?></p></li>
+        <li data-k="1"><span class="anat__n">02</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-92f4' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-62ce' ); ?></p></li>
+        <li data-k="2"><span class="anat__n">03</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-4579' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-9c75' ); ?></p></li>
+        <li data-k="3"><span class="anat__n">04</span><h3><button type="button" aria-pressed="false"><?php blik_t( 'fmt-t.button-9fa2' ); ?></button></h3><p><?php blik_t( 'fmt-t.p-4b93' ); ?></p></li>
       </ol>
     </div>
-    <p class="anat__more" data-in><a class="more" href="<?php echo esc_url( blik_url( 'case' ) ); ?>"><span><?php blik_t( 'fmt-t.span-5262' ); ?></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="anat__more" data-in><a class="more" href="<?php echo esc_url( blik_url( 'case:plan-fact-shift' ) ); ?>"><span><?php blik_t( 'fmt-t.span-024f' ); ?></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </section>
 
 <?php blik_part( 'cta' ); ?>

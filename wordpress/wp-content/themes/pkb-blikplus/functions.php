@@ -11,4 +11,5 @@ define( 'BLIK_THEME_DIR', get_template_directory() );
 
 require BLIK_THEME_DIR . '/inc/core.php';
 require BLIK_THEME_DIR . '/inc/render.php';
+require BLIK_THEME_DIR . '/inc/cases.php';
 require BLIK_THEME_DIR . '/inc/assets.php';

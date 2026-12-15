@@ -45,7 +45,7 @@
       <div><?php blik_t( 'cr-t.div-ba5c' ); ?></div>
       <div><?php blik_t( 'cr-t.div-1a42' ); ?></div>
       <div><b><?php blik_t( 'cr-t.b-13ce' ); ?></b><?php blik_part( 'vacancies-count' ); ?></div>
-      <div><?php blik_t( 'cr-t.div-1092' ); ?></div>
+      <div><?php blik_t( 'cr-t.div-2fd6' ); ?></div>
     </div>
   </section>
 
@@ -174,7 +174,7 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'jobs.p-b844' ); ?></p>
         <h2 class="h2" id="jb-t" data-split><?php blik_t( 'jobs.h2-3809' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'jobs.p-2618' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'jobs.p-7fcb' ); ?></p>
     </div>
     <?php blik_part( 'vacancies' ); ?>
   </section>
@@ -186,14 +186,14 @@
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'hiring.p-8782' ); ?></p>
         <h2 class="h2" id="hr-t" data-sweep><?php blik_t( 'hiring.h2-579e' ); ?></h2>
       </div>
-      <p class="lead" data-in><?php blik_t( 'hiring.p-947f' ); ?></p>
+      <p class="lead" data-in><?php blik_t( 'hiring.p-8b8e' ); ?></p>
     </div>
     <ol class="stairs" data-reveal>
-      <li class="stair" style="--i:0"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">01</span><h3><?php blik_t( 'hiring.h3-ef04' ); ?></h3><p><?php blik_t( 'hiring.p-303b' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-957d' ); ?></span></li>
-      <li class="stair" style="--i:1"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">02</span><h3><?php blik_t( 'hiring.h3-8016' ); ?></h3><p><?php blik_t( 'hiring.p-a86c' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-957d-2' ); ?></span></li>
-      <li class="stair" style="--i:2"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">03</span><h3><?php blik_t( 'hiring.h3-3c45' ); ?></h3><p><?php blik_t( 'hiring.p-f750' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-957d-3' ); ?></span></li>
-      <li class="stair" style="--i:3"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">04</span><h3><?php blik_t( 'hiring.h3-68fe' ); ?></h3><p><?php blik_t( 'hiring.p-6579' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-957d-4' ); ?></span></li>
-      <li class="stair" style="--i:4"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">05</span><h3><?php blik_t( 'hiring.h3-5287' ); ?></h3><p><?php blik_t( 'hiring.p-5e94' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-957d-5' ); ?></span></li>
+      <li class="stair" style="--i:0"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">01</span><h3><?php blik_t( 'hiring.h3-ef04' ); ?></h3><p><?php blik_t( 'hiring.p-303b' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-878b' ); ?></span></li>
+      <li class="stair" style="--i:1"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">02</span><h3><?php blik_t( 'hiring.h3-8016' ); ?></h3><p><?php blik_t( 'hiring.p-a86c' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-9ded' ); ?></span></li>
+      <li class="stair" style="--i:2"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">03</span><h3><?php blik_t( 'hiring.h3-3c45' ); ?></h3><p><?php blik_t( 'hiring.p-f750' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-89a1' ); ?></span></li>
+      <li class="stair" style="--i:3"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">04</span><h3><?php blik_t( 'hiring.h3-68fe' ); ?></h3><p><?php blik_t( 'hiring.p-6579' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-4727' ); ?></span></li>
+      <li class="stair" style="--i:4"><svg class="spark stair__sp" aria-hidden="true"><use href="#i-spark"/></svg><span class="stair__n">05</span><h3><?php blik_t( 'hiring.h3-5287' ); ?></h3><p><?php blik_t( 'hiring.p-5e94' ); ?></p><span class="stair__t"><?php blik_t( 'hiring.span-9ded-2' ); ?></span></li>
     </ol>
   </section>
 
@@ -230,7 +230,7 @@
             <li class="xcell" data-in style="--i:0"><b><?php blik_t( 'values.b-acb6' ); ?></b><p><?php blik_t( 'values.p-0850' ); ?></p></li>
             <li class="xcell" data-in style="--i:1"><b><?php blik_t( 'values.b-5eca' ); ?></b><p><?php blik_t( 'values.p-9ae0' ); ?></p></li>
             <li class="xcell" data-in style="--i:2"><b><?php blik_t( 'values.b-7435' ); ?></b><p><?php blik_t( 'values.p-23a7' ); ?></p></li>
-            <li class="xcell" data-in style="--i:3"><b><?php blik_t( 'values.b-ade7' ); ?></b><p><?php blik_t( 'values.p-3738' ); ?></p></li>
+            <li class="xcell" data-in style="--i:3"><b><?php blik_t( 'values.b-ade7' ); ?></b><p><?php blik_t( 'values.p-2eee' ); ?></p></li>
           </ul>
         </div>
       </div>
@@ -248,7 +248,7 @@
         <div class="chips"><button class="chip" type="button" aria-pressed="false" data-role="r1" data-label="Схемотехник" style="--beam: var(--c1)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4c30' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r2" data-label="Разработчик встроенного ПО" style="--beam: var(--c1)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4ffa' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r3" data-label="Инженер АСУ ТП" style="--beam: var(--c1)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4aca' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r4" data-label="Разработчик MES и 1С" style="--beam: var(--c2)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-f13d' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r5" data-label="Бэкенд‑разработчик" style="--beam: var(--c2)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-e294' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r6" data-label="Фронтенд‑разработчик" style="--beam: var(--c2)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-a64b' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r7" data-label="Мобильный разработчик" style="--beam: var(--c2)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-330a' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r8" data-label="Аналитик данных" style="--beam: var(--c3)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4e3e' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r9" data-label="ML‑инженер" style="--beam: var(--c3)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-debe' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r10" data-label="DevOps‑инженер и системный администратор" style="--beam: var(--c4)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-bece' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r11" data-label="Специалист по информационной безопасности" style="--beam: var(--c4)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4056' ); ?></button><button class="chip" type="button" aria-pressed="false" data-role="r12" data-label="Руководитель проектов" style="--beam: var(--c4)"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-3b48' ); ?></button><button class="chip" type="button" aria-pressed="true" data-role="other" data-label="другое"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-8f96' ); ?></button></div>
       </fieldset>
       <div class="ask__form join__row">
-        <input name="about" aria-label="Пара слов о себе или ссылка на резюме" placeholder="О себе или ссылка на резюме">
+        <input class="ym-disable-keys" name="about" aria-label="Пара слов о себе или ссылка на резюме" placeholder="О себе или ссылка на резюме">
         <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'join.button-4236' ); ?></button>
       </div>
     </form>

@@ -146,7 +146,7 @@
           <article class="glass dsvc__i" data-spot data-in data-cat="log"><div class="dsvc__top"><span class="num-label">06</span><span class="dsvc__tag"><?php blik_t( 's8.span-d821' ); ?></span></div><h3><?php blik_t( 's8.h3-e774' ); ?></h3><p><?php blik_t( 's8.p-7f02' ); ?></p></article>
           <article class="glass dsvc__i" data-spot data-in data-cat="log"><div class="dsvc__top"><span class="num-label">07</span><span class="dsvc__tag"><?php blik_t( 's9.span-3468' ); ?></span></div><h3><?php blik_t( 's9.h3-e630' ); ?></h3><p><?php blik_t( 's9.p-539d' ); ?></p></article>
           <article class="glass dsvc__i" data-spot data-in data-cat="doc"><div class="dsvc__top"><span class="num-label">08</span><span class="dsvc__tag"><?php blik_t( 's10.span-9b19' ); ?></span></div><h3><?php blik_t( 's10.h3-64c6' ); ?></h3><p><?php blik_t( 's10.p-6ae9' ); ?></p></article>
-          <article class="glass dsvc__i" data-spot data-in data-cat="doc"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag"><?php blik_t( 's11.span-9b19' ); ?></span></div><h3><?php blik_t( 's11.h3-37bb' ); ?></h3><p><?php blik_t( 's11.p-8fc1' ); ?></p></article>
+          <article class="glass dsvc__i" data-spot data-in data-cat="doc"><div class="dsvc__top"><span class="num-label">09</span><span class="dsvc__tag"><?php blik_t( 's11.span-9b19' ); ?></span></div><h3><?php blik_t( 's11.h3-37bb' ); ?></h3><p><?php blik_t( 's11.p-b158' ); ?></p></article>
         </div>
       </section>
       <section class="dblock" id="process" data-toc-title="Как идёт проект">
@@ -170,8 +170,8 @@
         </div>
         <div class="dwhy">
           <div class="dwhy__nums" data-stagger>
-            <div data-in><b><?php blik_t( 'why.b-2002' ); ?></b><p><?php blik_t( 'why.p-82e4' ); ?></p></div>
-            <div data-in><b><?php blik_t( 'why.b-2002-2' ); ?></b><p><?php blik_t( 'why.p-883d' ); ?></p></div>
+            <div data-in><b data-count><?php blik_t( 'why.b-ac34' ); ?></b><p><?php blik_t( 'why.p-c76c' ); ?></p></div>
+            <div data-in><b data-count><?php blik_t( 'why.b-356a' ); ?></b><p><?php blik_t( 'why.p-4797' ); ?></p></div>
           </div>
           <ul class="dwhy__list" data-stagger>
             <li data-in><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><div><h3><?php blik_t( 'why.h3-004b' ); ?></h3><p><?php blik_t( 'why.p-7f7f' ); ?></p></div></li>
@@ -200,7 +200,7 @@
         <div class="acc" data-acc="single">
           <div class="acc__item is-open"><button class="acc__q" type="button"><?php blik_t( 'faq.button-17d8' ); ?><span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p><?php blik_t( 'faq.p-eafb' ); ?></p></div></div></div>
           <div class="acc__item"><button class="acc__q" type="button"><?php blik_t( 'faq.button-c813' ); ?><span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p><?php blik_t( 'faq.p-49b5' ); ?></p></div></div></div>
-          <div class="acc__item"><button class="acc__q" type="button"><?php blik_t( 'faq.button-6fb1' ); ?><span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p><?php blik_t( 'faq.p-c748' ); ?></p></div></div></div>
+          <div class="acc__item"><button class="acc__q" type="button"><?php blik_t( 'faq.button-6fb1' ); ?><span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p><?php blik_t( 'faq.p-39bd' ); ?></p></div></div></div>
           <div class="acc__item"><button class="acc__q" type="button"><?php blik_t( 'faq.button-2ae5' ); ?><span class="x" aria-hidden="true"></span></button><div class="acc__a"><div><p><?php blik_t( 'faq.p-730f' ); ?></p></div></div></div>
         </div>
       </section>

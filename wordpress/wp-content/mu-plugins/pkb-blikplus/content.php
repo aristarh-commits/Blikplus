@@ -1,7 +1,7 @@
 <?php
 /**
- * Проекты (blik_case, адрес /cases/<slug>/) и вакансии (blik_vacancy, без своих страниц):
- * типы записей, блоки «Карточка проекта» и «Вакансия», колонки и порядок в списках.
+ * Решения (blik_case, адрес /cases/<slug>/) и вакансии (blik_vacancy, без своих страниц):
+ * типы записей, блоки «Карточка решения» и «Вакансия», колонки и порядок в списках.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,22 +13,22 @@ add_action(
 			'blik_case',
 			array(
 				'labels'              => array(
-					'name'                  => 'Проекты',
-					'singular_name'         => 'Проект',
-					'menu_name'             => 'Проекты',
-					'all_items'             => 'Все проекты',
-					'add_new'               => 'Добавить проект',
-					'add_new_item'          => 'Новый проект',
-					'edit_item'             => 'Проект',
-					'new_item'              => 'Новый проект',
+					'name'                  => 'Решения',
+					'singular_name'         => 'Решение',
+					'menu_name'             => 'Решения',
+					'all_items'             => 'Все решения',
+					'add_new'               => 'Добавить решение',
+					'add_new_item'          => 'Новое решение',
+					'edit_item'             => 'Решение',
+					'new_item'              => 'Новое решение',
 					'view_item'             => 'Открыть на сайте',
-					'view_items'            => 'Смотреть проекты',
-					'search_items'          => 'Найти проект',
-					'not_found'             => 'Проектов пока нет',
-					'not_found_in_trash'    => 'В корзине проектов нет',
-					'item_published'        => 'Проект опубликован.',
-					'item_updated'          => 'Проект сохранён.',
-					'item_reverted_to_draft' => 'Проект снят с публикации.',
+					'view_items'            => 'Смотреть решения',
+					'search_items'          => 'Найти решение',
+					'not_found'             => 'Решений пока нет',
+					'not_found_in_trash'    => 'В корзине решений нет',
+					'item_published'        => 'Решение опубликовано.',
+					'item_updated'          => 'Решение сохранено.',
+					'item_reverted_to_draft' => 'Решение снято с публикации.',
 					'attributes'            => 'Порядок',
 				),
 				'public'              => true,
@@ -87,7 +87,7 @@ add_action(
 	}
 );
 
-/** Карточка проекта (мета _blik_case) с умолчаниями. */
+/** Карточка решения (мета _blik_case) с умолчаниями. */
 function blik_case_meta( int $post_id ): array {
 	$meta = get_post_meta( $post_id, '_blik_case', true );
 	return array_merge(
@@ -134,7 +134,7 @@ add_action(
 	'add_meta_boxes',
 	static function ( $post_type ) {
 		if ( 'blik_case' === $post_type ) {
-			add_meta_box( 'blik_case_card', 'Карточка проекта', 'blik_case_box', 'blik_case', 'normal', 'high' );
+			add_meta_box( 'blik_case_card', 'Карточка решения', 'blik_case_box', 'blik_case', 'normal', 'high' );
 		}
 		if ( 'blik_vacancy' === $post_type ) {
 			add_meta_box( 'blik_vacancy_box', 'Вакансия', 'blik_vacancy_box', 'blik_vacancy', 'normal', 'high' );
@@ -152,7 +152,7 @@ add_action(
 	}
 );
 
-/** Блок «Карточка проекта»: как проект выглядит в списке на странице «Проекты». */
+/** Блок «Карточка решения»: как решение выглядит в списке на странице «Решения». */
 function blik_case_box( WP_Post $post ): void {
 	$m = blik_case_meta( $post->ID );
 	wp_nonce_field( 'blik_case_' . $post->ID, 'blik_case_nonce' );
@@ -170,10 +170,10 @@ function blik_case_box( WP_Post $post ): void {
 				array(
 					'name'      => 'blik_case[summary]',
 					'id'        => 'blik-case-summary',
-					'label'     => 'Коротко о проекте',
+					'label'     => 'Коротко о решении',
 					'value'     => (string) $m['summary'],
 					'multiline' => true,
-					'hint'      => 'Две-три фразы под заголовком карточки: что было и что стало.',
+					'hint'      => 'Две-три фразы под заголовком карточки: что меняется для предприятия.',
 				)
 			);
 			echo blik_fe_field( // phpcs:ignore WordPress.Security.EscapeOutput
@@ -199,7 +199,7 @@ function blik_case_box( WP_Post $post ): void {
 			<div class="blik-row blik-row--stack">
 				<label class="blik-row__label" for="blik-case-group">Группа направлений</label>
 				<div class="blik-row__control"><?php echo blik_group_select( 'blik_case[group]', 'blik-case-group', (string) $m['group'], blik_groups() ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<p class="blik-row__hint">Цвет света карточки и фильтр на странице «Проекты».</p></div>
+				<p class="blik-row__hint">Цвет света карточки и фильтр на странице «Решения».</p></div>
 			</div>
 			<div class="blik-row blik-row--stack">
 				<label class="blik-row__label" for="blik-case-cover">Обложка</label>
@@ -208,15 +208,15 @@ function blik_case_box( WP_Post $post ): void {
 			</div>
 			<div class="blik-row blik-row--stack">
 				<label class="blik-row__label" for="blik-case-seed">Вариант рисунка</label>
-				<div class="blik-row__control"><input type="text" class="widefat code" id="blik-case-seed" name="blik_case[seed]" value="<?php echo esc_attr( (string) $m['seed'] ); ?>" placeholder="<?php echo esc_attr( '' !== $post->post_name ? $post->post_name : 'по адресу проекта' ); ?>">
-				<p class="blik-row__hint">Любое слово латиницей. Другое слово — другой рисунок обложки. Пусто — по адресу проекта.</p></div>
+				<div class="blik-row__control"><input type="text" class="widefat code" id="blik-case-seed" name="blik_case[seed]" value="<?php echo esc_attr( (string) $m['seed'] ); ?>" placeholder="<?php echo esc_attr( '' !== $post->post_name ? $post->post_name : 'по адресу решения' ); ?>">
+				<p class="blik-row__hint">Любое слово латиницей. Другое слово — другой рисунок обложки. Пусто — по адресу решения.</p></div>
 			</div>
 			<div class="blik-row blik-row--stack">
 				<label class="blik-row__label" for="blik-case-badge">Значок на обложке</label>
-				<div class="blik-row__control"><input type="text" class="widefat" id="blik-case-badge" name="blik_case[badge]" value="<?php echo esc_attr( (string) $m['badge'] ); ?>" placeholder="Например: Пример формата">
-				<p class="blik-row__hint">Пусто — без значка.</p></div>
+				<div class="blik-row__control"><input type="text" class="widefat" id="blik-case-badge" name="blik_case[badge]" value="<?php echo esc_attr( (string) $m['badge'] ); ?>" placeholder="Например: Внедрено в 2027">
+				<p class="blik-row__hint">Пусто — в списке без значка, на странице решения подпись «Типовое решение».</p></div>
 			</div>
-			<label class="blik-check"><input type="checkbox" name="blik_case[featured]" value="1" <?php checked( ! empty( $m['featured'] ) ); ?>> <span><b>Главный проект</b><br>большая карточка первой в списке</span></label>
+			<label class="blik-check"><input type="checkbox" name="blik_case[featured]" value="1" <?php checked( ! empty( $m['featured'] ) ); ?>> <span><b>Главное решение</b><br>большая карточка первой в списке</span></label>
 		</aside>
 	</div>
 	<?php
@@ -333,7 +333,7 @@ add_filter(
 	static function ( $cols ) {
 		return array(
 			'cb'           => $cols['cb'] ?? '<input type="checkbox">',
-			'title'        => 'Проект',
+			'title'        => 'Решение',
 			'blik_group'   => 'Группа',
 			'blik_cover'   => 'Обложка',
 			'blik_order'   => 'Порядок',
@@ -422,7 +422,7 @@ add_filter(
 	'enter_title_here',
 	static function ( $text, $post ) {
 		$hints = array(
-			'blik_case'    => 'Название проекта, например «План и факт смены на одном экране»',
+			'blik_case'    => 'Название решения, например «План и факт смены на одном экране»',
 			'blik_vacancy' => 'Название вакансии, например «Инженер АСУ ТП»',
 		);
 		return $hints[ $post->post_type ?? '' ] ?? $text;
@@ -442,13 +442,13 @@ add_filter(
 		}
 		$messages['blik_case']    = array(
 			0  => '',
-			1  => 'Проект обновлён.' . $link,
-			4  => 'Проект обновлён.',
-			6  => 'Проект опубликован.' . $link,
-			7  => 'Проект сохранён.',
-			8  => 'Проект отправлен на проверку.',
-			9  => 'Проект запланирован.',
-			10 => 'Черновик проекта обновлён.',
+			1  => 'Решение обновлено.' . $link,
+			4  => 'Решение обновлено.',
+			6  => 'Решение опубликовано.' . $link,
+			7  => 'Решение сохранено.',
+			8  => 'Решение отправлено на проверку.',
+			9  => 'Решение запланировано.',
+			10 => 'Черновик решения обновлён.',
 		);
 		$careers                  = function_exists( 'blik_url' ) ? ' <a href="' . esc_url( blik_url( 'careers' ) ) . '" target="_blank" rel="noopener">Страница «Карьера» ↗</a>' : '';
 		$messages['blik_vacancy'] = array(

@@ -146,8 +146,8 @@
     <div class="nums" data-stagger>
       <div class="num" data-in><b data-count><?php blik_t( 'about.b-0ade' ); ?></b><p><?php blik_t( 'about.p-3352' ); ?></p></div>
       <div class="num" data-in><b data-count><?php blik_t( 'about.b-1b64' ); ?></b><p><?php blik_t( 'about.p-e695' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'about.b-2002' ); ?></b><p><?php blik_t( 'about.p-2284' ); ?></p></div>
-      <div class="num" data-in><b><?php blik_t( 'about.b-d50f' ); ?></b><p><?php blik_t( 'about.p-a201' ); ?></p></div>
+      <div class="num" data-in><b data-count><?php blik_t( 'about.b-da4b' ); ?></b><p><?php blik_t( 'about.p-f9a6' ); ?></p></div>
+      <div class="num" data-in><b data-count><?php blik_t( 'about.b-356a' ); ?></b><p><?php blik_t( 'about.p-0405' ); ?></p></div>
     </div>
   </section>
 

@@ -273,7 +273,7 @@
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-5b59' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><?php blik_t( 'faq.p-e34e' ); ?></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-b141' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-a9b3' ); ?><span class="x" aria-hidden="true"></span></button>
@@ -281,7 +281,7 @@
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-072d' ); ?><span class="x" aria-hidden="true"></span></button>
-          <div class="acc__a"><div><p><?php blik_t( 'faq.p-0e46' ); ?></p></div></div>
+          <div class="acc__a"><div><p><?php blik_t( 'faq.p-6e62' ); ?></p></div></div>
         </div>
         <div class="acc__item">
           <button class="acc__q" type="button"><?php blik_t( 'faq.button-f6e9' ); ?><span class="x" aria-hidden="true"></span></button>
@@ -303,7 +303,7 @@
     <h2 id="ask-t" data-sweep><?php blik_t( 'ask.h2-a9fa' ); ?></h2>
     <p><?php blik_t( 'ask.p-303e' ); ?></p>
     <form class="ask__form" data-partner-ask>
-      <input aria-label="Опишите, какая часть системы нужна" placeholder="Например: нужна прошивка и стенд для нашего контроллера">
+      <input class="ym-disable-keys" aria-label="Опишите, какая часть системы нужна" placeholder="Например: нужна прошивка и стенд для нашего контроллера">
       <button class="btn" type="submit" data-magnetic><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><?php blik_t( 'ask.button-824f' ); ?></button>
     </form>
     <div class="ask__contacts"><a href="<?php echo esc_attr( blik_phone_href() ); ?>"><?php echo esc_html( blik_opt( 'phone' ) ); ?></a><a href="mailto:<?php echo esc_attr( blik_opt( 'email' ) ); ?>"><?php echo esc_html( blik_opt( 'email' ) ); ?></a></div>

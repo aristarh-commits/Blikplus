@@ -1,5 +1,5 @@
 /*
- * Проекты: генератор обложек в шапке, фильтр по группам с FLIP-перестройкой сетки, «анатомия» кейса.
+ * Решения: генератор обложек в шапке, фильтр по группам с FLIP-перестройкой сетки, «анатомия» кейса.
  * Обложки рисует case.js (window.BlikCover) — он подключается раньше этого файла.
  * Фильтр можно открыть ссылкой: cases.html#g1 … #g4.
  */
@@ -53,7 +53,7 @@
   if (grid) {
     const items = $$('.pcard', grid), chips = $$('[data-filter]'), countEl = $('[data-flt-count]');
     const cases = items.filter((el) => el.dataset.group !== 'any');
-    const plural = (k) => { const a = k % 10, b = k % 100; return k + ' ' + (a === 1 && b !== 11 ? 'пример' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'примера' : 'примеров'); };
+    const plural = (k) => { const a = k % 10, b = k % 100; return k + ' ' + (a === 1 && b !== 11 ? 'решение' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'решения' : 'решений'); };
     chips.forEach((c) => { const f = c.dataset.filter, k = f === 'all' ? cases.length : cases.filter((el) => el.dataset.group === f).length; const n = $('[data-n]', c); if (n) n.textContent = k; });
     let token = 0, current = 'all';
     const match = (el, f) => f === 'all' || el.dataset.group === f || el.dataset.group === 'any';
