@@ -144,7 +144,8 @@
 @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 62%; }
 @property --my { syntax: "<percentage>"; inherits: true; initial-value: 39%; }
 .ct-office { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: stretch; }
-.ct-map { grid-column: 1 / 9; position: relative; aspect-ratio: 8 / 5; border-radius: 3.2rem; overflow: hidden; border: 1px solid var(--stroke); isolation: isolate; --mx: 62%; --my: 39%; transition: --mx .8s var(--ease), --my .8s var(--ease);
+/* width: 100% и align-self: start — для Safari: без них карта (aspect-ratio, всё содержимое absolute) сжимается в сетке */
+.ct-map { grid-column: 1 / 9; position: relative; width: 100%; align-self: start; aspect-ratio: 8 / 5; border-radius: 3.2rem; overflow: hidden; border: 1px solid var(--stroke); isolation: isolate; --mx: 62%; --my: 39%; transition: --mx .8s var(--ease), --my .8s var(--ease);
   background: radial-gradient(30% 40% at 62% 39%, rgb(97 178 57 / 14%), transparent 70%), var(--bg-2); }
 .ct-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ct-map__svg--lit { -webkit-mask: radial-gradient(24rem circle at var(--mx) var(--my), #000, transparent 70%); mask: radial-gradient(24rem circle at var(--mx) var(--my), #000, transparent 70%); }

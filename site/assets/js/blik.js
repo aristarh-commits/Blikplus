@@ -81,12 +81,16 @@
     });
     walk(el);
   });
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
+  const reveal = (obs) => (es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('on'); io.unobserve(e.target);
+    e.target.classList.add('on'); obs().unobserve(e.target);
     if (e.target.hasAttribute('data-count')) count(e.target);
-  }), { rootMargin: '0px 0px -10% 0px' });
-  const observe = (el) => io.observe(el);
+  });
+  const io = new IntersectionObserver(reveal(() => io), { rootMargin: '0px 0px -10% 0px' });
+  // подвал — в самом низу страницы: на телефоне он целиком попадает в нижние 10% экрана
+  // и с отступом выше никогда бы не раскрылся (блик по надписи «ПКБ БЛИК+» не проигрывался)
+  const ioEnd = new IntersectionObserver(reveal(() => ioEnd));
+  const observe = (el) => (el.closest('.ftr') ? ioEnd : io).observe(el);
   $$('[data-in], [data-sweep], [data-split], [data-draw], [data-count], [data-reveal]').forEach((el) => {
     if (el.hasAttribute('data-sweep')) el.classList.add('sweep');
     observe(el);

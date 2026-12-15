@@ -99,7 +99,9 @@ a.dhero__grp:hover { color: var(--text); }
 
 /* ---------- адаптив ---------- */
 @media (max-width: 1023px) {
-  .dhero .phero__art { min-height: 0; aspect-ratio: 1 / .9; max-width: 64rem; }
+  /* width: 100% и align-self: start обязательны для Safari: элемент сетки с aspect-ratio, у которого всё содержимое
+     absolute, там иначе сжимается до 0×0 (не растягивается по ширине, а по высоте тянется за пустой строкой) — сцена пропадает */
+  .dhero .phero__art { min-height: 0; width: 100%; align-self: start; aspect-ratio: 1 / .9; max-width: 64rem; }
   .dsvc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dsteps { grid-template-columns: 1fr; gap: 0; padding: 0 0 0 5.6rem; }
   .dsteps::before, .dsteps::after { left: 1.1rem; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
