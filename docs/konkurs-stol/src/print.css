@@ -25,10 +25,10 @@ h1 { margin: 0; font: 300 19pt/1.1 "Unbounded", sans-serif; letter-spacing: -.03
 .canvas__hint { position: absolute; left: 6mm; top: 4mm; margin: 0; padding: 1mm 2mm; background: #fff; font-size: 9pt; color: var(--mute); }
 
 .facts { display: flex; align-items: center; justify-content: space-between; gap: 6mm; }
-.facts ul { display: flex; flex-wrap: wrap; gap: 2mm; margin: 0; padding: 0; list-style: none; }
+.facts ul { display: flex; flex-wrap: nowrap; flex: none; gap: 2mm; margin: 0; padding: 0; list-style: none; }
 .facts li { padding: 1.2mm 3mm; border: .3mm solid #cfd6d0; border-radius: 10mm; font-size: 8.5pt; color: var(--mute); white-space: nowrap; }
 .facts li b { color: var(--ink); font-weight: 600; }
-.facts p { margin: 0; max-width: 92mm; font-size: 8.5pt; line-height: 1.35; color: var(--mute); text-align: right; }
+.facts p { margin: 0; max-width: 82mm; font-size: 8pt; line-height: 1.35; color: var(--mute); text-align: right; }
 .facts p b { color: var(--ink); font-weight: 600; }
 
 .grid2 { flex: 1; display: grid; grid-template-columns: 152mm 1fr; gap: 5mm; min-height: 0; }
@@ -72,3 +72,4 @@ th small { display: block; font-weight: 400; color: var(--mute); font-size: 7pt;
 .star { display: flex; align-items: flex-end; gap: 3mm; font-size: 9.5pt; }
 .star svg { width: 6mm; height: 6mm; flex: none; }
 .star i { width: 22mm; height: 7mm; border-bottom: .3mm solid var(--line); }
+.t-s2z { font-size: 2.2px; }

@@ -29,14 +29,14 @@
 
   <footer class="facts">
     <ul>
-      <li><b>3–4,5 м</b> в&nbsp;длину</li>
-      <li><b>1,2–1,6 м</b> в&nbsp;ширину</li>
+      <li><b>2,4–3 м</b> в&nbsp;длину</li>
+      <li><b>1–1,2 м</b> в&nbsp;ширину</li>
       <li><b>75 см</b> в&nbsp;высоту</li>
-      <li><b>8–12</b> мест</li>
+      <li><b>6–8</b> мест</li>
       <li><b>фанера</b> из&nbsp;берёзы</li>
       <li><b>хай‑тек</b> или&nbsp;модерн</li>
     </ul>
-    <p>Фото рисунка или&nbsp;файл STL — до&nbsp;<b>31&nbsp;декабря</b> на&nbsp;<b>pkb.blik@yandex.ru</b>, тема «Конкурс: стол»</p>
+    <p>До&nbsp;<b>31&nbsp;декабря</b> отдай рисунок маме или&nbsp;папе — они принесут его на&nbsp;работу. Или&nbsp;пришли фото либо файл STL на&nbsp;<b>pkb.blik@yandex.ru</b>, тема «Конкурс: стол»</p>
   </footer>
 </section>
 
@@ -53,8 +53,8 @@
   <div class="grid2">
     <div class="col">
       <div class="panel panel--plan">
-        <p class="panel__t"><b>Переговорная №5, вид сверху</b> · 1&nbsp;клетка = 50&nbsp;см · масштаб 1:50</p>
-        <p class="panel__x">Нарисуй форму стола внутри пунктирной рамки — она может быть любой: овал, волна, лодка, кольцо</p>
+        <p class="panel__t"><b>Переговорная, вид сверху</b> · 1&nbsp;клетка = 50&nbsp;см · масштаб 1:50</p>
+        <p class="panel__x">Стол стоит торцом к&nbsp;окнам. Нарисуй его форму внутри пунктирной рамки — любую: овал, волна, лодка, капля</p>
         <svg viewBox="-17 -40 160 140" class="plan" aria-hidden="true">
           <defs>
             <pattern id="cell" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#cfd6d0" stroke-width=".18"/></pattern>
@@ -82,20 +82,28 @@
           </g>
           <!-- стеклянная перегородка -->
           <g fill="none" stroke="#2b322e" stroke-width=".3"><path d="M12 82.4H120M12 83.8H120"/></g>
-          <!-- рамка стола 4,5 × 1,6 м -->
-          <rect x="21.5" y="25" width="90" height="32" rx="1" fill="#f2f8ee" stroke="#52972f" stroke-width=".55" stroke-dasharray="2.2 1.4"/>
-          <text x="66.5" y="43" class="t-zone">стол помещается сюда · 4,5 × 1,6 м</text>
+          <!-- стулья: по 4 с каждой стороны -->
+          <g fill="#f4f6f3" stroke="#9aa59d" stroke-width=".3">
+            <rect x="43.5" y="0" width="9" height="9" rx="1.8"/><rect x="43.5" y="15" width="9" height="9" rx="1.8"/><rect x="43.5" y="30" width="9" height="9" rx="1.8"/><rect x="43.5" y="45" width="9" height="9" rx="1.8"/>
+            <rect x="78.5" y="0" width="9" height="9" rx="1.8"/><rect x="78.5" y="15" width="9" height="9" rx="1.8"/><rect x="78.5" y="30" width="9" height="9" rx="1.8"/><rect x="78.5" y="45" width="9" height="9" rx="1.8"/>
+          </g>
+          <!-- рамка стола 3 × 1,2 м, торцом к окнам -->
+          <rect x="53.5" y="-3" width="24" height="60" rx="1" fill="#f2f8ee" stroke="#52972f" stroke-width=".55" stroke-dasharray="2.2 1.4"/>
+          <text transform="translate(64.4 27) rotate(-90)" class="t-zone">стол помещается сюда</text>
+          <text transform="translate(68.6 27) rotate(-90)" class="t-zone t-s">до 3 × 1,2 м</text>
           <!-- отступы -->
           <g stroke="#6b756e" stroke-width=".25" fill="none" marker-start="url(#ar)" marker-end="url(#ar)">
-            <path d="M.6 41H20.9"/>
-            <path d="M66.5 57.6V81.4"/>
-            <path d="M66.5 .6V24.4"/>
+            <path d="M.6 27H52.9"/>
+            <path d="M78.1 27H132.4"/>
+            <path d="M65.5 57.6V81.4"/>
+            <path d="M65.5 -26.8V-3.6"/>
           </g>
-          <text x="10.75" y="39.6" class="t-dim">≥ 1 м</text>
-          <text x="68" y="70.5" class="t-dim t-l">1,25 м — отодвинуть стул и&nbsp;пройти</text>
-          <text x="68" y="13" class="t-dim t-l">1,25 м</text>
+          <text x="22" y="25.6" class="t-dim">2,7 м</text>
+          <text x="108" y="25.6" class="t-dim">2,7 м</text>
+          <text x="67.6" y="70.5" class="t-dim t-l">1,25 м — отодвинуть стул и&nbsp;пройти</text>
+          <text x="67.6" y="-14" class="t-dim t-l">1,3 м</text>
           <!-- подписи -->
-          <text x="65.3" y="-20" class="t-lbl">эркер · панорамные окна</text>
+          <text x="31" y="-20" class="t-lbl">эркер · панорамные окна</text>
           <text x="66" y="89.5" class="t-lbl">стеклянная перегородка с&nbsp;дверью</text>
           <text transform="translate(-5 41) rotate(-90)" class="t-lbl">белая стена</text>
           <text transform="translate(138.6 41) rotate(90)" class="t-lbl">белая стена</text>
@@ -140,23 +148,23 @@
           <!-- пол -->
           <path d="M3 72H116" stroke="#2b322e" stroke-width=".5"/>
           <!-- колени -->
-          <rect x="28.5" y="46.4" width="18" height="25.6" fill="url(#hatch)"/>
-          <rect x="74.5" y="46.4" width="18" height="25.6" fill="url(#hatch)"/>
+          <rect x="36.5" y="46.4" width="18" height="25.6" fill="url(#hatch)"/>
+          <rect x="66.5" y="46.4" width="18" height="25.6" fill="url(#hatch)"/>
           <!-- зона опор -->
-          <rect x="46.5" y="44" width="28" height="28" fill="#eef7e8" stroke="#52972f" stroke-width=".4" stroke-dasharray="1.6 1"/>
-          <text x="60.5" y="58" class="t-zone t-s">опоры</text>
-          <text x="60.5" y="62" class="t-zone t-s">здесь</text>
-          <use href="#sitter"/>
-          <use href="#sitter" transform="translate(121 0) scale(-1 1)"/>
+          <rect x="54.5" y="44" width="12" height="28" fill="#eef7e8" stroke="#52972f" stroke-width=".4" stroke-dasharray="1.6 1"/>
+          <text x="60.5" y="57" class="t-zone t-s2z">опоры</text>
+          <text x="60.5" y="60.6" class="t-zone t-s2z">здесь</text>
+          <use href="#sitter" transform="translate(8 0)"/>
+          <use href="#sitter" transform="translate(113 0) scale(-1 1)"/>
           <!-- столешница -->
-          <rect x="28.5" y="42" width="64" height="2" fill="#fff" stroke="#52972f" stroke-width=".5" stroke-dasharray="1.6 1"/>
+          <rect x="36.5" y="42" width="48" height="2" fill="#fff" stroke="#52972f" stroke-width=".5" stroke-dasharray="1.6 1"/>
                     <!-- размеры -->
           <g stroke="#2b322e" stroke-width=".25" fill="none">
             <path d="M119.5 72V42M117.5 42H121.5M117.5 72H121.5"/>
-            <path d="M28.5 76V80M92.5 76V80M28.5 78H92.5"/>
+            <path d="M36.5 76V80M84.5 76V80M36.5 78H84.5"/>
                       </g>
           <text transform="translate(123.6 57) rotate(-90)" class="t-dimb">75 см</text>
-          <text x="60.5" y="77.3" class="t-dimb">1,2–1,6 м</text>
+          <text x="60.5" y="77.3" class="t-dimb">1–1,2 м</text>
           <rect x="4" y="82.6" width="5" height="3.4" fill="url(#hatch)"/><text x="10.5" y="85.4" class="t-dim t-l">место для&nbsp;ног: 45&nbsp;см от&nbsp;края, до&nbsp;64&nbsp;см от&nbsp;пола — без&nbsp;опор</text>
         </svg>
       </div>
@@ -169,19 +177,18 @@
             <g id="head" fill="#b8c1ba"><circle cx="0" cy="0" r="2.2"/><path d="M-3.2 9.5C-3.2 5 -2 3.4 0 3.4S3.2 5 3.2 9.5Z"/></g>
           </defs>
           <path d="M3 66H118" stroke="#2b322e" stroke-width=".5"/>
-          <!-- шесть человек за дальним краем -->
-          <use href="#head" x="15.5" y="41"/><use href="#head" x="30.5" y="41"/><use href="#head" x="45.5" y="41"/>
-          <use href="#head" x="60.5" y="41"/><use href="#head" x="75.5" y="41"/><use href="#head" x="90.5" y="41"/>
-          <rect x="8" y="51" width="90" height="1.6" fill="#fff" stroke="#52972f" stroke-width=".45" stroke-dasharray="1.6 1"/>
+          <!-- четыре человека за дальним краем -->
+          <use href="#head" x="27.5" y="41"/><use href="#head" x="42.5" y="41"/><use href="#head" x="57.5" y="41"/><use href="#head" x="72.5" y="41"/>
+          <rect x="20" y="51" width="60" height="1.6" fill="#fff" stroke="#52972f" stroke-width=".45" stroke-dasharray="1.6 1"/>
           <!-- взрослый и ребёнок для масштаба -->
           <g fill="#b8c1ba">
             <circle cx="106.5" cy="33.6" r="2.5"/><path d="M103.4 37.4H109.6L109.2 50.5H108.2V66H105.1V50.5H103.8Z"/>
             <circle cx="115" cy="42.8" r="2"/><path d="M112.6 45.8H117.4L117.1 55.5H116.3V66H113.7V55.5H112.9Z"/>
           </g>
           <g stroke="#2b322e" stroke-width=".25" fill="none">
-            <path d="M8 70V74M98 70V74M8 72H98"/>
+            <path d="M20 70V74M80 70V74M20 72H80"/>
           </g>
-          <text x="53" y="76.6" class="t-dimb">до&nbsp;4,5 м</text>
+          <text x="50" y="76.6" class="t-dimb">до&nbsp;3 м</text>
           <text x="106.5" y="29.5" class="t-dim">175 см</text>
           <text x="115" y="39" class="t-dim">130 см</text>
           <text x="53" y="81.4" class="t-dim">там, где сидят, между опорами не&nbsp;меньше 91&nbsp;см</text>

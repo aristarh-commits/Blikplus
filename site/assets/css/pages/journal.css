@@ -55,6 +55,20 @@
 .jplan.on .star { animation: jStar 1s var(--ease) 4.4s forwards, twinkle 3s ease-in-out 5.4s infinite; }
 .jplan .bp--rib { stroke: rgb(237 240 235 / 62%); stroke-width: 2.4; stroke-linecap: round; }
 .jplan.on .bp--rib { animation: jDraw 1.2s var(--ease) forwards, jRib 4.2s ease-in-out infinite; animation-delay: calc(2.2s + var(--k, 0) * .12s), calc(4.8s + var(--k, 0) * .12s); }
+/* изделие: пластины и столешница проявляются материалом после чертежа */
+.jplan .fin { fill: url(#jpFin); fill-opacity: 0; stroke-width: 1.2; stroke-linejoin: round; }
+.jplan .slab { fill: url(#jpEdge); fill-opacity: 0; stroke-linejoin: round; }
+.jplan .slab--top { fill: url(#jpTop); }
+.jplan .ply { fill: none; stroke: rgb(70 60 45 / 80%); stroke-width: .7; opacity: 0; }
+.jplan .sheen { fill: url(#jpSheen); opacity: 0; }
+.jplan .shd { fill: #000; opacity: 0; }
+.jplan .dim--x { stroke: rgb(237 240 235 / 22%); stroke-dasharray: 3 4; }
+.jplan.on .fin { animation: jDraw 1.2s var(--ease) forwards, jFill .9s ease forwards, jRib 4.2s ease-in-out infinite; animation-delay: calc(2.2s + var(--k, 0) * .12s), calc(3.4s + var(--k, 0) * .1s), calc(4.8s + var(--k, 0) * .12s); }
+.jplan.on .slab { animation: jDraw 1.4s var(--ease) forwards, jFill 1s ease forwards; animation-delay: calc(2.2s + var(--k, 0) * .12s), 4s; }
+.jplan.on .ply, .jplan.on .sheen { animation: jFade 1s ease 4.6s forwards; }
+.jplan.on .shd { animation: jShade 1.4s ease 3.6s forwards; }
+@keyframes jFill { to { fill-opacity: 1; } }
+@keyframes jShade { to { opacity: .7; } }
 @keyframes jDraw { to { stroke-dashoffset: 0; } }
 @keyframes jFade { to { opacity: 1; } }
 @keyframes jBeam { 0% { opacity: 0; stroke-dashoffset: .06; } 10% { opacity: 1; } 70% { opacity: 1; stroke-dashoffset: -1; } 71%, 100% { opacity: 0; stroke-dashoffset: -1; } }
@@ -117,6 +131,18 @@
 .jstars b { display: block; margin-bottom: .4rem; font: 400 2.2rem/1.25 var(--display); letter-spacing: -.03em; color: var(--text); }
 
 /* факты — стеклянные панели */
+/* номинации — карточки‑награды, Гран‑при на всю ширину */
+.jprose .jawards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 3.2rem; padding: 0; }
+.jprose .jawards li { position: relative; margin: 0; padding: 2.4rem 2.8rem 2.6rem 6.4rem; border-radius: 1.6rem; border: 1px solid var(--stroke); background: linear-gradient(160deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1.5%)); font-size: 1.6rem; line-height: 1.5; color: var(--muted); }
+.jprose .jawards li::before { left: 2.4rem; top: 2.7rem; width: 2rem; height: 2rem; border-radius: 0; background: #fff; box-shadow: none; filter: drop-shadow(0 0 .5rem rgb(var(--beam)));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; animation: twinkle 3.6s ease-in-out infinite; }
+.jprose .jawards li:nth-child(3n+2)::before { animation-delay: -1.2s; }
+.jprose .jawards li:nth-child(3n)::before { animation-delay: -2.4s; }
+.jawards b { display: block; margin-bottom: .6rem; font: 400 2rem/1.25 var(--display); letter-spacing: -.03em; color: var(--text); }
+.jprose .jawards .jawards__main { grid-column: 1 / -1; padding: 3.2rem 3.6rem 3.4rem 8.4rem; border-color: rgb(var(--beam) / 35%); color: var(--text);
+  background: radial-gradient(56rem 22rem at 0% 0%, rgb(var(--beam) / 16%), transparent 70%), linear-gradient(160deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%)); }
+.jprose .jawards .jawards__main::before { left: 3rem; top: 3.3rem; width: 3rem; height: 3rem; filter: drop-shadow(0 0 .6rem rgb(var(--beam))) drop-shadow(0 0 1.6rem rgb(var(--beam))); }
+.jawards__main b { font-size: 3rem; color: rgb(var(--beam)); }
 .jprose .jfacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 3.2rem; }
 .jfacts > div { padding: 2.4rem 2.8rem; border-radius: 1.6rem; border: 1px solid var(--stroke); background: linear-gradient(160deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1.5%)); }
 .jfacts dt { font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--beam)); }
@@ -239,6 +265,13 @@
   .jprose .jstars li { padding-left: 4.4rem; padding-bottom: 2.4rem; }
   .jstars b { font-size: 1.8rem; }
   .jprose .jfacts { grid-template-columns: 1fr; }
+  .jprose .jawards { grid-template-columns: 1fr; }
+  .jprose .jawards li { padding: 2rem 2rem 2.2rem 5.2rem; }
+  .jprose .jawards li::before { left: 2rem; top: 2.3rem; width: 1.8rem; height: 1.8rem; }
+  .jprose .jawards .jawards__main { padding: 2.4rem 2.4rem 2.6rem 6rem; }
+  .jprose .jawards .jawards__main::before { left: 2rem; top: 2.6rem; width: 2.4rem; height: 2.4rem; }
+  .jawards b { font-size: 1.8rem; }
+  .jawards__main b { font-size: 2.4rem; }
   .jfacts > div { padding: 1.8rem 2rem; }
   .jfacts dd { font-size: 1.6rem; }
   .jprose .jfig { padding: 2rem 1.2rem 1.4rem; }
@@ -261,5 +294,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .jplan .sk, .jplan .bp { stroke-dashoffset: 0; } .jplan .dim, .jplan .lbl, .jplan .star { opacity: 1; }
+  .jplan .fin, .jplan .slab { fill-opacity: 1; } .jplan .ply, .jplan .sheen { opacity: 1; } .jplan .shd { opacity: .7; }
   .jstars::after { display: none; }
 }

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -44 176 148" role="img" font-family="Golos Text, system-ui, sans-serif">
-  <title>Переговорная №5, вид сверху: около 6,65 × 4,1 м, эркер 5,6 × 1,4 м, место для стола 4,5 × 1,6 м</title>
+  <title>Переговорная, вид сверху: около 6,65 × 4,1 м, эркер 5,6 × 1,4 м. Стол до 3 × 1,2 м стоит торцом к окнам</title>
   <defs>
     <pattern id="c" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#eef0eb" stroke-opacity=".08" stroke-width=".3"/></pattern>
   </defs>
@@ -17,18 +17,23 @@
     <path d="M9 0V-28.6H121.6V0"/><path d="M10.4 0V-27.2H120.2V0"/>
   </g>
   <g fill="none" stroke="#eef0eb" stroke-opacity=".45" stroke-width=".35"><path d="M12 82.4H120M12 83.8H120"/></g>
-  <rect x="21.5" y="25" width="90" height="32" rx="1.2" fill="#b4f06a" fill-opacity=".09" stroke="#b4f06a" stroke-width=".6" stroke-dasharray="2.4 1.5"/>
-  <text x="66.5" y="40" text-anchor="middle" font-size="3.6" font-weight="600" fill="#b4f06a">место для стола</text>
-  <text x="66.5" y="45.4" text-anchor="middle" font-size="3.2" fill="#b4f06a">4,5 × 1,6 м</text>
+  <g fill="#eef0eb" fill-opacity=".08" stroke="#eef0eb" stroke-opacity=".32" stroke-width=".35">
+    <rect x="43.5" y="0" width="9" height="9" rx="1.8"/><rect x="43.5" y="15" width="9" height="9" rx="1.8"/><rect x="43.5" y="30" width="9" height="9" rx="1.8"/><rect x="43.5" y="45" width="9" height="9" rx="1.8"/>
+    <rect x="78.5" y="0" width="9" height="9" rx="1.8"/><rect x="78.5" y="15" width="9" height="9" rx="1.8"/><rect x="78.5" y="30" width="9" height="9" rx="1.8"/><rect x="78.5" y="45" width="9" height="9" rx="1.8"/>
+  </g>
+  <rect x="53.5" y="-3" width="24" height="60" rx="3" fill="#b4f06a" fill-opacity=".09" stroke="#b4f06a" stroke-width=".6" stroke-dasharray="2.4 1.5"/>
+  <text transform="translate(64.6 27) rotate(-90)" text-anchor="middle" font-size="3.6" font-weight="600" fill="#b4f06a">место для стола</text>
+  <text transform="translate(69.4 27) rotate(-90)" text-anchor="middle" font-size="3.2" fill="#b4f06a">до 3 × 1,2 м</text>
   <g fill="#9aa39c" font-size="3" text-anchor="middle">
-    <text x="65.3" y="-18">эркер · панорамные окна</text>
+    <text x="31" y="-18">эркер · панорамные окна</text>
     <text x="66" y="90.5">стеклянная перегородка с дверью</text>
-    <text x="10.75" y="39.6">≥ 1 м</text>
-    <text x="77" y="13.6">1,25 м</text>
-    <text x="77" y="70.6">1,25 м</text>
+    <text x="22" y="25.2">≈ 2,7 м</text>
+    <text x="108" y="25.2">≈ 2,7 м</text>
+    <text x="73.5" y="-14" text-anchor="start">≈ 1,3 м</text>
+    <text x="69" y="71" text-anchor="start">1,25 м</text>
   </g>
   <g stroke="#9aa39c" stroke-width=".3" fill="none">
-    <path d="M.8 41H20.7M66.5 .8V24.2M66.5 57.8V81.2"/>
+    <path d="M.8 27H52.7M78.3 27H132.2M65.5 -26.4V-3.8M65.5 57.8V81.2"/>
     <path d="M0 95V99M133 95V99M0 97H133M-10 0H-14M-10 82H-14M-12 0V82M9 -34V-38M121.6 -34V-38M9 -36H121.6"/>
   </g>
   <g fill="#eef0eb" font-size="3.6" font-weight="600" text-anchor="middle">
