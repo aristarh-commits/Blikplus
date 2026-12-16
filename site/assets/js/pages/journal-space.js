@@ -142,11 +142,16 @@
         near.sort((p, q) => p[2] - q[2]);
         const pts = near.slice(0, 9), lim = (110 * dpr) ** 2;
         ctx.lineWidth = dpr * .8; ctx.strokeStyle = 'rgb(120,230,200)';
-        for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], dd = dx * dx + dy * dy;
-          if (dd > lim) continue;
-          ctx.globalAlpha = .28 * (1 - dd / lim) * (1 - Math.sqrt(pts[i][2]) / (150 * dpr));
-          ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
+        // каждая звезда соединяется с двумя ближайшими — получается созвездие, а не сетка
+        const done = new Set();
+        for (let i = 0; i < pts.length; i++) {
+          const nb = pts.map((q, j) => [j, (q[0] - pts[i][0]) ** 2 + (q[1] - pts[i][1]) ** 2]).filter(([j, dd]) => j !== i && dd < lim).sort((p, q) => p[1] - q[1]).slice(0, 2);
+          for (const [j, dd] of nb) {
+            const key = i < j ? i * 16 + j : j * 16 + i;
+            if (done.has(key)) continue; done.add(key);
+            ctx.globalAlpha = .34 * (1 - dd / lim) * (1 - Math.sqrt(pts[i][2]) / (150 * dpr));
+            ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
+          }
         }
         const z = 9 * dpr; ctx.globalAlpha = .9; ctx.drawImage(glowT, pts[0][0] - z, pts[0][1] - z, z * 2, z * 2);
       }

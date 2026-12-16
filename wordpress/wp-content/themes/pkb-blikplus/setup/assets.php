@@ -73,7 +73,7 @@ return [
   'js/pages/directions.js' => 'de8dd5e7',
   'js/pages/home.js' => '9429326f',
   'js/pages/industries.js' => 'ec893b26',
-  'js/pages/journal-space.js' => 'fb8fba8a',
+  'js/pages/journal-space.js' => 'b32fc508',
   'js/pages/journal.js' => '24c4fd1a',
   'js/pages/partnership.js' => 'e56c3c1e',
   'js/pages/privacy.js' => '73040931',
