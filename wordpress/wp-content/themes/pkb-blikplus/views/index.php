@@ -37,7 +37,8 @@
       <div class="hlogo__tilt">
         <!-- Знак — видео «БЛИК+ → ПКБ БЛИК+» (компонент assets/blik/blik-transition.js, см. DESIGN.md): энергетический
              ландшафт «БЛИК+» распадается в вихрь и собирается в плату ПКБ БЛИК+, дальше по дорожкам бегут сигналы
-             процессора и нейросети (круг 12 с). На телефоне — облегчённое видео. Если видео не запустилось
+             процессора и нейросети (круг 12 с). На телефоне — облегчённое видео; страница, открытая из файла, берёт видео
+             из logo-file.js (по обычному адресу браузер его там рисовать не даёт). Если видео не запустилось
              (ошибка, запрет автозапуска) — неподвижный знак .hlogo__still. Название под знаком ведёт home.js по времени видео. -->
         <blik-transition class="hlogo__mark" src="<?php echo esc_url( blik_asset( 'blik/logo.mp4' ) ); ?>" src-small="<?php echo esc_url( blik_asset( 'blik/logo-m.mp4' ) ); ?>"></blik-transition>
         <img class="hlogo__still" src="<?php echo esc_url( blik_asset( 'blik/pkb-still.webp' ) ); ?>" alt="Знак ПКБ БЛИК+" width="800" height="800" loading="lazy">

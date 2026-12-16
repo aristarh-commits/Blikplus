@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'blik/blik-transition.js' => '57f0ba94',
+  'blik/blik-transition.js' => 'b2b9db4d',
   'blik/logo-m.mp4' => '27b14a8a',
   'blik/logo.mp4' => 'f36545ff',
   'blik/pkb-still.webp' => 'e2fcc995',
@@ -70,7 +70,7 @@ return [
   'js/pages/directions/mes.js' => 'edff8468',
   'js/pages/directions/security.js' => 'a7882dbb',
   'js/pages/directions.js' => 'de8dd5e7',
-  'js/pages/home.js' => '466aef49',
+  'js/pages/home.js' => '7e3b735e',
   'js/pages/industries.js' => 'ec893b26',
   'js/pages/journal-space.js' => 'b32fc508',
   'js/pages/journal.js' => '24c4fd1a',

@@ -148,6 +148,8 @@ function rewriteAttrs(html, dir, ctx, { partial = false } = {}) {
   return html.replace(/<([a-z][a-z0-9-]*)(\s[^<>]*)?>/gi, (tag, name, rest = '') => {
     if (!rest) return tag;
     let current = false;
+    // src-file — видео знака для просмотра из файла: в теме не нужно
+    rest = rest.replace(/\ssrc-file="[^"]*"/, '');
     // src-small — облегчённое видео знака на главной (<blik-transition>)
     rest = rest.replace(/(\s)(href|src|src-small|poster|data-src|action)="([^"<]*)"/g, (m, sp, an, value) => {
       const val = value.replaceAll('{{root}}', '');
@@ -661,10 +663,13 @@ function readVacancies(src) {
 }
 
 // файлы темы: site/assets как есть, кроме fonts.css (шрифты — отдельными файлами)
+// и видео знака для просмотра из файла (blik/logo-file.js, 6 МБ): сайт на WordPress из файла не открывают
+const ASSET_SKIP = new Set(['blik/logo-file.js']);
 const assetOut = new Map(); // путь в assets/ → содержимое
 (function walkAssets(dir, base) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name), r = base ? base + '/' + f.name : f.name;
+    if (ASSET_SKIP.has(r)) continue;
     if (f.isDirectory()) walkAssets(p, r);
     else assetOut.set(r, fs.readFileSync(p));
   }

@@ -51,17 +51,14 @@
       // браузер запретил автозапуск (например, iPhone в режиме энергосбережения): по нажатию видео можно запустить
       if (blocked && mark) still.addEventListener('click', () => { fell = false; logo.classList.remove('is-static'); mark.replay(); }, { once: true });
     };
-    const inView = () => { const r = logo.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
     render(B.reduced ? STILL : 0);
     if (!mark || !customElements.get('blik-transition')) toStill(false);
     else {
       mark.addEventListener('position', (e) => { if (!fell) render(e.detail); });
       mark.addEventListener('mediaerror', () => toStill(false));
-      // запуск отклонён: видео стоит в начале, хотя знак на экране и вкладка открыта
-      mark.addEventListener('statechange', () => {
-        if (!manual && !B.reduced && mark.paused && mark.currentTime < .05 && !document.hidden && inView()) toStill(true);
-      });
+      // браузер запретил запуск видео (NotAllowedError)
+      mark.addEventListener('statechange', () => { if (mark.blocked && !manual && !B.reduced) toStill(true); });
     }
     // для проверки раскадровки: window.__hlogo.at(9) показывает кадр в момент 9 с (видео на паузе), finish() — готовый знак
     window.__hlogo = {
@@ -71,7 +68,8 @@
     };
 
     if (B.fine && !B.reduced) {
-      logo.classList.add('has-sheen');
+      // блик вырезан маской-картинкой; из файла (file://) браузер маски не загружает
+      if (location.protocol !== 'file:') logo.classList.add('has-sheen');
       hero.addEventListener('pointermove', (e) => {
         const r = logo.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;

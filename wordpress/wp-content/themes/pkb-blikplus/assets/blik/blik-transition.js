@@ -6,6 +6,10 @@
       Без атрибутов — logo.mp4 рядом со скриптом, как в пакете.
    2. Если кадр нельзя нарисовать (например, страница открыта из файла и браузер считает видео чужим), компонент
       показывает обложку и сообщает mediaerror, а не ошибку в консоли на каждом кадре.
+   3. Атрибут src-file: скрипт с тем же видео в base64 (window.BLIK_LOGO_FILE). Нужен, только когда страница открыта
+      из файла (file://) и браузер не даёт рисовать видео по обычному адресу, считая его чужим (Chrome, Firefox):
+      тогда видео берётся из Blob — оно «своё». Safari рисует видео из файла и так. На сайте этот файл не загружается.
+   4. Свойство blocked: браузер запретил запуск видео (NotAllowedError, например iPhone в режиме энергосбережения).
    Сервер должен отдавать видео по частям (Range): без этого браузер не перематывает видео — ни к началу цикла (8,3 с),
    ни к неподвижному кадру при «уменьшить движение». */
 (()=>{
@@ -71,7 +75,7 @@ class Transition extends HTMLElement {
   this.draw=gpu(canvas)||cpu(canvas);this.intent=false;this.visible=false;this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
   this.manual=false;
   const update=()=>{if(!this.isConnected||v.readyState<2||v.seeking)return;
-   try{this.draw(v)}catch(e){this.fail();return}
+   try{this.draw(v)}catch(e){this.fileFallback()||this.fail();return}
    img.hidden=true;canvas.hidden=false;
    this.dispatchEvent(new CustomEvent('position',{detail:v.currentTime}))};
   const tick=()=>{this.frameId=null;
@@ -80,10 +84,10 @@ class Transition extends HTMLElement {
   this.loop=()=>{if(this.frameId!=null)return;this.frameId=v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
   v.onloadeddata=()=>{update();this.sync()};
   v.onseeked=()=>{update();if(!v.paused)this.loop()};
-  v.onplaying=()=>{this.loop();this.event()};v.onpause=()=>{update();this.event()};
+  v.onplaying=()=>{this.blocked=false;this.loop();this.event()};v.onpause=()=>{update();this.event()};
   v.onended=()=>{if(this.hasAttribute('once')){this.pause();return}v.currentTime=8.3;this.sync()};
   this.fail=()=>{img.hidden=false;canvas.hidden=true;this.draw=()=>{};v.pause();this.dispatchEvent(new Event('mediaerror'))};
-  v.onerror=()=>this.fail();
+  v.onerror=()=>{this.fileFallback()||this.fail()};
   this.visibility=()=>this.sync();
   this.change=()=>{this.manual=false;if(this.reduced.matches)v.currentTime=10.25;this.sync()};
   canvas.addEventListener('webglcontextlost',a=>{a.preventDefault();img.hidden=false;canvas.hidden=true;this.draw=()=>{}});
@@ -99,9 +103,15 @@ class Transition extends HTMLElement {
   document.addEventListener('visibilitychange',this.visibility);this.reduced.addEventListener('change',this.change);this.change()
  }
  disconnectedCallback(){this.io?.disconnect();this.visible=false;this.video.pause();document.removeEventListener('visibilitychange',this.visibility);this.reduced.removeEventListener('change',this.change)}
- sync(){const v=this.video;
+ fileFallback(){if(this.pendingBlob)return true;if(location.protocol!=='file:'||!this.getAttribute('src-file')||this.viaBlob)return false;
+  const v=this.video;this.viaBlob=this.pendingBlob=true;v.pause();v.removeAttribute('src');v.load();this.fromFile();return true}
+ fromFile(){const v=this.video,go=()=>{const s=atob(window.BLIK_LOGO_FILE||''),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  this.pendingBlob=false;v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));if(this.reduced.matches&&!this.manual)v.currentTime=10.25;this.sync()};
+  if(window.BLIK_LOGO_FILE)return go();
+  const sc=document.createElement('script');sc.src=new URL(this.getAttribute('src-file'),document.baseURI).href;sc.onload=go;sc.onerror=()=>{this.pendingBlob=false;this.fail()};document.head.append(sc)}
+ sync(){const v=this.video;if(!v.src)return;
   if(this.intent&&this.isConnected&&this.visible&&!document.hidden&&(!this.reduced.matches||this.manual)){
-   if(v.paused)v.play().catch(()=>this.event())
+   if(v.paused)v.play().catch(e=>{this.blocked=!!e&&e.name==='NotAllowedError';this.event()})
   }else v.pause()
  }
  play(){this.manual=true;this.intent=true;if(this.hasAttribute('once')&&this.currentTime>=12.98)this.currentTime=0;this.sync()}
