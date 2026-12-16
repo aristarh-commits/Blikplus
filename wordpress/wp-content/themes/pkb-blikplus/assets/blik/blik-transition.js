@@ -10,6 +10,12 @@
       из файла (file://) и браузер не даёт рисовать видео по обычному адресу, считая его чужим (Chrome, Firefox):
       тогда видео берётся из Blob — оно «своё». Safari рисует видео из файла и так. На сайте этот файл не загружается.
    4. Свойство blocked: браузер запретил запуск видео (NotAllowedError, например iPhone в режиме энергосбережения).
+   5. Плата стоит на месте. В видео собранный знак всё время медленно покачивается (камера плавает по кругу за 12 с).
+      Это покачивание измерено по кадрам (SIFT, гомография каждого кадра к кадру 10,27 с) и описано рядом Фурье
+      с периодом цикла — SWAY, по 9 чисел на каждый из 8 элементов матрицы. Шейдер берёт каждый кадр через
+      обратное движение, поэтому плата неподвижна, а огни бегут по дорожкам как прежде. Двигается знак только
+      за мышью (наклон делает страница). Пока знак собирается (6,2–7,6 с), поправка плавно нарастает от нуля.
+      Без WebGL2 (запасной режим на Canvas 2D) поправки нет.
    Сервер должен отдавать видео по частям (Range): без этого браузер не перематывает видео — ни к началу цикла (8,3 с),
    ни к неподвижному кадру при «уменьшить движение». */
 (()=>{
@@ -18,6 +24,17 @@ const poster="data:image/webp;base64,UklGRk6+AQBXRUJQVlA4WAoAAAAQAAAAUQMAUQMAQUx
 function pick(el){const big=el.getAttribute('src'),small=el.getAttribute('src-small');
  const narrow=small&&(matchMedia(el.getAttribute('small-media')||'(max-width: 640px)').matches||navigator.connection?.saveData);
  const u=narrow?small:big;return u?new URL(u,document.baseURI).href:source}
+// Покачивание платы: элементы матрицы h0…h7 (h8=1), переводящей точку неподвижного кадра (10,27 с) в точку кадра t,
+// в долях кадра. Для каждого элемента: среднее, затем cos/sin для гармоник 1…4; фаза 2π(t−8,3)/12.
+const SWAY=[.96863,-.08764,.08976,.01619,.00663,-.00224,-.00007,.00107,.00054,.00207,.05236,-.0141,.01456,-.00725,.00317,-.01117,.00013,.00039,.01406,-.00867,-.01118,-.00744,-.00568,-.00106,.00584,-.00011,-.00034,.00379,-.05708,.03316,.00136,-.0031,-.00093,.00003,.00043,.00012,1.00667,-.04392,.04474,.0206,-.01387,-.00086,.00043,-.0001,.00227,-.00293,.02824,-.01654,-.00145,.00186,.0004,.00003,.00016,-.001,-.02825,-.08722,.08927,.00014,-.00488,-.0017,.00021,.0009,.00014,.03105,-.00123,.00004,.03165,-.01791,-.00024,.00072,.0004,.00031];
+const ID=[1,0,0,0,1,0,0,0,1];
+function sway(t){
+ if(!(t>6.2))return ID;
+ const w=t>=7.6?1:(x=>x*x*(3-2*x))((t-6.2)/1.4),ph=2*Math.PI*(t-8.3)/12,b=[1];
+ for(let k=1;k<=4;k++)b.push(Math.cos(k*ph),Math.sin(k*ph));
+ const h=[];for(let j=0;j<8;j++){let a=0;for(let i=0;i<9;i++)a+=SWAY[j*9+i]*b[i];h.push(a*w+ID[j]*(1-w))}
+ return [h[0],h[3],h[6],h[1],h[4],h[7],h[2],h[5],1]   // по столбцам, как ждёт uniformMatrix3fv
+}
 function gpu(canvas){
  const opts={alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power',preserveDrawingBuffer:true};
  const g=canvas.getContext("webgl2",opts);
@@ -31,9 +48,11 @@ function gpu(canvas){
   gl_Position=vec4(a*2.-1.,0.,1.);
  }`],[g.FRAGMENT_SHADER,`#version 300 es
  precision highp float;
- in vec2 coord;uniform sampler2D film;out vec4 frag;
+ in vec2 coord;uniform sampler2D film;uniform mat3 warp;out vec4 frag;
  void main(){
-  vec2 p=clamp(coord,vec2(.00054),vec2(.99946))*vec2(1.,.5);
+  vec3 q=warp*vec3(coord,1.);vec2 c=q.xy/q.z;
+  if(any(lessThan(c,vec2(0.)))||any(greaterThan(c,vec2(1.)))){frag=vec4(0.);return;}
+  vec2 p=clamp(c,vec2(.00054),vec2(.99946))*vec2(1.,.5);
   vec3 rgb=texture(film,p).rgb;
   float alpha=texture(film,p+vec2(0.,.5)).g;
   if(alpha<.012)alpha=0.;
@@ -46,11 +65,12 @@ function gpu(canvas){
  }
  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));
  g.useProgram(p);
+ const warp=g.getUniformLocation(p,'warp');g.uniformMatrix3fv(warp,false,ID);
  const v=g.createTexture();g.bindTexture(g.TEXTURE_2D,v);
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
  for(let k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);
- return vid=>{g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,vid);g.drawArrays(g.TRIANGLES,0,3)}
+ return (vid,t)=>{g.uniformMatrix3fv(warp,false,sway(t));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,vid);g.drawArrays(g.TRIANGLES,0,3)}
 }
 function cpu(canvas){
  const w=canvas.width=canvas.height=640;
@@ -74,13 +94,13 @@ class Transition extends HTMLElement {
   const v=this.video=document.createElement('video');v.playsInline=true;v.muted=true;v.defaultMuted=true;v.setAttribute('playsinline','');v.preload='auto';
   this.draw=gpu(canvas)||cpu(canvas);this.intent=false;this.visible=false;this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
   this.manual=false;
-  const update=()=>{if(!this.isConnected||v.readyState<2||v.seeking)return;
-   try{this.draw(v)}catch(e){this.fileFallback()||this.fail();return}
+  const update=at=>{if(!this.isConnected||v.readyState<2||v.seeking)return;
+   try{this.draw(v,typeof at==='number'?at:v.currentTime)}catch(e){this.fileFallback()||this.fail();return}
    img.hidden=true;canvas.hidden=false;
    this.dispatchEvent(new CustomEvent('position',{detail:v.currentTime}))};
-  const tick=()=>{this.frameId=null;
+  const tick=(now,meta)=>{this.frameId=null;
    if(!v.paused&&this.hasAttribute('once')&&v.currentTime>=12.999){this.pause()}
-   update();if(!v.paused&&this.isConnected)this.loop()};
+   update(meta?.mediaTime);if(!v.paused&&this.isConnected)this.loop()};
   this.loop=()=>{if(this.frameId!=null)return;this.frameId=v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
   v.onloadeddata=()=>{update();this.sync()};
   v.onseeked=()=>{update();if(!v.paused)this.loop()};

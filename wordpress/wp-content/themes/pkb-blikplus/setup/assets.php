@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'blik/blik-transition.js' => 'b2b9db4d',
+  'blik/blik-transition.js' => '362cb6f9',
   'blik/logo-m.mp4' => '27b14a8a',
   'blik/logo.mp4' => 'f36545ff',
   'blik/pkb-still.webp' => 'e2fcc995',
