@@ -148,7 +148,8 @@ function rewriteAttrs(html, dir, ctx, { partial = false } = {}) {
   return html.replace(/<([a-z][a-z0-9-]*)(\s[^<>]*)?>/gi, (tag, name, rest = '') => {
     if (!rest) return tag;
     let current = false;
-    rest = rest.replace(/(\s)(href|src|poster|data-src|action)="([^"<]*)"/g, (m, sp, an, value) => {
+    // src-small — облегчённое видео знака на главной (<blik-transition>)
+    rest = rest.replace(/(\s)(href|src|src-small|poster|data-src|action)="([^"<]*)"/g, (m, sp, an, value) => {
       const val = value.replaceAll('{{root}}', '');
       const mapped = mapUrl(val, dir, ctx);
       if (mapped === null) return m;

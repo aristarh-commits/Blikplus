@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-/* Металлический логотип ПКБ БЛИК+ для первого экрана главной (index.html, группа .hn и название .hw).
-   Рисует знак и буквы как металл: заливка — градиент «отражения», объём — SVG‑фильтр рельефа
+/* Металлическое название ПКБ БЛИК+ под знаком на первом экране главной (index.html, svg .hlogo__word).
+   Сам знак там — видео (assets/blik/, см. DESIGN.md); раньше этот скрипт запекал и металлический знак.
+   Рисует буквы как металл: заливка — градиент «отражения», объём — SVG‑фильтр рельефа
    (рассеянный и зеркальный свет по размытому силуэту). Рельеф в браузере зависит от масштаба экрана,
    поэтому слои «запекаются» один раз в WebP с прозрачностью и вставляются на страницу картинками.
 
@@ -17,11 +18,7 @@ const IMG = path.join(SITE, 'assets/img');
 const INDEX = path.join(SITE, 'index.html');
 
 /* ---------- формы (координаты как в index.html) ---------- */
-// знак: сетка 100×100, на странице — группа .hn (translate(120 37) scale(4)); белые дорожки — зелёные, повёрнутые на 180°
-const NM_O = 'M15.9 46.357V35.516L35.516 15.9H63.7V10.8L79.8 19 63.7 27.2V22.1H38.084L22.1 38.084V46.357A5.75 5.75 0 1 1 15.9 46.357ZM16.35 51.2a2.65 2.65 0 1 0 5.3 0a2.65 2.65 0 1 0-5.3 0Z';
-const NM_I = 'M27.6 58.414V40.362L40.362 27.6H55.5L51.1 32H42.185L32 42.185V58.414A5.45 5.45 0 1 1 27.6 58.414ZM27.15 63.4a2.65 2.65 0 1 0 5.3 0a2.65 2.65 0 1 0-5.3 0Z';
-const PLUS = 'M47.05 38.7H52.95V47.05H61.3V52.95H52.95V61.3H47.05V52.95H38.7V47.05H47.05Z';
-// название: координаты группы .hw; «БЛИК» и плюс — одна картинка, «ПКБ» — по букве (буквы въезжают по очереди)
+// название: координаты svg .hlogo__word; «БЛИК» и плюс — одна картинка, «ПКБ» — по букве (буквы въезжают по очереди)
 const BLIK = [
   ['translate(110.50 46) scale(.79)', 'M1 0H43L40 10H12V21H25C38 21 46 28 46 40.5S38 60 25 60H1ZM12 31V50H24C31 50 35 47 35 40.5S31 31 24 31Z'],
   ['translate(151.58 46) scale(.79)', 'M0 60 21 0H33L54 60H42L27 15 12 60Z'],
@@ -36,10 +33,8 @@ const PKB = [
 ];
 
 /* ---------- материалы ---------- */
-// зелёный металл — палитра зелёной ленты старого знака (docs/blik-brand/logo-blik-metal.png)
+// зелёный металл (плюс) — палитра зелёной ленты старого знака (docs/blik-brand/logo-blik-metal.png)
 const GREEN = [[0, '#b6f56c'], [.2, '#6ccc1c'], [.4, '#349406'], [.47, '#226b02'], [.53, '#8ee23f'], [.63, '#d8fda6'], [.78, '#66c41a'], [1, '#3a9708']];
-// серебро: светлое, с узкой тёмной полосой отражённого горизонта — белые дорожки остаются белыми
-const SILVER = [[0, '#ffffff'], [.2, '#e1e5e3'], [.4, '#b2b9b5'], [.47, '#7c8480'], [.53, '#d9dedb'], [.62, '#ffffff'], [.8, '#c9cfcc'], [1, '#eef1ef']];
 // хром букв: горизонт поперёк всего слова. Градиент задан в координатах самих букв
 // (у «БЛИК» высота 0…60, у «ПКБ» — 0…1462 в единицах шрифта, ось Y перевёрнута)
 const CHROME = [[0, '#ffffff'], [.36, '#eef1ef'], [.49, '#b4bab7'], [.53, '#6e7672'], [.6, '#a9b0ac'], [.82, '#f2f4f3'], [1, '#cdd3d0']];
@@ -62,21 +57,11 @@ const relief = (id, { sd, ss, amb = .45, kd = 1.1, el = 48, ks = .9, ex = 14, el
 </filter>`;
 };
 
-const MARK_RELIEF = { sd: .7, ss: 1.33 };
 const WORD_RELIEF = { sd: 1.1, ss: .55, ex: 16, kr: .35 };
 const letters = (list) => list.map(([t, d]) => `<path transform="${t}" d="${d}"/>`).join('');
 
 /* ---------- слои: имя файла, масштаб (px на единицу слоя), поля, содержимое ---------- */
 const LAYERS = [
-  { name: 'metal-mark-g', scale: 12, pad: 1, relief: MARK_RELIEF,
-    defs: grad('m', GREEN, 'gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="70" y2="72"'),
-    body: `<g fill="url(#m)" fill-rule="evenodd"><path d="${NM_O}"/><path d="${NM_I}"/></g>` },
-  { name: 'metal-mark-w', scale: 12, pad: 1, relief: MARK_RELIEF,
-    defs: grad('m', SILVER, 'gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="70" y2="72"'),
-    body: `<g fill="url(#m)" fill-rule="evenodd" transform="rotate(180 50 50)"><path d="${NM_O}"/><path d="${NM_I}"/></g>` },
-  { name: 'metal-plus', scale: 12, pad: 1, relief: MARK_RELIEF,
-    defs: grad('m', SILVER, 'x1="0" y1="0" x2="1" y2="1"'),
-    body: `<path fill="url(#m)" d="${PLUS}"/>` },
   { name: 'metal-word', scale: 4.5, pad: 2, relief: WORD_RELIEF,
     defs: grad('m', CHROME, 'gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"') + grad('g', GREEN, 'x1="0" y1="0" x2="1" y2="1"'),
     body: `<g fill-rule="evenodd"><g fill="url(#m)">${letters(BLIK)}</g><path fill="url(#g)" transform="${BLIK_PLUS[0]}" d="${BLIK_PLUS[1]}"/></g>` },
