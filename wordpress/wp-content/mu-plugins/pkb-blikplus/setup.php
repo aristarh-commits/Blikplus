@@ -535,6 +535,7 @@ function blik_setup_journal(): array {
 	$done = get_option( 'blik_setup_journal_done', array() );
 	$done = is_array( $done ) ? $done : array();
 	$made = array();
+	$upd  = array();
 	$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
 	if ( $kses ) {
 		kses_remove_filters();
@@ -545,6 +546,9 @@ function blik_setup_journal(): array {
 		}
 		$slug = sanitize_title( (string) $j['slug'] );
 		if ( in_array( $slug, $done, true ) ) {
+			if ( blik_setup_journal_refresh( $slug, $j ) ) {
+				$upd[] = '«' . $j['title'] . '»';
+			}
 			continue;
 		}
 		$exists = get_posts(
@@ -594,6 +598,7 @@ function blik_setup_journal(): array {
 			if ( is_wp_error( $id ) ) {
 				continue;
 			}
+			update_post_meta( $id, '_blik_seed_hash', blik_setup_journal_hash( get_post( $id ) ) );
 			$made[] = '«' . $j['title'] . '»';
 		}
 		$done[] = $slug;
@@ -602,5 +607,61 @@ function blik_setup_journal(): array {
 		kses_init_filters();
 	}
 	update_option( 'blik_setup_journal_done', array_values( array_unique( $done ) ), false );
-	return array( array( 'log', $made ? 'Журнал: опубликованы записи ' . implode( ', ', $made ) . '.' : 'Журнал: новых записей нет.' ) );
+	$log = $made ? 'Журнал: опубликованы записи ' . implode( ', ', $made ) . '.' : 'Журнал: новых записей нет.';
+	if ( $upd ) {
+		$log .= ' Обновлён текст стартовых записей, которые никто не правил: ' . implode( ', ', $upd ) . '.';
+	}
+	return array( array( 'log', $log ) );
+}
+
+/** Отпечаток текста записи: заголовок, анонс, текст. */
+function blik_setup_journal_hash( ?WP_Post $post ): string {
+	return $post ? md5( $post->post_title . "\n" . $post->post_excerpt . "\n" . $post->post_content ) : '';
+}
+
+/**
+ * Новая версия стартовой записи из темы заменяет старую, только если её никто не правил:
+ * отпечаток совпадает с сохранённым при создании, а у записей прежних версий (без отпечатка) нет правок в истории.
+ */
+function blik_setup_journal_refresh( string $slug, array $j ): bool {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'blik_journal',
+			'name'           => $slug,
+			'post_status'    => 'any',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		)
+	);
+	$post = $ids ? get_post( $ids[0] ) : null;
+	if ( ! $post ) {
+		return false;
+	}
+	$seed      = (string) get_post_meta( $post->ID, '_blik_seed_hash', true );
+	$untouched = '' !== $seed ? hash_equals( $seed, blik_setup_journal_hash( $post ) ) : ! wp_get_post_revisions( $post->ID, array( 'fields' => 'ids' ) );
+	$title     = sanitize_text_field( (string) $j['title'] );
+	$excerpt   = sanitize_textarea_field( (string) ( $j['excerpt'] ?? '' ) );
+	$body      = (string) ( $j['body'] ?? '' );
+	if ( ! $untouched || ( $post->post_title === $title && $post->post_excerpt === $excerpt && $post->post_content === $body ) ) {
+		return false;
+	}
+	$res = wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $post->ID,
+				'post_title'   => $title,
+				'post_excerpt' => $excerpt,
+				'post_content' => $body,
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $res ) ) {
+		return false;
+	}
+	update_post_meta( $post->ID, '_blik_kicker', sanitize_text_field( (string) ( $j['kicker'] ?? '' ) ) );
+	update_post_meta( $post->ID, '_blik_scene', sanitize_key( (string) ( $j['scene'] ?? '' ) ) );
+	update_post_meta( $post->ID, '_blik_seo_default', array( 'title' => '', 'description' => (string) ( $j['seo_desc'] ?? '' ) ) );
+	update_post_meta( $post->ID, '_blik_seed_hash', blik_setup_journal_hash( get_post( $post->ID ) ) );
+	return true;
 }

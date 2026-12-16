@@ -565,13 +565,18 @@ function readJournal(rel) {
 }
 function journalBody(html, dir, ctx) {
   let out = html.replace(/^\n+|\s+$/g, '').replace(/^ {10}/gm, '');
-  out = out.replace(/href="([^"]+)"/g, (m, v) => {
+  out = out.replace(/(href|src)="([^"]+)"/g, (m, at, v) => {
     if (v === PHONE_HREF) return 'href="{phone_href}"';
     if (v.startsWith('mailto:' + EMAIL)) return `href="mailto:{email}${v.slice(('mailto:' + EMAIL).length)}"`;
-    if (/^(https?:|mailto:|tel:|#)/.test(v)) return m;
+    if (/^(https?:|mailto:|tel:|#|data:)/.test(v)) return m;
     const [p, a] = v.split('#');
     const target = posix.normalize(posix.join(dir, p));
-    if (!target.endsWith('.html') || !pages.includes(target)) { ctx.warn(`ссылка в тексте записи: ${v}`); return m; }
+    // файлы сайта (картинки, PDF) — из темы, с версией
+    if (target.startsWith('assets/')) {
+      if (!fs.existsSync(path.join(SITE, target))) ctx.warn(`нет файла: ${v}`);
+      return `${at}="{asset-${target.slice('assets/'.length)}}"`;
+    }
+    if (at === 'src' || !target.endsWith('.html') || !pages.includes(target)) { ctx.warn(`ссылка в тексте записи: ${v}`); return m; }
     const view = target.startsWith('cases/') ? 'case~' + posix.basename(target, '.html') : target.startsWith('journal/') ? 'journal~' + posix.basename(target, '.html') : viewOf(target);
     return `href="{url-${view}${a ? '#' + a : ''}}"`;
   });

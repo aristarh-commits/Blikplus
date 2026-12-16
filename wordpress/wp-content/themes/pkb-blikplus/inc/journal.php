@@ -52,7 +52,8 @@ function blik_journal_date( WP_Post $post ): string {
 
 /** Минуты чтения: 180 слов в минуту, не меньше одной. */
 function blik_journal_minutes( WP_Post $post ): string {
-	$words = preg_match_all( '/[\p{L}\p{N}]+/u', wp_strip_all_tags( (string) $post->post_content ) );
+	$text  = html_entity_decode( wp_strip_all_tags( (string) $post->post_content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // &nbsp; — не слово
+	$words = preg_match_all( '/[\p{L}\p{N}]+/u', $text );
 	$n     = max( 1, (int) ceil( $words / 180 ) );
 	$word  = function_exists( 'blik_plural' ) ? blik_plural( $n, 'минута', 'минуты', 'минут' ) : 'мин';
 	return $n . "\u{00A0}" . $word . ' чтения';
@@ -95,6 +96,11 @@ function blik_journal_tokens( string $html ): string {
 			'{phone}'      => esc_html( str_replace( ' ', "\u{00A0}", blik_contact( 'phone' ) ) ),
 			'{email}'      => esc_html( blik_contact( 'email' ) ),
 		)
+	);
+	$html = (string) preg_replace_callback(
+		'/\{asset-([A-Za-z0-9_\/.-]+)\}/',
+		static fn( $m ) => str_contains( $m[1], '..' ) ? '' : esc_url( blik_asset( $m[1] ) ),
+		$html
 	);
 	return (string) preg_replace_callback(
 		'/\{url-([a-z0-9_~-]+(?:#[a-z0-9_-]+)?)\}/',
