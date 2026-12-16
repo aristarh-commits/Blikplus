@@ -297,3 +297,118 @@
   .jplan .fin, .jplan .slab { fill-opacity: 1; } .jplan .ply, .jplan .sheen { opacity: 1; } .jplan .shd { opacity: .7; }
   .jstars::after { display: none; }
 }
+
+/* ---------- космос в тексте записи (journal-space.js) ---------- */
+/* звёздное небо за текстом: холст «прилипает» к экрану, звёзды плывут с параллаксом */
+.jspace { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 10rem, #000 calc(100% - 24rem), transparent); mask: linear-gradient(180deg, transparent, #000 10rem, #000 calc(100% - 24rem), transparent); }
+.jspace canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
+.jbody.has-space::before { display: none; }
+.jprose h2 { scroll-margin-top: calc(var(--hdr) + 3.2rem); }
+
+/* оглавление‑созвездие: разделы — звёзды, пройденные соединяются светом */
+.jtoc { position: relative; width: 100%; margin-top: 1.2rem; padding-top: 2.8rem; border-top: 1px solid var(--stroke); }
+.jtoc__sky { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jtoc__ln { stroke: rgb(255 255 255 / 26%); stroke-width: 1; stroke-dasharray: 1 3; }
+.jtoc__lit { stroke: rgb(var(--beam)); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(var(--beam))); transition: stroke-dashoffset .9s var(--ease-io); }
+.jtoc__lit.on { stroke-dashoffset: 0; }
+.jtoc__comet { opacity: 0; transition: transform .9s var(--ease-io), opacity .4s; }
+.jtoc__comet.on { opacity: 1; }
+.jtoc__comet circle { fill: #fff; filter: drop-shadow(0 0 4px rgb(var(--beam))) drop-shadow(0 0 10px rgb(var(--beam))); transform-box: fill-box; transform-origin: center; animation: breathe 2.4s ease-in-out infinite; }
+.jtoc ol { position: relative; display: grid; gap: 1.8rem; margin: 0; padding: 0; list-style: none; }
+.jtoc li { margin: 0; padding: 0 0 0 var(--x, 0); }
+.jtoc a { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 1.2rem; align-items: start; font-size: 1.4rem; line-height: 1.35; color: var(--dim); transition: color .4s; }
+.jtoc a:hover, .jtoc a:focus-visible { color: var(--text); }
+.jtoc i { width: 1.4rem; height: 1.4rem; margin-top: .1rem; background: rgb(255 255 255 / 60%); transform: scale(.62); transition: transform .6s var(--ease), background .4s, filter .4s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.jtoc a:hover i { transform: scale(.8) rotate(45deg); background: #fff; }
+.jtoc .is-on a { color: var(--muted); }
+.jtoc .is-on i { background: rgb(var(--beam)); transform: scale(.72); }
+.jtoc .is-cur a { color: var(--text); }
+.jtoc .is-cur i { background: #fff; transform: scale(1.1) rotate(45deg); filter: drop-shadow(0 0 .4rem rgb(var(--beam))) drop-shadow(0 0 1rem rgb(var(--beam))); }
+
+/* список тем: звёзды загораются по очереди, когда до них доходит чтение */
+.jstars.js-ign li { opacity: .32; transform: translateX(-.8rem); transition: opacity 1s var(--ease-io), transform 1s var(--ease-io); }
+.jstars.js-ign li.on { opacity: 1; transform: none; }
+.jstars.js-ign li::after { content: ""; position: absolute; left: -2.4rem; top: -2.2rem; width: 7.2rem; height: 7.2rem; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 70%), rgb(var(--beam) / 35%) 30%, transparent); }
+.jstars.js-ign li.on::after { animation: jBurst 1.6s ease-out both; }
+@keyframes jBurst { 0% { opacity: 0; transform: scale(.15); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* нейрон как созвездие */
+.jprose .jcosmo { position: relative; margin: 4.8rem 0 0; padding: 2.4rem 2.4rem 2.4rem; border-radius: var(--r); border: 1px solid var(--stroke); overflow: hidden; isolation: isolate;
+  background: radial-gradient(46rem 26rem at 26% 50%, rgb(var(--beam) / 11%), transparent 70%), radial-gradient(36rem 22rem at 88% 46%, rgb(var(--c1) / 7%), transparent 70%), rgb(10 13 12 / 82%); }
+.jcosmo__art { aspect-ratio: 760 / 320; }
+.jneuron { display: block; width: 100%; height: 100%; overflow: visible; }
+.jprose .jcosmo figcaption { max-width: 62rem; margin: 1.6rem .4rem 0; font-size: 1.5rem; line-height: 1.55; color: var(--muted); }
+.jn-bg circle { fill: #fff; opacity: .3; animation: jTw var(--tw, 3s) ease-in-out var(--ph, 0s) infinite alternate; }
+@keyframes jTw { from { opacity: .08; } to { opacity: .7; } }
+.jn-ln .ln { fill: none; stroke: rgb(var(--beam) / 50%); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-io) var(--d, 0s); }
+.jn-ln .axon { stroke: rgb(var(--beam) / 75%); stroke-width: 1.6; }
+.jn-ln .myel { fill: none; stroke: rgb(var(--beam) / 16%); stroke-width: 7; stroke-dasharray: 0 .143 .13 .02 .13 .02 .13 .02 .13 .02 .13 .02 .077 1; opacity: 0; transition: opacity 1.2s 1.2s; }
+.jcosmo__art.on .ln { stroke-dashoffset: 0; }
+.jcosmo__art.on .myel { opacity: 1; }
+.jn-st .st { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: opacity .6s 1.1s, transform .8s var(--ease) 1.1s; }
+.jn-st .tip { filter: drop-shadow(0 0 3px rgb(var(--beam))); }
+.jn-st .ranvier, .jn-st .bouton { fill: rgb(var(--c1)); filter: drop-shadow(0 0 4px rgb(var(--c1))); }
+.jcosmo__art.on .st { opacity: .95; transform: none; }
+.jcosmo__art.on .node { opacity: .5; }
+.jn-st .soma { opacity: 0; transition: opacity 1.2s .3s; }
+.jn-st .soma circle { transform-box: fill-box; transform-origin: center; }
+.jn-st .soma .core { fill: #fff; filter: drop-shadow(0 0 5px rgb(var(--beam))); }
+.jcosmo__art.on .soma { opacity: 1; }
+.jn-pulse .p { fill: #fff; }
+
+/* цитата: спутники на орбите вокруг звезды */
+.jq-orbit { position: absolute; z-index: -1; right: -12rem; top: -12rem; width: 32rem; height: 32rem; border-radius: 50%; pointer-events: none; transform: rotate(120deg); animation: jOrbit 16s linear infinite; }
+.jq-orbit i { position: absolute; right: -.45rem; top: calc(50% - .45rem); width: .9rem; height: .9rem; border-radius: 50%; background: #fff; box-shadow: 0 0 .8rem 1px rgb(var(--beam)), 0 0 2.4rem rgb(var(--beam)); }
+.jq-orbit--far { right: -16rem; top: -16rem; width: 40rem; height: 40rem; animation-duration: 26s; animation-delay: -11s; }
+.jq-orbit--far i { width: .6rem; height: .6rem; right: -.3rem; top: calc(50% - .3rem); background: rgb(var(--c1)); box-shadow: 0 0 .8rem rgb(var(--c1)); }
+@keyframes jOrbit { 0% { transform: rotate(120deg); } 60% { transform: rotate(200deg); } 100% { transform: rotate(480deg); } }
+
+/* карточки «как проходят встречи»: в углу — маленькое созвездие */
+.jfacts > div { position: relative; overflow: hidden; transition: border-color .4s; }
+.jfacts > div:has(.jfc) { padding-right: 10.4rem; }
+.jfacts > div:hover { border-color: rgb(var(--beam) / 35%); }
+.jfc { position: absolute; right: 1.8rem; top: 50%; width: 7.2rem; height: 4.7rem; translate: 0 -50%; overflow: visible; pointer-events: none; }
+.jfc__ln { fill: none; stroke: rgb(var(--beam) / 45%); stroke-width: .9; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-io) .3s; }
+.jfc__run { fill: none; stroke: rgb(var(--c1)); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: .07 .93; stroke-dashoffset: 1; opacity: 0; }
+.jfc__st { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: opacity .5s, transform .6s var(--ease); transition-delay: calc(.3s + var(--k) * .14s); }
+.jfacts > .on .jfc__ln { stroke-dashoffset: 0; }
+.jfacts > .on .jfc__st { opacity: .9; transform: none; }
+.jfacts > .on .jfc__run { opacity: 1; animation: jfcRun 4.5s linear infinite; }
+.jfacts > div:nth-child(2) .jfc__run { animation-delay: -1.1s; } .jfacts > div:nth-child(3) .jfc__run { animation-delay: -2.3s; } .jfacts > div:nth-child(4) .jfc__run { animation-delay: -3.4s; }
+.jfacts > div:hover .jfc__run { animation-duration: 1.6s; }
+.jfacts > div:hover .jfc__st { filter: drop-shadow(0 0 3px rgb(var(--beam))); }
+@keyframes jfcRun { to { stroke-dashoffset: 0; } }
+
+/* «Хотите подключиться?»: планета с кольцом, орбиты и спутники */
+.jjoin.has-orbits::before, .jjoin.has-orbits::after { display: none; }
+.jorbits { position: absolute; z-index: -1; right: -4rem; top: 50%; width: 46rem; height: 46rem; translate: 0 -50%; overflow: visible; pointer-events: none; }
+.jo-orb { fill: none; stroke: rgb(var(--beam) / 24%); stroke-width: 1; }
+.jo-orb--far { stroke: rgb(255 255 255 / 10%); stroke-dasharray: 3 7; animation: spin 120s linear infinite; }
+.jo-orb--ell { stroke: rgb(255 255 255 / 13%); }
+.jo-ring { fill: none; stroke: rgb(var(--c1) / 60%); stroke-width: 2.4; }
+.jo-planet { filter: drop-shadow(0 0 14px rgb(var(--beam) / 45%)); }
+.jo-sat { fill: #fff; filter: drop-shadow(0 0 5px rgb(var(--beam))); }
+.jo-sat--w { fill: rgb(var(--c1)); filter: drop-shadow(0 0 5px rgb(var(--c1))); }
+.jo-moon { fill: rgb(190 220 255); filter: drop-shadow(0 0 4px rgb(190 220 255)); }
+.jo-stars circle { fill: #fff; animation: jTw var(--tw, 3s) ease-in-out var(--ph, 0s) infinite alternate; }
+
+@media (max-width: 1023px) {
+  .jtoc { display: none; }
+}
+@media (max-width: 640px) {
+  .jprose .jcosmo { padding: 1.2rem .8rem 1.6rem; margin-top: 3.2rem; }
+  .jprose .jcosmo figcaption { margin-inline: 1.2rem; font-size: 1.4rem; }
+  .jfacts > div:has(.jfc) { padding-right: 9rem; }
+  .jfc { right: 1.2rem; width: 6.4rem; height: 4.2rem; }
+  .jorbits { right: -13rem; top: -13rem; width: 32rem; height: 32rem; translate: 0 0; opacity: .85; }
+  .jq-orbit { right: -12rem; top: -14rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jq-orbit { animation: none; transform: rotate(150deg); } .jq-orbit--far { transform: rotate(110deg); }
+  .jstars.js-ign li::after { display: none; }
+  .jfc__run { display: none; }
+}

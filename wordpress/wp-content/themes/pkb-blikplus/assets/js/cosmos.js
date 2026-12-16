@@ -2,6 +2,7 @@
  * Галактика, в которой звёзды — нейроны: спиральные рукава собраны из связей, по ним бегут сигналы,
  * сработавший нейрон вспыхивает искрой ✦ (фирменный блик). Часть «фоновых звёзд» — тоже нейроны:
  * когда до них доходит сигнал, видно тонкий аксон, и звезда вспыхивает. Метеор, долетев до рукава, запускает цепочку.
+ * На небе по очереди проступают созвездия: линии прорисовываются, по ним бежит сигнал, как по аксону, потом созвездие гаснет.
  * Наведение и касание будят нейроны. В режиме «меньше движения» — один неподвижный кадр.
  *
  * BlikCosmos.mount(canvas, { mini, seed, hit, layout })
@@ -65,6 +66,14 @@
     SPR.ring = ring;
     return SPR;
   }
+
+  // созвездия: точки в единичном квадрате и линии между ними
+  const SHAPES = [
+    { p: [[0, .62], [.17, .44], [.34, .5], [.5, .36], [.74, .4], [.86, .12], [1, .32], [.88, .6]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 4]] },      // ковш
+    { p: [[0, .2], [.24, .66], [.48, .34], [.74, .72], [1, .28]], e: [[0, 1], [1, 2], [2, 3], [3, 4]] },                                                 // «W»
+    { p: [[.5, 0], [.5, .3], [.5, .58], [.5, 1], [.08, .36], [.28, .33], [.72, .27], [.94, .22]], e: [[0, 1], [1, 2], [2, 3], [4, 5], [5, 1], [1, 6], [6, 7]] }, // крест
+    { p: [[.08, .5], [.3, .2], [.56, .08], [.84, .22], [.96, .52], [.74, .7], [.48, .56], [.3, .84]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1], [6, 7]] }, // «нейрон»
+  ];
 
   function mount(canvas, opt = {}) {
     if (!canvas || canvas.__cosmos) return canvas && canvas.__cosmos;
@@ -177,18 +186,21 @@
     }
 
     /* ---------- размеры и фон ---------- */
-    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sc = 1, bg = null, stars = null, twinkles = [], margin = 0;
+    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sc = 1, bg = null, stars = null, twinkles = [], margin = 0, slots = [], wideL = true;
     function layout() {
       const r = canvas.getBoundingClientRect();
       const cap = mini ? 1.5 : small ? 1.75 : 2;
       dpr = Math.min(devicePixelRatio || 1, cap);
       W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
       canvas.width = W; canvas.height = H;
-      const wide = r.width >= 900;
+      const wide = wideL = r.width >= 900;
       if (opt.layout === 'cover' || mini) { cx = W * .5; cy = H * .52; sc = Math.min(W * .5, H * 1.05); }
       else if (wide) { cx = W * .66; cy = H * .5; sc = Math.min(W * .36, H * .82); }
       else { cx = W * .5; cy = Math.min(H * .34, (92 + r.width * .4) * dpr); sc = Math.min(W * .58, H * .5); }
       margin = Math.round(Math.max(W, H) * .03);
+      // свободные участки неба: справа сверху, справа снизу, под галактикой; на узком экране — по углам над текстом
+      slots = (wide ? [[.8, .17, .2], [.9, .72, .17], [.5, .84, .16], [.6, .1, .15]] : [[.24, .18, .22], [.8, .15, .2], [.8, .4, .18]])
+        .map(([x, y, s]) => ({ x: x * W, y: y * H, s: s * Math.min(W, H * 1.6) }));
       paintSky();
     }
 
@@ -251,6 +263,57 @@
       let best = null, bd = maxD * maxD;
       for (const n of nodes) { if (n.k < .5) continue; const d = (n.sx - x) ** 2 + (n.sy - y) ** 2; if (d < bd) { bd = d; best = n; } }
       return best;
+    }
+
+    /* ---------- созвездия ---------- */
+    const cons = [];
+    let nextCons = 1.2, consN = 0, slotN = 0;
+    const consR = rng((opt.seed || 7) + 404);
+    function addCons(at, born) {
+      const sh = SHAPES[consN++ % SHAPES.length], sl = slots[slotN++ % slots.length];
+      if (!sl) return;
+      const rot = (consR() - .5) * .9, c = Math.cos(rot), s = Math.sin(rot), sz = sl.s;
+      const pts = sh.p.map(([u, v]) => { const x = (u - .5) * sz, y = (v - .5) * sz * .7; return { x: sl.x + x * c - y * s, y: sl.y + x * s + y * c, b: .6 + consR() * .4 }; });
+      cons.push({ pts, e: sh.e, t0: born, life: 9.5, pulse: 0 });
+    }
+    function consStep(dt) {
+      if (mini || !slots.length) return;
+      for (let i = cons.length - 1; i >= 0; i--) if (time - cons[i].t0 > cons[i].life) cons.splice(i, 1);
+      nextCons -= dt;
+      if (nextCons <= 0 && cons.length < 2) { addCons(slotN, time); nextCons = 4.2 + consR() * 2.4; }
+    }
+    function consDraw(ox, oy) {
+      for (const k of cons) {
+        const a = time - k.t0, n = k.e.length;
+        const fade = clamp(a / .8, 0, 1) * clamp((k.life - a) / 1.4, 0, 1);
+        if (fade <= 0) continue;
+        // линии прорисовываются по очереди
+        ctx.lineWidth = Math.max(.8, dpr * .8);
+        for (let j = 0; j < n; j++) {
+          const g = reduced ? 1 : clamp((a - .4 - j * .22) / .5, 0, 1);
+          if (g <= 0) break;
+          const A = k.pts[k.e[j][0]], B = k.pts[k.e[j][1]];
+          ctx.globalAlpha = fade * .32;
+          ctx.strokeStyle = `rgb(${WHITE})`;
+          ctx.beginPath(); ctx.moveTo(A.x + ox, A.y + oy); ctx.lineTo(A.x + ox + (B.x - A.x) * g, A.y + oy + (B.y - A.y) * g); ctx.stroke();
+        }
+        // сигнал бежит по линиям, как по аксону
+        const ps = reduced ? -1 : (a - .4 - n * .22 - .3) * 2.2;
+        if (ps > 0 && ps < n) {
+          const j = Math.floor(ps), f = easeInOut(ps - j), A = k.pts[k.e[j][0]], B = k.pts[k.e[j][1]];
+          const x = A.x + (B.x - A.x) * f + ox, y = A.y + (B.y - A.y) * f + oy, z = 6 * dpr;
+          ctx.globalAlpha = fade;
+          ctx.drawImage(S.lime, x - z, y - z, z * 2, z * 2);
+        }
+        // звёзды созвездия; та, до которой дошёл сигнал, вспыхивает искрой
+        k.pts.forEach((p, i) => {
+          const lit = ps > 0 && k.e.some(([u, v], j) => (v === i && ps > j + .85 && ps < j + 1.6) || (u === i && ps > j - .1 && ps < j + .5));
+          const z = (2.4 + p.b * 2.2 + (lit ? 2.5 : 0)) * dpr;
+          ctx.globalAlpha = fade * (.55 + p.b * .45);
+          ctx.drawImage(lit ? S.lime : S.white, p.x + ox - z, p.y + oy - z, z * 2, z * 2);
+          if (lit || p.b > .85) { const q = (lit ? 30 : 16) * dpr; ctx.globalAlpha = fade * (lit ? .9 : .4); ctx.drawImage(lit ? S.sparkLime : S.sparkTeal, p.x + ox - q / 2, p.y + oy - q / 2, q, q); }
+        });
+      }
     }
 
     /* ---------- указатель ---------- */
@@ -359,6 +422,7 @@
         }
       }
       for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt / 1.1; if (rings[i].t >= 1) rings.splice(i, 1); }
+      consStep(dt);
     }
 
     function draw() {
@@ -378,6 +442,7 @@
         ctx.globalAlpha = a * .8;
         ctx.drawImage(S[s.t], s.x + ox - s.r, s.y + oy - s.r, s.r * 2, s.r * 2);
       }
+      consDraw(ox + margin, oy + margin);
 
       // свечение ядра: дышит вместе с активностью
       let actSum = 0;
@@ -507,7 +572,7 @@
     const stop = () => { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
     const sync = () => (visible && !document.hidden ? start() : stop());
     layout();
-    if (reduced) { time = 40; draw(); }
+    if (reduced) { time = 40; if (!mini) { addCons(0, time - 2); addCons(1, time - 2); } draw(); }
     const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { rootMargin: '80px' });
     io.observe(canvas);
     document.addEventListener('visibilitychange', sync);

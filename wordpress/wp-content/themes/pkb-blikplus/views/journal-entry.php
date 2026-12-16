@@ -47,6 +47,7 @@
 <?php blik_part( 'footer' ); ?>
 <script src="<?php echo esc_url( blik_asset( 'js/cosmos.js' ) ); ?>"></script>
 <script src="<?php echo esc_url( blik_asset( 'js/pages/journal.js' ) ); ?>"></script>
+<script src="<?php echo esc_url( blik_asset( 'js/pages/journal-space.js' ) ); ?>"></script>
 <?php wp_footer(); ?>
 </body>
 </html>
