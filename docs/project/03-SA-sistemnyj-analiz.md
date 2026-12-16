@@ -18,8 +18,8 @@
 
 В систему входят:
 
-- публичный сайт — тема WordPress `pkb-blikplus`, сгенерированная из статического прототипа `site/` (F-01…F-15);
-- админка — mu‑плагин `pkb-blikplus` поверх стандартной админки WordPress (F-20…F-32);
+- публичный сайт — тема WordPress `pkb-blikplus`, сгенерированная из статического прототипа `site/` (F-01…F-16);
+- админка — mu‑плагин `pkb-blikplus` поверх стандартной админки WordPress (F-20…F-33);
 - инфраструктура — Docker‑образ `wp`, Docker Compose со службами `db`, `caddy`, `mailpit` (только для разработки), скрипты `init.sh`, `backup.sh`, `restore.sh` (F-40…F-43);
 - генератор темы `wordpress/tools/build-theme.mjs` (F-44) — инструмент разработчика, на сервере не работает.
 
@@ -217,6 +217,7 @@ flowchart LR
 | `leads-admin.php` | список, карточка, статусы, CSV, виджет | колонки `manage_blik_lead_posts_columns`, `post_row_actions`, `admin_post_blik_lead_status`, `pre_get_posts`, `posts_search`, `views_edit-blik_lead`, массовые действия, `admin_post_blik_leads_csv`, метабоксы «Заявка», «Статус и комментарий», «Уведомления», `save_post_blik_lead`, `admin_post_blik_lead_resend`, виджет «Новые заявки» | F-25 |
 | `leads-privacy.php` | срок хранения и ПДн | WP‑Cron `blik_leads_retention` (раз в сутки) → `blik_leads_retention_run()`; `wp_privacy_personal_data_exporters`, `wp_privacy_personal_data_erasers` (по e‑mail) | F-28 |
 | `content.php` | проекты и вакансии | типы `blik_case`, `blik_vacancy`; метабоксы «Карточка проекта», «Вакансия»; `save_post_blik_case`, `save_post_blik_vacancy`; колонки; порядок `menu_order`, затем дата | F-23, F-24 |
+| `journal.php` | журнал | тип `blik_journal` (адрес `/journal/<адрес>/`); метабокс «Оформление записи» (`_blik_kicker`, `_blik_scene`), колонки «Рубрика» и «Картинка»; вывод — `single-blik_journal.php`, части `journal-*` и функции `inc/journal.php` темы | F-33, F-16 |
 | `comments.php` | без блога и комментариев | `comments_open` = false, скрытие меню «Записи» и «Комментарии», удаление REST `/wp/v2/comments`, без Gravatar | F-32 |
 | `fields-admin.php` | «Тексты страницы», «Общие блоки» | `blik_fe_post_view()`, `blik_fe_collect()`, `blik_fe_clean_value()`, `blik_fe_clean()`, `blik_fe_editor()`; `use_block_editor_for_post` = false для страниц с видом и проектов; `save_post` (nonce `blik_fields_{ID}`); `admin_post_blik_save_globals` (nonce `blik_globals`, `edit_pages`); пункт «Редактировать тексты» в панели на сайте | F-20, F-21 |
 | `fields-report.php` | «Что заполнить», счётчики заглушек | `blik_todo_collect()`, `blik_todo_total()` (transient `blik_todo_total`, 12 ч), колонка «Заглушек» у страниц и решений, число в меню | F-22 |

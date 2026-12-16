@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return [
-  'css/blik.css' => 'b2eb3d64',
+  'css/blik.css' => '83b7f538',
   'css/fonts.css' => '025221ba',
   'css/pages/404.css' => 'c5f438c5',
   'css/pages/about.css' => '159d0515',
@@ -27,6 +27,7 @@ return [
   'css/pages/directions.css' => '1b0bc883',
   'css/pages/home.css' => 'bd9fbd87',
   'css/pages/industries.css' => '99bdbd53',
+  'css/pages/journal.css' => 'db94c062',
   'css/pages/partnership.css' => '9f887cbb',
   'css/pages/privacy.css' => '2f7cc58d',
   'img/icon-180.png' => '19e5f1a9',
@@ -48,6 +49,7 @@ return [
   'img/ribbon-green.webp' => 'dc411cf9',
   'img/ribbon-white.webp' => '01bdaace',
   'js/blik.js' => 'b02d7266',
+  'js/cosmos.js' => 'e6aca8d2',
   'js/pages/404.js' => '8c20927f',
   'js/pages/about.js' => 'a50e2896',
   'js/pages/approach.js' => '4f44d92d',
@@ -69,6 +71,7 @@ return [
   'js/pages/directions.js' => 'de8dd5e7',
   'js/pages/home.js' => '9429326f',
   'js/pages/industries.js' => 'ec893b26',
+  'js/pages/journal.js' => '24c4fd1a',
   'js/pages/partnership.js' => 'e56c3c1e',
   'js/pages/privacy.js' => '73040931',
 ];

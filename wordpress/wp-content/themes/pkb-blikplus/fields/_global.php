@@ -48,6 +48,12 @@ return [
           'default' => 'О компании',
         ],
         [
+          'key' => 'header.a-67ad',
+          'label' => 'Ссылка',
+          'multiline' => false,
+          'default' => 'Журнал',
+        ],
+        [
           'key' => 'header.a-dba0',
           'label' => 'Ссылка',
           'multiline' => false,
@@ -198,16 +204,22 @@ return [
           'default' => '<small>06</small>О компании',
         ],
         [
-          'key' => 'header.a-d216',
+          'key' => 'header.a-c0f6',
           'label' => 'Ссылка',
           'multiline' => false,
-          'default' => '<small>07</small>Карьера',
+          'default' => '<small>07</small>Журнал',
         ],
         [
-          'key' => 'header.a-6d5e',
+          'key' => 'header.a-3b41',
           'label' => 'Ссылка',
           'multiline' => false,
-          'default' => '<small>08</small>Контакты',
+          'default' => '<small>08</small>Карьера',
+        ],
+        [
+          'key' => 'header.a-65a6',
+          'label' => 'Ссылка',
+          'multiline' => false,
+          'default' => '<small>09</small>Контакты',
         ],
         [
           'key' => 'header.h4-01dd',
@@ -436,6 +448,12 @@ return [
           'label' => 'Ссылка',
           'multiline' => false,
           'default' => 'О компании',
+        ],
+        [
+          'key' => 'footer.a-67ad',
+          'label' => 'Ссылка',
+          'multiline' => false,
+          'default' => 'Журнал',
         ],
         [
           'key' => 'footer.a-f139',

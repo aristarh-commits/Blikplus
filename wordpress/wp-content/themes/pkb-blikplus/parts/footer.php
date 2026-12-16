@@ -29,6 +29,7 @@
         <li><a href="<?php echo esc_url( blik_url( 'cases' ) ); ?>"<?php blik_aria_current( 'cases' ); ?>><?php blik_t( 'footer.a-1ec7', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'industries' ) ); ?>"<?php blik_aria_current( 'industries' ); ?>><?php blik_t( 'footer.a-a2bd', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'about' ) ); ?>"<?php blik_aria_current( 'about' ); ?>><?php blik_t( 'footer.a-e764', '_global' ); ?></a></li>
+        <li><a href="<?php echo esc_url( blik_url( 'journal' ) ); ?>"<?php blik_aria_current( 'journal' ); ?>><?php blik_t( 'footer.a-67ad', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'careers' ) ); ?>"<?php blik_aria_current( 'careers' ); ?>><?php blik_t( 'footer.a-f139', '_global' ); ?></a></li>
         <li><a href="<?php echo esc_url( blik_url( 'contacts' ) ); ?>"<?php blik_aria_current( 'contacts' ); ?>><?php blik_t( 'footer.a-dba0', '_global' ); ?></a></li>
       </ul>

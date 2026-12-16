@@ -17,7 +17,7 @@ remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
 
 /** Типы записей с блоком «Поиск и соцсети». */
 function blik_seo_post_types(): array {
-	return array( 'page', 'blik_case' );
+	return array( 'page', 'blik_case', 'blik_journal' );
 }
 
 /** Настройки SEO записи (мета _blik_seo). */
@@ -55,6 +55,12 @@ function blik_seo_defaults( WP_Post $post ): array {
 		$title = blik_seo_text( $post->post_title ) . ' — ' . $brand;
 		if ( '' === $desc ) {
 			$desc = blik_seo_text( (string) blik_case_meta( $post->ID )['summary'], 160 );
+		}
+	}
+	if ( 'blik_journal' === $post->post_type ) {
+		$title = blik_seo_text( $post->post_title ) . ' — Журнал ' . $brand;
+		if ( '' === $desc ) {
+			$desc = blik_seo_text( (string) $post->post_excerpt, 160 );
 		}
 	}
 	if ( '' === $title ) {
@@ -117,7 +123,7 @@ function blik_seo_data(): array {
 				'description' => '' !== trim( (string) $seo['description'] ) ? blik_seo_text( (string) $seo['description'] ) : $def['description'],
 				'canonical'   => is_front_page() ? home_url( '/' ) : (string) get_permalink( $post ),
 				'noindex'     => $data['noindex'] || ! empty( $seo['noindex'] ) || 'publish' !== $post->post_status,
-				'type'        => 'blik_case' === $post->post_type ? 'article' : 'website',
+				'type'        => in_array( $post->post_type, array( 'blik_case', 'blik_journal' ), true ) ? 'article' : 'website',
 			)
 		);
 		if ( (int) $seo['image'] ) {
@@ -317,7 +323,7 @@ add_filter(
 add_filter(
 	'wp_sitemaps_post_types',
 	static function ( $types ) {
-		return array_intersect_key( $types, array_flip( array( 'page', 'blik_case' ) ) );
+		return array_intersect_key( $types, array_flip( array( 'page', 'blik_case', 'blik_journal' ) ) );
 	}
 );
 

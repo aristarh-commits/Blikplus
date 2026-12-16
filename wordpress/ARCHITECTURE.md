@@ -188,11 +188,12 @@ assets/                         — СКОПИРОВАНО из site/assets; ш�
 - Уведомления: письмо на `leads_emails` (Reply-To — почта клиента), Telegram, webhook. Ошибка уведомления не теряет заявку.
 - В админке: меню «Заявки» с числом новых, колонки, фильтр по статусу, смена статуса, выгрузка CSV.
 
-### 4.3 Решения и вакансии
+### 4.3 Решения, вакансии, журнал
 
 - `blik_case` — «Решения», адрес `/cases/<slug>/`, архива нет (список — на странице `cases`). Мета `_blik_case`: `group` (`g1`…`g4`), `summary` (HTML), `tags` (массив строк), `cover` (тип обложки из `cases.js`), `seed`, `client` (HTML), `featured` (bool), `badge` (строка над обложкой, например «Внедрено в 2027»; пусто — без значка, на странице решения подпись «Типовое решение»). Тексты страницы решения — `_blik_fields` по схеме `case`. Вывод — `inc/cases.php` (карточка, ссылки на направления, цвет луча группы) и части `parts/dyn/cases-list.php`, `case-cover.php`, `case-dirs.php`, `cases-related.php`. Схема «было / стало» (`parts/case-scheme.php`, генерируется) показывается только у решения `plan-fact-shift`.
 - `blik_vacancy` — «Вакансии», без своих страниц (показываются на `careers`). Мета `_blik_vacancy`: `group` (`g1`…`g4`/`all`), `format`, `employment`, `salary`, `summary`, `duties`, `requirements`, `conditions` (многострочные — по пункту в строке).
 - Порядок вывода — `menu_order`, затем дата.
+- `blik_journal` — «Журнал», адрес `/journal/<slug>/`, список — на странице `journal`, сортировка по дате (новые первыми). Заголовок, текст (`post_content`, HTML), анонс (`post_excerpt`), мета `_blik_kicker` (рубрика) и `_blik_scene` (`cosmos`, `plan` или пусто — сцена первого экрана и обложка). Вид записи — `journal-entry`, шаблон генерируется из `site/journal/ai-meetings.html`; части `parts/dyn/journal-*.php`, сцены `parts/scene-cosmos.php`, `parts/scene-plan.php`, функции `inc/journal.php`. В тексте подставляются `{email}`, `{phone}`, `{phone_href}` и `{url-<вид>}` (двоеточие пишется как `~`: `{url-case~release-1c}`). Стартовые записи — `setup/journal.php` (генерируется из `site/journal/*.html` в порядке ленты `site/journal.html`); `wp blik setup` создаёт каждую один раз (опция `blik_setup_journal_done`).
 
 ### 4.4 Редактирование текстов
 

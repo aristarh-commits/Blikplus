@@ -80,17 +80,21 @@ pages.sort();
 
 // страница решения, из которой собран вид «case»; остальные cases/<slug>.html — тексты записей «Решение»
 const CASE_TEMPLATE = 'cases/plan-fact-shift.html';
+// запись журнала, из которой собран вид «journal-entry»; все journal/<slug>.html (и она тоже) — записи «Журнал»
+const JOURNAL_TEMPLATE = 'journal/ai-meetings.html';
 function viewOf(rel) {
   rel = rel.replace(/\.html$/, '');
   if (rel === CASE_TEMPLATE.replace(/\.html$/, '')) return 'case';
   if (rel.startsWith('cases/')) return 'case:' + rel.slice('cases/'.length);
+  if (rel === JOURNAL_TEMPLATE.replace(/\.html$/, '')) return 'journal-entry';
+  if (rel.startsWith('journal/')) return 'journal:' + rel.slice('journal/'.length);
   if (rel.startsWith('directions/')) return 'direction-' + rel.slice('directions/'.length);
   if (rel.includes('/')) throw new Error('Неизвестная вложенная страница: ' + rel);
   return rel;
 }
 
 // порядок страниц в админке
-const ORDER = ['index', 'directions', 'industries', 'approach', 'partnership', 'cases', 'about', 'careers', 'contacts', 'privacy', 'consent'];
+const ORDER = ['index', 'directions', 'industries', 'approach', 'partnership', 'cases', 'about', 'journal', 'careers', 'contacts', 'privacy', 'consent'];
 
 /* ---------------- ссылки и файлы ---------------- */
 
@@ -130,7 +134,8 @@ function mapUrl(value, dir, ctx) {
   if (target.endsWith('.html')) {
     if (!pages.includes(target)) ctx.warn(`ссылка на несуществующую страницу: ${value}`);
     // ссылка на решение — на его запись (blik_url понимает «case:<slug>»)
-    const v = target.startsWith('cases/') ? 'case:' + target.slice('cases/'.length, -'.html'.length) : viewOf(target);
+    const v = target.startsWith('cases/') ? 'case:' + target.slice('cases/'.length, -'.html'.length)
+      : target.startsWith('journal/') ? 'journal:' + target.slice('journal/'.length, -'.html'.length) : viewOf(target);
     ctx.links.add(v);
     return `<?php echo esc_url( blik_url( ${phpStr(v + anchor)} ) ); ?>`;
   }
@@ -412,9 +417,11 @@ let vacancies = [];
 const report = [];
 const caseSrc = new Map(); // slug → site/cases/<slug>.html (кроме шаблона)
 let caseTemplate = null;    // секции и поля вида «case»
+const journalSrc = [];      // все записи журнала (site/journal/*.html)
 for (const rel of pages) {
   const view = viewOf(rel);
   if (view.startsWith('case:')) { caseSrc.set(view.slice('case:'.length), rel); continue; }
+  if (view.startsWith('journal:')) { journalSrc.push(rel); continue; }
   const src = fs.readFileSync(path.join(SITE, rel), 'utf8');
   const r = transform(src, { rel, view });
   if (view === 'case') {
@@ -424,12 +431,18 @@ for (const rel of pages) {
     if (!r.php.includes('blik_case_beam')) throw new Error(`${rel}: не нашёл --beam в <body>`);
     put('parts/case-scheme.php', caseScheme(src, rel));
   }
+  if (view === 'journal-entry') {
+    journalSrc.push(rel);
+    // цвет света страницы — по сцене записи
+    r.php = r.php.replace(/(<body[^>]*\bstyle="--beam: var\(--c)\d(\)")/, (m, a, b) => `${a}<?php echo esc_attr( blik_journal_beam() ); ?>${b}`);
+    if (!r.php.includes('blik_journal_beam')) throw new Error(`${rel}: не нашёл --beam в <body>`);
+  }
   put(`views/${view}.php`, header(`Вид «${view}» — из site/${rel}`) + r.php);
   const title = view === 'index' ? 'Главная' : (r.meta.title || view).split(' — ')[0].replace(/\s+/g, ' ').trim();
   put(`fields/${view}.php`, phpFile(`Тексты: ${title} (site/${rel})`, { view, title, sections: r.sections }));
   const n = r.sections.reduce((a, s) => a + s.fields.length, 0);
   report.push(`${view.padEnd(32)} ${String(n).padStart(4)} полей, секций ${r.sections.length}`);
-  if (view === 'case' || view === '404') continue;
+  if (view === 'case' || view === '404' || view === 'journal-entry') continue;
   const isDir = view.startsWith('direction-');
   manifest.push({
     view,
@@ -496,7 +509,7 @@ function caseScheme(src, rel) {
 
 // служебные виды: раздел (data-page) для подсветки меню
 const special = {};
-for (const rel of [CASE_TEMPLATE, '404.html']) {
+for (const rel of [CASE_TEMPLATE, JOURNAL_TEMPLATE, '404.html']) {
   const src = fs.readFileSync(path.join(SITE, rel), 'utf8');
   const v = viewOf(rel);
   special[v] = { section: (src.match(/<body[^>]*\bdata-page="([^"]+)"/) || [])[1] || '', seo_title: plain((src.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''), seo_desc: decodeHTML((src.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '') };
@@ -505,6 +518,66 @@ manifest.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || a.order - b.o
 put('setup/pages.php', phpFile('Страницы сайта: wp blik setup создаёт их по этому списку', { pages: manifest, special }));
 put('setup/samples.php', phpFile('Решения из карточек site/cases.html и страниц site/cases/<slug>.html (создаются при первом запуске; fields — тексты страницы)', samples));
 put('setup/vacancies.php', phpFile('Вакансии из site/careers.html (создаются один раз при первом запуске — черновиками)', vacancies));
+
+/* ---------------- журнал ---------------- */
+// Каждая site/journal/<slug>.html → запись «Журнал»: заголовок, рубрика, дата, анонс, сцена, текст (post_content).
+// Сцены первого экрана (<!-- wp:part journal-scene --> с data-scene="имя") → parts/scene-<имя>.php.
+// В тексте записи контакты и ссылки на страницы — метками: {email}, {phone}, {phone_href}, {url-<вид>} (blik_journal_tokens).
+const scenes = new Map();
+const listSrc = fs.readFileSync(path.join(SITE, 'journal.html'), 'utf8');
+const journal = journalSrc.map((rel) => readJournal(rel)).sort((a, b) => a.order - b.order);
+for (const [name, php] of scenes) put(`parts/scene-${name}.php`, header(`Сцена первого экрана записи журнала «${name}»`) + php + '\n');
+put('setup/journal.php', phpFile('Записи журнала из site/journal/<slug>.html (создаются по одному разу; body — текст записи)', journal));
+
+function readJournal(rel) {
+  const src = fs.readFileSync(path.join(SITE, rel), 'utf8');
+  const ctx = { warn: (x) => console.warn(`! ${rel}: ${x}`), links: new Set() };
+  const part = (name) => {
+    const m = src.match(new RegExp(`<!-- wp:part ${name} -->([\\s\\S]*?)<!-- \\/wp:part -->`));
+    if (!m) throw new Error(`${rel}: нет <!-- wp:part ${name} -->`);
+    return m[1];
+  };
+  const slug = posix.basename(rel, '.html');
+  const scene = part('journal-scene');
+  const sceneName = (scene.match(/data-scene="([a-z0-9-]+)"/) || [])[1] || '';
+  if (sceneName) {
+    const php = rewriteAttrs(scene.replace(/^\s*\n/, '').replace(/\s+$/, '').replace(/^ {6}/gm, ''), posix.dirname(rel), ctx);
+    if (scenes.has(sceneName) && scenes.get(sceneName) !== php) ctx.warn(`сцена «${sceneName}» отличается от такой же сцены в другой записи — беру первую`);
+    else scenes.set(sceneName, php);
+  }
+  const meta = part('journal-meta');
+  const date = (meta.match(/datetime="(\d{4}-\d{2}-\d{2})"/) || [])[1];
+  if (!date) throw new Error(`${rel}: нет даты (<time datetime>) в journal-meta`);
+  const lead = part('journal-lead').match(/<p[^>]*>([\s\S]*?)<\/p>/);
+  const pos = listSrc.indexOf(`href="journal/${slug}.html"`);
+  if (pos < 0) ctx.warn('нет карточки в journal.html');
+  return {
+    slug,
+    title: plain(part('journal-title')),
+    kicker: plain((meta.match(/class="jtag">([\s\S]*?)<\/span>/) || [])[1] || ''),
+    date,
+    scene: sceneName,
+    excerpt: lead ? plain(lead[1]) : '',
+    body: journalBody(part('journal-body'), posix.dirname(rel), ctx),
+    seo_desc: special_desc(rel),
+    order: pos < 0 ? 999 : pos,
+  };
+}
+function journalBody(html, dir, ctx) {
+  let out = html.replace(/^\n+|\s+$/g, '').replace(/^ {10}/gm, '');
+  out = out.replace(/href="([^"]+)"/g, (m, v) => {
+    if (v === PHONE_HREF) return 'href="{phone_href}"';
+    if (v.startsWith('mailto:' + EMAIL)) return `href="mailto:{email}${v.slice(('mailto:' + EMAIL).length)}"`;
+    if (/^(https?:|mailto:|tel:|#)/.test(v)) return m;
+    const [p, a] = v.split('#');
+    const target = posix.normalize(posix.join(dir, p));
+    if (!target.endsWith('.html') || !pages.includes(target)) { ctx.warn(`ссылка в тексте записи: ${v}`); return m; }
+    const view = target.startsWith('cases/') ? 'case~' + posix.basename(target, '.html') : target.startsWith('journal/') ? 'journal~' + posix.basename(target, '.html') : viewOf(target);
+    return `href="{url-${view}${a ? '#' + a : ''}}"`;
+  });
+  for (const p of PHONE_TEXT) out = out.replaceAll(p, '{phone}');
+  return out.replaceAll(EMAIL, '{email}');
+}
 
 // карточки проектов → примеры записей
 function readSamples(src) {
@@ -639,7 +712,7 @@ changed += syncAssets(path.join(THEME, 'assets'));
 
 if (!CHECK) {
   console.log(report.join('\n'));
-  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; решений: ${samples.length}; вакансий-черновиков: ${vacancies.length}`);
+  console.log(`общие блоки: ${globalSections.reduce((a, s) => a + s.fields.length, 0)} полей; решений: ${samples.length}; вакансий-черновиков: ${vacancies.length}; записей журнала: ${journal.length} (сцены: ${[...scenes.keys()].join(', ')})`);
 }
 console.log(`${CHECK ? 'устаревших файлов' : 'изменено файлов'}: ${changed}`);
 if (CHECK && changed) process.exit(1);

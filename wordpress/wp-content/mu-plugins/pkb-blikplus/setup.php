@@ -445,6 +445,9 @@ function blik_setup_run(): array {
 		}
 	}
 
+	/* --- Журнал: записи из вёрстки, каждая — один раз (удалённая редактором не вернётся) --- */
+	$out = array_merge( $out, blik_setup_journal() );
+
 	/* --- Настройки --- */
 	$saved = get_option( 'blik_settings', array() );
 	$saved = is_array( $saved ) ? $saved : array();
@@ -517,4 +520,87 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	}
 	WP_CLI::add_command( 'blik', 'Blik_CLI_Command' );
+}
+
+/**
+ * Записи журнала из setup/journal.php. Каждую создаём один раз: её адрес запоминается в опции blik_setup_journal_done,
+ * поэтому удалённая или переименованная редактором запись при следующем запуске не появится снова.
+ * Текст записи — доверенная вёрстка темы, поэтому сохраняем его без фильтра kses (в нём классы блоков и метки {email}, {url-…}).
+ */
+function blik_setup_journal(): array {
+	$items = blik_setup_read( 'journal' );
+	if ( null === $items ) {
+		return array( array( 'warning', 'В теме нет setup/journal.php — записи журнала не созданы.' ) );
+	}
+	$done = get_option( 'blik_setup_journal_done', array() );
+	$done = is_array( $done ) ? $done : array();
+	$made = array();
+	$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	if ( $kses ) {
+		kses_remove_filters();
+	}
+	foreach ( $items as $i => $j ) {
+		if ( ! is_array( $j ) || empty( $j['slug'] ) || empty( $j['title'] ) ) {
+			continue;
+		}
+		$slug = sanitize_title( (string) $j['slug'] );
+		if ( in_array( $slug, $done, true ) ) {
+			continue;
+		}
+		$exists = get_posts(
+			array(
+				'post_type'      => 'blik_journal',
+				'name'           => $slug,
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( ! $exists ) {
+			$date = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $j['date'] ?? '' ) ) ? (string) $j['date'] : current_time( 'Y-m-d' );
+			// порядок в ленте — как в вёрстке: у первой записи время позже
+			$time = gmdate( 'H:i:s', 12 * HOUR_IN_SECONDS - (int) $i * MINUTE_IN_SECONDS );
+			// дата в будущем сделала бы запись «запланированной» — тогда ставим «сейчас»
+			$stamp = strtotime( $date . ' ' . $time );
+			$now   = strtotime( current_time( 'mysql' ) );
+			if ( false === $stamp || $stamp > $now ) {
+				$date = gmdate( 'Y-m-d', $now - (int) $i * MINUTE_IN_SECONDS );
+				$time = gmdate( 'H:i:s', $now - (int) $i * MINUTE_IN_SECONDS );
+			}
+			$id   = wp_insert_post(
+				wp_slash(
+					array(
+						'post_type'      => 'blik_journal',
+						'post_status'    => 'publish',
+						'post_title'     => sanitize_text_field( (string) $j['title'] ),
+						'post_name'      => $slug,
+						'post_date'      => $date . ' ' . $time,
+						'post_excerpt'   => sanitize_textarea_field( (string) ( $j['excerpt'] ?? '' ) ),
+						'post_content'   => (string) ( $j['body'] ?? '' ),
+						'comment_status' => 'closed',
+						'ping_status'    => 'closed',
+						'meta_input'     => array(
+							'_blik_kicker'      => sanitize_text_field( (string) ( $j['kicker'] ?? '' ) ),
+							'_blik_scene'       => sanitize_key( (string) ( $j['scene'] ?? '' ) ),
+							'_blik_seo_default' => array(
+								'title'       => '',
+								'description' => (string) ( $j['seo_desc'] ?? '' ),
+							),
+						),
+					)
+				),
+				true
+			);
+			if ( is_wp_error( $id ) ) {
+				continue;
+			}
+			$made[] = '«' . $j['title'] . '»';
+		}
+		$done[] = $slug;
+	}
+	if ( $kses ) {
+		kses_init_filters();
+	}
+	update_option( 'blik_setup_journal_done', array_values( array_unique( $done ) ), false );
+	return array( array( 'log', $made ? 'Журнал: опубликованы записи ' . implode( ', ', $made ) . '.' : 'Журнал: новых записей нет.' ) );
 }

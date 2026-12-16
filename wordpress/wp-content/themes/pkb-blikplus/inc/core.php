@@ -25,10 +25,10 @@ function blik_manifest_entry( string $view ): ?array {
 	return blik_manifest()['special'][ $view ] ?? null;
 }
 
-/** Все виды: страницы из манифеста + «case», «404», «_global». */
+/** Все виды: страницы из манифеста + «case», «journal-entry», «404», «_global». */
 function blik_views(): array {
 	$views = array_column( blik_manifest()['pages'], 'view' );
-	return array_merge( $views, array( 'case', '404', '_global' ) );
+	return array_merge( $views, array( 'case', 'journal-entry', '404', '_global' ) );
 }
 
 /** Ключ вида безопасен для имени файла. */
@@ -68,6 +68,9 @@ function blik_view_of_post( int $post_id ): string {
 	}
 	if ( 'blik_case' === get_post_type( $post_id ) ) {
 		return 'case';
+	}
+	if ( 'blik_journal' === get_post_type( $post_id ) ) {
+		return 'journal-entry';
 	}
 	$view = (string) get_post_meta( $post_id, '_blik_view', true );
 	return ( $view && blik_schema( $view ) ) ? $view : '';
@@ -242,6 +245,19 @@ function blik_url( string $target ): string {
 			)
 		);
 		return ( $found ? get_permalink( $found[0] ) : blik_url( 'case' ) ) . $anchor;
+	}
+	// запись журнала: «journal:<slug>»; не опубликована — страница «Журнал»
+	if ( str_starts_with( $view, 'journal:' ) ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'blik_journal',
+				'post_status'    => 'publish',
+				'name'           => sanitize_title( substr( $view, 8 ) ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		return ( $found ? get_permalink( $found[0] ) : blik_url( 'journal' ) ) . $anchor;
 	}
 	if ( 'case' === $view ) {
 		$first = get_posts(
