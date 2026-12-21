@@ -35,6 +35,7 @@ add('''<defs>
   <linearGradient id="nySack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8333c"/><stop offset="1" stop-color="#5a0d16"/></linearGradient>
   <linearGradient id="nyBoxL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd25c"/><stop offset="1" stop-color="#3d7a25"/></linearGradient>
   <linearGradient id="nyBoxR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5505a"/><stop offset="1" stop-color="#7c1320"/></linearGradient>
+  <radialGradient id="nyMand" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#ff9a1f"/><stop offset=".8" stop-color="#e0640c"/><stop offset="1" stop-color="#9e3f06"/></radialGradient>
   <linearGradient id="nyGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b5"/><stop offset=".5" stop-color="#e1b04a"/><stop offset="1" stop-color="#9a6d1c"/></linearGradient>
   <linearGradient id="nyBraid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c99a3e"/><stop offset=".5" stop-color="#f4d98a"/><stop offset="1" stop-color="#b9862f"/></linearGradient>
 </defs>''')
@@ -193,6 +194,16 @@ def gift(x, w, h, fill, rib, k):
             f'<path class="ny-rib ny-rib--{rib}" d="M-3 {-h - 6}h6v{h + 6}h-6z"/>'
             f'<path class="ny-bow ny-rib--{rib}" d="M0 {-h - 6}c-4-9-15-10-14-3 1 5 9 4 14 3Zm0 0c4-9 15-10 14-3-1 5-9 4-14 3Z"/></g>')
 add('<g class="ny-gifts">' + gift(352, 46, 30, 'nyBoxL', 'g', 0) + gift(512, 36, 24, 'nyBoxR', 'w', 1) + '</g>')
+
+# ---------- мандарины под ёлкой: без них Новый год не наступает ----------
+def mandarin(x, y, r, leaf):
+    lf = (f'<path class="ny-leaf" d="M{F(x + 1)} {F(y - r + 1)}c{F(leaf * 5)} -7 {F(leaf * 12)} -6 {F(leaf * 13)} -3 {F(-leaf * 4)} 4 {F(-leaf * 9)} 5 {F(-leaf * 13)} 3Z"/>'
+          if leaf else '')
+    return (f'<circle cx="{F(x)}" cy="{F(y)}" r="{F(r)}" fill="url(#nyMand)"/>'
+            f'<circle class="ny-pore" cx="{F(x - r * .1)}" cy="{F(y - r * .55)}" r="1.1"/>{lf}')
+add('<g class="ny-gift ny-mand" style="--k:2">'
+    + mandarin(552, 532, 8.6, 1) + mandarin(569, 533, 7.6, 0) + mandarin(560, 518.5, 7.8, -1)
+    + mandarin(306, 533, 7.4, -1) + mandarin(292, 534, 6.6, 0) + '</g>')
 
 # ---------- Дед Мороз (как ватная фигурка под ёлкой) ----------
 dm = '''

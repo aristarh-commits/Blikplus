@@ -13,19 +13,27 @@ return [
     'excerpt' => 'Провожаем 2026‑й всей командой — с семьями и детьми. В этот же вечер подведём итоги детского конкурса и узнаем, чей стол победил.',
     'body' => '<p class="jlead">Это первый Новый год ПКБ&nbsp;БЛИК+: компания появилась весной 2026‑го. За&nbsp;это время появились сайт и&nbsp;журнал, прошли первые встречи про&nbsp;ИИ и&nbsp;начался детский конкурс. Хороший повод собраться вместе, вспомнить, что успели, и&nbsp;поздравить друг друга.</p>
 
-<div class="jcount" data-countdown="2026-12-29T16:00:00+03:00" data-until="2026-12-29T23:00:00+03:00">
+<div class="jcount" data-countdown="2026-12-29T16:00:00+03:00" data-until="2026-12-29T23:00:00+03:00" data-garland>
   <p class="jcount__eye" data-cd="eye">До&nbsp;праздника</p>
-  <p class="jcount__row" data-cd="row" hidden><span><b data-cd="d">0</b><i data-cd="dl">дней</i></span><span><b data-cd="h">0</b><i data-cd="hl">часов</i></span><span><b data-cd="m">0</b><i data-cd="ml">минут</i></span></p>
+  <p class="jcount__row" data-cd="row" hidden><span><b data-cd="d">0</b><i data-cd="dl">дней</i></span><span><b data-cd="h">0</b><i data-cd="hl">часов</i></span><span><b data-cd="m">0</b><i data-cd="ml">минут</i></span><span><b data-cd="s">0</b><i data-cd="sl">секунд</i></span></p>
   <p class="jcount__note" data-cd="note">29&nbsp;декабря, вторник, сбор в&nbsp;16:00</p>
 </div>
 
 <h2>Когда и&nbsp;где</h2>
-<dl class="jfacts">
-  <div><dt>Когда</dt> <dd>29&nbsp;декабря, вторник</dd></div>
-  <div><dt>Сбор</dt> <dd>В&nbsp;16:00</dd></div>
-  <div><dt>Где</dt> <dd>Волгоградская обл., Среднеахтубинский район, хутор Новенький, ул.&nbsp;Майская, д.&nbsp;2А <a href="https://yandex.ru/maps/?text=%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B0%D1%85%D1%82%D1%83%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C%20%D1%85%D1%83%D1%82%D0%BE%D1%80%20%D0%9D%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%2C%202%D0%90" target="_blank" rel="noopener">Открыть на&nbsp;карте</a></dd></div>
-  <div><dt>Кто</dt> <dd>Сотрудники с&nbsp;семьями и&nbsp;детьми</dd></div>
-</dl>
+<div class="jticket">
+  <div class="jticket__main">
+    <p class="jticket__eye">Пригласительный билет</p>
+    <p class="jticket__t">Новогодний вечер ПКБ&nbsp;БЛИК+</p>
+    <dl class="jticket__facts">
+      <div><dt>Где</dt> <dd>Волгоградская обл., Среднеахтубинский район, хутор Новенький, ул.&nbsp;Майская, д.&nbsp;2А <a href="https://yandex.ru/maps/?text=%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B0%D1%85%D1%82%D1%83%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C%20%D1%85%D1%83%D1%82%D0%BE%D1%80%20%D0%9D%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%2C%202%D0%90" target="_blank" rel="noopener">Открыть на&nbsp;карте</a></dd></div>
+      <div><dt>Кто</dt> <dd>Сотрудники с&nbsp;семьями и&nbsp;детьми</dd></div>
+    </dl>
+  </div>
+  <dl class="jticket__stub">
+    <div><dt>Когда</dt> <dd><b>29</b> декабря, вторник</dd></div>
+    <div><dt>Сбор</dt> <dd><b>16:00</b></dd></div>
+  </dl>
+</div>
 
 <h2>Что будет</h2>
 <ol class="jsteps">
@@ -37,18 +45,13 @@ return [
 <h2>Итоги конкурса&nbsp;— на&nbsp;празднике</h2>
 <p>Дети наших сотрудников придумывают стол для&nbsp;переговорной. Работы принимаем до&nbsp;24&nbsp;декабря&nbsp;— условия и&nbsp;шаблон в&nbsp;<a href="{url-journal~table-contest}">записи о&nbsp;конкурсе</a>. Победителей объявим 29&nbsp;декабря, поэтому приходите с&nbsp;детьми: пусть авторы услышат свои имена сами.</p>
 
-<blockquote class="jquote">
-  <p>С&nbsp;Новым годом, с&nbsp;новым счастьем!</p>
-  <cite>Так поздравляли наши бабушки и&nbsp;дедушки. Мы&nbsp;продолжаем</cite>
-</blockquote>
-
-<div class="jjoin">
+<div class="jjoin" data-garland>
   <h2>Остались вопросы?</h2>
   <p>Как добраться, можно&nbsp;ли прийти позже или взять с&nbsp;собой бабушку&nbsp;— спрашивайте, ответим.</p>
   <p class="jjoin__links"><a class="btn" href="mailto:{email}?subject=%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B3%D0%BE%D0%B4%2C%2029%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F">Написать</a><a class="jjoin__tel" href="{phone_href}">{phone}</a></p>
 </div>',
     'seo_desc' => 'ПКБ БЛИК+ встречает Новый год: 29 декабря в 16:00 собираемся с семьями и детьми в хуторе Новеньком. В этот же вечер подведём итоги детского конкурса стола.',
-    'order' => 50568,
+    'order' => 51684,
   ],
   [
     'slug' => 'ai-meetings',
@@ -96,7 +99,7 @@ return [
 
 <p class="jnote">Как ИИ помогает предприятиям в&nbsp;работе&nbsp;— на&nbsp;странице направления <a href="{url-direction-ai}">«Искусственный интеллект»</a>.</p>',
     'seo_desc' => 'В БЛИК+ прошла мини‑лекция об искусственном интеллекте для детей и родителей. Продолжаем неформальные встречи об ИИ — подключайтесь удалённо.',
-    'order' => 51560,
+    'order' => 52676,
   ],
   [
     'slug' => 'table-contest',
@@ -160,6 +163,6 @@ return [
   <p class="jjoin__links"><a class="btn" href="mailto:{email}?subject=%D0%9A%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%3A%20%D1%81%D1%82%D0%BE%D0%BB">Отправить работу</a><a class="jjoin__tel" href="{phone_href}">{phone}</a></p>
 </div>',
     'seo_desc' => 'Дети сотрудников придумывают стол для переговорной ПКБ БЛИК+: до 3 метров, из берёзовой фанеры, в стиле хай‑тек или модерн. Рисунки и 3D‑модели принимаем до 31 декабря.',
-    'order' => 72620,
+    'order' => 73736,
   ],
 ];

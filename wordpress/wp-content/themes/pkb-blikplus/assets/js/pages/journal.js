@@ -1,4 +1,5 @@
-/* Журнал: сцены записей (космос с нейронами, чертёж стола, новогодняя ёлка-плата), обложки в ленте, гирлянда, обратный отсчёт, «Скопировать ссылку» */
+/* Журнал: сцены записей (космос с нейронами, чертёж стола, новогодняя ёлка-плата), обложки в ленте,
+   гирлянды, бенгальский огонь и хлопушка, обратный отсчёт на светящемся табло, «Скопировать ссылку» */
 (() => {
   const d = document, B = window.Blik || {};
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
@@ -12,8 +13,53 @@
     });
   }
 
-  // чертёж и ёлка: рисуются, когда попадают в кадр
-  const plans = $$('.jplan, .jny');
+  // гирлянды: провод провисает дугами, на нём лампочки, как на старой ёлочной гирлянде.
+  // Вешаются над первым экраном новогодней записи и на блоки с атрибутом data-garland; число дуг — по ширине
+  const NS = 'http://www.w3.org/2000/svg';
+  const GLOW = { r: '255,88,98', g: '255,206,96', l: '196,250,120', b: '150,214,255' };
+  const garHosts = [...$$('.jhero .jscene--newyear'), ...$$('.jprose [data-garland]')];
+  if (garHosts.length && !d.getElementById('jgar-defs')) {
+    const defs = d.createElementNS(NS, 'svg');
+    defs.id = 'jgar-defs'; defs.setAttribute('aria-hidden', 'true');
+    defs.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    defs.innerHTML = '<defs>' + Object.entries(GLOW).map(([k, c]) => `<radialGradient id="jgar-${k}"><stop offset="0" stop-color="rgb(${c})" stop-opacity=".55"/><stop offset=".35" stop-color="rgb(${c})" stop-opacity=".2"/><stop offset="1" stop-color="rgb(${c})" stop-opacity="0"/></radialGradient>`).join('') + '</defs>';
+    d.body.append(defs);
+  }
+  garHosts.forEach((host) => {
+    const hero = host.classList.contains('jscene');
+    const svg = d.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'jgar' + (hero ? ' jgar--hero' : ''));
+    svg.setAttribute('aria-hidden', 'true');
+    host.append(svg);
+    let lastW = 0;
+    const build = () => {
+      const w = Math.round(svg.getBoundingClientRect().width), h = Math.round(svg.getBoundingClientRect().height);
+      if (!w || !h || w === lastW) return;
+      lastW = w;
+      const big = hero && w >= 1024, span = big ? 230 : hero ? 130 : 150, n = Math.max(2, Math.round(w / span)), sw = w / n,
+        top = hero ? 4 : 1, sag = big ? 34 : hero ? 18 : 22, per = 3, sc = big ? 1.35 : hero ? 1.1 : 1;
+      let wire = `M-2 ${top}`, lamps = '', idx = 0;
+      for (let i = 0; i < n; i++) {
+        const x0 = i * sw, cx = x0 + sw / 2, x1 = x0 + sw;
+        wire += `Q${cx.toFixed(1)} ${top + sag * 2} ${x1.toFixed(1)} ${top}`;
+        for (let j = 1; j <= per; j++) {
+          const t = j / (per + 1), x = x0 + sw * t, y = top + sag * 4 * t * (1 - t);
+          const k = 'rglb'[idx % 4], tilt = ((idx * 37) % 17 - 8) + (t - .5) * -28;
+          lamps += `<g class="jgar__lamp jgar__lamp--${k}" style="--g:${idx % 4};--n:${idx}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${sc})">`
+            + `<circle class="jgar__halo" cy="11" r="15" fill="url(#jgar-${k})"/><rect class="jgar__cap" x="-2.6" y="-1" width="5.2" height="5" rx="1"/>`
+            + '<path class="jgar__bulb" d="M-3.4 4C-4.6 8-3.8 13 0 16.5 3.8 13 4.6 8 3.4 4Z"/><path class="jgar__shine" d="M-1.4 6.5q-1 3.5.4 6.5"/></g>';
+          idx++;
+        }
+      }
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = `<path class="jgar__wire" pathLength="1" d="${wire}H${w + 2}"/><g class="jgar__lamps">${lamps}</g>`;
+    };
+    build();
+    new ResizeObserver(build).observe(svg);
+  });
+
+  // чертёж, ёлка и гирлянды: рисуются, когда попадают в кадр
+  const plans = $$('.jplan, .jny, .jgar');
   if (plans.length) {
     if (B.reduced) plans.forEach((p) => p.classList.add('on'));
     else {
@@ -22,12 +68,13 @@
     }
   }
 
-  // ёлка-плата: щелчок по ёлке меняет режим гирлянды — бегущий огонь, мерцание, все горят
+  // ёлка-плата: щелчок по ёлке меняет режим всех гирлянд на странице — бегущий огонь, мерцание, все горят
   const MODES = ['run', 'twinkle', 'all'];
   $$('.jhero .jny').forEach((svg) => {
     const tree = svg.querySelector('.ny-tree');
     if (tree) tree.addEventListener('click', () => {
-      svg.dataset.mode = MODES[(MODES.indexOf(svg.dataset.mode || 'run') + 1) % MODES.length];
+      const mode = MODES[(MODES.indexOf(svg.dataset.mode || 'run') + 1) % MODES.length];
+      [svg, ...$$('.jgar')].forEach((el) => { el.dataset.mode = mode; });
     });
   });
 
@@ -85,19 +132,169 @@
     go();
   });
 
-  // обратный отсчёт до праздника: до начала — дни, часы, минуты; во время и после — короткая фраза
+  // бенгальский огонь за указателем мыши и хлопушка с конфетти и серпантином по щелчку на первом экране.
+  // Свой холст поверх ёлки (но под текстом); работает, только пока есть искры. При «уменьшить движение» — ничего
+  $$('.jhero .jscene--newyear').forEach((scene) => {
+    if (B.reduced) return;
+    const hero = scene.closest('.jhero') || scene;
+    const cv = d.createElement('canvas');
+    cv.className = 'jfx';
+    cv.setAttribute('aria-hidden', 'true');
+    scene.append(cv);
+    const g = cv.getContext('2d');
+    if (!g) return;
+    let w = 0, h = 0, dpr = 1, raf = 0, last = 0, px = -1, py = -1, moved = 0;
+    const parts = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const size = () => {
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      w = scene.clientWidth; h = scene.clientHeight;
+      cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
+    };
+    // мягкое тёплое пятно — сердцевина бенгальского огня
+    const core = d.createElement('canvas');
+    core.width = core.height = 64;
+    { const cg = core.getContext('2d'), rg = cg.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0, 'rgba(255,255,240,1)'); rg.addColorStop(.18, 'rgba(255,236,170,.9)'); rg.addColorStop(.5, 'rgba(255,190,90,.25)'); rg.addColorStop(1, 'rgba(255,160,60,0)');
+      cg.fillStyle = rg; cg.fillRect(0, 0, 64, 64); }
+    const CONF = ['#ff5a64', '#f1c867', '#b4f06a', '#8fd3ff', '#ffffff', '#ff9a1f'];
+    const spark = (x, y, burst) => {
+      const a = rnd(0, Math.PI * 2), v = rnd(burst ? 120 : 60, burst ? 420 : 260);
+      parts.push({ t: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.25, .6), age: 0, hue: Math.random() < .3 ? 1 : 0 });
+    };
+    const confetti = (x, y) => {
+      for (let i = 0; i < 70; i++) {
+        const a = rnd(-Math.PI * .92, -Math.PI * .08), v = rnd(260, 760);
+        parts.push({ t: 'c', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(2.2, 3.4), age: 0, c: CONF[i % CONF.length], rot: rnd(0, 6.3), vr: rnd(-12, 12), sz: rnd(5, 9), ph: rnd(0, 6.3) });
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = rnd(-Math.PI * .8, -Math.PI * .2), v = rnd(380, 640);
+        parts.push({ t: 'r', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(2.6, 3.4), age: 0, c: CONF[(i * 2 + 1) % CONF.length], ph: rnd(0, 6.3), trail: [] });
+      }
+      for (let i = 0; i < 26; i++) spark(x, y, true);
+    };
+    const step = (now) => {
+      raf = 0;
+      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+      // пока указатель двигается, огонь сыплет искры
+      if (px >= 0 && now - moved < 140) for (let i = 0; i < 4; i++) spark(px, py, false);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter';
+      if (px >= 0 && now - moved < 400) {
+        const k = 1 - (now - moved) / 400, r = 26 + Math.random() * 8;
+        g.globalAlpha = .9 * k; g.drawImage(core, px - r, py - r, r * 2, r * 2);
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.age += dt;
+        if (p.age >= p.life || p.y > h + 40) { parts.splice(i, 1); continue; }
+        const k = 1 - p.age / p.life;
+        if (p.t === 's') {
+          p.vy += 520 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt;
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = Math.min(1, k * 1.6);
+          g.strokeStyle = p.hue ? 'rgb(255,210,120)' : 'rgb(255,248,220)';
+          g.lineWidth = 1.4; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .035, p.y - p.vy * .035); g.stroke();
+          continue;
+        }
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = Math.min(1, k * 2.5);
+        // бумага тормозит о воздух и кружится
+        p.vx *= Math.pow(.18, dt); p.vy = p.vy * Math.pow(.3, dt) + 260 * dt; p.ph += dt * 7;
+        p.x += (p.vx + Math.sin(p.ph) * 40) * dt; p.y += p.vy * dt;
+        if (p.t === 'c') {
+          p.rot += p.vr * dt;
+          g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.ph * .8));
+          g.fillStyle = p.c; g.fillRect(-p.sz / 2, -p.sz * .3, p.sz, p.sz * .6); g.restore();
+        } else {
+          p.trail.push(p.x + Math.sin(p.ph * 1.6) * 7, p.y);
+          if (p.trail.length > 44) p.trail.splice(0, 2);
+          g.strokeStyle = p.c; g.lineWidth = 2.4; g.lineCap = 'round'; g.lineJoin = 'round';
+          g.beginPath(); g.moveTo(p.trail[0], p.trail[1]);
+          for (let j = 2; j < p.trail.length; j += 2) g.lineTo(p.trail[j], p.trail[j + 1]);
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      if (parts.length || (px >= 0 && now - moved < 400)) raf = requestAnimationFrame(step);
+      else { last = 0; g.clearRect(0, 0, w, h); }
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    const at = (e) => { const r = scene.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    size();
+    new ResizeObserver(size).observe(scene);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hero.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        [px, py] = at(e); moved = performance.now(); go();
+      });
+      hero.addEventListener('pointerleave', () => { px = py = -1; });
+    }
+    // хлопушка: по щелчку в любом месте первого экрана, кроме ссылок, кнопок и самой ёлки
+    hero.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, .ny-tree, input, textarea')) return;
+      if (String(window.getSelection ? window.getSelection() : '').trim()) return;
+      const [x, y] = at(e);
+      confetti(x, y); go();
+    });
+  });
+
+  // обратный отсчёт до праздника — на табло из семисегментных цифр, как у электронных часов.
+  // До начала — дни, часы, минуты и секунды (дни скрываются, когда их не осталось); во время и после — короткая фраза.
+  // Цифры — картинка для глаз; рядом тем же числом текст для экранных дикторов
   const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
+  const SEG = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const LW = 28, LH = 50, LT = 6, LG = 1.3, LS = 9, SK = 6;
+  const hs = (y) => `M${LT / 2 + LG} ${y}l${LT / 2} ${-LT / 2}H${LW - LT - LG}l${LT / 2} ${LT / 2}l${-LT / 2} ${LT / 2}H${LT + LG}Z`;
+  const vs = (x, y1, y2) => `M${x} ${y1}l${LT / 2} ${LT / 2}V${y2 - LT / 2}l${-LT / 2} ${LT / 2}l${-LT / 2} ${-LT / 2}V${y1 + LT / 2}Z`;
+  const SEGP = {
+    a: hs(LT / 2), g: hs(LH / 2), d: hs(LH - LT / 2),
+    f: vs(LT / 2, LT / 2 + LG, LH / 2 - LG), b: vs(LW - LT / 2, LT / 2 + LG, LH / 2 - LG),
+    e: vs(LT / 2, LH / 2 + LG, LH - LT / 2 - LG), c: vs(LW - LT / 2, LH / 2 + LG, LH - LT / 2 - LG)
+  };
+  const led = (b, txt) => {
+    if (b.dataset.v === txt) return;
+    b.dataset.v = txt;
+    const n = txt.length, vw = n * LW + (n - 1) * LS + SK;
+    let body = '';
+    [...txt].forEach((ch, i) => {
+      const on = SEG[+ch] || '';
+      body += `<g transform="translate(${i * (LW + LS) + SK} 0) skewX(-7)">` + Object.keys(SEGP).map((k) => `<path class="${on.includes(k) ? 'l' : 'o'}" d="${SEGP[k]}"/>`).join('') + '</g>';
+    });
+    b.innerHTML = `<svg class="jled" viewBox="0 0 ${vw} ${LH}" width="${vw}" height="${LH}" aria-hidden="true">${body}</svg><span class="sr-only">${+txt}</span>`;
+  };
   $$('[data-countdown]').forEach((box) => {
     const at = Date.parse(box.dataset.countdown), until = Date.parse(box.dataset.until || '') || at + 7 * 3600e3;
     if (!at) return;
     const el = (k) => box.querySelector(`[data-cd="${k}"]`);
+    const sec = !!el('s');
+    // двоеточия между часами, минутами и секундами
+    ['m', 's'].forEach((k) => {
+      const u = el(k) && el(k).parentElement;
+      if (u) { const c = d.createElement('span'); c.className = 'jcount__colon'; c.setAttribute('aria-hidden', 'true'); u.before(c); }
+    });
+    const put = (k, v, f, pad) => {
+      const b = el(k);
+      if (!b) return;
+      led(b, pad ? String(v).padStart(2, '0') : String(v));
+      const l = el(k + 'l');
+      if (l) l.textContent = plural(v, f);
+    };
+    let t = 0;
     const tick = () => {
       const now = Date.now();
       if (now < at) {
-        const mins = Math.ceil((at - now) / 60e3), dd = Math.floor(mins / 1440), hh = Math.floor(mins % 1440 / 60), mm = mins % 60;
-        el('d').textContent = dd; el('dl').textContent = plural(dd, ['день', 'дня', 'дней']);
-        el('h').textContent = hh; el('hl').textContent = plural(hh, ['час', 'часа', 'часов']);
-        el('m').textContent = mm; el('ml').textContent = plural(mm, ['минута', 'минуты', 'минут']);
+        const left = sec ? Math.ceil((at - now) / 1e3) : Math.ceil((at - now) / 60e3) * 60;
+        const dd = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
+        put('d', dd, ['день', 'дня', 'дней'], false);
+        put('h', hh, ['час', 'часа', 'часов'], sec);
+        put('m', mm, ['минута', 'минуты', 'минут'], sec);
+        put('s', ss, ['секунда', 'секунды', 'секунд'], true);
+        // нули впереди не показываем: без секунд — «3 часа 20 минут», с секундами — «03:20:15» без дней
+        el('d').parentElement.hidden = dd === 0;
+        if (!sec) el('h').parentElement.hidden = dd === 0 && hh === 0;
+        box.classList.toggle('jcount--clock', sec);
         el('row').hidden = false;
         return true;
       }
@@ -108,7 +305,7 @@
       el('note').textContent = past ? 'Спасибо, что были вместе. С\u00a0Новым годом!' : 'Мы уже собрались\u00a0— ждём вас!';
       return !past;
     };
-    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 15e3); }
+    if (tick()) t = setInterval(() => { if (!tick()) clearInterval(t); }, sec ? 1e3 : 15e3);
   });
 
   // «Скопировать ссылку» — прямую ссылку на запись удобно переслать

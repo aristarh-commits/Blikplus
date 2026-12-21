@@ -31,7 +31,7 @@ return [
   'css/pages/directions.css' => '1b0bc883',
   'css/pages/home.css' => '4eb30641',
   'css/pages/industries.css' => '99bdbd53',
-  'css/pages/journal.css' => 'eb0d659c',
+  'css/pages/journal.css' => '1654077c',
   'css/pages/partnership.css' => '9f887cbb',
   'css/pages/privacy.css' => '2f7cc58d',
   'files/konkurs-stol-shablon.pdf' => 'a36f6d5e',
@@ -73,7 +73,7 @@ return [
   'js/pages/home.js' => '7e3b735e',
   'js/pages/industries.js' => 'ec893b26',
   'js/pages/journal-space.js' => 'b32fc508',
-  'js/pages/journal.js' => '4681371d',
+  'js/pages/journal.js' => '1775a61d',
   'js/pages/partnership.js' => 'e56c3c1e',
   'js/pages/privacy.js' => '73040931',
 ];
