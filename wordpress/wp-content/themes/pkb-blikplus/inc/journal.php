@@ -1,8 +1,8 @@
 <?php
 /**
  * Журнал: записи blik_journal (адрес /journal/<slug>/), лента на странице «Журнал».
- * Мета: _blik_scene — сцена первого экрана (cosmos — космос с нейронами, plan — чертёж, пусто — мягкое свечение),
- *       _blik_kicker — рубрика («Встречи», «Конкурс»). Анонс — «Отрывок» записи, текст — содержимое записи.
+ * Мета: _blik_scene — сцена первого экрана (cosmos — космос с нейронами, plan — чертёж, newyear — новогодняя ёлка-плата,
+ *       пусто — мягкое свечение), _blik_kicker — рубрика («Встречи», «Конкурс», «Праздник»). Анонс — «Отрывок» записи, текст — содержимое записи.
  * Метки в тексте: {email}, {phone}, {phone_href}, {url-<вид>} — подставляются при выводе (ARCHITECTURE.md §3.4).
  */
 defined( 'ABSPATH' ) || exit;
@@ -10,9 +10,10 @@ defined( 'ABSPATH' ) || exit;
 /** Сцены первого экрана: ключ → название в админке. */
 function blik_journal_scenes(): array {
 	return array(
-		'cosmos' => 'Космос с нейронами',
-		'plan'   => 'Чертёж: от рисунка к изделию',
-		''       => 'Без сцены — мягкое свечение',
+		'cosmos'  => 'Космос с нейронами',
+		'plan'    => 'Чертёж: от рисунка к изделию',
+		'newyear' => 'Новый год: ёлка-плата, Дед Мороз и Снегурочка',
+		''        => 'Без сцены — мягкое свечение',
 	);
 }
 
@@ -25,9 +26,9 @@ function blik_journal_kicker( int $post_id ): string {
 	return trim( (string) get_post_meta( $post_id, '_blik_kicker', true ) );
 }
 
-/** Цвет света страницы записи: чертёж — зелёный, остальное — бирюзовый (группа «Данные и ИИ»). */
+/** Цвет света страницы записи: чертёж и Новый год — зелёный, остальное — бирюзовый (группа «Данные и ИИ»). */
 function blik_journal_beam( int $post_id = 0 ): string {
-	return 'plan' === blik_journal_scene( $post_id ? $post_id : (int) get_queried_object_id() ) ? '1' : '3';
+	return in_array( blik_journal_scene( $post_id ? $post_id : (int) get_queried_object_id() ), array( 'plan', 'newyear' ), true ) ? '1' : '3';
 }
 
 /** Опубликованные записи, новые сверху. */
@@ -65,6 +66,8 @@ function blik_journal_title_html( WP_Post $post ): string {
 	if ( function_exists( 'blik_typograph' ) ) {
 		$title = blik_typograph( $title );
 	}
+	// число не отрывается от слова после него: «29 декабря», «3 метра»
+	$title = preg_replace( '/(?<![\p{L}\p{N}])(\d{1,3}) +(?=\p{L})/u', "\$1\u{00A0}", $title ) ?? $title;
 	if ( preg_match( '/^(.+?:)\s+(.+)$/su', $title, $m ) ) {
 		return $m[1] . ' <em>' . $m[2] . '</em>';
 	}
