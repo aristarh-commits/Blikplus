@@ -132,15 +132,16 @@
     go();
   });
 
-  // бенгальский огонь за указателем мыши и хлопушка с конфетти и серпантином по щелчку на первом экране.
-  // Свой холст поверх ёлки (но под текстом); работает, только пока есть искры. При «уменьшить движение» — ничего
-  $$('.jhero .jscene--newyear').forEach((scene) => {
+  // бенгальский огонь за указателем мыши и хлопушка с конфетти и серпантином по щелчку — на всей странице новогодней записи.
+  // Один холст во весь экран поверх текста, но под шапкой, меню и окнами; рисует, только пока есть искры,
+  // в остальное время скрыт. Края у холста — края экрана, поэтому искрам негде копиться. При «уменьшить движение» — ничего
+  $$('.jhero .jscene--newyear').slice(0, 1).forEach(() => {
     if (B.reduced) return;
-    const hero = scene.closest('.jhero') || scene;
     const cv = d.createElement('canvas');
     cv.className = 'jfx';
     cv.setAttribute('aria-hidden', 'true');
-    scene.append(cv);
+    cv.style.visibility = 'hidden';
+    d.body.append(cv);
     const g = cv.getContext('2d');
     if (!g) return;
     let w = 0, h = 0, dpr = 1, raf = 0, last = 0, px = -1, py = -1, moved = 0;
@@ -148,9 +149,11 @@
     const rnd = (a, b) => a + Math.random() * (b - a);
     const size = () => {
       dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      w = scene.clientWidth; h = scene.clientHeight;
+      w = innerWidth; h = innerHeight;
       cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
     };
+    // стираем весь холст в его собственных пикселях: при дробном масштабе экрана не остаётся недотёртой кромки
+    const wipe = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); };
     // мягкое тёплое пятно — сердцевина бенгальского огня
     const core = d.createElement('canvas');
     core.width = core.height = 64;
@@ -173,13 +176,24 @@
       }
       for (let i = 0; i < 26; i++) spark(x, y, true);
     };
+    // движение частицы за шаг dt секунд (гасит скорость так же при любой частоте кадров)
+    const move = (p, dt) => {
+      if (p.t === 's') { p.vy += 520 * dt; p.vx *= Math.pow(.4, dt); p.x += p.vx * dt; p.y += p.vy * dt; return; }
+      // бумага тормозит о воздух и кружится
+      p.vx *= Math.pow(.18, dt); p.vy = p.vy * Math.pow(.3, dt) + 260 * dt; p.ph += dt * 7;
+      p.x += (p.vx + Math.sin(p.ph) * 40) * dt; p.y += p.vy * dt;
+      if (p.t === 'c') p.rot += p.vr * dt;
+    };
     const step = (now) => {
       raf = 0;
-      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+      // возраст частиц считаем по часам, а не по кадрам: на медленном устройстве конфетти и искры гаснут в срок,
+      // а не висят на экране втрое дольше. Движение — мелкими шагами, чтобы не прыгало при редких кадрах
+      const gap = last ? (now - last) / 1000 : .016; last = now;
+      const real = Math.min(.2, gap), n = Math.max(1, Math.ceil(real / .034)), dt = real / n;
       // пока указатель двигается, огонь сыплет искры
       if (px >= 0 && now - moved < 140) for (let i = 0; i < 4; i++) spark(px, py, false);
+      wipe();
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, w, h);
       g.globalCompositeOperation = 'lighter';
       if (px >= 0 && now - moved < 400) {
         const k = 1 - (now - moved) / 400, r = 26 + Math.random() * 8;
@@ -187,11 +201,12 @@
       }
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];
-        p.age += dt;
-        if (p.age >= p.life || p.y > h + 40) { parts.splice(i, 1); continue; }
+        p.age += gap;
+        if (p.age >= p.life) { parts.splice(i, 1); continue; }
+        for (let j = 0; j < n; j++) move(p, dt);
+        if (p.y > h + 40 || p.x < -60 || p.x > w + 60) { parts.splice(i, 1); continue; }
         const k = 1 - p.age / p.life;
         if (p.t === 's') {
-          p.vy += 520 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt;
           g.globalCompositeOperation = 'lighter';
           g.globalAlpha = Math.min(1, k * 1.6);
           g.strokeStyle = p.hue ? 'rgb(255,210,120)' : 'rgb(255,248,220)';
@@ -200,11 +215,7 @@
         }
         g.globalCompositeOperation = 'source-over';
         g.globalAlpha = Math.min(1, k * 2.5);
-        // бумага тормозит о воздух и кружится
-        p.vx *= Math.pow(.18, dt); p.vy = p.vy * Math.pow(.3, dt) + 260 * dt; p.ph += dt * 7;
-        p.x += (p.vx + Math.sin(p.ph) * 40) * dt; p.y += p.vy * dt;
         if (p.t === 'c') {
-          p.rot += p.vr * dt;
           g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.ph * .8));
           g.fillStyle = p.c; g.fillRect(-p.sz / 2, -p.sz * .3, p.sz, p.sz * .6); g.restore();
         } else {
@@ -218,25 +229,24 @@
       }
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       if (parts.length || (px >= 0 && now - moved < 400)) raf = requestAnimationFrame(step);
-      else { last = 0; g.clearRect(0, 0, w, h); }
+      else { last = 0; parts.length = 0; wipe(); cv.style.visibility = 'hidden'; }
     };
-    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
-    const at = (e) => { const r = scene.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const go = () => { cv.style.visibility = ''; if (!raf) raf = requestAnimationFrame(step); };
     size();
-    new ResizeObserver(size).observe(scene);
+    addEventListener('resize', size);
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      hero.addEventListener('pointermove', (e) => {
+      d.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
-        [px, py] = at(e); moved = performance.now(); go();
-      });
-      hero.addEventListener('pointerleave', () => { px = py = -1; });
+        px = e.clientX; py = e.clientY; moved = performance.now(); go();
+      }, { passive: true });
+      d.documentElement.addEventListener('pointerleave', () => { px = py = -1; });
     }
-    // хлопушка: по щелчку в любом месте первого экрана, кроме ссылок, кнопок и самой ёлки
-    hero.addEventListener('click', (e) => {
-      if (e.target.closest('a, button, .ny-tree, input, textarea')) return;
+    // хлопушка: по щелчку в любом месте страницы, кроме ссылок, кнопок, полей, самой ёлки, шапки, меню и окон
+    const SKIP = 'a, button, input, textarea, select, label, summary, [role="button"], [contenteditable], .ny-tree, .hdr, .menu, .mega, .veil, .modal, .cookie, .toast';
+    d.addEventListener('click', (e) => {
+      if (e.button !== 0 || !(e.target instanceof Element) || e.target.closest(SKIP)) return;
       if (String(window.getSelection ? window.getSelection() : '').trim()) return;
-      const [x, y] = at(e);
-      confetti(x, y); go();
+      confetti(e.clientX, e.clientY); go();
     });
   });
 
