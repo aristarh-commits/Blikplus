@@ -189,6 +189,60 @@ def spiro(cx, cy, R, r, d, turns, n=900):
         p.append('%s %s' % (f(cx + x), f(cy + y)))
     return 'M' + ' L'.join(p)
 
+# Светлая берёзовая фанера: на сайте стол тёмный (под тёмную сцену), на грамоте — цвета обычной светлой фанеры.
+# Оттенки дерева со сцены переводятся по яркости в эту шкалу: от тени на пластинах до светлой кромки.
+PLY_RAMP = [(0, '#ab8e66'), (.3, '#c8ab82'), (.55, '#dec69e'), (.78, '#ecdbba'), (1, '#f8efdc')]
+PLY_LINE = (138, 104, 62)   # линии слоёв и кромки пластин
+
+
+def ply(hexc):
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    t = min(1, (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 / 0.78)
+    for (t0, c0), (t1, c1) in zip(PLY_RAMP, PLY_RAMP[1:]):
+        if t <= t1:
+            return mix(c0, c1, (t - t0) / (t1 - t0))
+    return PLY_RAMP[-1][1]
+
+
+def light_plywood(defs, body):
+    def hx(r, g, b):
+        return '#%02x%02x%02x' % (r, g, b)
+
+    def wood(r, g, b):   # тёплые серо-коричневые оттенки дерева; зелёный свет, чёрные тени и белые блики не трогаем
+        return r >= g >= b and (r, g, b) != (0, 0, 0) and r - b < 90 and not (r > 250 and g > 250)
+
+    def stop(m):
+        c = m.group(1)
+        r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
+        if wood(r, g, b):
+            return 'stop-color="%s"' % ply(c)
+        if g > r + 10 and g < 200:   # отблеск светодиода на кромке — светло-зелёный на светлой фанере
+            return 'stop-color="%s"' % mix(ply(c), '#b4f06a', .45)
+        return m.group(0)
+    defs = re.sub(r'stop-color="(#[0-9a-fA-F]{6})"', stop, defs)
+
+    def col(m):
+        r, g, b = int(m.group(2)), int(m.group(3)), int(m.group(4))
+        a = m.group(5)
+        if m.group(1) == 'stroke' and (r, g, b) == (237, 240, 235):   # светлая обводка пластин -> кромка фанеры
+            return 'stroke:rgba(%d, %d, %d, 0.55)' % PLY_LINE
+        if not wood(r, g, b):
+            return m.group(0)
+        c = ply(hx(r, g, b))
+        if a is None:
+            return '%s:%s' % (m.group(1), c)
+        if float(a) >= .5:   # волокна и линии слоёв: тоньше и светлее, как у берёзы
+            return '%s:rgba(%d, %d, %d, %.2f)' % ((m.group(1),) + PLY_LINE + (float(a) * .6,))
+        return '%s:rgba(%s, %s)' % (m.group(1), ', '.join(str(int(c[i:i + 2], 16)) for i in (1, 3, 5)), a)
+    body = re.sub(r'(fill|stroke):rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)', col, body)
+    # беспроводные зарядки на столешнице: лаймовый контур на светлой фанере не виден — берём фирменный зелёный
+    body = body.replace('fill:rgba(180, 240, 106, 0.04);stroke:rgba(180, 240, 106, 0.5)',
+                        'fill:rgba(82, 151, 47, 0.07);stroke:rgba(82, 151, 47, 0.6)')
+    # тень под светлым столом — тёплая и мягче
+    body = body.replace('fill:rgb(0, 0, 0);stroke:none;opacity:0.7', 'fill:rgb(92, 72, 44);stroke:none;opacity:0.5')
+    return defs, body
+
+
 def site_table(uid):
     """Стол с сайта: финальный стол с первого экрана записи о конкурсе (https://blik-pkb.ru/journal/table-contest/).
     Снимок лежит в stol-s-sajta.svg; обновить его со страницы — node stol-s-sajta.cjs.
@@ -197,6 +251,7 @@ def site_table(uid):
     x0, y0, x1, y1 = map(float, re.search(r'data-box="([^"]+)"', svg).group(1).split())
     defs = re.search(r'<defs>(.*?)</defs>', svg, re.S).group(1)
     body = re.search(r'</defs>(.*)</svg>', svg, re.S).group(1)
+    defs, body = light_plywood(defs, body)
     # Полупрозрачная обводка поверх градиентной заливки: poppler (просмотрщики PDF в Linux) рисует такие пластины
     # бледными. Заменяем обводку сплошным цветом — тем же оттенком, смешанным с серединой градиента.
     stops = {gid: re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', g)
