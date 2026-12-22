@@ -303,8 +303,84 @@ def load_qr():
 
 QR = load_qr()
 
-# ---------- лист ----------
+# ---------- фон за текстом: защищённый бланк ----------
 PX0, PY0, PX1, PY1 = 186, 16, 281, 194   # панель с рисунком
+TXT_X0, TXT_X1, TXT_Y0, TXT_Y1 = 13.6, PX0 - 3.4, 15.2, 194.8
+
+
+def paper(uid, wx, wy, am, al):
+    """Фон за текстом, как у ценных бумаг: поле тонких волнистых линий с «линзой» вокруг водяного знака,
+    мягкое металлическое сияние за заголовком, лавровый венок, гильош-розетки, кольцо микротекста и знак ПКБ БЛИК+.
+    Всё сплошными светлыми цветами, без прозрачности — одинаково печатается и выглядит в любом просмотрщике."""
+    o = []
+    # сияние за заголовком и подзаголовком, цвета награды
+    o.append(f'<radialGradient id="hw-{uid}" gradientUnits="userSpaceOnUse" cx="78" cy="84" r="70" gradientTransform="translate(78 84) scale(1 .42) translate(-78 -84)">'
+             f'<stop offset="0" stop-color="{mix(al, "#ffffff", .62)}"/><stop offset=".45" stop-color="{mix(al, "#ffffff", .84)}"/><stop offset="1" stop-color="#ffffff"/></radialGradient>')
+    o.append(f'<rect x="{TXT_X0}" y="{TXT_Y0}" width="{f(TXT_X1 - TXT_X0)}" height="{f(TXT_Y1 - TXT_Y0)}" fill="url(#hw-{uid})"/>')
+    # поле волнистых линий: линии раздвигаются вокруг водяного знака, как под лупой
+    lines = []
+    y0 = TXT_Y0 + .9
+    k = 0
+    while y0 < TXT_Y1 - .5:
+        p = []
+        n = int((TXT_X1 - TXT_X0) / 1.1)
+        for i in range(n + 1):
+            x = TXT_X0 + (TXT_X1 - TXT_X0) * i / n
+            dx, dy = x - wx, y0 - wy
+            lens = .55 * math.exp(-(dx * dx + dy * dy) / (46 * 46))
+            y = y0 + dy * lens + .42 * math.sin(2 * math.pi * x / 11.5 + k * .55) * (1 - lens)
+            p.append('%s %s' % (f(x), f(min(TXT_Y1, max(TXT_Y0, y)))))
+        lines.append('M' + ' L'.join(p))
+        y0 += 1.55
+        k += 1
+    o.append(f'<path class="pf" stroke="{mix(am, "#ffffff", .86)}" d="{" ".join(lines)}"/>')
+    o.append(f'<rect class="pf-b" x="{TXT_X0}" y="{TXT_Y0}" width="{f(TXT_X1 - TXT_X0)}" height="{f(TXT_Y1 - TXT_Y0)}" rx="3" stroke="{mix(am, "#ffffff", .6)}"/>')
+    # лавровые ветви вокруг водяного знака: стебель по дуге, пары заострённых листьев к вершине
+    stems, leaves = [], []
+    def leaf(x, y, dx, dy, L, w):
+        tx, ty = x + dx * L, y + dy * L
+        mx, my = x + dx * L * .48, y + dy * L * .48
+        px, py = -dy * w, dx * w
+        return 'M%s %sQ%s %s %s %sQ%s %s %s %sZ' % (f(x), f(y), f(mx + px), f(my + py), f(tx), f(ty), f(mx - px), f(my - py), f(x), f(y))
+    RB = 50.5
+    for side in (-1, 1):
+        a0, a1 = (math.radians(122), math.radians(222)) if side < 0 else (math.radians(58), math.radians(-42))
+        n = 40
+        stems.append('M' + ' L'.join('%s %s' % (f(wx + RB * math.cos(a0 + (a1 - a0) * i / n)), f(wy + RB * math.sin(a0 + (a1 - a0) * i / n))) for i in range(n + 1)))
+        pairs = 10
+        for j in range(pairs):
+            u = (j + .5) / pairs
+            a = a0 + (a1 - a0) * u
+            x, y = wx + RB * math.cos(a), wy + RB * math.sin(a)
+            tx, ty = (-math.sin(a), math.cos(a)) if side < 0 else (math.sin(a), -math.cos(a))   # к вершине ветви
+            rx, ry = math.cos(a), math.sin(a)                                                     # от центра
+            L = 6.4 - 2.6 * u
+            for out in (1, -1):
+                c, sn = math.cos(math.radians(38)), math.sin(math.radians(38)) * out
+                dx, dy = tx * c + rx * sn, ty * c + ry * sn
+                leaves.append(leaf(x, y, dx, dy, L, L * .2))
+        a = a1
+        x, y = wx + RB * math.cos(a), wy + RB * math.sin(a)
+        tx, ty = (-math.sin(a), math.cos(a)) if side < 0 else (math.sin(a), -math.cos(a))
+        leaves.append(leaf(x, y, tx, ty, 3.6, .72))
+    o.append(f'<path class="stem" stroke="{mix(am, "#ffffff", .62)}" d="{" ".join(stems)}"/>')
+    o.append(f'<path class="lf" fill="{mix(am, "#ffffff", .9)}" stroke="{mix(am, "#ffffff", .62)}" d="{"".join(leaves)}"/>')
+    # гильош-розетки и знак
+    o.append(f'<circle cx="{wx}" cy="{wy}" r="43.6" fill="#ffffff"/>')
+    o.append(f'<path class="rs" stroke="{mix(am, "#ffffff", .74)}" d="{spiro(wx, wy, 42, 11.6, 18, 29, 1800)}"/>')
+    o.append(f'<path class="rs" stroke="{mix("#52972f", "#ffffff", .8)}" d="{spiro(wx, wy, 31, 7.4, 11, 31, 1400)}"/>')
+    o.append(f'<path class="rs" stroke="{mix(am, "#ffffff", .78)}" d="{spiro(wx, wy, 17.5, 4.1, 6.2, 37, 1100)}"/>')
+    o.append(f'<circle cx="{wx}" cy="{wy}" r="12.6" fill="#ffffff" stroke="{mix(am, "#ffffff", .7)}" stroke-width=".18"/>')
+    o.append(f'<g fill="{mix("#52972f", "#ffffff", .8)}" transform="translate({wx - 9.6} {wy - 9.6}) scale(.192)">{MARK}</g>')
+    # кольцо микротекста
+    rr = 45.6
+    o.append(f'<path id="mt-ring-{uid}" d="M{f(wx - rr)} {wy} a{rr} {rr} 0 1 1 {f(2 * rr)} 0 a{rr} {rr} 0 1 1 {f(-2 * rr)} 0" fill="none"/>')
+    ring = 'ПКБ БЛИК+ • МЕЖДУНАРОДНЫЙ ДЕТСКИЙ КОНКУРС «ПРИДУМАЙ СТОЛ ДЛЯ ПЕРЕГОВОРНОЙ» • 2026 • '
+    o.append(f'<text class="mt-ring" fill="{mix(am, "#ffffff", .58)}"><textPath href="#mt-ring-{uid}" textLength="{f(2 * math.pi * rr - .8)}" lengthAdjust="spacing">{ring * 2}</textPath></text>')
+    return '<g class="paper">' + ''.join(o) + '</g>'
+
+
+# ---------- лист ----------
 
 def sheet(kind, uid, name='', project='', nom=None, no=''):
     metal = {'1': 'gold', '2': 'silver', '3': 'bronze', 'g': 'gold'}.get(kind, 'green')
@@ -358,10 +434,7 @@ def sheet(kind, uid, name='', project='', nom=None, no=''):
     frame += (f'<text class="micro" x="{W / 2}" y="12.4" textLength="{W - 34}" lengthAdjust="spacing" fill="{am}">{micro * 2}</text>'
               f'<text class="micro" x="{W / 2}" y="199.1" textLength="{W - 34}" lengthAdjust="spacing" fill="{am}">{micro * 2}</text>')
     wx, wy = 128, 132
-    wm = (f'<g class="wm">'
-          f'<path stroke="{mix(am, "#ffffff", .8)}" d="{spiro(wx, wy, 42, 11.6, 18, 29, 1800)}"/>'
-          f'<path stroke="{mix("#52972f", "#ffffff", .87)}" d="{spiro(wx, wy, 31, 7.4, 11, 31, 1400)}"/>'
-          f'<g fill="{mix("#52972f", "#ffffff", .86)}" transform="translate({wx - 11.5} {wy - 11.5}) scale(.23)">{MARK}</g></g>')
+    wm = paper(uid, wx, wy, am, al)
     # панель: сетка чертежа, гильош вокруг медали, стол, QR и дата
     grid = []
     for gx in range(int(PX0) + 5, int(PX1), 5):
@@ -421,7 +494,7 @@ def sheet(kind, uid, name='', project='', nom=None, no=''):
   <p class="body">{TEXTS[kind]}</p>
 </div>
 <div class="sig">
-  <div><p class="sig__t">Генеральный директор<br>ПКБ&nbsp;БЛИК+</p><i></i><p class="sig__n">О.&nbsp;В.&nbsp;Иванько</p><span class="stamp">М.&nbsp;П.</span></div>
+  <div><p class="sig__t">Генеральный директор<br>ПКБ&nbsp;БЛИК+</p><i></i><p class="sig__n">О.&nbsp;В.&nbsp;Иванько</p></div>
   <div><p class="sig__t">Председатель<br>жюри конкурса</p><i></i><p class="sig__n sig__n--blank"></p></div>
 </div>
 </section>"""
@@ -493,14 +566,17 @@ h1 text { font: 500 20.5px "Unbounded", sans-serif; letter-spacing: .2px; }
 .nw { white-space: nowrap; }
 .body { margin-top: 6mm; font: 400 11.4pt/1.5 "Golos Text", sans-serif; color: #343c37; text-wrap: pretty; }
 
-.wm > path { fill: none; stroke-width: .12; }
+.paper .pf { fill: none; stroke-width: .13; }
+.paper .pf-b { fill: none; stroke-width: .2; }
+.paper .lf { stroke-width: .15; }
+.paper .stem { fill: none; stroke-width: .32; stroke-linecap: round; }
+.paper .rs { fill: none; stroke-width: .12; }
+.mt-ring { font: 500 1.55px "Golos Text", sans-serif; letter-spacing: .12px; }
 .crn-r { fill: none; stroke-width: .1; }
 .no { position: absolute; top: 3.2mm; right: 0; font: 500 8.5pt/1 "Golos Text", sans-serif; letter-spacing: .08em; color: #6b756e; display: flex; align-items: flex-end; gap: 1mm; }
 .no span { display: inline-block; min-width: 26mm; border-bottom: .25mm solid #9aa39c; padding: 0 1mm .6mm; font: 500 9.5pt/1 "Unbounded", sans-serif; color: var(--ad); text-align: center; }
 .sub svg { display: block; overflow: visible; }
 .sub text { font: 400 7.05px "Unbounded", sans-serif; letter-spacing: .05px; }
-.stamp { position: absolute; left: 51mm; top: -13mm; width: 21mm; height: 21mm; border: .3mm dashed #c4ccc6; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font: 500 7pt/1 "Golos Text", sans-serif; color: #a9b2ab; letter-spacing: .1em; }
 .sig { position: absolute; left: 22mm; bottom: 18mm; width: 154mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
 .sig > div { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 3mm; align-items: end; }
 .sig__t { grid-row: 1 / 3; font: 400 8pt/1.3 "Golos Text", sans-serif; color: #5c665f; }
