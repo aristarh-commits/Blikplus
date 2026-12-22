@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const HERE = __dirname;
 (async () => {
   const b = await chromium.launch();
-  for (const [file, out, W, H, k] of [['card.html', 'den-energetika-pkb-blikplus', 1600, 1000, 1.5], ['card-vertical.html', 'den-energetika-pkb-blikplus-vertikalnaya', 1080, 1350, 2]]) {
+  for (const [file, out, W, H, k] of [['card.html', 'den-energetika-pkb-blikplus', 1600, 1000, 1.5], ['card-vertical.html', 'den-energetika-pkb-blikplus-messendzhery', 1080, 1350, 1.5]]) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: k });
     const p = await ctx.newPage();
     await p.goto('file://' + path.join(HERE, file));

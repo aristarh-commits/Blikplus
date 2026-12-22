@@ -266,15 +266,26 @@ def page(kind):
 .fact { right: 9.6rem; top: 8.6rem; text-align: right; }
 '''
     else:
+        # для мессенджеров: в чате картинка шириной ~300 px, поэтому текст крупный, рисунок — полосой внизу
         W, H = 1080, 1350
-        cx, by, vp, s0 = 712, 1236, (330, 1150), .74
-        css_vars = '--w:1080px;--h:1350px;--gx:66%;--gy:72%;--vx:31%;--vy:85%;--fi:2.4rem;--h1:7.4rem'
+        cx, by, vp, s0 = 864, 1258, (300, 1224), .46
+        css_vars = '--w:1080px;--h:1350px;--gx:80%;--gy:84%;--vx:28%;--vy:91%;--fi:2.4rem;--h1:11.6rem'
         layout = '''
-.logo { left: 7.2rem; top: 7.2rem; width: 20rem; }
-.copy { left: 7.2rem; top: 17.6rem; width: 93rem; }
-.copy .txt { width: 88rem; }
-.sign { margin-top: 5.6rem; }
-.fact { right: 7.2rem; top: 7.8rem; text-align: right; }
+.logo { left: 6.4rem; top: 6.4rem; width: 23rem; }
+.copy { left: 6.4rem; top: 16.4rem; width: 95.2rem; }
+.eye { font-size: 2.5rem; gap: 1.4rem; }
+.eye svg { width: 2.6rem; height: 2.6rem; }
+.eye i { width: .7rem; height: .7rem; }
+h1 { margin-top: 2.6rem; }
+.to { margin-top: 3.4rem; font-size: 4rem; }
+.txt { margin-top: 1.4rem; font-size: 3.7rem; line-height: 1.36; color: #c4ccc3; }
+.txt + .txt { margin-top: 1.4rem; }
+.sign { margin-top: 3.6rem; gap: 2.4rem; }
+.sign__line { width: 5.6rem; }
+.sign p { font-size: 3.4rem; }
+.sign p span { font-size: 2.6rem; color: #98a099; }
+.fact { right: 6.4rem; top: 6.6rem; text-align: right; font-size: 2.4rem; line-height: 1.35; color: #8c948e; }
+.frame { border-radius: 2rem; }
 '''
     fonts = os.path.relpath(os.path.join(ROOT, 'site', 'assets', 'css', 'fonts.css'), HERE)
     logo = open(os.path.join(ROOT, 'site', 'assets', 'img', 'logo-ondark.svg'), encoding='utf-8').read()
