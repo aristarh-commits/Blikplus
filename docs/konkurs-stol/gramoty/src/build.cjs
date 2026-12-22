@@ -16,7 +16,7 @@ const JOBS = ['diplom-1-mesto', 'diplom-2-mesto', 'diplom-3-mesto', 'gramota-uch
     await p.pdf({ path: path.join(OUT, n + '.pdf'), format: 'A4', landscape: true, printBackground: true, preferCSSPageSize: true });
     if (n !== 'imennye') {
       const pages = await p.$$('.page');
-      const shots = n === 'diplomy-nominacii' ? [0, pages.length - 1] : [0];
+      const shots = n === 'diplomy-nominacii' ? [0, 1, pages.length - 1] : [0];
       for (const i of shots) await pages[i].screenshot({ path: path.join(PREV, n + (shots.length > 1 ? `-${i + 1}` : '') + '.png') });
     }
     await p.close();
