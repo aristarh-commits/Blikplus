@@ -11,7 +11,7 @@
 
 Номинации — как на странице конкурса: https://blik-pkb.ru/journal/table-contest/
 """
-import csv, html, json, math, os, sys
+import csv, html, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
@@ -60,90 +60,6 @@ TEXTS = {
     'n': 'Среди сильных работ международного конкурса твой проект выделился и&nbsp;заслужил отдельную награду жюри. Это признание таланта, смелости и&nbsp;умения думать как настоящий конструктор. Гордимся и&nbsp;ждём новых идей!',
 }
 
-# ---------- рисунок: параметрический стол из пластин фанеры ----------
-def table_svg(box, k):
-    """Аксонометрия стола 2,4 × 1,0 × 0,75 м: столешница-«суперэллипс» и основание из пластин фанеры.
-    box = (x0, y0, x1, y1): рисунок вписывается в эту рамку по центру."""
-    ax, ay = k * math.cos(math.radians(14)), k * math.sin(math.radians(14))
-    bx, by = -k * .82 * math.cos(math.radians(22)), k * .82 * math.sin(math.radians(22))
-    raw = lambda x, y, z: (x * ax + y * bx, x * ay + y * by - z * k)
-    ext = [raw(x, y, z) for x in (-1200, 1200) for y in (-500, 500) for z in (0, 752)] + [raw(1200, 500, 0), raw(-1200, 560, 0)]
-    mnx, mxx = min(p[0] for p in ext), max(p[0] for p in ext)
-    mny, mxy = min(p[1] for p in ext), max(p[1] for p in ext)
-    cx = (box[0] + box[2]) / 2 - (mnx + mxx) / 2
-    cy = (box[1] + box[3]) / 2 - (mny + mxy) / 2
-    P = lambda x, y, z: (cx + x * ax + y * bx, cy + x * ay + y * by - z * k)
-    pts = lambda L: ' '.join('%s,%s' % (f(a), f(b)) for a, b in L)
-    o = []
-    A, B, N = 1200, 500, 2.8
-    outline = []
-    for i in range(160):
-        t = 2 * math.pi * i / 160
-        c, s = math.cos(t), math.sin(t)
-        outline.append((A * math.copysign(abs(c) ** (2 / N), c), B * math.copysign(abs(s) ** (2 / N), s)))
-    # тень на полу
-    sh = [P(x * .9, y * .95 + 30, 0) for x, y in outline]
-    o.append('<polygon class="tb-shadow" points="%s"/>' % pts(sh))
-    # основание: две закрученные опоры, каждая — стопка пластин вдоль длины стола
-    T, H = 22, 712
-    ys = [-420 + 52.5 * i for i in range(17)]
-    fins = []
-    for x0 in (-640, 640):
-        for y0 in ys:
-            v = y0 / 420
-            prof_l, prof_r = [], []
-            for j in range(25):
-                z = H * j / 24
-                u = 2 * z / H - 1
-                hl = 250 * (.30 + .70 * u * u) * math.sqrt(max(.05, 1 - .55 * v * v))
-                c = 120 * math.sin(math.pi * z / H) * v * (1 if x0 > 0 else -1)
-                prof_l.append((x0 + c - hl, z)); prof_r.append((x0 + c + hl, z))
-            fins.append((y0, prof_l + prof_r[::-1]))
-    fins.sort(key=lambda t: t[0])
-    for y0, loop in fins:
-        o.append('<polygon class="tb-edge" points="%s"/>' % pts([P(x, y0, z) for x, z in loop]))
-        o.append('<polygon class="tb-fin" points="%s"/>' % pts([P(x, y0 + T, z) for x, z in loop]))
-    # столешница: нижний контур (кромка), слои фанеры, верх
-    z0, z1 = 712, 752
-    o.append('<polygon class="tb-edge" points="%s"/>' % pts([P(x, y, z0) for x, y in outline]))
-    front = []
-    for i, (x, y) in enumerate(outline):
-        x2, y2 = outline[(i + 1) % len(outline)]
-        nx, ny = (y2 - y), -(x2 - x)   # нормаль наружу (контур против часовой)
-        front.append(nx * ay + ny * by > 0)
-    for zz in (z0 + 8, z0 + 16, z0 + 24, z0 + 32):
-        seg, segs = [], []
-        for i, (x, y) in enumerate(outline):
-            if front[i]:
-                seg.append(P(x, y, zz))
-            elif seg:
-                segs.append(seg); seg = []
-        if seg: segs.append(seg)
-        for sgm in segs:
-            if len(sgm) > 1:
-                o.append('<polyline class="tb-ply" points="%s"/>' % pts(sgm))
-    o.append('<polygon class="tb-top" points="%s"/>' % pts([P(x, y, z1) for x, y in outline]))
-    # блик и годичные «волокна» на столешнице
-    for r in (.82, .64, .46):
-        o.append('<polygon class="tb-grain" points="%s"/>' % pts([P(x * r, y * r * .9, z1) for x, y in outline]))
-    o.append('<polygon class="tb-sheen" points="%s"/>' % pts([P(x * .55 - 260, y * .28 - 160, z1) for x, y in outline]))
-    # размерные линии чертежа
-    def dim(p1, p2, off, label, side=1):
-        (x1, y1), (x2, y2) = p1, p2
-        dx, dy = x2 - x1, y2 - y1
-        L = math.hypot(dx, dy); nx, ny = -dy / L * off * side, dx / L * off * side
-        a, b = (x1 + nx, y1 + ny), (x2 + nx, y2 + ny)
-        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        ang = math.degrees(math.atan2(dy, dx))
-        return ('<path class="dim" d="M%s %s L%s %s M%s %s L%s %s M%s %s L%s %s"/>' % (f(x1), f(y1), f(a[0]), f(a[1]), f(x2), f(y2), f(b[0]), f(b[1]), f(a[0]), f(a[1]), f(b[0]), f(b[1]))
-                + '<circle class="dim-dot" cx="%s" cy="%s" r=".45"/><circle class="dim-dot" cx="%s" cy="%s" r=".45"/>' % (f(a[0]), f(a[1]), f(b[0]), f(b[1]))
-                + '<text class="dim-t" transform="translate(%s %s) rotate(%s)" y="-1">%s</text>' % (f(mid[0]), f(mid[1]), f(ang), label))
-    o.append(dim(P(-A, B * 1.06, 0), P(A, B * 1.06, 0), 3.5, 'до 3 м'))
-    hx = P(A, 0, 0); hy = P(A, 0, z1)
-    o.append(dim(hy, hx, 5, '75 см', -1))
-    return '\n'.join(o)
-
-
 def mix(a, b, t):
     """Смешать два цвета #rrggbb: t — доля второго. Сплошные цвета вместо прозрачности надёжнее печатаются из PDF."""
     ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
@@ -178,7 +94,7 @@ def medal_svg(cx, cy, R, metal, center, uid):
     o = []
     def tail(x0, ang, cid, sc):
         a = math.radians(ang)
-        L, w = R * 2.05, R * .5
+        L, w = R * 1.9, R * .5
         ex, ey = x0 + L * math.sin(a), cy + L * math.cos(a)
         px, py = math.cos(a) * w / 2, -math.sin(a) * w / 2
         notch = (ex - math.sin(a) * w * .42, ey - math.cos(a) * w * .42)
@@ -256,6 +172,63 @@ def wave(L, h, ph, k=1, amp=.95):
         p.append('%s %s' % (f(x), f(h / 2 + amp * math.sin(2 * math.pi * k * x / L + ph))))
     return 'M' + ' L'.join(p)
 
+def _mark_paths():
+    """Контуры знака ПКБ БЛИК+ из site/assets/img/logo-mark.svg (система координат 0…100)."""
+    svg = open(os.path.join(ROOT, 'site/assets/img/logo-mark.svg'), encoding='utf-8').read()
+    inner = re.search(r'<g fill-rule="evenodd">(.*)</g></svg>', svg, re.S).group(1)
+    return re.sub(r' fill="#[0-9A-Fa-f]{6}"', '', inner)
+MARK = _mark_paths()
+
+def spiro(cx, cy, R, r, d, turns, n=900):
+    """Гипотрохоида — розетка, как на гильошированных бланках."""
+    p = []
+    for i in range(n + 1):
+        t = 2 * math.pi * turns * i / n
+        x = (R - r) * math.cos(t) + d * math.cos((R - r) / r * t)
+        y = (R - r) * math.sin(t) - d * math.sin((R - r) / r * t)
+        p.append('%s %s' % (f(cx + x), f(cy + y)))
+    return 'M' + ' L'.join(p)
+
+def site_table(uid):
+    """Стол с сайта: изделие из сцены записи о конкурсе (site/journal/table-contest.html) в финальном кадре,
+    без детского наброска. Берётся из страницы при каждой сборке — на грамоте ровно тот же стол, что на сайте.
+    Возвращает (defs, рисунок, рамка рисунка в координатах сцены 800 × 480)."""
+    page = open(os.path.join(ROOT, 'site/journal/table-contest.html'), encoding='utf-8').read()
+    svg = re.search(r'<svg class="jplan"[^>]*>(.*?)</svg>', page, re.S).group(1)
+    defs = ''.join(re.findall(r'<linearGradient id="jp(?:Fin|Top|Edge|Sheen)".*?</linearGradient>', svg, re.S))
+    keep = []
+    for el in re.findall(r'<(?:path|text)\b[^>]*?(?:/>|>.*?</text>)', svg, re.S):
+        cls = re.search(r'class="([^"]*)"', el).group(1).split()
+        if 'sk' in cls or 'beam' in cls or 'РИСУНОК' in el:
+            continue
+        keep.append((cls, el))
+    style = {
+        'shd':   'fill:#000;opacity:.55;filter:url(#jpBlur-%s)' % uid,
+        'fin':   'fill:url(#jpFin-%s);stroke:rgb(237 240 235 / 62%%);stroke-width:1.2;stroke-linejoin:round' % uid,
+        'slab':  'fill:url(#jpEdge-%s);stroke:rgb(237 240 235 / 80%%);stroke-width:1.4;stroke-linejoin:round' % uid,
+        'top':   'fill:url(#jpTop-%s);stroke:rgb(237 240 235 / 80%%);stroke-width:1.4;stroke-linejoin:round' % uid,
+        'ply':   'fill:none;stroke:rgb(70 60 45 / 80%);stroke-width:.7',
+        'sheen': 'fill:url(#jpSheen-%s)' % uid,
+        'dimx':  'fill:none;stroke:rgb(237 240 235 / 22%);stroke-width:1;stroke-dasharray:3 4',
+        'dim':   'fill:none;stroke:rgb(180 240 106 / 70%);stroke-width:1',
+        'lbl':   'font:400 13px \'Golos Text\',sans-serif;letter-spacing:.08em;fill:#8c948e',
+        'lblhi': 'font:400 13px \'Golos Text\',sans-serif;letter-spacing:.08em;fill:rgb(180 240 106)',
+        'star':  'fill:#fff',
+    }
+    out = []
+    for cls, el in keep:
+        k = ('shd' if 'shd' in cls else 'fin' if 'fin' in cls else 'top' if 'slab--top' in cls else 'slab' if 'slab' in cls
+             else 'ply' if 'ply' in cls else 'sheen' if 'sheen' in cls else 'dimx' if 'dim--x' in cls else 'dim' if 'dim' in cls
+             else 'lblhi' if 'lbl--hi' in cls else 'lbl' if 'lbl' in cls else 'star' if 'star' in cls else None)
+        if not k:
+            continue
+        el = re.sub(r' (?:class|style|pathLength|filter)="[^"]*"', '', el)
+        el = el.replace('<path', '<path style="%s"' % style[k], 1).replace('<text', '<text style="%s"' % style[k], 1)
+        out.append(el)
+    defs = re.sub(r'id="(jp\w+)"', lambda m: 'id="%s-%s"' % (m.group(1), uid), defs)
+    defs += '<filter id="jpBlur-%s" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="9"/></filter>' % uid
+    return defs, ''.join(out), (300, 96, 800, 432)
+
 QR_URL = 'https://blik-pkb.ru/journal/table-contest/'
 
 def load_qr():
@@ -288,7 +261,7 @@ QR = load_qr()
 # ---------- лист ----------
 PX0, PY0, PX1, PY1 = 186, 16, 281, 194   # панель с рисунком
 
-def sheet(kind, uid, name='', project='', nom=None):
+def sheet(kind, uid, name='', project='', nom=None, no=''):
     metal = {'1': 'gold', '2': 'silver', '3': 'bronze', 'g': 'gold'}.get(kind, 'green')
     acc = metal
     ad, am, al = ACCENT[acc]
@@ -302,12 +275,21 @@ def sheet(kind, uid, name='', project='', nom=None):
         center = ('<path d="%s" fill="{l}" transform="translate(.35 .35)"/><path d="%s" fill="{t}"/>'
                   '<text class="m-cap" x="{cx}" y="%s" fill="{t}">%s</text>') % (star(mcx, mcy - 2.2, 7.2), star(mcx, mcy - 2.2, 7.2), f(mcy + 10.6), cap)
     title = 'ГРАМОТА' if kind == 'u' else 'ДИПЛОМ'
+    md, mm, ml, mt = METAL[metal]
+    def foil(text):
+        """Подзаголовок «металлом», как медаль: градиент и светлый оттиск под буквами."""
+        g = 'sg-' + uid
+        return ('<p class="sub" aria-label="%s"><svg viewBox="0 0 152 10" width="152mm" height="10mm" aria-hidden="true">'
+                '<defs><linearGradient id="%s" x1="0" x2="1" gradientUnits="objectBoundingBox">'
+                '<stop offset="0" stop-color="%s"/><stop offset=".35" stop-color="%s"/><stop offset=".55" stop-color="%s"/><stop offset=".8" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
+                '<text x=".2" y="7.9" fill="%s" transform="translate(.28 .28)">%s</text><text x=".2" y="7.9" fill="url(#%s)">%s</text></svg></p>') % (
+            text, g, md, mix(mm, md, .35), md, mix(mm, md, .2), md, mix(ml, '#ffffff', .2) if metal != 'silver' else '#dfe5e8', text, g, text)
     if kind in '123':
-        sub = '<p class="sub">%s&nbsp;место</p>' % {'1': 'I', '2': 'II', '3': 'III'}[kind]
+        sub = foil('%s место' % {'1': 'I', '2': 'II', '3': 'III'}[kind])
     elif kind == 'u':
-        sub = '<p class="sub">участника конкурса</p>'
+        sub = foil('участника конкурса')
     elif kind == 'g':
-        sub = '<p class="sub">Гран‑при</p><p class="nom-d">%s</p>' % html.escape(NOMINATIONS[0][1])
+        sub = foil('Гран-при') + '<p class="nom-d">%s</p>' % html.escape(NOMINATIONS[0][1])
     else:
         if nom and nom[0]:
             nn = nom[0] if nom[0].startswith('«') else '«%s»' % nom[0]
@@ -323,11 +305,18 @@ def sheet(kind, uid, name='', project='', nom=None):
     frame = band(b0, b1, W, H) + (f'<rect class="fr1" x="{b0}" y="{b0}" width="{W - 2 * b0}" height="{H - 2 * b0}" stroke="url(#fr-{uid})"/>'
              f'<rect class="fr2" x="{b1}" y="{b1}" width="{W - 2 * b1}" height="{H - 2 * b1}"/>')
     for x, y in ((b0 + 1.3, b0 + 1.3), (W - b0 - 1.3, b0 + 1.3), (W - b0 - 1.3, H - b0 - 1.3), (b0 + 1.3, H - b0 - 1.3)):
-        frame += f'<circle cx="{f(x)}" cy="{f(y)}" r="2.6" class="crn" stroke="url(#fr-{uid})"/><path class="crn-s" d="{star(x, y, 1.7)}" fill="{am}"/>'
+        frame += (f'<circle cx="{f(x)}" cy="{f(y)}" r="3" class="crn" stroke="url(#fr-{uid})"/>'
+                  f'<path class="crn-r" stroke="{am}" d="{spiro(x, y, 2.6, .65, 1.15, 13, 520)}"/>'
+                  f'<path class="crn-s" d="{star(x, y, 1.05)}" fill="{ad}"/>')
     frame += f'<path class="tick" stroke="{am}" d="M5.2 15 V5.2 H15 M282 5.2 H291.8 V15 M291.8 195 V204.8 H282 M15 204.8 H5.2 V195"/>'
     micro = 'МЕЖДУНАРОДНЫЙ ДЕТСКИЙ КОНКУРС «ПРИДУМАЙ СТОЛ ДЛЯ ПЕРЕГОВОРНОЙ» • ПКБ БЛИК+ • 2026 • '
     frame += (f'<text class="micro" x="{W / 2}" y="12.4" textLength="{W - 34}" lengthAdjust="spacing" fill="{am}">{micro * 2}</text>'
               f'<text class="micro" x="{W / 2}" y="199.1" textLength="{W - 34}" lengthAdjust="spacing" fill="{am}">{micro * 2}</text>')
+    wx, wy = 128, 132
+    wm = (f'<g class="wm">'
+          f'<path stroke="{mix(am, "#ffffff", .8)}" d="{spiro(wx, wy, 42, 11.6, 18, 29, 1800)}"/>'
+          f'<path stroke="{mix("#52972f", "#ffffff", .87)}" d="{spiro(wx, wy, 31, 7.4, 11, 31, 1400)}"/>'
+          f'<g fill="{mix("#52972f", "#ffffff", .86)}" transform="translate({wx - 11.5} {wy - 11.5}) scale(.23)">{MARK}</g></g>')
     # панель: сетка чертежа, гильош вокруг медали, стол, QR и дата
     grid = []
     for gx in range(int(PX0) + 5, int(PX1), 5):
@@ -335,14 +324,30 @@ def sheet(kind, uid, name='', project='', nom=None):
     for gy in range(int(PY0) + 4, int(PY1), 5):
         grid.append(f'<path class="{"g1" if gy % 10 == 0 else "g2"}" d="M{PX0} {gy} H{PX1}"/>')
     gl = guilloche(mcx, mcy, [(32, 1.6, 22, 6, 'gl1'), (38.5, 2.4, 30, 8, 'gl2'), (45.5, 1.4, 44, 5, 'gl1')]).replace('class="gl1"', 'class="gl1" stroke="%s"' % mix(am, '#eef6e7', .45))
+    # стол с сайта в тёмном окне, как в записи о конкурсе
+    tdefs, tbody, (sx0, sy0, sx1, sy1) = site_table(uid)
+    tx0, tx1 = PX0 + 5, PX1 - 5
+    sc = (tx1 - tx0) / (sx1 - sx0)
+    ty0 = 108
+    ty1 = ty0 + (sy1 - sy0) * sc
+    tgrid = ''.join(f'<path d="M{f(x)} {ty0} V{f(ty1)}"/>' for x in [tx0 + 5 * i for i in range(1, int((tx1 - tx0) / 5) + 1)]) + \
+            ''.join(f'<path d="M{tx0} {f(y)} H{tx1}"/>' for y in [ty0 + 5 * i for i in range(1, int((ty1 - ty0) / 5) + 1)])
+    tile = (f'<defs>{tdefs}<clipPath id="tc-{uid}"><rect x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3"/></clipPath>'
+            f'<radialGradient id="tg-{uid}" gradientUnits="userSpaceOnUse" cx="{f(tx0 + (tx1 - tx0) * .62)}" cy="{f(ty0 + (ty1 - ty0) * .45)}" r="{f((tx1 - tx0) * .7)}">'
+            f'<stop offset="0" stop-color="#1d2716"/><stop offset=".6" stop-color="#0d110e"/><stop offset="1" stop-color="#090b0a"/></radialGradient></defs>'
+            f'<rect x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3" fill="url(#tg-{uid})"/>'
+            f'<g clip-path="url(#tc-{uid})"><g class="tgrid">{tgrid}</g>'
+            f'<g transform="translate({tx0} {ty0}) scale({f(sc)}) translate({-sx0} {-sy0})">{tbody}</g></g>'
+            f'<rect class="tile-b" x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3" stroke="{am}"/>')
     qs = 13.5 / QR['size']
     qx, qy = PX0 + 6, PY1 - 6 - 13.5
     panel = (f'<rect x="{PX0}" y="{PY0}" width="{PX1 - PX0}" height="{PY1 - PY0}" rx="4" fill="url(#pn-{uid})"/>'
+             f'<rect x="{PX0}" y="{PY0}" width="{PX1 - PX0}" height="{PY1 - PY0}" rx="4" fill="url(#ph-{uid})"/>'
              f'<g clip-path="url(#cp-{uid})"><g class="grid">{"".join(grid)}</g><g class="glc">{gl}</g>'
              f'</g>'
              f'<rect class="pn-b" x="{PX0}" y="{PY0}" width="{PX1 - PX0}" height="{PY1 - PY0}" rx="4"/>'
              f'<path class="tick" stroke="{am}" d="M{PX0 - 2.5} {PY0 + 6} V{PY0 - 2.5} H{PX0 + 6} M{PX1 - 6} {PY0 - 2.5} H{PX1 + 2.5} V{PY0 + 6} M{PX1 + 2.5} {PY1 - 6} V{PY1 + 2.5} H{PX1 - 6} M{PX0 + 6} {PY1 + 2.5} H{PX0 - 2.5} V{PY1 - 6}"/>'
-             f'<g class="tb">{table_svg((PX0 + 7, 110, PX1 - 7, 168), .0272)}</g>'
+             + tile +
              f'<rect x="{f(qx - 1.2)}" y="{f(qy - 1.2)}" width="15.9" height="15.9" rx="1.4" class="qr-bg"/>'
              f'<path class="qr" transform="translate({f(qx)} {f(qy)}) scale({f(qs)})" d="{QR["d"]}"/>'
              f'<text class="pn-cap" x="{f(qx + 17.5)}" y="{f(qy + 5.6)}">Конкурс в&#160;журнале</text>'
@@ -351,9 +356,10 @@ def sheet(kind, uid, name='', project='', nom=None):
              f'<text class="pn-date2" x="{PX1 - 6}" y="{f(qy + 9.6)}">2026 года</text>')
     art = f"""<svg class="art" viewBox="0 0 {W} {H}" aria-hidden="true">
 <defs>{defs(uid, metal, acc)}
+<radialGradient id="ph-{uid}" gradientUnits="userSpaceOnUse" cx="{f(mcx)}" cy="{mcy}" r="150"><stop offset="0" stop-color="{mix(al, '#f6fbf2', .45)}"/><stop offset=".22" stop-color="#f4faf0"/><stop offset=".55" stop-color="#eef6e7"/><stop offset="1" stop-color="#e2eed7"/></radialGradient>
 <clipPath id="cp-{uid}"><rect x="{PX0}" y="{PY0}" width="{PX1 - PX0}" height="{PY1 - PY0}" rx="4"/></clipPath>
-<linearGradient id="vg-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fbf2" stop-opacity="0"/><stop offset=".62" stop-color="#eef6e7" stop-opacity="0"/><stop offset=".8" stop-color="#e9f3e1" stop-opacity=".55"/><stop offset="1" stop-color="#e3efd8" stop-opacity=".9"/></linearGradient>
 </defs>
+{wm}
 {frame}
 {panel}
 <g class="medal">{medal_svg(mcx, mcy, R, metal, center, uid)}</g>
@@ -365,6 +371,7 @@ def sheet(kind, uid, name='', project='', nom=None):
 {art}
 <div class="txt">
   <img class="logo" src="{REL('site/assets/img/logo.svg')}" alt="ПКБ БЛИК+">
+  <p class="no">№&nbsp;<span>{html.escape(no)}</span></p>
   <p class="kick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4 6.6h16M4 17.4h16"/></svg>Международный детский конкурс</p>
   <p class="contest">«Придумай стол для&nbsp;переговорной»</p>
   <h1 aria-label="{title}"><svg viewBox="0 0 152 22" width="152mm" height="22mm" aria-hidden="true"><defs><linearGradient id="h1g-{uid}" x1="0" x2="1"><stop offset="0" stop-color="#1a1f1d"/><stop offset=".55" stop-color="#2f3a35"/><stop offset="1" stop-color="#3f7a22"/></linearGradient></defs>{layers}<text x="-.6" y="18.6" fill="url(#h1g-{uid})">{title}</text></svg></h1>
@@ -375,7 +382,7 @@ def sheet(kind, uid, name='', project='', nom=None):
   <p class="body">{TEXTS[kind]}</p>
 </div>
 <div class="sig">
-  <div><p class="sig__t">Генеральный директор<br>ПКБ&nbsp;БЛИК+</p><i></i><p class="sig__n"><span class="mp">М.&nbsp;П.</span>О.&nbsp;В.&nbsp;Иванько</p></div>
+  <div><p class="sig__t">Генеральный директор<br>ПКБ&nbsp;БЛИК+</p><i></i><p class="sig__n">О.&nbsp;В.&nbsp;Иванько</p><span class="stamp">М.&nbsp;П.</span></div>
   <div><p class="sig__t">Председатель<br>жюри конкурса</p><i></i><p class="sig__n sig__n--blank"></p></div>
 </div>
 </section>"""
@@ -394,7 +401,7 @@ body { color: #1f2522; font-family: "Golos Text", sans-serif; }
 .bw1 { stroke: var(--am); }
 .bw2 { stroke: #75ac59; }
 .bw3 { stroke: var(--al); stroke-width: .1; }
-.crn { fill: #fff; stroke-width: .35; }
+.crn { fill: #fff; stroke-width: .3; }
 .tick { fill: none; stroke-width: .5; }
 .micro { font: 600 1.25px "Golos Text", sans-serif; letter-spacing: .1px; text-anchor: middle; }
 .g1 { stroke: #d3e5c6; stroke-width: .12; }
@@ -403,22 +410,14 @@ body { color: #1f2522; font-family: "Golos Text", sans-serif; }
 .gl1 { stroke: var(--am); }
 .gl2 { stroke: #a8cd94; }
 .pn-b { fill: none; stroke: #b5d4a4; stroke-width: .25; }
+.tgrid path { stroke: #18201b; stroke-width: .12; }
+.tile-b { fill: none; stroke-width: .35; }
 .qr-bg { fill: #fff; stroke: #b5d4a4; stroke-width: .2; }
 .qr { fill: #242a28; }
 .pn-cap { font: 600 2.6px "Golos Text", sans-serif; fill: #242a28; }
 .pn-cap2 { font: 400 2.4px "Golos Text", sans-serif; fill: #5c665f; }
 .pn-date { font: 500 3.6px "Unbounded", sans-serif; text-anchor: end; }
 .pn-date2 { font: 400 2.4px "Golos Text", sans-serif; fill: #5c665f; text-anchor: end; letter-spacing: .1px; }
-.tb-shadow { fill: #d6e0cf; }
-.tb-edge { fill: #b68a55; stroke: #7d5a31; stroke-width: .12; stroke-linejoin: round; }
-.tb-fin { fill: #ecd5a8; stroke: #8d6a3f; stroke-width: .12; stroke-linejoin: round; }
-.tb-top { fill: #f1dcb2; stroke: #7d5a31; stroke-width: .18; }
-.tb-ply { fill: none; stroke: #a27e50; stroke-width: .09; }
-.tb-grain { fill: none; stroke: #ddc08f; stroke-width: .1; }
-.tb-sheen { fill: #f8ebcc; }
-.dim { fill: none; stroke: #52972f; stroke-width: .18; }
-.dim-dot { fill: #52972f; }
-.dim-t { font: 600 2.3px "Golos Text", sans-serif; fill: #3f7a22; text-anchor: middle; letter-spacing: .04em; }
 
 .leaf { stroke-width: .08; }
 .rib-s { stroke-width: .5; }
@@ -456,6 +455,14 @@ h1 text { font: 500 20.5px "Unbounded", sans-serif; letter-spacing: .2px; }
 .nw { white-space: nowrap; }
 .body { margin-top: 6mm; font: 400 11.4pt/1.5 "Golos Text", sans-serif; color: #343c37; text-wrap: pretty; }
 
+.wm > path { fill: none; stroke-width: .12; }
+.crn-r { fill: none; stroke-width: .1; }
+.no { position: absolute; top: 3.2mm; right: 0; font: 500 8.5pt/1 "Golos Text", sans-serif; letter-spacing: .08em; color: #6b756e; display: flex; align-items: flex-end; gap: 1mm; }
+.no span { display: inline-block; min-width: 26mm; border-bottom: .25mm solid #9aa39c; padding: 0 1mm .6mm; font: 500 9.5pt/1 "Unbounded", sans-serif; color: var(--ad); text-align: center; }
+.sub svg { display: block; overflow: visible; }
+.sub text { font: 400 7.05px "Unbounded", sans-serif; letter-spacing: .05px; }
+.stamp { position: absolute; left: 51mm; top: -13mm; width: 21mm; height: 21mm; border: .3mm dashed #c4ccc6; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 500 7pt/1 "Golos Text", sans-serif; color: #a9b2ab; letter-spacing: .1em; }
 .sig { position: absolute; left: 22mm; bottom: 18mm; width: 154mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
 .sig > div { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 3mm; align-items: end; }
 .sig__t { grid-row: 1 / 3; font: 400 8pt/1.3 "Golos Text", sans-serif; color: #5c665f; }
@@ -499,7 +506,7 @@ def main():
                 kind = {'1': '1', '2': '2', '3': '3', 'участник': 'u', 'номинация': 'n', 'гран-при': 'g'}[v]
                 if kind == 'n' and norm(nn[0]) == 'гран-при':
                     kind = 'g'
-                pages.append(sheet(kind, 'p%d' % i, (row.get('имя') or '').strip(), (row.get('проект') or '').strip(), nn))
+                pages.append(sheet(kind, 'p%d' % i, (row.get('имя') or '').strip(), (row.get('проект') or '').strip(), nn, '2026/%03d' % (i + 1)))
         jobs.append(('imennye.html', 'Именные грамоты', pages))
     for name, title, pages in jobs:
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(doc(title, pages))
