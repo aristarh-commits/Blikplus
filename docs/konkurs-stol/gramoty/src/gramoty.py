@@ -190,44 +190,34 @@ def spiro(cx, cy, R, r, d, turns, n=900):
     return 'M' + ' L'.join(p)
 
 def site_table(uid):
-    """Стол с сайта: изделие из сцены записи о конкурсе (site/journal/table-contest.html) в финальном кадре,
-    без детского наброска. Берётся из страницы при каждой сборке — на грамоте ровно тот же стол, что на сайте.
-    Возвращает (defs, рисунок, рамка рисунка в координатах сцены 800 × 480)."""
-    page = open(os.path.join(ROOT, 'site/journal/table-contest.html'), encoding='utf-8').read()
-    svg = re.search(r'<svg class="jplan"[^>]*>(.*?)</svg>', page, re.S).group(1)
-    defs = ''.join(re.findall(r'<linearGradient id="jp(?:Fin|Top|Edge|Sheen)".*?</linearGradient>', svg, re.S))
-    keep = []
-    for el in re.findall(r'<(?:path|text)\b[^>]*?(?:/>|>.*?</text>)', svg, re.S):
-        cls = re.search(r'class="([^"]*)"', el).group(1).split()
-        if 'sk' in cls or 'beam' in cls or 'РИСУНОК' in el:
-            continue
-        keep.append((cls, el))
-    style = {
-        'shd':   'fill:#000;opacity:.55;filter:url(#jpBlur-%s)' % uid,
-        'fin':   'fill:url(#jpFin-%s);stroke:rgb(237 240 235 / 62%%);stroke-width:1.2;stroke-linejoin:round' % uid,
-        'slab':  'fill:url(#jpEdge-%s);stroke:rgb(237 240 235 / 80%%);stroke-width:1.4;stroke-linejoin:round' % uid,
-        'top':   'fill:url(#jpTop-%s);stroke:rgb(237 240 235 / 80%%);stroke-width:1.4;stroke-linejoin:round' % uid,
-        'ply':   'fill:none;stroke:rgb(70 60 45 / 80%);stroke-width:.7',
-        'sheen': 'fill:url(#jpSheen-%s)' % uid,
-        'dimx':  'fill:none;stroke:rgb(237 240 235 / 22%);stroke-width:1;stroke-dasharray:3 4',
-        'dim':   'fill:none;stroke:rgb(180 240 106 / 70%);stroke-width:1',
-        'lbl':   'font:400 13px \'Golos Text\',sans-serif;letter-spacing:.08em;fill:#8c948e',
-        'lblhi': 'font:400 13px \'Golos Text\',sans-serif;letter-spacing:.08em;fill:rgb(180 240 106)',
-        'star':  'fill:#fff',
-    }
-    out = []
-    for cls, el in keep:
-        k = ('shd' if 'shd' in cls else 'fin' if 'fin' in cls else 'top' if 'slab--top' in cls else 'slab' if 'slab' in cls
-             else 'ply' if 'ply' in cls else 'sheen' if 'sheen' in cls else 'dimx' if 'dim--x' in cls else 'dim' if 'dim' in cls
-             else 'lblhi' if 'lbl--hi' in cls else 'lbl' if 'lbl' in cls else 'star' if 'star' in cls else None)
-        if not k:
-            continue
-        el = re.sub(r' (?:class|style|pathLength|filter)="[^"]*"', '', el)
-        el = el.replace('<path', '<path style="%s"' % style[k], 1).replace('<text', '<text style="%s"' % style[k], 1)
-        out.append(el)
-    defs = re.sub(r'id="(jp\w+)"', lambda m: 'id="%s-%s"' % (m.group(1), uid), defs)
-    defs += '<filter id="jpBlur-%s" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="9"/></filter>' % uid
-    return defs, ''.join(out), (300, 96, 800, 432)
+    """Стол с сайта: финальный стол с первого экрана записи о конкурсе (https://blik-pkb.ru/journal/table-contest/).
+    Снимок лежит в stol-s-sajta.svg; обновить его со страницы — node stol-s-sajta.cjs.
+    Возвращает (defs, рисунок, рамка рисунка в координатах сцены)."""
+    svg = open(os.path.join(HERE, 'stol-s-sajta.svg'), encoding='utf-8').read()
+    x0, y0, x1, y1 = map(float, re.search(r'data-box="([^"]+)"', svg).group(1).split())
+    defs = re.search(r'<defs>(.*?)</defs>', svg, re.S).group(1)
+    body = re.search(r'</defs>(.*)</svg>', svg, re.S).group(1)
+    # Полупрозрачная обводка поверх градиентной заливки: poppler (просмотрщики PDF в Linux) рисует такие пластины
+    # бледными. Заменяем обводку сплошным цветом — тем же оттенком, смешанным с серединой градиента.
+    stops = {gid: re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', g)
+             for gid, g in re.findall(r'<linearGradient id="([^"]+)"[^>]*>(.*?)</linearGradient>', defs, re.S)}
+    def solid_stroke(m):
+        st = m.group(0)
+        g = re.search(r'fill:url\(#([^)]+)\)', st)
+        c = re.search(r'stroke:rgba\((\d+), (\d+), (\d+), ([\d.]+)\)', st)
+        if not g or not c or g.group(1) not in stops:
+            return st
+        cs = stops[g.group(1)]
+        base = cs[len(cs) // 2]
+        top = '#%02x%02x%02x' % tuple(int(c.group(k)) for k in (1, 2, 3))
+        return st.replace(c.group(0), 'stroke:' + mix(base, top, float(c.group(4))))
+    body = re.sub(r'style="[^"]*"', solid_stroke, body)
+    ids = re.findall(r'id="([^"]+)"', defs)
+    for i in ids:   # на одной странице PDF несколько листов: id у каждого свои
+        defs = defs.replace('id="%s"' % i, 'id="%s-%s"' % (i, uid))
+        body = body.replace('url(#%s)' % i, 'url(#%s-%s)' % (i, uid))
+        defs = defs.replace('url(#%s)' % i, 'url(#%s-%s)' % (i, uid)).replace('href="#%s"' % i, 'href="#%s-%s"' % (i, uid))
+    return defs, body, (x0 - 4, y0 - 4, x1 + 4, y1 + 2)
 
 QR_URL = 'https://blik-pkb.ru/journal/table-contest/'
 
@@ -324,21 +314,15 @@ def sheet(kind, uid, name='', project='', nom=None, no=''):
     for gy in range(int(PY0) + 4, int(PY1), 5):
         grid.append(f'<path class="{"g1" if gy % 10 == 0 else "g2"}" d="M{PX0} {gy} H{PX1}"/>')
     gl = guilloche(mcx, mcy, [(32, 1.6, 22, 6, 'gl1'), (38.5, 2.4, 30, 8, 'gl2'), (45.5, 1.4, 44, 5, 'gl1')]).replace('class="gl1"', 'class="gl1" stroke="%s"' % mix(am, '#eef6e7', .45))
-    # стол с сайта в тёмном окне, как в записи о конкурсе
+    # стол с сайта — финальный кадр сцены записи о конкурсе, прямо на светлой панели
     tdefs, tbody, (sx0, sy0, sx1, sy1) = site_table(uid)
-    tx0, tx1 = PX0 + 5, PX1 - 5
+    tx0, tx1 = PX0 + 3, PX1 - 3
     sc = (tx1 - tx0) / (sx1 - sx0)
-    ty0 = 108
+    ty0 = 113
     ty1 = ty0 + (sy1 - sy0) * sc
-    tgrid = ''.join(f'<path d="M{f(x)} {ty0} V{f(ty1)}"/>' for x in [tx0 + 5 * i for i in range(1, int((tx1 - tx0) / 5) + 1)]) + \
-            ''.join(f'<path d="M{tx0} {f(y)} H{tx1}"/>' for y in [ty0 + 5 * i for i in range(1, int((ty1 - ty0) / 5) + 1)])
-    tile = (f'<defs>{tdefs}<clipPath id="tc-{uid}"><rect x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3"/></clipPath>'
-            f'<radialGradient id="tg-{uid}" gradientUnits="userSpaceOnUse" cx="{f(tx0 + (tx1 - tx0) * .62)}" cy="{f(ty0 + (ty1 - ty0) * .45)}" r="{f((tx1 - tx0) * .7)}">'
-            f'<stop offset="0" stop-color="#1d2716"/><stop offset=".6" stop-color="#0d110e"/><stop offset="1" stop-color="#090b0a"/></radialGradient></defs>'
-            f'<rect x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3" fill="url(#tg-{uid})"/>'
-            f'<g clip-path="url(#tc-{uid})"><g class="tgrid">{tgrid}</g>'
-            f'<g transform="translate({tx0} {ty0}) scale({f(sc)}) translate({-sx0} {-sy0})">{tbody}</g></g>'
-            f'<rect class="tile-b" x="{tx0}" y="{ty0}" width="{tx1 - tx0}" height="{f(ty1 - ty0)}" rx="3" stroke="{am}"/>')
+    tile = (f'<defs>{tdefs}</defs>'
+            f'<g transform="translate({tx0} {f(ty0)}) scale({f(sc)}) translate({f(-sx0)} {f(-sy0)})">{tbody}</g>'
+            f'<text class="tb-cap" x="{f((PX0 + PX1) / 2)}" y="{f(ty1 + 6)}" fill="{ad}">ФАНЕРА · ЧПУ · ДО&#160;3&#160;М</text>')
     qs = 13.5 / QR['size']
     qx, qy = PX0 + 6, PY1 - 6 - 13.5
     panel = (f'<rect x="{PX0}" y="{PY0}" width="{PX1 - PX0}" height="{PY1 - PY0}" rx="4" fill="url(#pn-{uid})"/>'
@@ -410,8 +394,7 @@ body { color: #1f2522; font-family: "Golos Text", sans-serif; }
 .gl1 { stroke: var(--am); }
 .gl2 { stroke: #a8cd94; }
 .pn-b { fill: none; stroke: #b5d4a4; stroke-width: .25; }
-.tgrid path { stroke: #18201b; stroke-width: .12; }
-.tile-b { fill: none; stroke-width: .35; }
+.tb-cap { font: 600 2.3px "Golos Text", sans-serif; letter-spacing: .5px; text-anchor: middle; }
 .qr-bg { fill: #fff; stroke: #b5d4a4; stroke-width: .2; }
 .qr { fill: #242a28; }
 .pn-cap { font: 600 2.6px "Golos Text", sans-serif; fill: #242a28; }
